@@ -122,7 +122,7 @@ DEFAULT_REQUIRED_PKGS = (
     "kitty", "zbar", "tesseract", "tesseract-data-eng",
     "wl-clipboard", "qt6-multimedia",
     "jq", "ddcutil",
-    "bluez", "networkmanager", "matugen",
+    "bluez", "bluez-utils", "networkmanager", "matugen",
     "pipewire", "wireplumber", "pipewire-pulse", "pipewire-alsa", "libpulse", "python",
     "imagemagick", "file",
     "ffmpeg", "fastfetch", "quickshell",

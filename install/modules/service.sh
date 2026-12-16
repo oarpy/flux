@@ -32,8 +32,10 @@ enable_system_service() {
             sudo dinitctl enable "$svc" 2>/dev/null || sudo dinitctl start "$svc" 2>/dev/null || true
             ;;
         runit)
-            if [ -d "/etc/sv/$svc" ]; then
-                sudo ln -sf "/etc/sv/$svc" /var/service/ 2>/dev/null || true
+            # Artix keeps services in /etc/runit/sv, Void in /etc/sv
+            local src dest
+            if src="$(runit_service_source "$svc")" && dest="$(runit_enabled_dir)"; then
+                sudo ln -sfn "$src" "$dest/$svc" 2>/dev/null || true
             fi
             ;;
         s6)
@@ -606,6 +608,71 @@ setup_network_manager() {
     enable_system_service "NetworkManager" "$init_sys"
 }
 
+# --- Bluetooth --------------------------------------------------------------
+# The shell talks to BlueZ over D-Bus, so bluetoothd has to run. Installing
+# bluez does not enable it. Artix ships the service in bluez-<init>, named
+# bluetoothd.
+
+bluetooth_service_name() {
+    local init_sys="$1" root="${FLUX_SERVICE_ROOT:-}" name
+    case "$init_sys" in
+        systemd)
+            printf 'bluetooth'
+            return 0
+            ;;
+        openrc)
+            for name in bluetoothd bluetooth; do
+                [ -e "$root/etc/init.d/$name" ] && { printf '%s' "$name"; return 0; }
+            done
+            ;;
+        dinit)
+            for name in bluetoothd bluetooth; do
+                [ -e "${FLUX_DINIT_DIR:-$root/etc/dinit.d}/$name" ] && { printf '%s' "$name"; return 0; }
+            done
+            ;;
+        runit)
+            for name in bluetoothd bluetooth; do
+                runit_service_source "$name" >/dev/null && { printf '%s' "$name"; return 0; }
+            done
+            ;;
+        s6)
+            for name in bluetoothd-srv bluetoothd; do
+                [ -e "$root/etc/s6/sv/$name" ] && { printf '%s' "$name"; return 0; }
+            done
+            ;;
+    esac
+    return 1
+}
+
+bluetooth_service_enabled() {
+    local svc="$1" init_sys="$2" dest
+    case "$init_sys" in
+        systemd) systemd_unit_enabled "$svc.service" ;;
+        openrc) openrc_unit_present "$svc" ;;
+        dinit) dinit_unit_present "$svc" ;;
+        runit) dest="$(runit_enabled_dir)" && [ -e "$dest/$svc" ] ;;
+        *) return 1 ;;
+    esac
+}
+
+setup_bluetooth() {
+    local init_sys="$1" svc
+    [ "$init_sys" = "generic" ] && return 0
+    if ! svc="$(bluetooth_service_name "$init_sys")"; then
+        echo -e "\e[33m[ WARN ]\e[0m $(t_or "installer.service.bluetooth_missing" "Bluetooth has no {init} service. Install bluez-{init} to use it." "init=$init_sys")"
+        return 0
+    fi
+    local first=1
+    bluetooth_service_enabled "$svc" "$init_sys" && first=0
+    enable_system_service "$svc" "$init_sys"
+    # A soft block (an earlier rfkill, a laptop's radio switch) keeps the
+    # adapter off. Lift it only the first time: once Bluetooth was set up,
+    # a block (airplane mode) is the user's choice and an update keeps it.
+    if [ "$first" -eq 1 ] && command -v rfkill &>/dev/null; then
+        sudo rfkill unblock bluetooth 2>/dev/null || true
+    fi
+}
+
 setup_services() {
     local init_sys
     init_sys=$(detect_init_system)
@@ -616,5 +683,6 @@ setup_services() {
     fi
 
     setup_network_manager "$init_sys"
+    setup_bluetooth "$init_sys"
     enable_system_service "power-profiles-daemon" "$init_sys"
 }

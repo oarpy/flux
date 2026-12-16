@@ -40,6 +40,11 @@ setup_sandbox() {
     local sb="$TMP_ROOT/$1"
     rm -rf "$sb"
     mkdir -p "$sb/bin" "$sb/nmroot" "$sb/init.d" "$sb/dinit_boot" "$sb/var_service" "$sb/etc_sv"
+    # bluez's service as each init ships it (bluez-<init> on Artix)
+    mkdir -p "$sb/root/etc/init.d" "$sb/root/etc/dinit.d" "$sb/root/etc/runit/sv/bluetoothd" \
+        "$sb/root/etc/runit/runsvdir/default" "$sb/root/etc/s6/sv/bluetoothd-srv"
+    : > "$sb/root/etc/init.d/bluetoothd"
+    : > "$sb/root/etc/dinit.d/bluetoothd"
     : > "$sb/calls.log"
     : > "$sb/systemd_enabled"
     : > "$sb/systemd_static"
@@ -109,6 +114,11 @@ fi
 echo "rc-service $*" >> "$MOCK_STATE/calls.log"
 EOF
 
+    cat > "$sb/bin/rfkill" <<'EOF'
+#!/usr/bin/env bash
+echo "rfkill $*" >> "$MOCK_STATE/calls.log"
+EOF
+
     cat > "$sb/bin/dinitctl" <<'EOF'
 #!/usr/bin/env bash
 if [[ "$1" == "is-started" ]]; then
@@ -128,9 +138,12 @@ run_setup_services() {
     PATH="$sb/bin:$TOOLS_BIN" MOCK_STATE="$sb" NM_CONFIG_ROOT="$sb/nmroot" \
     OPENRC_INIT_D_DIR="$sb/init.d" DINIT_BOOT_DIR="$sb/dinit_boot" \
     RUNIT_SERVICE_DIR="$sb/var_service" RUNIT_SV_DIR="$sb/etc_sv" \
+    FLUX_SERVICE_ROOT="$sb/root" FLUX_DINIT_DIR="$sb/root/etc/dinit.d" \
+    FLUX_RUNIT_SV_ROOTS="$sb/root/etc/runit/sv" FLUX_RUNIT_SERVICE_DIRS="$sb/root/etc/runit/runsvdir/default" \
     I18N_DIR="$REPO_ROOT/src/assets/languages" FLUX_DIR="$REPO_ROOT/src" LANG=C \
     bash -c '
         source "'"$REPO_ROOT"'/src/scripts/i18n.sh"
+        source "'"$REPO_ROOT"'/install/modules/os_release.sh"
         source "'"$REPO_ROOT"'/install/modules/service.sh"
         if [ -n "'"$init_override"'" ]; then
             detect_init_system() { echo "'"$init_override"'"; }
@@ -275,6 +288,61 @@ CALLS="$(cat "$SB/calls.log")"
 assert_not_contains "dinit skips NetworkManager when iwd started" "NetworkManager" "$CALLS"
 assert_contains "dinit still enables power-profiles-daemon" "dinitctl enable power-profiles-daemon" "$CALLS"
 assert_contains "dinit warns about iwd" "iwd" "$OUT"
+
+# --- Bluetooth ----------------------------------------------------------------
+
+SB="$(setup_sandbox bt_systemd_first)"
+OUT="$(run_setup_services "$SB" systemd)"
+CALLS="$(cat "$SB/calls.log")"
+assert_contains "systemd enables bluetooth" "systemctl enable --now bluetooth.service" "$CALLS"
+assert_contains "the first setup lifts a soft block" "rfkill unblock bluetooth" "$CALLS"
+assert_not_contains "systemd bluetooth emits no warning" "[ WARN ]" "$OUT"
+
+SB="$(setup_sandbox bt_systemd_again)"
+echo "bluetooth.service" > "$SB/systemd_enabled"
+run_setup_services "$SB" systemd >/dev/null
+CALLS="$(cat "$SB/calls.log")"
+assert_contains "an update keeps bluetooth enabled" "systemctl enable --now bluetooth.service" "$CALLS"
+assert_not_contains "an update keeps the user's airplane mode" "rfkill" "$CALLS"
+
+SB="$(setup_sandbox bt_openrc)"
+run_setup_services "$SB" openrc >/dev/null
+CALLS="$(cat "$SB/calls.log")"
+assert_contains "openrc adds bluetoothd to the default runlevel" "rc-update add bluetoothd default" "$CALLS"
+assert_contains "openrc starts bluetoothd" "rc-service bluetoothd start" "$CALLS"
+
+SB="$(setup_sandbox bt_openrc_missing)"
+rm -f "$SB/root/etc/init.d/bluetoothd"
+OUT="$(run_setup_services "$SB" openrc)"
+CALLS="$(cat "$SB/calls.log")"
+assert_not_contains "openrc without bluez-openrc enables nothing for bluetooth" "bluetooth" "$CALLS"
+assert_contains "openrc without bluez-openrc names the package" "bluez-openrc" "$OUT"
+
+SB="$(setup_sandbox bt_dinit)"
+run_setup_services "$SB" dinit >/dev/null
+CALLS="$(cat "$SB/calls.log")"
+assert_contains "dinit enables bluetoothd" "dinitctl enable bluetoothd" "$CALLS"
+
+SB="$(setup_sandbox bt_runit)"
+run_setup_services "$SB" runit >/dev/null
+LINK="$(readlink "$SB/root/etc/runit/runsvdir/default/bluetoothd" 2>/dev/null || true)"
+assert_contains "runit links bluetoothd from Artix's service folder" "$SB/root/etc/runit/sv/bluetoothd" "$LINK"
+assert_contains "runit lifts a soft block the first time" "rfkill unblock bluetooth" "$(cat "$SB/calls.log")"
+: > "$SB/calls.log"
+run_setup_services "$SB" runit >/dev/null
+assert_not_contains "runit keeps the user's block once linked" "rfkill" "$(cat "$SB/calls.log")"
+
+SB="$(setup_sandbox bt_s6)"
+run_setup_services "$SB" s6 >/dev/null 2>&1
+mkdir -p "$SB/bin"
+cat > "$SB/bin/s6-rc-bundle-update" <<'EOF'
+#!/usr/bin/env bash
+echo "s6-rc-bundle-update $*" >> "$MOCK_STATE/calls.log"
+EOF
+chmod +x "$SB/bin/s6-rc-bundle-update"
+: > "$SB/calls.log"
+run_setup_services "$SB" s6 >/dev/null 2>&1
+assert_contains "s6 adds bluetoothd-srv to the default bundle" "s6-rc-bundle-update -b add default bluetoothd-srv" "$(cat "$SB/calls.log")"
 
 echo "Passed: $PASS, Failed: $FAIL"
 [ "$FAIL" -eq 0 ]

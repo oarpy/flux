@@ -166,7 +166,8 @@ Install an icon theme (e.g. `papirus-icon-theme`) and select it with `qt6ct` / `
 
 ### 18. Bluetooth doesn't work / the Bluetooth button opens Wi-Fi
 - **On desktops, Bluetooth lives inside the network popup (Super + N).** This is intended.
-- If no devices appear, Bluetooth isn't running on the system:
+- The installer installs `bluez` and `bluez-utils`, enables the Bluetooth service and, the first time, lifts an `rfkill` soft block. On Artix the service comes from `bluez-openrc`, `bluez-dinit`, `bluez-runit` or `bluez-s6`; the installer warns when it is missing.
+- If no devices appear anyway, Bluetooth isn't running on the system:
   ```bash
   sudo pacman -S bluez bluez-utils
   sudo systemctl enable --now bluetooth

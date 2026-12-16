@@ -2806,7 +2806,8 @@
       "system_done": "Pasos de actualización del sistema completados."
     },
     "service": {
-      "network_conflict": "Omitiendo la configuración de NetworkManager porque otro servicio de red ya está activo o habilitado ({services})."
+      "network_conflict": "Omitiendo la configuración de NetworkManager porque otro servicio de red ya está activo o habilitado ({services}).",
+      "bluetooth_missing": "Bluetooth no tiene servicio de {init}. Instala bluez-{init} para usarlo."
     }
   },
   "datetime": {
