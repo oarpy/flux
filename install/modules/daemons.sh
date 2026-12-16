@@ -4,9 +4,11 @@ pinned_daemon_version() {
     local name="$1"
     local root="${2:-${PROJECT_ROOT:-}}"
     [ -n "$root" ] || return 1
-    local nix_file="$root/nix/${name}.nix"
-    [ -f "$nix_file" ] || return 1
-    sed -nE 's/^[[:space:]]*version[[:space:]]*=[[:space:]]*"([0-9]+\.[0-9]+\.[0-9]+)".*/\1/p' "$nix_file" | head -n 1
+    local req_file="$root/install/requirements.json"
+    [ -f "$req_file" ] || return 1
+    python3 -c 'import json, re, sys
+v = json.load(open(sys.argv[1])).get("daemons", {}).get(sys.argv[2], "")
+sys.exit(0 if re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", v) and print(v) is None else 1)' "$req_file" "$name"
 }
 
 daemon_libexec_dir() {
