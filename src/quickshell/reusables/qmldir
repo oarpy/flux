@@ -40,6 +40,7 @@ GlassFill 1.0 display/GlassFill.qml
 MaterialDigitGrid 1.0 display/MaterialDigitGrid.qml
 GlassLens 1.0 display/GlassLens.qml
 FluxField 1.0 display/FluxField.qml
+FluxSignature 1.0 display/FluxSignature.qml
 FestiveGlow 1.0 display/FestiveGlow.qml
 SettledCanvas 1.0 display/SettledCanvas.qml
 FestiveCandyRing 1.0 display/FestiveCandyRing.qml

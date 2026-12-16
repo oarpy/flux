@@ -66,14 +66,13 @@ PanelWindow {
     property bool authorAbsolute: false
     property real finalAuthorOpacity: 0.0
 
-    property real toSerpReveal: 0.0
+    property real logoWrite: 0.0
     property real toFluxOpacity: 0.0
 
     property real logoOpacity: 0.0
     property real logoScale: 0.94
 
     property bool colorizeActive: false
-    property real logoFillLevel: 0.0
     property real btnOpacity: 0.0
 
     property real textGroupOffset: 0
@@ -218,7 +217,7 @@ PanelWindow {
                 ParallelAnimation {
                     ParallelAnimation {
                         PropertyAction { target: window; property: "toFluxOpacity"; value: 1.0 }
-                        NumberAnimation { target: window; property: "toSerpReveal"; to: 1.0; duration: 1500; easing.type: Easing.InOutSine }
+                        NumberAnimation { target: window; property: "logoWrite"; to: 1.0; duration: 2400; easing.type: Easing.InOutSine }
                         NumberAnimation { target: window; property: "logoOpacity"; to: 1.0; duration: 1500; easing.type: Easing.OutQuart }
                         NumberAnimation { target: window; property: "logoScale"; from: 0.94; to: 1.0; duration: 1800; easing.type: Easing.OutExpo }
                     }
@@ -240,7 +239,6 @@ PanelWindow {
                 ParallelAnimation {
                     NumberAnimation { target: window; property: "orbBoost"; to: 1.0; duration: 3200; easing.type: Easing.OutSine }
                     ScriptAction { script: window.colorizeActive = true }
-                    NumberAnimation { target: window; property: "logoFillLevel"; to: 1.5; duration: 4500; easing.type: Easing.OutSine }
                     NumberAnimation { target: window; property: "monitorZoomProgress"; from: 0.0; to: 1.0; duration: 2800; easing.type: Easing.OutQuint }
                 }
             }
@@ -348,75 +346,39 @@ PanelWindow {
                 anchors.fill: parent
                 opacity: window.toFluxOpacity
 
+                // The wordmark writes itself: one pen stroke from the F to the end of the x.
                 Item {
                     id: logoContainer
-                    width: window.s(400)
-                    height: window.s(400)
+                    width: window.s(640)
+                    height: window.s(330)
                     anchors.horizontalCenter: parent.horizontalCenter
                     anchors.verticalCenter: parent.verticalCenter
-                    anchors.verticalCenterOffset: window.s(-84)
+                    anchors.verticalCenterOffset: window.s(-40)
                     scale: window.logoScale
                     transformOrigin: Item.Center
 
-                    Item {
-                        id: paddedMaskSource
+                    FluxSignature {
+                        id: logoSignature
                         anchors.fill: parent
+                        mark: "wordmark"
+                        progress: window.logoWrite
+                        color: window.colorizeActive ? window.mauve : window.text
                         visible: false
                         layer.enabled: true
                         layer.smooth: true
 
-                        Image {
-                            anchors.centerIn: parent
-                            width: window.s(360)
-                            height: window.s(360)
-                            source: "file://" + Caching.fluxDir + "/assets/logo.svg"
-                            sourceSize: Qt.size(width, height)
-                            fillMode: Image.PreserveAspectFit
-                            smooth: true
-                            antialiasing: true
-                        }
-                    }
-
-                    Item {
-                        id: logoColorBlock
-                        anchors.fill: parent
-                        visible: false
-                        layer.enabled: true
-                        layer.smooth: true
-
-                        Rectangle { anchors.fill: parent; color: window.text }
-
-                        ShaderEffect {
-                            id: logoWaveCanvas
-                            anchors.fill: parent
-
-                            property real wavePhase: 0.0
-                            NumberAnimation on wavePhase {
-                                running: window.logoFillLevel > 0.0 && window.logoFillLevel < 1.45
-                                loops: Animation.Infinite
-                                from: 0; to: Math.PI * 2; duration: 3500
-                            }
-
-                            property vector2d itemSize: Qt.vector2d(width, height)
-                            property real fillLevel: window.logoFillLevel
-                            property color baseColor: window.mauve
-                            property vector4d params: Qt.vector4d(window.s(16), 0.0, 0.0, 0.0)
-
-                            fragmentShader: "file://" + Caching.fluxDir + "/assets/shaders/fluid/logo_water_wave.frag.qsb"
-                        }
+                        Behavior on color { ColorAnimation { duration: 800; easing.type: Easing.InOutCubic } }
                     }
 
                     MultiEffect {
-                        source: logoColorBlock
+                        source: logoSignature
                         anchors.fill: parent
-                        maskEnabled: true
-                        maskSource: paddedMaskSource
-                        autoPaddingEnabled: false
+                        autoPaddingEnabled: true
                         shadowEnabled: true
 
                         shadowColor: window.colorizeActive ? window.mauve : window.crust
                         shadowBlur: window.colorizeActive ? 1.0 : 0.6
-                        shadowOpacity: window.colorizeActive ? 0.3 : 0.6
+                        shadowOpacity: window.colorizeActive ? 0.35 : 0.6
                         shadowVerticalOffset: window.colorizeActive ? 0 : window.s(6)
 
                         Behavior on shadowColor { ColorAnimation { duration: 800; easing.type: Easing.InOutCubic } }
@@ -426,25 +388,11 @@ PanelWindow {
                     }
                 }
 
-                TypewriterText {
-                    id: fluxText
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    anchors.verticalCenter: parent.verticalCenter
-                    anchors.verticalCenterOffset: window.s(120)
-                    text: I18n.t("start.title")
-                    reveal: window.toSerpReveal
-                    color: window.colorizeActive ? window.mauve : window.text
-                    font.family: ThemeBackend.fontFamily
-                    font.weight: Font.Bold
-                    font.pixelSize: window.s(48)
-                    soundEnabled: false
-                }
-
                 Text {
                     id: finalAuthorText
                     anchors.horizontalCenter: parent.horizontalCenter
-                    anchors.top: fluxText.bottom
-                    anchors.topMargin: window.s(12)
+                    anchors.top: logoContainer.bottom
+                    anchors.topMargin: window.s(8)
                     text: I18n.t("start.made_by", { "author": "oarpy" })
                     font.family: ThemeBackend.fontFamily
                     font.pixelSize: window.s(15)
