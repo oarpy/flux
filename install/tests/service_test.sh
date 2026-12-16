@@ -298,6 +298,17 @@ assert_contains "systemd enables bluetooth" "systemctl enable --now bluetooth.se
 assert_contains "the first setup lifts a soft block" "rfkill unblock bluetooth" "$CALLS"
 assert_not_contains "systemd bluetooth emits no warning" "[ WARN ]" "$OUT"
 
+SB="$(setup_sandbox bt_kernel_pending)"
+mkdir -p "$SB/root/usr/lib/modules/7.3.8-1"
+OUT="$(FLUX_KERNEL_RELEASE=7.3.7-2 run_setup_services "$SB" systemd)"
+assert_contains "a replaced kernel asks for a reboot" "Restart the computer" "$OUT"
+assert_contains "bluetooth is still enabled before the reboot" "systemctl enable --now bluetooth.service" "$(cat "$SB/calls.log")"
+
+SB="$(setup_sandbox bt_kernel_current)"
+mkdir -p "$SB/root/usr/lib/modules/7.3.8-1"
+OUT="$(FLUX_KERNEL_RELEASE=7.3.8-1 run_setup_services "$SB" systemd)"
+assert_not_contains "the running kernel on disk needs no reboot" "Restart the computer" "$OUT"
+
 SB="$(setup_sandbox bt_systemd_again)"
 echo "bluetooth.service" > "$SB/systemd_enabled"
 run_setup_services "$SB" systemd >/dev/null

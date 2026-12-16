@@ -2690,6 +2690,7 @@
       "next_steps": "Próximos pasos",
       "next_login": "Cierra sesión y elige {compositor} en la pantalla de inicio.",
       "next_cli": "Controla el shell desde una terminal con fluxsh --help.",
+      "next_reboot_kernel": "Se actualizó el kernel. Reinicia el equipo para que funcionen los teclados y ratones Bluetooth.",
       "plain_confirm": "¿Continuar con esta configuración? [S/n]",
       "plain_noninteractive": "No se encontró una terminal interactiva. Vuelve a ejecutar con FLUX_ASSUME_YES=1 para instalar con la configuración anterior.",
       "pkg_tab_optional": "Opcionales",
@@ -2807,7 +2808,8 @@
     },
     "service": {
       "network_conflict": "Omitiendo la configuración de NetworkManager porque otro servicio de red ya está activo o habilitado ({services}).",
-      "bluetooth_missing": "Bluetooth no tiene servicio de {init}. Instala bluez-{init} para usarlo."
+      "bluetooth_missing": "Bluetooth no tiene servicio de {init}. Instala bluez-{init} para usarlo.",
+      "bluetooth_kernel_pending": "Se actualizó el kernel. Reinicia el equipo: hasta entonces, los teclados y ratones Bluetooth se conectan pero no funcionan."
     }
   },
   "datetime": {

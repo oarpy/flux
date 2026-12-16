@@ -942,6 +942,18 @@ class InstallerState:
         return [p["name"] for cat in self.optional_catalog for p in cat["packages"]]
 
 
+def kernel_update_pending(root="/"):
+    """True when the running kernel's modules are gone from disk.
+
+    A full upgrade can replace the running kernel. Until a reboot it cannot
+    load modules such as uhid, so Bluetooth keyboards connect but do not type.
+    """
+    mods = os.path.join(root, "usr", "lib", "modules")
+    if not os.path.isdir(mods):
+        return False
+    return not os.path.isdir(os.path.join(mods, os.uname().release))
+
+
 def build_preview_state(project_root, state_mode, auth_demo):
     version_file = os.path.join(project_root, "version.txt")
     target_version = "2.4.0"
@@ -2340,7 +2352,10 @@ class InstallerTUI:
     def next_step_lines(self, width):
         th = self.theme
         bullet = th.style("›", fg=th.c_violet, bold=True) + " "
-        items = [self.t("installer.ui.restart_prompt")]
+        items = []
+        if kernel_update_pending():
+            items.append(self.tr("installer.ui.next_reboot_kernel", "The kernel was updated. Restart the computer so Bluetooth keyboards and mice work."))
+        items.append(self.t("installer.ui.restart_prompt"))
         comps = self.compositor_names()
         if comps:
             items.append(self.tr("installer.ui.next_login", "Log out and choose {compositor} on the login screen.", compositor=comps))

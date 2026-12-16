@@ -448,6 +448,26 @@ class FluxDesignTests(unittest.TestCase):
             self.assertIn("fluxd start", joined)
             self.assertIn("Hyprland", joined)
 
+    def test_summary_asks_for_a_reboot_after_a_kernel_update(self):
+        for pending in (True, False):
+            app = self.make_app(cols=120, rows=36)
+            self.start_run(app, mode="install", running=len(app.build_steps("install")))
+            app.screen = "complete"
+            with mock.patch.object(tui, "kernel_update_pending", return_value=pending):
+                joined = "\n".join(self.frame_text(app))
+            self.assertEqual("Restart the computer" in joined, pending)
+            self.assertIn("fluxd start", joined)
+
+    def test_kernel_update_pending_compares_running_kernel_with_disk(self):
+        release = os.uname().release
+        with tempfile.TemporaryDirectory() as root:
+            self.assertFalse(tui.kernel_update_pending(root))
+            mods = Path(root, "usr", "lib", "modules")
+            (mods / "0.0.0-new").mkdir(parents=True)
+            self.assertTrue(tui.kernel_update_pending(root))
+            (mods / release).mkdir()
+            self.assertFalse(tui.kernel_update_pending(root))
+
     def test_missing_translation_uses_default(self):
         i18n = tui.I18n(str(I18N_DIR), lang_override="en")
         self.assertEqual(i18n.t("installer.ui.__missing__", default="Fallback {n}", n=3), "Fallback 3")

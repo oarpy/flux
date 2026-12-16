@@ -556,6 +556,9 @@ draw_completion_screen() {
     done
 
     printf '\n  %s%s%s\n' "$BOLD" "$(t_or "installer.ui.next_steps" "Next steps")" "$RESET"
+    if kernel_update_pending; then
+        printf '  %s›%s %s\n' "$C_WARN" "$RESET" "$(t_or "installer.ui.next_reboot_kernel" "The kernel was updated. Restart the computer so Bluetooth keyboards and mice work.")"
+    fi
     printf '  %s›%s %s\n' "$C_ACCENT" "$RESET" "$(t "installer.ui.restart_prompt")"
     if [ -n "$comps_label" ]; then
         printf '  %s›%s %s\n' "$C_ACCENT" "$RESET" "$(t_or "installer.ui.next_login" "Log out and choose {compositor} on the login screen." "compositor=$comps_label")"

@@ -655,9 +655,23 @@ bluetooth_service_enabled() {
     esac
 }
 
+# A full upgrade can replace the running kernel. Its modules then leave the
+# disk, and the kernel can no longer load uhid, which BlueZ needs for
+# Bluetooth LE keyboards and mice: they pair and show as connected, but no
+# key or click reaches the system until a reboot.
+kernel_update_pending() {
+    local mods="${FLUX_SERVICE_ROOT:-}/usr/lib/modules" release
+    release="${FLUX_KERNEL_RELEASE:-$(uname -r 2>/dev/null)}"
+    [ -n "$release" ] && [ -d "$mods" ] || return 1
+    [ ! -d "$mods/$release" ]
+}
+
 setup_bluetooth() {
     local init_sys="$1" svc
     [ "$init_sys" = "generic" ] && return 0
+    if kernel_update_pending; then
+        echo -e "\e[33m[ WARN ]\e[0m $(t_or "installer.service.bluetooth_kernel_pending" "The kernel was updated. Restart the computer: until then, Bluetooth keyboards and mice connect but do not work.")"
+    fi
     if ! svc="$(bluetooth_service_name "$init_sys")"; then
         echo -e "\e[33m[ WARN ]\e[0m $(t_or "installer.service.bluetooth_missing" "Bluetooth has no {init} service. Install bluez-{init} to use it." "init=$init_sys")"
         return 0

@@ -2689,6 +2689,7 @@
       "next_steps": "Next steps",
       "next_login": "Log out and choose {compositor} on the login screen.",
       "next_cli": "Control the shell from a terminal with fluxsh --help.",
+      "next_reboot_kernel": "The kernel was updated. Restart the computer so Bluetooth keyboards and mice work.",
       "plain_confirm": "Continue with these settings? [Y/n]",
       "plain_noninteractive": "No interactive terminal found. Re-run with FLUX_ASSUME_YES=1 to install with the settings above.",
       "pkg_tab_optional": "Optional",
@@ -2806,7 +2807,8 @@
     },
     "service": {
       "network_conflict": "Skipping NetworkManager setup because another network service is already active or enabled ({services}).",
-      "bluetooth_missing": "Bluetooth has no {init} service. Install bluez-{init} to use it."
+      "bluetooth_missing": "Bluetooth has no {init} service. Install bluez-{init} to use it.",
+      "bluetooth_kernel_pending": "The kernel was updated. Restart the computer: until then, Bluetooth keyboards and mice connect but do not work."
     }
   },
   "datetime": {
