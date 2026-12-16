@@ -1660,7 +1660,6 @@
       "failed_generic": "無法完成更新。",
       "needs_installer": "請執行一次安裝腳本以啟用自動更新。",
       "rolled_back": "版本 {version} 未能啟動，Flux 已還原至 {old}。",
-      "external_nix": "版本 {version} 可用，請更新您的 flake 輸入以安裝。",
       "external_package": "版本 {version} 可用，請透過套件管理器更新。",
       "changelog": "更新日誌",
       "restart_now": "立即重啟",
@@ -2460,7 +2459,6 @@
       "help_cmd_check": "僅檢查可用更新而不下載",
       "help_cmd_status": "顯示目前的更新器狀態",
       "help_cmd_rollback": "回滾至上一個已安裝的版本",
-      "external_nix": "Flux 由 Nix 管理。請更新您的 flake 輸入以安裝最新版本。",
       "external_package": "Flux 由套件管理器管理。請透過套件管理器更新。",
       "external_dev": "Flux 正在從開發目錄執行。請使用 git 拉取更新。",
       "needs_installer": "目前安裝需要執行安裝腳本以切換至自動更新結構。請執行: {cmd}",
@@ -2532,7 +2530,6 @@
     },
     "os": {
       "error_root": "錯誤：請勿直接使用 root/sudo 執行此指令稿。請以一般使用者身分執行。",
-      "error_unsupported": "不支援的作業系統（{os}）。Flux 支援 Arch Linux、Fedora、Void Linux、Gentoo 及其衍生發行版。",
       "error_not_found": "無法偵測作業系統。找不到 /etc/os-release。",
       "unknown_cpu": "未知的 CPU",
       "unknown_gpu": "未知 / 虛擬機器",
@@ -2674,17 +2671,14 @@
       "self_update_hint": "下次只需執行 fluxsh update，或在桌面提示更新就緒時重新啟動即可。"
     },
     "deps": {
-      "syncing": "正在同步並更新系統套件 (pacman -syyu)...",
-      "syncing_portage": "正在同步 Portage 樹...",
+      "syncing": "正在同步並更新系統套件 (pacman -Syu)...",
       "all_installed": "-> 所有套件皆已安裝！跳過套件下載階段。",
       "missing_count": "-> 發現 {count} 個缺少的套件待安裝。",
       "installing_title": "正在安裝系統套件與相依套件...",
       "installing_pkg": "正在安裝 {pkg}...",
       "install_ok": "已成功安裝 {pkg}",
       "install_failed": "安裝 {pkg} 失敗",
-      "enabling_copr": "正在啟用 COPR 軟體庫 {repo}...",
       "enabling_repo": "正在啟用軟體庫 {repo}...",
-      "enabling_overlay": "正在啟用 Gentoo overlay {repo}...",
       "enabling_terra": "正在啟用 Terra 軟體庫...",
       "quickshell_outdated": "Quickshell {version} 版本過舊，需要 {minimum} 或更新版本。正在升級...",
       "quickshell_still_old": "Quickshell 仍低於 {minimum}。請手動更新，否則設定將無法開啟。"

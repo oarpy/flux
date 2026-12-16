@@ -45,7 +45,6 @@
       "failed_generic": "Nie udało się zakończyć aktualizacji.",
       "needs_installer": "Uruchom instalator raz, aby włączyć automatyczne aktualizacje.",
       "rolled_back": "Wersja {version} nie uruchomiła się, więc Flux wrócił do {old}.",
-      "external_nix": "Wersja {version} jest dostępna. Zaktualizuj flake input.",
       "external_package": "Wersja {version} jest dostępna. Zaktualizuj przez menedżer pakietów.",
       "changelog": "Lista zmian",
       "restart_now": "Uruchom ponownie",
@@ -845,7 +844,6 @@
       "help_cmd_check": "Sprawdź dostępne aktualizacje bez pobierania",
       "help_cmd_status": "Pokaż bieżący stan aktualizacji",
       "help_cmd_rollback": "Cofnij do poprzedniej zainstalowanej wersji",
-      "external_nix": "Flux jest zarządzany przez Nix. Zaktualizuj flake input.",
       "external_package": "Flux jest zarządzany przez menedżer pakietów. Zaktualizuj go przez niego.",
       "external_dev": "Flux działa z kopii deweloperskiej. Pobierz zmiany przez git.",
       "needs_installer": "Ta instalacja wymaga instalatora do przejścia na układ samoaktualizacji. Uruchom: {cmd}",
@@ -917,7 +915,6 @@
     },
     "os": {
       "error_root": "Błąd: Nie uruchamiaj tego skryptu bezpośrednio jako root/sudo. Uruchom jako zwykły użytkownik.",
-      "error_unsupported": "Nieobsługiwany system operacyjny ({os}). Flux obsługuje Arch Linux, Fedora, Void Linux, Gentoo oraz ich pochodne.",
       "error_not_found": "Nie można wykryć systemu operacyjnego. Nie znaleziono /etc/os-release.",
       "unknown_cpu": "Nieznany procesor",
       "unknown_gpu": "Nieznana karta graficzna / maszyna wirtualna",
@@ -1077,17 +1074,14 @@
       "uninstall_remove": "Usuń pliki i konfiguracje Flux"
     },
     "deps": {
-      "syncing": "Synchronizacja i aktualizacja pakietów systemowych (pacman -Syyu)...",
-      "syncing_portage": "Synchronizowanie drzewa Portage...",
+      "syncing": "Synchronizacja i aktualizacja pakietów systemowych (pacman -Syu)...",
       "all_installed": "-> Wszystkie pakiety są już zainstalowane! Pomijanie etapu pobierania.",
       "missing_count": "-> Znaleziono {count} brakujących pakietów do zainstalowania.",
       "installing_title": "Instalowanie pakietów systemowych i zależności...",
       "installing_pkg": "Instalowanie {pkg}...",
       "install_ok": "Pomyślnie zainstalowano {pkg}",
       "install_failed": "Nie udało się zainstalować {pkg}",
-      "enabling_copr": "Włączanie repozytorium COPR {repo}...",
       "enabling_repo": "Włączanie repozytorium {repo}...",
-      "enabling_overlay": "Włączanie nakładki Gentoo {repo}...",
       "enabling_terra": "Włączanie repozytorium Terra...",
       "quickshell_outdated": "Quickshell {version} jest zbyt stary, wymagana jest wersja {minimum} lub nowsza. Aktualizowanie...",
       "quickshell_still_old": "Quickshell jest nadal starszy niż {minimum}. Zaktualizuj go ręcznie, w przeciwnym razie ustawienia się nie otworzą."

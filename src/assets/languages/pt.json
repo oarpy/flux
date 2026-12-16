@@ -1660,7 +1660,6 @@
       "failed_generic": "Não foi possível concluir a atualização.",
       "needs_installer": "Execute o instalador uma vez para ativar atualizações automáticas.",
       "rolled_back": "A versão {version} não iniciou, então o Flux voltou para {old}.",
-      "external_nix": "A versão {version} está disponível. Atualize sua entrada flake para instalar.",
       "external_package": "A versão {version} está disponível. Atualize pelo seu gerenciador de pacotes.",
       "changelog": "Registro de alterações",
       "restart_now": "Reiniciar agora",
@@ -2460,7 +2459,6 @@
       "help_cmd_check": "Verificar atualizações disponíveis sem baixar",
       "help_cmd_status": "Mostrar o estado atual do atualizador",
       "help_cmd_rollback": "Reverter para a versão instalada anterior",
-      "external_nix": "O Flux é gerenciado pelo Nix. Atualize sua entrada flake.",
       "external_package": "O Flux é gerenciado pelo gerenciador de pacotes. Atualize por ele.",
       "external_dev": "O Flux está rodando de um repositório de desenvolvimento. Use git pull.",
       "needs_installer": "Esta instalação precisa do instalador para migrar ao layout auto-atualizável. Execute: {cmd}",
@@ -2532,7 +2530,6 @@
     },
     "os": {
       "error_root": "Erro: não execute este script direto como root/sudo. Execute como usuário normal.",
-      "error_unsupported": "SO não suportado ({os}). O Flux suporta Arch Linux, Fedora, Void Linux, Gentoo e seus derivados.",
       "error_not_found": "Não foi possível detectar o SO. /etc/os-release não encontrado.",
       "unknown_cpu": "CPU desconhecida",
       "unknown_gpu": "GPU desconhecida / máquina virtual",
@@ -2692,17 +2689,14 @@
       "uninstall_remove": "Remover arquivos e configurações do Flux"
     },
     "deps": {
-      "syncing": "Sincronizando e atualizando pacotes do sistema (pacman -syyu)...",
-      "syncing_portage": "Sincronizando a árvore do Portage...",
+      "syncing": "Sincronizando e atualizando pacotes do sistema (pacman -Syu)...",
       "all_installed": "-> Todos os pacotes já estão instalados! Pulando fase de download.",
       "missing_count": "-> Encontrados {count} pacotes faltando para instalar.",
       "installing_title": "Instalando pacotes e dependências do sistema...",
       "installing_pkg": "Instalando {pkg}...",
       "install_ok": "{pkg} instalado com sucesso",
       "install_failed": "Falha ao instalar {pkg}",
-      "enabling_copr": "Ativando o repositório COPR {repo}...",
       "enabling_repo": "Ativando o repositório {repo}...",
-      "enabling_overlay": "Ativando o overlay do Gentoo {repo}...",
       "enabling_terra": "Ativando o repositório Terra...",
       "quickshell_outdated": "O Quickshell {version} é muito antigo, é necessária a versão {minimum} ou mais recente. Atualizando...",
       "quickshell_still_old": "O Quickshell ainda é anterior à versão {minimum}. Atualize-o manualmente, caso contrário as configurações não abrirão."

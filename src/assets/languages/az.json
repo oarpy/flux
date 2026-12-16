@@ -1660,7 +1660,6 @@
       "failed_generic": "Yeniləməni tamamlamaq mümkün olmadı.",
       "needs_installer": "Avtomatik yeniləmələri aktivləşdirmək üçün quraşdırıcını bir dəfə işə salın.",
       "rolled_back": "{version} versiyası başlamadı, ona görə Flux {old} versiyasına qayıtdı.",
-      "external_nix": "{version} versiyası mövcuddur. Flake girişinizi yeniləyin.",
       "external_package": "{version} versiyası mövcuddur. Paket menecerindən yeniləyin.",
       "changelog": "Dəyişikliklər",
       "restart_now": "İndi yenidən başlat",
@@ -2460,7 +2459,6 @@
       "help_cmd_check": "Yükləmədən mövcud yeniləmələri yoxla",
       "help_cmd_status": "Cari yeniləmə vəziyyətini göstər",
       "help_cmd_rollback": "Əvvəlki quraşdırılmış versiyaya qayıt",
-      "external_nix": "Flux Nix ilə idarə olunur. Flake girişinizi yeniləyin.",
       "external_package": "Flux paket meneceri ilə idarə olunur. Onun vasitəsilə yeniləyin.",
       "external_dev": "Flux inkişaf qovluğundan işləyir. Dəyişiklikləri git ilə çəkin.",
       "needs_installer": "Bu quraşdırma özünü yeniləyən struktura keçmək üçün quraşdırıcı tələb edir. İcra edin: {cmd}",
@@ -2532,7 +2530,6 @@
     },
     "os": {
       "error_root": "Xəta: bu skripti birbaşa root/sudo ilə işə salmayın. Adi istifadəçi kimi işə salın.",
-      "error_unsupported": "Dəstəklənməyən əməliyyat sistemi ({os}). Flux Arch Linux, Fedora, Void Linux, Gentoo və onların törəmələrini dəstəkləyir.",
       "error_not_found": "Əməliyyat sistemini müəyyən etmək mümkün deyil. /etc/os-release tapılmadı.",
       "unknown_cpu": "Naməlum CPU",
       "unknown_gpu": "Naməlum / virtual maşın",
@@ -2692,17 +2689,14 @@
       "uninstall_remove": "Flux fayllarını və konfiqurasiyalarını sil"
     },
     "deps": {
-      "syncing": "Sistem paketləri sinxronlaşdırılır və yenilənir (pacman -syyu)...",
-      "syncing_portage": "Portage ağacı sinxronlaşdırılır...",
+      "syncing": "Sistem paketləri sinxronlaşdırılır və yenilənir (pacman -Syu)...",
       "all_installed": "-> Bütün paketlər artıq quraşdırılıb! Paketlərin endirilməsi mərhələsi ötürülür.",
       "missing_count": "-> Quraşdırılmamış {count} paket tapıldı. Bu paketlər quraşdırılacaq.",
       "installing_title": "Sistem paketləri və asılılıqlar quraşdırılır...",
       "installing_pkg": "{pkg} quraşdırılır...",
       "install_ok": "{pkg} uğurla quraşdırıldı",
       "install_failed": "{pkg} quraşdırıla bilmədi",
-      "enabling_copr": "COPR deposu {repo} aktivləşdirilir...",
       "enabling_repo": "{repo} deposu aktivləşdirilir...",
-      "enabling_overlay": "Gentoo overlay {repo} aktivləşdirilir...",
       "enabling_terra": "Terra deposu aktivləşdirilir...",
       "quickshell_outdated": "Quickshell {version} çox köhnədir, {minimum} və ya daha yenisi tələb olunur. Yenilənir...",
       "quickshell_still_old": "Quickshell hələ də {minimum} versiyasından köhnədir. Onu əl ilə yeniləyin, əks halda ayarlar açılmayacaq."

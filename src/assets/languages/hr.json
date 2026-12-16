@@ -1660,7 +1660,6 @@
       "failed_generic": "Nije moguće dovršiti ažuriranje.",
       "needs_installer": "Pokrenite instalater jednom da biste omogućili automatska ažuriranja.",
       "rolled_back": "Verzija {version} se nije pokrenula, pa se Flux vratio na {old}.",
-      "external_nix": "Verzija {version} je dostupna. Ažurirajte svoj flake input.",
       "external_package": "Verzija {version} je dostupna. Ažurirajte je putem upravitelja paketa.",
       "changelog": "Zapis promjena",
       "restart_now": "Ponovno pokreni sada",
@@ -2460,7 +2459,6 @@
       "help_cmd_check": "Provjeri dostupna ažuriranja bez preuzimanja",
       "help_cmd_status": "Prikaži trenutno stanje ažuriranja",
       "help_cmd_rollback": "Vrati na prethodnu instaliranu verziju",
-      "external_nix": "Fluxom upravlja Nix. Ažurirajte svoj flake input.",
       "external_package": "Fluxom upravlja upravitelj paketa. Ažurirajte ga putem njega.",
       "external_dev": "Flux radi iz razvojnog repozitorija. Povucite promjene putem gita.",
       "needs_installer": "Ova instalacija treba instalater za prijelaz na samo-ažurirajući raspored. Pokrenite: {cmd}",
@@ -2532,7 +2530,6 @@
     },
     "os": {
       "error_root": "Pogreška: nemojte izravno pokretati ovu skriptu s root/sudo ovlastima. Pokrenite je kao običan korisnik.",
-      "error_unsupported": "Nepodržani operacijski sustav ({os}). Flux podržava Arch Linux, Fedora, Void Linux, Gentoo i njihove izvedenice.",
       "error_not_found": "Nije moguće otkriti operacijski sustav. Nije pronađena datoteka /etc/os-release.",
       "unknown_cpu": "Nepoznat CPU",
       "unknown_gpu": "Nepoznato / virtualni stroj",
@@ -2674,12 +2671,9 @@
       "self_update_hint": "Sljedeći put pokrenite fluxsh update ili jednostavno ponovno pokrenite kada ljuska javi da je ažuriranje spremno."
     },
     "deps": {
-      "syncing": "Sinkronizacija i ažuriranje sistemskih paketa (pacman -syyu)...",
-      "syncing_portage": "Sinkronizacija Portage stabla...",
-      "enabling_copr": "Omogućavanje COPR repozitorija {repo}...",
+      "syncing": "Sinkronizacija i ažuriranje sistemskih paketa (pacman -Syu)...",
       "enabling_terra": "Omogućavanje repozitorija Terra...",
       "enabling_repo": "Omogućavanje repozitorija {repo}...",
-      "enabling_overlay": "Omogućavanje Gentoo overlaya {repo}...",
       "all_installed": "-> Svi su paketi već instalirani! Preskače se preuzimanje paketa.",
       "missing_count": "-> Pronađeno je {count} paketa koji nedostaju i koje treba instalirati.",
       "installing_title": "Instaliranje sistemskih paketa i ovisnosti...",

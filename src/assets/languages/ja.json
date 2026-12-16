@@ -39,7 +39,6 @@
       "failed_generic": "更新を完了できませんでした。",
       "needs_installer": "自動更新を有効にするには、一度インストーラーを実行してください。",
       "rolled_back": "バージョン {version} が起動しなかったため、{old} に戻しました。",
-      "external_nix": "バージョン {version} が利用可能です。flake 入力を更新してください。",
       "external_package": "バージョン {version} が利用可能です。パッケージマネージャーから更新してください。",
       "changelog": "変更履歴",
       "restart_now": "今すぐ再起動",
@@ -839,7 +838,6 @@
       "help_cmd_check": "ダウンロードせずに利用可能な更新を確認する",
       "help_cmd_status": "現在のアップデーターの状態を表示する",
       "help_cmd_rollback": "以前のインストール済みバージョンに戻す",
-      "external_nix": "Flux は Nix で管理されています。flake の入力を更新してください。",
       "external_package": "Flux はパッケージマネージャーで管理されています。そちらから更新してください。",
       "external_dev": "Flux は開発チェックアウトから実行されています。git で更新を取得してください。",
       "needs_installer": "自動更新レイアウトに切り替えるにはインストーラーが必要です。次を実行してください: {cmd}",
@@ -911,7 +909,6 @@
     },
     "os": {
       "error_root": "エラー: このスクリプトを root/sudo で直接実行しないでください。一般ユーザーとして実行してください。",
-      "error_unsupported": "サポートされていないOS ({os}) です。Flux は Arch Linux、Fedora、Void Linux、Gentoo およびそれらの派生ディストリビューションをサポートしています。",
       "error_not_found": "OSを検出できません。/etc/os-release が見つかりません。",
       "unknown_cpu": "不明なCPU",
       "unknown_gpu": "不明 / 仮想マシン",
@@ -1071,17 +1068,14 @@
       "uninstall_remove": "Flux のファイルと設定を削除"
     },
     "deps": {
-      "syncing": "システムパッケージを同期および更新中 (pacman -Syyu)...",
-      "syncing_portage": "Portage ツリーを同期中...",
+      "syncing": "システムパッケージを同期および更新中 (pacman -Syu)...",
       "all_installed": "-> すべてのパッケージが既にインストールされています！パッケージのダウンロードをスキップします。",
       "missing_count": "-> インストールが必要なパッケージが {count} 個見つかりました。",
       "installing_title": "システムパッケージと依存関係をインストール中...",
       "installing_pkg": "{pkg} をインストール中...",
       "install_ok": "{pkg} のインストールに成功しました",
       "install_failed": "{pkg} のインストールに失敗しました",
-      "enabling_copr": "COPR リポジトリ {repo} を有効にしています...",
       "enabling_repo": "リポジトリ {repo} を有効にしています...",
-      "enabling_overlay": "Gentoo オーバーレイ {repo} を有効化中...",
       "enabling_terra": "Terra リポジトリを有効にしています...",
       "quickshell_outdated": "Quickshell {version} は古すぎます。{minimum} 以降が必要です。アップグレードしています...",
       "quickshell_still_old": "Quickshell は依然として {minimum} より古いままです。手動で更新しないと、設定が開きません。"

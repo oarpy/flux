@@ -1660,7 +1660,6 @@
       "failed_generic": "Impossible de terminer la mise à jour.",
       "needs_installer": "Lancez l'installateur une fois pour activer les mises à jour automatiques.",
       "rolled_back": "La version {version} n'a pas démarré, Flux est revenu à {old}.",
-      "external_nix": "La version {version} est disponible. Mettez à jour votre entrée flake.",
       "external_package": "La version {version} est disponible. Mettez-la à jour via votre gestionnaire de paquets.",
       "changelog": "Notes de version",
       "restart_now": "Redémarrer maintenant",
@@ -2460,7 +2459,6 @@
       "help_cmd_check": "Vérifier les mises à jour disponibles sans télécharger",
       "help_cmd_status": "Afficher l'état actuel du gestionnaire de mises à jour",
       "help_cmd_rollback": "Revenir à la version précédente installée",
-      "external_nix": "Flux est géré par Nix. Mettez à jour votre entrée flake.",
       "external_package": "Flux est géré par votre gestionnaire de paquets. Mettez-le à jour par ce biais.",
       "external_dev": "Flux s'exécute depuis un dépôt de développement. Utilisez git pull.",
       "needs_installer": "Cette installation nécessite l'installateur pour passer au format auto-updatable. Exécutez : {cmd}",
@@ -2532,7 +2530,6 @@
     },
     "os": {
       "error_root": "Erreur : N'exécutez pas ce script directement en tant que root/sudo. Exécutez-le en tant qu'utilisateur normal.",
-      "error_unsupported": "Système d'exploitation non pris en charge ({os}). Flux prend en charge Arch Linux, Fedora, Void Linux, Gentoo et leurs dérivés.",
       "error_not_found": "Impossible de détecter l'OS. /etc/os-release introuvable.",
       "unknown_cpu": "Processeur inconnu",
       "unknown_gpu": "Inconnu / machine virtuelle",
@@ -2674,17 +2671,14 @@
       "self_update_hint": "La prochaine fois, lancez fluxsh update ou redémarrez simplement lorsque le shell indique qu'une mise à jour est prête."
     },
     "deps": {
-      "syncing": "Synchronisation et mise à jour des paquets système (pacman -Syyu)...",
-      "syncing_portage": "Synchronisation de l'arbre Portage...",
+      "syncing": "Synchronisation et mise à jour des paquets système (pacman -Syu)...",
       "all_installed": "-> Tous les paquets sont déjà installés ! Étape de téléchargement des paquets ignorée.",
       "missing_count": "-> {count} paquets manquants trouvés à installer.",
       "installing_title": "Installation des paquets système et des dépendances...",
       "installing_pkg": "Installation de {pkg}...",
       "install_ok": "{pkg} a été installé avec succès",
       "install_failed": "Échec de l'installation de {pkg}",
-      "enabling_copr": "Activation du dépôt COPR {repo}...",
       "enabling_repo": "Activation du dépôt {repo}...",
-      "enabling_overlay": "Activation de l'overlay Gentoo {repo}...",
       "enabling_terra": "Activation du dépôt Terra...",
       "quickshell_outdated": "Quickshell {version} est trop ancien, {minimum} ou plus récent est requis. Mise à niveau...",
       "quickshell_still_old": "Quickshell est toujours plus ancien que {minimum}. Mettez-le à jour manuellement, sinon les paramètres ne s'ouvriront pas."

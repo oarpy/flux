@@ -1660,7 +1660,6 @@
       "failed_generic": "Không thể hoàn tất cập nhật.",
       "needs_installer": "Chạy trình cài đặt một lần để bật tự động cập nhật.",
       "rolled_back": "Phiên bản {version} không khởi động được nên Flux đã quay về {old}.",
-      "external_nix": "Phiên bản {version} đã có. Hãy cập nhật flake input của bạn.",
       "external_package": "Phiên bản {version} đã có. Hãy cập nhật qua trình quản lý gói.",
       "changelog": "Nhật ký thay đổi",
       "restart_now": "Khởi động lại ngay",
@@ -2460,7 +2459,6 @@
       "help_cmd_check": "Kiểm tra bản cập nhật khả dụng mà không tải xuống",
       "help_cmd_status": "Hiển thị trạng thái cập nhật hiện tại",
       "help_cmd_rollback": "Quay lại phiên bản đã cài trước đó",
-      "external_nix": "Flux được quản lý bởi Nix. Hãy cập nhật flake input của bạn.",
       "external_package": "Flux được quản lý bởi trình quản lý gói. Hãy cập nhật qua đó.",
       "external_dev": "Flux đang chạy từ bản mã nguồn phát triển. Hãy dùng git pull.",
       "needs_installer": "Bản cài đặt này cần trình cài đặt để chuyển sang bố cục tự cập nhật. Chạy: {cmd}",
@@ -2532,7 +2530,6 @@
     },
     "os": {
       "error_root": "Lỗi: Không chạy trực tiếp tập lệnh này bằng root/sudo. Hãy chạy với tư cách người dùng thường.",
-      "error_unsupported": "Hệ điều hành không được hỗ trợ ({os}). Flux hỗ trợ Arch Linux, Fedora, Void Linux, Gentoo và các bản phân phối phái sinh của chúng.",
       "error_not_found": "Không thể nhận diện hệ điều hành. Không tìm thấy /etc/os-release.",
       "unknown_cpu": "CPU không rõ",
       "unknown_gpu": "Không rõ / Máy ảo",
@@ -2674,17 +2671,14 @@
       "self_update_hint": "Lần tới, hãy chạy fluxsh update hoặc chỉ cần khởi động lại khi shell báo bản cập nhật đã sẵn sàng."
     },
     "deps": {
-      "syncing": "Đang đồng bộ hóa và cập nhật các gói hệ thống (pacman -syyu)...",
-      "syncing_portage": "Đang đồng bộ cây Portage...",
+      "syncing": "Đang đồng bộ hóa và cập nhật các gói hệ thống (pacman -Syu)...",
       "all_installed": "-> Tất cả các gói đã được cài đặt sẵn! Bỏ qua giai đoạn tải xuống gói.",
       "missing_count": "-> Tìm thấy {count} gói còn thiếu cần cài đặt.",
       "installing_title": "Đang cài đặt các gói hệ thống và phần phụ thuộc...",
       "installing_pkg": "Đang cài đặt {pkg}...",
       "install_ok": "Đã cài đặt thành công {pkg}",
       "install_failed": "Cài đặt thất bại {pkg}",
-      "enabling_copr": "Đang bật kho lưu trữ COPR {repo}...",
       "enabling_repo": "Đang bật kho lưu trữ {repo}...",
-      "enabling_overlay": "Đang bật overlay Gentoo {repo}...",
       "enabling_terra": "Đang bật kho lưu trữ Terra...",
       "quickshell_outdated": "Quickshell {version} quá cũ, cần {minimum} trở lên. Đang nâng cấp...",
       "quickshell_still_old": "Quickshell vẫn cũ hơn {minimum}. Hãy cập nhật thủ công, nếu không cài đặt sẽ không mở được."

@@ -1660,7 +1660,6 @@
       "failed_generic": "Could not complete the update.",
       "needs_installer": "Run the installer once to enable automatic updates.",
       "rolled_back": "Version {version} didn't start, so Flux went back to {old}.",
-      "external_nix": "Version {version} is available. Update your flake input to install it.",
       "external_package": "Version {version} is available. Update it through your package manager.",
       "changelog": "Changelog",
       "restart_now": "Restart now",
@@ -2460,7 +2459,6 @@
       "help_cmd_check": "Check for available updates without downloading",
       "help_cmd_status": "Show current updater status",
       "help_cmd_rollback": "Roll back to the previous installed version",
-      "external_nix": "Flux is managed by Nix. Update your flake input to install the latest version.",
       "external_package": "Flux is managed by your package manager. Update it through your package manager.",
       "external_dev": "Flux is running from a development checkout. Pull changes with git.",
       "needs_installer": "This installation needs the installer to switch to the self-updating layout. Run: {cmd}",
@@ -2532,11 +2530,11 @@
     },
     "os": {
       "error_root": "Error: Do not run this script directly with root/sudo. Run as normal user.",
-      "error_unsupported": "Unsupported OS ({os}). Flux supports Arch Linux, Fedora, Void Linux, Gentoo, and their derivatives.",
       "error_not_found": "Cannot detect OS. /etc/os-release not found.",
       "unknown_cpu": "Unknown CPU",
       "unknown_gpu": "Unknown / virtual machine",
-      "default_os": "Arch linux"
+      "default_os": "Arch linux",
+      "error_unsupported_arch": "Unsupported OS ({os}). Flux supports only Arch Linux and Arch-based distributions such as CachyOS, EndeavourOS, Manjaro and Garuda."
     },
     "ui": {
       "user": "User:",
@@ -2671,7 +2669,14 @@
       "pkg_count_short": "{count} pkgs",
       "hint_fast_forward": "Fast-forward",
       "preview_mode_switched": "Preview mode: {mode}",
-      "self_update_hint": "Next time, run fluxsh update or just restart when the shell tells you an update is ready."
+      "self_update_hint": "Next time, run fluxsh update or just restart when the shell tells you an update is ready.",
+      "progress_overall": "Overall",
+      "progress_current": "Current step",
+      "next_steps": "Next steps",
+      "next_login": "Log out and choose {compositor} on the login screen.",
+      "next_cli": "Control the shell from a terminal with fluxsh --help.",
+      "plain_confirm": "Continue with these settings? [Y/n]",
+      "plain_noninteractive": "No interactive terminal found. Re-run with FLUX_ASSUME_YES=1 to install with the settings above."
     },
     "steps": {
       "prepare": "Prepare telemetry and environment",
@@ -2692,12 +2697,9 @@
       "uninstall_remove": "Remove Flux files and configs"
     },
     "deps": {
-      "syncing": "Synchronizing and updating system packages (pacman -syyu)...",
-      "syncing_portage": "Synchronizing Portage tree...",
-      "enabling_copr": "Enabling COPR repository {repo}...",
+      "syncing": "Synchronizing and updating system packages (pacman -Syu)...",
       "enabling_terra": "Enabling the Terra repository...",
       "enabling_repo": "Enabling repository {repo}...",
-      "enabling_overlay": "Enabling Gentoo overlay {repo}...",
       "all_installed": "-> All packages are already installed! Skipping package download phase.",
       "missing_count": "-> Found {count} missing packages to install.",
       "installing_title": "Installing system packages and dependencies...",

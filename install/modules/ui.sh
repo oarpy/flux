@@ -365,7 +365,7 @@ run_plain_ui() {
         printf '  %s❯%s %s ' "$C_ACCENT" "$RESET" "$(t_or "installer.ui.plain_confirm" "Continue with these settings? [Y/n]")"
         read -r reply || reply="n"
         case "${reply,,}" in
-            ""|y|yes) return 0 ;;
+            ""|y|yes|s|si|sí) return 0 ;;
             *) exit 0 ;;
         esac
     fi

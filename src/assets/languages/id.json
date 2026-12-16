@@ -1660,7 +1660,6 @@
       "failed_generic": "Tidak dapat menyelesaikan pembaruan.",
       "needs_installer": "Jalankan pemasang sekali untuk mengaktifkan pembaruan otomatis.",
       "rolled_back": "Versi {version} gagal dimulai, jadi Flux kembali ke {old}.",
-      "external_nix": "Versi {version} tersedia. Perbarui input flake Anda untuk memasangnya.",
       "external_package": "Versi {version} tersedia. Perbarui melalui manajer paket Anda.",
       "changelog": "Catatan perubahan",
       "restart_now": "Mulai ulang sekarang",
@@ -2460,7 +2459,6 @@
       "help_cmd_check": "Periksa pembaruan yang tersedia tanpa mengunduh",
       "help_cmd_status": "Tampilkan status pembaru saat ini",
       "help_cmd_rollback": "Kembalikan ke versi terpasang sebelumnya",
-      "external_nix": "Flux dikelola oleh Nix. Perbarui input flake Anda.",
       "external_package": "Flux dikelola oleh manajer paket Anda. Perbarui melaluinya.",
       "external_dev": "Flux berjalan dari salinan pengembangan. Tarik perubahan dengan git.",
       "needs_installer": "Instalasi ini memerlukan pemasang untuk beralih ke tata letak pembaruan mandiri. Jalankan: {cmd}",
@@ -2532,7 +2530,6 @@
     },
     "os": {
       "error_root": "Kesalahan: Jangan jalankan skrip ini langsung dengan root/sudo. Jalankan sebagai pengguna biasa.",
-      "error_unsupported": "OS tidak didukung ({os}). Flux mendukung Arch Linux, Fedora, Void Linux, Gentoo, dan turunannya.",
       "error_not_found": "Tidak dapat mendeteksi OS. /etc/os-release tidak ditemukan.",
       "unknown_cpu": "CPU tidak dikenal",
       "unknown_gpu": "GPU tidak dikenal / mesin virtual",
@@ -2674,17 +2671,14 @@
       "self_update_hint": "Lain kali, jalankan fluxsh update atau cukup mulai ulang saat shell memberi tahu pembaruan sudah siap."
     },
     "deps": {
-      "syncing": "Menyinkronkan dan memperbarui paket sistem (pacman -Syyu)...",
-      "syncing_portage": "Menyinkronkan pohon Portage...",
+      "syncing": "Menyinkronkan dan memperbarui paket sistem (pacman -Syu)...",
       "all_installed": "-> Semua paket sudah terinstal! Melewati tahap pengunduhan paket.",
       "missing_count": "-> Ditemukan {count} paket yang hilang untuk diinstal.",
       "installing_title": "Menginstal paket sistem dan dependensi...",
       "installing_pkg": "Menginstal {pkg}...",
       "install_ok": "Berhasil menginstal {pkg}",
       "install_failed": "Gagal menginstal {pkg}",
-      "enabling_copr": "Mengaktifkan repositori COPR {repo}...",
       "enabling_repo": "Mengaktifkan repositori {repo}...",
-      "enabling_overlay": "Mengaktifkan overlay Gentoo {repo}...",
       "enabling_terra": "Mengaktifkan repositori Terra...",
       "quickshell_outdated": "Quickshell {version} terlalu lama, diperlukan {minimum} atau lebih baru. Meningkatkan versi...",
       "quickshell_still_old": "Quickshell masih lebih lama dari {minimum}. Perbarui secara manual, jika tidak pengaturan tidak akan terbuka."

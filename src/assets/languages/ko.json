@@ -1660,7 +1660,6 @@
       "failed_generic": "업데이트를 완료할 수 없습니다.",
       "needs_installer": "자동 업데이트를 활성화하려면 설치 프로그램을 한 번 실행하세요.",
       "rolled_back": "버전 {version}이(가) 시작되지 않아 Flux이 {old}(으)로 되돌아갔습니다.",
-      "external_nix": "버전 {version}을(를) 사용할 수 있습니다. flake 입력을 업데이트하세요.",
       "external_package": "버전 {version}을(를) 사용할 수 있습니다. 패키지 관리자를 통해 업데이트하세요.",
       "changelog": "변경 기록",
       "restart_now": "지금 다시 시작",
@@ -2460,7 +2459,6 @@
       "help_cmd_check": "다운로드하지 않고 사용 가능한 업데이트 확인",
       "help_cmd_status": "현재 업데이터 상태 표시",
       "help_cmd_rollback": "이전 설치 버전으로 되돌리기",
-      "external_nix": "Flux은 Nix로 관리됩니다. flake 입력을 업데이트하세요.",
       "external_package": "Flux은 패키지 관리자로 관리됩니다. 패키지 관리자를 통해 업데이트하세요.",
       "external_dev": "Flux이 개발 체크아웃에서 실행 중입니다. git으로 변경 사항을 받으세요.",
       "needs_installer": "자동 업데이트 구조로 전환하려면 설치 프로그램이 필요합니다. 실행: {cmd}",
@@ -2532,7 +2530,6 @@
     },
     "os": {
       "error_root": "오류: 이 스크립트를 root/sudo로 직접 실행하지 마세요. 일반 사용자로 실행하세요.",
-      "error_unsupported": "지원하지 않는 운영체제({os})입니다. Flux은 Arch Linux, Fedora, Void Linux, Gentoo와 그 파생 배포판을 지원합니다.",
       "error_not_found": "운영체제를 감지할 수 없습니다. /etc/os-release를 찾을 수 없습니다.",
       "unknown_cpu": "알 수 없는 CPU",
       "unknown_gpu": "알 수 없음 / 가상 머신",
@@ -2692,17 +2689,14 @@
       "uninstall_remove": "Flux 파일 및 설정 삭제"
     },
     "deps": {
-      "syncing": "시스템 패키지를 동기화하고 업데이트하는 중 (pacman -syyu)...",
-      "syncing_portage": "Portage 트리 동기화 중...",
+      "syncing": "시스템 패키지를 동기화하고 업데이트하는 중 (pacman -Syu)...",
       "all_installed": "-> 모든 패키지가 이미 설치되어 있습니다! 패키지 다운로드 단계를 건너뜁니다.",
       "missing_count": "-> 설치할 패키지 {count}개를 찾았습니다.",
       "installing_title": "시스템 패키지와 의존성을 설치하는 중...",
       "installing_pkg": "{pkg} 설치 중...",
       "install_ok": "{pkg} 설치 완료",
       "install_failed": "{pkg} 설치 실패",
-      "enabling_copr": "COPR 저장소 {repo} 활성화 중...",
       "enabling_repo": "저장소 {repo} 활성화 중...",
-      "enabling_overlay": "Gentoo 오버레이 {repo} 활성화 중...",
       "enabling_terra": "Terra 저장소 활성화 중...",
       "quickshell_outdated": "Quickshell {version}이(가) 너무 오래되었습니다. {minimum} 이상이 필요합니다. 업그레이드 중...",
       "quickshell_still_old": "Quickshell이 여전히 {minimum}보다 오래되었습니다. 직접 업데이트하지 않으면 설정이 열리지 않습니다."

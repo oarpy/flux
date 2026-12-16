@@ -1661,7 +1661,6 @@
       "failed_generic": "No se pudo completar la actualización.",
       "needs_installer": "Ejecuta el instalador una vez para activar las actualizaciones automáticas.",
       "rolled_back": "La versión {version} no inició, así que Flux volvió a {old}.",
-      "external_nix": "La versión {version} está disponible. Actualiza tu entrada flake para instalarla.",
       "external_package": "La versión {version} está disponible. Actualízala desde tu gestor de paquetes.",
       "changelog": "Registro de cambios",
       "restart_now": "Reiniciar ahora",
@@ -2461,7 +2460,6 @@
       "help_cmd_check": "Comprobar actualizaciones disponibles sin descargar",
       "help_cmd_status": "Mostrar el estado actual del actualizador",
       "help_cmd_rollback": "Volver a la versión instalada anterior",
-      "external_nix": "Flux está gestionado por Nix. Actualice su entrada flake.",
       "external_package": "Flux está gestionado por su gestor de paquetes. Actualícelo desde allí.",
       "external_dev": "Flux se ejecuta desde un repositorio de desarrollo. Use git pull.",
       "needs_installer": "Esta instalación necesita el instalador para cambiar al diseño autoactualizable. Ejecute: {cmd}",
@@ -2533,11 +2531,11 @@
     },
     "os": {
       "error_root": "Error: No ejecutes este script directamente con root/sudo. Ejecútalo como usuario normal.",
-      "error_unsupported": "SO no compatible ({os}). Flux es compatible con Arch Linux, Fedora, Void Linux, Gentoo y sus derivados.",
       "error_not_found": "No se puede detectar el SO. /etc/os-release no encontrado.",
       "unknown_cpu": "CPU desconocida",
       "unknown_gpu": "Desconocida / máquina virtual",
-      "default_os": "Arch linux"
+      "default_os": "Arch linux",
+      "error_unsupported_arch": "SO no compatible ({os}). Flux solo es compatible con Arch Linux y distribuciones basadas en Arch como CachyOS, EndeavourOS, Manjaro y Garuda."
     },
     "ui": {
       "user": "Usuario:",
@@ -2672,7 +2670,14 @@
       "pkg_count_short": "{count} paq.",
       "hint_fast_forward": "Avance rápido",
       "preview_mode_switched": "Modo de vista previa: {mode}",
-      "self_update_hint": "La próxima vez, ejecute fluxsh update o simplemente reinicie cuando el entorno avise que hay una actualización lista."
+      "self_update_hint": "La próxima vez, ejecute fluxsh update o simplemente reinicie cuando el entorno avise que hay una actualización lista.",
+      "progress_overall": "Total",
+      "progress_current": "Paso actual",
+      "next_steps": "Próximos pasos",
+      "next_login": "Cierra sesión y elige {compositor} en la pantalla de inicio.",
+      "next_cli": "Controla el shell desde una terminal con fluxsh --help.",
+      "plain_confirm": "¿Continuar con esta configuración? [S/n]",
+      "plain_noninteractive": "No se encontró una terminal interactiva. Vuelve a ejecutar con FLUX_ASSUME_YES=1 para instalar con la configuración anterior."
     },
     "steps": {
       "prepare": "Preparar telemetría y entorno",
@@ -2693,17 +2698,14 @@
       "uninstall_remove": "Eliminar archivos y configuraciones de Flux"
     },
     "deps": {
-      "syncing": "Sincronizando y actualizando paquetes del sistema (pacman -syyu)...",
-      "syncing_portage": "Sincronizando el árbol de Portage...",
+      "syncing": "Sincronizando y actualizando paquetes del sistema (pacman -Syu)...",
       "all_installed": "-> ¡Todos los paquetes ya están instalados! Omitiendo descarga de paquetes.",
       "missing_count": "-> Se encontraron {count} paquetes faltantes para instalar.",
       "installing_title": "Instalando paquetes del sistema y dependencias...",
       "installing_pkg": "Instalando {pkg}...",
       "install_ok": "{pkg} instalado con éxito",
       "install_failed": "Error al instalar {pkg}",
-      "enabling_copr": "Habilitando el repositorio COPR {repo}...",
       "enabling_repo": "Habilitando el repositorio {repo}...",
-      "enabling_overlay": "Activando el overlay de Gentoo {repo}...",
       "enabling_terra": "Habilitando el repositorio Terra...",
       "quickshell_outdated": "Quickshell {version} es demasiado antiguo, se requiere {minimum} o posterior. Actualizando...",
       "quickshell_still_old": "Quickshell sigue siendo anterior a {minimum}. Actualízalo manualmente, de lo contrario los ajustes no se abrirán."

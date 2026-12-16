@@ -1660,7 +1660,6 @@
       "failed_generic": "Güncelleme tamamlanamadı.",
       "needs_installer": "Otomatik güncellemeleri etkinleştirmek için yükleyiciyi bir kez çalıştırın.",
       "rolled_back": "Sürüm {version} başlatılamadı, bu yüzden Flux {old} sürümüne döndü.",
-      "external_nix": "Sürüm {version} mevcut. Kurmak için flake girdinizi güncelleyin.",
       "external_package": "Sürüm {version} mevcut. Paket yöneticinizden güncelleyin.",
       "changelog": "Değişiklik günlüğü",
       "restart_now": "Şimdi yeniden başlat",
@@ -2460,7 +2459,6 @@
       "help_cmd_check": "İndirmeden kullanılabilir güncellemeleri denetle",
       "help_cmd_status": "Geçerli güncelleyici durumunu göster",
       "help_cmd_rollback": "Önceki kurulu sürüme geri dön",
-      "external_nix": "Flux Nix ile yönetiliyor. Yeni sürüm için flake girdisini güncelleyin.",
       "external_package": "Flux paket yöneticinizle yönetiliyor. Paket yöneticinizden güncelleyin.",
       "external_dev": "Flux geliştirme dizininden çalışıyor. Değişiklikleri git ile çekin.",
       "needs_installer": "Bu kurulumun otomatik güncelleme düzenine geçmek için yükleyiciye ihtiyacı var. Çalıştırın: {cmd}",
@@ -2532,7 +2530,6 @@
     },
     "os": {
       "error_root": "Hata: Bu betiği doğrudan root/sudo ile çalıştırmayın. Normal kullanıcı olarak çalıştırın.",
-      "error_unsupported": "Desteklenmeyen işletim sistemi ({os}). Flux; Arch Linux, Fedora, Void Linux, Gentoo ve türevlerini destekler.",
       "error_not_found": "İşletim sistemi algılanamadı. /etc/os-release bulunamadı.",
       "unknown_cpu": "Bilinmeyen CPU",
       "unknown_gpu": "Bilinmeyen / sanal makine",
@@ -2674,17 +2671,14 @@
       "self_update_hint": "Bir dahaki sefere fluxsh update komutunu çalıştırın veya kabuk bir güncellemenin hazır olduğunu söylediğinde yeniden başlatın."
     },
     "deps": {
-      "syncing": "Sistem paketleri senkronize ediliyor ve güncelleniyor (pacman -syyu)...",
-      "syncing_portage": "Portage ağacı eşitleniyor...",
+      "syncing": "Sistem paketleri senkronize ediliyor ve güncelleniyor (pacman -Syu)...",
       "all_installed": "-> Tüm paketler zaten yüklü! Paket indirme aşaması atlanıyor.",
       "missing_count": "-> Yüklenecek {count} eksik paket bulundu.",
       "installing_title": "Sistem paketleri ve bağımlılıklar yükleniyor...",
       "installing_pkg": "{pkg} yükleniyor...",
       "install_ok": "{pkg} başarıyla yüklendi",
       "install_failed": "{pkg} yüklenemedi",
-      "enabling_copr": "COPR deposu {repo} etkinleştiriliyor...",
       "enabling_repo": "{repo} deposu etkinleştiriliyor...",
-      "enabling_overlay": "Gentoo overlay {repo} etkinleştiriliyor...",
       "enabling_terra": "Terra deposu etkinleştiriliyor...",
       "quickshell_outdated": "Quickshell {version} çok eski, {minimum} veya daha yenisi gerekli. Yükseltiliyor...",
       "quickshell_still_old": "Quickshell hâlâ {minimum} sürümünden eski. Elle güncelleyin, aksi halde ayarlar açılmaz."

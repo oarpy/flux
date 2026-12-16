@@ -1661,7 +1661,6 @@
       "failed_generic": "Update konnte nicht abgeschlossen werden.",
       "needs_installer": "Führen Sie den Installer einmal aus, um automatische Updates zu aktivieren.",
       "rolled_back": "Version {version} konnte nicht gestartet werden, daher wurde {old} wiederhergestellt.",
-      "external_nix": "Version {version} ist verfügbar. Aktualisieren Sie Ihren Flake-Input.",
       "external_package": "Version {version} ist verfügbar. Aktualisieren Sie es über Ihren Paketmanager.",
       "changelog": "Änderungsprotokoll",
       "restart_now": "Jetzt neu starten",
@@ -2461,7 +2460,6 @@
       "help_cmd_check": "Nach verfügbaren Updates suchen, ohne herunterzuladen",
       "help_cmd_status": "Aktuellen Update-Status anzeigen",
       "help_cmd_rollback": "Auf die vorherige installierte Version zurücksetzen",
-      "external_nix": "Flux wird von Nix verwaltet. Aktualisieren Sie Ihren Flake-Input.",
       "external_package": "Flux wird vom Paketmanager verwaltet. Aktualisieren Sie es darüber.",
       "external_dev": "Flux läuft aus einem Entwicklungs-Checkout. Ziehen Sie Änderungen per git.",
       "needs_installer": "Diese Installation benötigt den Installer für das selbstaktualisierende Layout. Ausführen: {cmd}",
@@ -2533,7 +2531,6 @@
     },
     "os": {
       "error_root": "Fehler: Dieses Skript nicht direkt als root/sudo ausführen. Als normaler Benutzer starten.",
-      "error_unsupported": "Nicht unterstütztes Betriebssystem ({os}). Flux unterstützt Arch Linux, Fedora, Void Linux, Gentoo und ihre Derivate.",
       "error_not_found": "Betriebssystem konnte nicht erkannt werden. /etc/os-release nicht gefunden.",
       "unknown_cpu": "Unbekannte CPU",
       "unknown_gpu": "Unbekannt / virtuelle Maschine",
@@ -2693,17 +2690,14 @@
       "uninstall_remove": "Flux-Dateien und -Konfigurationen entfernen"
     },
     "deps": {
-      "syncing": "Systempakete werden synchronisiert und aktualisiert (pacman -Syyu)...",
-      "syncing_portage": "Portage-Baum wird synchronisiert...",
+      "syncing": "Systempakete werden synchronisiert und aktualisiert (pacman -Syu)...",
       "all_installed": "-> Alle Pakete sind bereits installiert! Paket-Download übersprungen.",
       "missing_count": "-> {count} fehlende Pakete zur Installation gefunden.",
       "installing_title": "Systempakete und Abhängigkeiten werden installiert...",
       "installing_pkg": "{pkg} wird installiert...",
       "install_ok": "{pkg} erfolgreich installiert",
       "install_failed": "Installation von {pkg} fehlgeschlagen",
-      "enabling_copr": "COPR-Repository {repo} wird aktiviert...",
       "enabling_repo": "Repository {repo} wird aktiviert...",
-      "enabling_overlay": "Gentoo-Overlay {repo} wird aktiviert...",
       "enabling_terra": "Terra-Repository wird aktiviert...",
       "quickshell_outdated": "Quickshell {version} ist zu alt, {minimum} oder neuer ist erforderlich. Wird aktualisiert...",
       "quickshell_still_old": "Quickshell ist weiterhin älter als {minimum}. Aktualisiere es manuell, sonst lassen sich die Einstellungen nicht öffnen."

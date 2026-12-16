@@ -1660,7 +1660,6 @@
       "failed_generic": "Kan de update niet voltooien.",
       "needs_installer": "Voer de installer eenmalig uit om automatische updates in te schakelen.",
       "rolled_back": "Versie {version} startte niet, dus Flux is teruggekeerd naar {old}.",
-      "external_nix": "Versie {version} is beschikbaar. Werk uw flake-input bij.",
       "external_package": "Versie {version} is beschikbaar. Werk bij via uw pakketbeheerder.",
       "changelog": "Wijzigingen",
       "restart_now": "Nu herstarten",
@@ -2460,7 +2459,6 @@
       "help_cmd_check": "Controleren op beschikbare updates zonder te downloaden",
       "help_cmd_status": "Huidige updatestatus tonen",
       "help_cmd_rollback": "Terugkeren naar de vorige geïnstalleerde versie",
-      "external_nix": "Flux wordt beheerd door Nix. Werk uw flake-input bij.",
       "external_package": "Flux wordt beheerd door uw pakketbeheerder. Werk het daar bij.",
       "external_dev": "Flux draait vanuit een ontwikkelmap. Gebruik git pull.",
       "needs_installer": "Deze installatie heeft de installer nodig om over te stappen op zelfupdates. Voer uit: {cmd}",
@@ -2532,7 +2530,6 @@
     },
     "os": {
       "error_root": "Fout: Voer dit script niet rechtstreeks uit met root/sudo. Voer uit als normale gebruiker.",
-      "error_unsupported": "Niet-ondersteund besturingssysteem ({os}). Flux ondersteunt Arch Linux, Fedora, Void Linux, Gentoo en hun derivaten.",
       "error_not_found": "Kan besturingssysteem niet detecteren. /etc/os-release niet gevonden.",
       "unknown_cpu": "Onbekende CPU",
       "unknown_gpu": "Onbekend / virtuele machine",
@@ -2692,17 +2689,14 @@
       "uninstall_remove": "Flux-bestanden en -configuraties verwijderen"
     },
     "deps": {
-      "syncing": "Systeempakketten synchroniseren en bijwerken (pacman -syyu)...",
-      "syncing_portage": "Portage-boom synchroniseren...",
+      "syncing": "Systeempakketten synchroniseren en bijwerken (pacman -Syu)...",
       "all_installed": "-> Alle pakketten zijn al geïnstalleerd! Pakketdownloadfase wordt overgeslagen.",
       "missing_count": "-> {count} ontbrekende pakketten gevonden om te installeren.",
       "installing_title": "Systeempakketten en afhankelijkheden installeren...",
       "installing_pkg": "{pkg} installeren...",
       "install_ok": "{pkg} succesvol geïnstalleerd",
       "install_failed": "Kan {pkg} niet installeren",
-      "enabling_copr": "COPR-repository {repo} wordt ingeschakeld...",
       "enabling_repo": "Repository {repo} wordt ingeschakeld...",
-      "enabling_overlay": "Gentoo-overlay {repo} inschakelen...",
       "enabling_terra": "Terra-repository wordt ingeschakeld...",
       "quickshell_outdated": "Quickshell {version} is te oud, {minimum} of nieuwer is vereist. Wordt bijgewerkt...",
       "quickshell_still_old": "Quickshell is nog steeds ouder dan {minimum}. Werk het handmatig bij, anders openen de instellingen niet."
