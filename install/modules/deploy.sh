@@ -404,8 +404,10 @@ setup_sddm() {
     if [ "$is_update" != true ] && [ "$REPLACE_DM" = true ]; then
         local dms=("gdm" "gdm3" "lightdm" "lxdm" "lxdm-gtk3" "ly" "greetd" "emptty")
         for dm in "${dms[@]}"; do
-            if declare -f disable_system_service >/dev/null; then
-                disable_system_service "$dm" "$init_sys"
+            # Off at the next boot, but left running: stopping it now would
+            # end the session this installer may be running in.
+            if declare -f disable_display_manager_at_boot >/dev/null; then
+                disable_display_manager_at_boot "$dm" "$init_sys"
             fi
             if pm_is_installed "$dm"; then
                 echo "  $(t "installer.deploy.disabling_dm" "dm=$dm")"
@@ -466,33 +468,9 @@ InputMethod=
 EOF
     fi
 
-    if declare -f enable_system_service >/dev/null; then
-        enable_system_service "sddm" "$init_sys"
-    else
-        case "$init_sys" in
-            systemd)
-                sudo systemctl enable --now sddm.service 2>/dev/null || sudo systemctl enable -f sddm.service 2>/dev/null || sudo systemctl enable sddm 2>/dev/null || true
-                ;;
-            openrc)
-                sudo rc-update add sddm default 2>/dev/null || true
-                sudo rc-service sddm start 2>/dev/null || true
-                ;;
-            dinit)
-                sudo dinitctl enable sddm 2>/dev/null || sudo dinitctl start sddm 2>/dev/null || true
-                ;;
-            runit)
-                if [ -d "/etc/sv/sddm" ]; then
-                    sudo ln -sf "/etc/sv/sddm" /var/service/ 2>/dev/null || true
-                fi
-                ;;
-            s6)
-                sudo s6-rc-bundle-update -b add default sddm 2>/dev/null || true
-                ;;
-            *)
-                sudo systemctl enable sddm.service -f 2>/dev/null || true
-                ;;
-        esac
-    fi
+    # Enabled for the next boot only. Starting it now would take over the
+    # screen mid-install; finish_display_manager_setup starts it at the end.
+    enable_display_manager_at_boot "sddm" "$init_sys"
 
     echo -e "  \e[32m$(t "installer.deploy.sddm_success")\e[0m"
 }

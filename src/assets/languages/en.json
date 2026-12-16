@@ -2741,7 +2741,10 @@
       "sddm_no_backend": "Neither Xorg nor a supported Wayland greeter compositor (kwin_wayland/weston) was found in /usr/local/bin, /usr/bin or /bin.",
       "sddm_skipped": "Skipping SDDM setup: no usable display server or greeter compositor found. The current display manager is left unchanged.",
       "waiting_lock": "Waiting for a background update to finish...",
-      "links_failed": "Could not create the command links in {dir}. Run fluxsh update to repair them."
+      "links_failed": "Could not create the command links in {dir}. Run fluxsh update to repair them.",
+      "sddm_starting": "Starting the SDDM login screen...",
+      "sddm_next_boot": "SDDM is enabled and will show the login screen after a reboot.",
+      "sddm_runit_manual": "To switch to SDDM, log out and run these from a text console:"
     },
     "gamma": {
       "installing": "Installing the Flux blue light filter...",

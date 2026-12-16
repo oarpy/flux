@@ -527,8 +527,11 @@ with open(os.environ["CTX_FILE"], "w", encoding="utf-8") as fh:
     fi
 
     if [ "$action" = "reboot" ]; then
+        # SDDM is already enabled for the boot that follows.
+        clear_display_manager_pending
         sudo reboot now
     fi
+    finish_display_manager_setup
 }
 
 draw_completion_screen() {

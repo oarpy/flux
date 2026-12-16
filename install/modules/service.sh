@@ -45,6 +45,173 @@ enable_system_service() {
     esac
 }
 
+# --- Display managers ------------------------------------------------------
+# Starting a display manager while the installer runs takes over the screen
+# and cuts the install short; stopping the current one ends the session the
+# installer runs in. So these only change what happens at the next boot, and
+# finish_display_manager_setup starts SDDM once the install is over, when
+# nothing graphical would be cut off.
+
+dm_pending_file() {
+    printf '%s' "${FLUX_DM_PENDING_FILE:-${XDG_RUNTIME_DIR:-/tmp}/flux-installer-dm-$(id -u)}"
+}
+
+dm_pending_add() {
+    printf '%s %s\n' "$1" "$2" >> "$(dm_pending_file)"
+}
+
+clear_display_manager_pending() {
+    rm -f "$(dm_pending_file)"
+}
+
+# runit starts a service as soon as it is linked, so on runit both halves of
+# the switch wait for finish_display_manager_setup.
+runit_service_source() {
+    local root
+    for root in ${FLUX_RUNIT_SV_ROOTS:-/etc/runit/sv /etc/sv}; do
+        [ -d "$root/$1" ] && { printf '%s' "$root/$1"; return 0; }
+    done
+    return 1
+}
+
+runit_enabled_dir() {
+    local dir
+    for dir in ${FLUX_RUNIT_SERVICE_DIRS:-/etc/runit/runsvdir/default /var/service}; do
+        [ -d "$dir" ] && { printf '%s' "$dir"; return 0; }
+    done
+    return 1
+}
+
+enable_display_manager_at_boot() {
+    local svc="$1" init_sys="$2"
+    local dinit_dir="${FLUX_DINIT_DIR:-/etc/dinit.d}"
+    case "$init_sys" in
+        systemd)
+            sudo systemctl enable "$svc.service" 2>/dev/null || sudo systemctl enable -f "$svc.service" 2>/dev/null || true
+            ;;
+        openrc)
+            sudo rc-update add "$svc" default 2>/dev/null || true
+            ;;
+        dinit)
+            # dinitctl enable also starts the service; a boot.d link does not.
+            if [ -e "$dinit_dir/$svc" ]; then
+                sudo mkdir -p "$dinit_dir/boot.d" && sudo ln -sfn "$dinit_dir/$svc" "$dinit_dir/boot.d/$svc" 2>/dev/null || true
+            fi
+            ;;
+        runit)
+            dm_pending_add link "$svc"
+            ;;
+        s6)
+            sudo s6-rc-bundle-update -b add default "$svc" 2>/dev/null || true
+            ;;
+    esac
+    dm_pending_add start "$svc"
+}
+
+disable_display_manager_at_boot() {
+    local svc="$1" init_sys="$2"
+    local dinit_dir="${FLUX_DINIT_DIR:-/etc/dinit.d}"
+    case "$init_sys" in
+        systemd)
+            sudo systemctl disable "$svc.service" 2>/dev/null || true
+            ;;
+        openrc)
+            sudo rc-update del "$svc" default 2>/dev/null || true
+            ;;
+        dinit)
+            sudo rm -f "$dinit_dir/boot.d/$svc" 2>/dev/null || true
+            ;;
+        runit)
+            dm_pending_add unlink "$svc"
+            ;;
+        s6)
+            sudo s6-rc-bundle-update delete default "$svc" 2>/dev/null || true
+            ;;
+    esac
+}
+
+display_manager_running() {
+    local dm
+    for dm in sddm gdm gdm3 lightdm lxdm ly greetd emptty; do
+        pgrep -x "$dm" >/dev/null 2>&1 && return 0
+    done
+    return 1
+}
+
+# Starting SDDM is only safe from a text console with no display manager
+# running: in a graphical session it would grab the screen or fight the
+# manager that owns it.
+display_manager_can_start_now() {
+    [ -z "${WAYLAND_DISPLAY:-}" ] && [ -z "${DISPLAY:-}" ] && ! display_manager_running
+}
+
+start_display_manager_now() {
+    local svc="$1" init_sys="$2"
+    case "$init_sys" in
+        systemd) sudo systemctl start "$svc.service" 2>/dev/null || true ;;
+        openrc) sudo rc-service "$svc" start 2>/dev/null || true ;;
+        dinit) sudo dinitctl start "$svc" 2>/dev/null || true ;;
+        s6) sudo s6-rc -u change "$svc" 2>/dev/null || true ;;
+        runit) : ;;  # linking it in finish_display_manager_setup starts it
+    esac
+}
+
+# Runs once the whole install is done (after the summary, or at the end of the
+# plain installer). Applies what had to wait and starts SDDM when safe.
+finish_display_manager_setup() {
+    local init_sys="${1:-$(detect_init_system)}"
+    local pending
+    pending="$(dm_pending_file)"
+    [ -s "$pending" ] || { rm -f "$pending"; return 0; }
+
+    local op svc to_start="" links=() unlinks=()
+    while read -r op svc; do
+        case "$op" in
+            start) to_start="$svc" ;;
+            link) links+=("$svc") ;;
+            unlink) unlinks+=("$svc") ;;
+        esac
+    done < "$pending"
+    rm -f "$pending"
+
+    # Already up (an update or reinstall): nothing to do.
+    if [ -n "$to_start" ] && pgrep -x "$to_start" >/dev/null 2>&1 && [ ${#links[@]} -eq 0 ]; then
+        return 0
+    fi
+
+    if ! display_manager_can_start_now; then
+        if [ ${#links[@]} -gt 0 ] || [ ${#unlinks[@]} -gt 0 ]; then
+            local enabled src cmds=()
+            enabled="$(runit_enabled_dir)" || enabled="/etc/runit/runsvdir/default"
+            for svc in "${unlinks[@]}"; do cmds+=("sudo rm -f $enabled/$svc"); done
+            for svc in "${links[@]}"; do
+                src="$(runit_service_source "$svc")" || src="/etc/runit/sv/$svc"
+                cmds+=("sudo ln -s $src $enabled/$svc")
+            done
+            echo -e "\n\e[33m[ INFO ]\e[0m $(t_or "installer.deploy.sddm_runit_manual" "To switch to SDDM, log out and run these from a text console:")"
+            printf '         %s\n' "${cmds[@]}"
+        elif [ -n "$to_start" ]; then
+            echo -e "\n\e[36m[ INFO ]\e[0m $(t_or "installer.deploy.sddm_next_boot" "SDDM is enabled and will show the login screen after a reboot.")"
+        fi
+        return 0
+    fi
+
+    if [ ${#links[@]} -gt 0 ] || [ ${#unlinks[@]} -gt 0 ]; then
+        local enabled src
+        if enabled="$(runit_enabled_dir)"; then
+            for svc in "${unlinks[@]}"; do sudo rm -f "$enabled/$svc" 2>/dev/null || true; done
+            for svc in "${links[@]}"; do
+                src="$(runit_service_source "$svc")" && sudo ln -sfn "$src" "$enabled/$svc" 2>/dev/null || true
+            done
+        fi
+    fi
+
+    if [ -n "$to_start" ]; then
+        echo -e "\n\e[36m[ INFO ]\e[0m $(t_or "installer.deploy.sddm_starting" "Starting the SDDM login screen...")"
+        start_display_manager_now "$to_start" "$init_sys"
+    fi
+}
+
 disable_system_service() {
     local svc="$1"
     local init_sys="$2"

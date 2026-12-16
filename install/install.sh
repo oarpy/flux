@@ -279,6 +279,7 @@ TARGET_COMMIT=$(get_target_commit "$PROJECT_ROOT" "$REPO_SLUG")
 OLD_COMMIT=$(get_installed_commit)
 
 init_compositor_detection
+clear_display_manager_pending
 # Plain mode picks optional apps from the environment, e.g.
 # FLUX_OPTIONAL_PKGS="zen-browser-bin glab"; the TUI passes its own choice to
 # every step through OPTIONAL_PKGS_STR.
@@ -362,3 +363,4 @@ if [ "$ENABLE_TELEMETRY" = true ] && [ -f "$MODULES_DIR/telemetry.sh" ]; then
 fi
 
 draw_completion_screen "$TARGET_VERSION" "$TARGET_COMMIT"
+finish_display_manager_setup
