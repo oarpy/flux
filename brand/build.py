@@ -90,20 +90,6 @@ def mark(kind: str, paint: str = "#000000", stroke=None, gradient=None, size=Non
     return svg_doc(vb, stroke_group(paths, stroke or sw, paint), size=size, defs=defs)
 
 
-def candy(kind: str, size=None) -> str:
-    """Festive variant: candy-cane stripes along the stroke."""
-    paths, vb, sw = ((SYMBOL_PATHS, SYMBOL_VIEWBOX, SYMBOL_STROKE) if kind == "symbol"
-                     else (WORDMARK_PATHS, WORDMARK_VIEWBOX, WORDMARK_STROKE))
-    body = stroke_group(paths, sw, CANDY_RED)
-    body += stroke_group(paths, sw * 0.86, "#FFFFFF", ' stroke-dasharray="9 13" stroke-linecap="butt"')
-    sparkles = "".join(
-        f'<path d="M{cx} {cy - r} L{cx + r * 0.28} {cy - r * 0.28} L{cx + r} {cy} L{cx + r * 0.28} {cy + r * 0.28} '
-        f'L{cx} {cy + r} L{cx - r * 0.28} {cy + r * 0.28} L{cx - r} {cy} L{cx - r * 0.28} {cy - r * 0.28} Z" fill="#F6C945"/>'
-        for cx, cy, r in ((236, 30, 9), (40, 214, 7), (250, 150, 6), (120, 22, 5))
-    )
-    return svg_doc(vb, body + sparkles, size=size)
-
-
 # --- path length / partial strokes (for animations) --------------------------
 def _segments(d):
     toks = re.findall(r"[MLHVC]|-?\d+(?:\.\d+)?", d)
