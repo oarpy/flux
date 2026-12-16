@@ -24,7 +24,8 @@ THEMES = REPO / "src" / "assets" / "themes"
 REAL_MATUGEN = shutil.which("matugen")
 REAL_BASH = shutil.which("bash")
 REAL_NODE = shutil.which("node")
-CORE_TOOLS = ["bash", "sh", "env", "cat", "mkdir", "basename", "dirname", "touch", "timeout", "sleep", "cp", "mv", "rm", "printf", "true"]
+CORE_TOOLS = ["bash", "sh", "env", "cat", "mkdir", "basename", "dirname", "touch", "timeout", "sleep", "cp", "mv", "rm", "printf", "true",
+              "grep", "head", "readlink", "id"]
 
 spec = importlib.util.spec_from_file_location("apptheme", ENGINE)
 apptheme = importlib.util.module_from_spec(spec)
@@ -1050,6 +1051,46 @@ class RobustnessTests(Sandbox):
         self.assertFalse(self.cfg("kitty/themes/flux.conf").exists())
         self.assertFalse(self.cfg("kitty/kitty.conf").exists())
         self.assertTrue(self.cfg("cava/themes/flux").exists())
+
+    def zen_live_sandbox(self):
+        self.install("zen-browser")
+        program = self.tmp / "opt-zen"
+        self.write(program / "application.ini", "[App]\nName=Zen\n")
+        os.environ["FLUX_ZEN_PROGRAM_DIR"] = str(program)
+        profile = self.home / ".zen" / "a.default"
+        self.write(profile / "prefs.js", "")
+        return program, profile
+
+    def test_live_reload_state_in_listing(self):
+        program, profile = self.zen_live_sandbox()
+        listing = {a["id"]: a for a in apptheme.list_apps(self.ctx)["apps"]}
+        self.assertEqual(listing["zen-browser"]["live"], "", "not asked while the app is off")
+        self.write(self.ctx.settings, json.dumps({"theme": {"apps": ["zen-browser"]}}))
+        listing = {a["id"]: a for a in apptheme.list_apps(self.ctx)["apps"]}
+        self.assertEqual(listing["zen-browser"]["live"], "off")
+        self.assertEqual(listing["zen-browser"]["hint"], "restart")
+        self.assertEqual(listing["kitty"]["live"], "")
+        loader = BUILTIN / "zen-browser" / "live" / "fx-autoconfig" / "program"
+        self.write(program / "config.js", (loader / "config.js").read_text())
+        self.write(program / "defaults/pref/config-prefs.js", (loader / "defaults/pref/config-prefs.js").read_text())
+        self.write(profile / "chrome/JS/flux-zen.sys.mjs", "")
+        self.write(profile / "chrome/utils/boot.sys.mjs", "")
+        listing = {a["id"]: a for a in apptheme.list_apps(self.ctx)["apps"]}
+        self.assertEqual(listing["zen-browser"]["live"], "on")
+        self.assertEqual(listing["zen-browser"]["hint"], "live")
+        self.assertEqual(apptheme.live(self.ctx, "zen-browser", "status"), {"ok": True, "live": "on"})
+        with self.assertRaises(apptheme.AppError):
+            apptheme.live(self.ctx, "kitty", "status")
+
+    def test_live_script_must_exist_inside_the_app(self):
+        user_zen = Path(apptheme.customize(self.ctx, "zen-browser")["dir"])
+        data = json.loads((user_zen / "app.json").read_text())
+        for bad in ("../kitty/kitty.conf", "missing.sh", 5):
+            data["live"] = bad
+            (user_zen / "app.json").write_text(json.dumps(data))
+            app = apptheme.load_apps(self.ctx)["zen-browser"]
+            self.assertIsNotNone(app.error, bad)
+            self.assertIsNone(apptheme.live_script(app))
 
     def test_customize_and_reset(self):
         out = apptheme.customize(self.ctx, "kitty")

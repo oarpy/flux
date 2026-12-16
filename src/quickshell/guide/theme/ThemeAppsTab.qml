@@ -164,6 +164,7 @@ GuideTab {
                                 required property var modelData
                                 required property int index
                                 readonly property bool problem: modelData.error !== "" || modelData.issues.length > 0
+                                readonly property bool hasLive: modelData.live === "on" || modelData.live === "off"
 
                                 width: appsGrid.colWidth
                                 height: rootObj.s(48)
@@ -211,7 +212,9 @@ GuideTab {
                                         }
 
                                         Text {
-                                            text: appsTabRoot.subtitleFor(appTile.modelData)
+                                            text: liveButton.isHoveredOrHighlighted
+                                                ? I18n.t(appTile.modelData.live === "on" ? "guide.theme.apps.live.turn_off" : "guide.theme.apps.live.turn_on")
+                                                : appsTabRoot.subtitleFor(appTile.modelData)
                                             font.family: ThemeBackend.fontFamily
                                             font.pixelSize: rootObj.s(10)
                                             color: ThemeBackend.subtext0
@@ -230,6 +233,20 @@ GuideTab {
                                         textColor: ThemeBackend.red
                                         Layout.alignment: Qt.AlignVCenter
                                         onClicked: appsTabRoot.openIssuePopup(appTile.modelData)
+                                    }
+
+                                    IconButton {
+                                        id: liveButton
+                                        visible: appTile.hasLive
+                                        enabled: !AppTheming.liveLaunching
+                                        size: rootObj.s(28)
+                                        cornerRadius: Math.min(ThemeBackend.borderRadius, rootObj.s(8))
+                                        buttonIcon: "󱐋"
+                                        iconFontSize: rootObj.s(14)
+                                        accentColor: appTile.modelData.live === "on" ? Qt.alpha(ThemeBackend.mauve, 0.2) : ThemeBackend.surface1
+                                        textColor: appTile.modelData.live === "on" ? ThemeBackend.mauve : ThemeBackend.text
+                                        Layout.alignment: Qt.AlignVCenter
+                                        onClicked: AppTheming.setLive(appTile.modelData.id, appTile.modelData.live !== "on")
                                     }
 
                                     IconButton {

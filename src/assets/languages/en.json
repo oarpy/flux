@@ -1168,7 +1168,8 @@
           "emacs": "Run M-x load-theme flux to use it",
           "steam": "Install Material-Theme with Millennium, then pick Matugen in its color settings",
           "heroic": "Set Heroic's custom themes path to its themes folder, then pick flux",
-          "telegram": "Load the theme file from Telegram's chat settings"
+          "telegram": "Load the theme file from Telegram's chat settings",
+          "live": "Colors update live"
         },
         "list": {
           "title": "Themed apps",
@@ -1177,7 +1178,11 @@
         "add": {
           "title": "Add app"
         },
-        "empty": "No apps are themed yet. Add one from the list"
+        "empty": "No apps are themed yet. Add one from the list",
+        "live": {
+          "turn_on": "Turn on live colors (opens a terminal)",
+          "turn_off": "Turn off live colors (opens a terminal)"
+        }
       },
       "mode": {
         "title": "Color mode",
@@ -2496,7 +2501,22 @@
     "pomodoro_desc": "Start, pause or skip pomodoro phases and change their lengths",
     "error_invalid_duration": "Error: invalid duration: {VALUE}. Use 25, 25m, 1h30m, 90s or 05:00",
     "error_stopwatch_not_running": "Error: the stopwatch is not running",
-    "error_value_range": "Error: {VALUE} is out of range, use {MIN} to {MAX}"
+    "error_value_range": "Error: {VALUE} is out of range, use {MIN} to {MAX}",
+    "zen_live": {
+      "title": "Live colors for Zen Browser",
+      "loader": "Flux will put fx-autoconfig's loader into {DIR}. This needs sudo.",
+      "warning": "The loader runs any script in a Zen profile's chrome/JS folder with the browser's full rights.",
+      "confirm": "Continue? [y/N]",
+      "cancelled": "Nothing was changed.",
+      "unsupported": "Zen's install folder was not found. A Flatpak Zen can't load scripts, so its colors apply when Zen restarts.",
+      "foreign": "{FILE} is another autoconfig script. Flux leaves it alone.",
+      "no_profile": "Zen has no profile yet. Start Zen once, then try again.",
+      "enabled": "Live colors are on.",
+      "disabled": "Live colors are off.",
+      "restart": "Restart Zen if it is open.",
+      "kept": "The loader in {DIR} stays: a profile still uses its own scripts.",
+      "failed": "Could not change {DIR}."
+    }
   },
   "daemon": {
     "already_running": "Daemon is already running. Exiting...",

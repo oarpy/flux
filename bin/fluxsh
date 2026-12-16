@@ -576,6 +576,24 @@ cli_app_theme() {
     python3 "$engine" apply --enabled="$(jq -r 'join(",")' <<< "$enabled")" >/dev/null || true
 }
 
+cli_app_live() {
+    local id="$1" action
+    local engine="$FLUX_DIR/scripts/theming/apptheme.py"
+    case "${2:-}" in
+        on) action=enable ;;
+        off) action=disable ;;
+        status) action=status ;;
+        *) cli_usage "set theme live <id> [on|off|status]" ;;
+    esac
+    [ -n "$id" ] || cli_usage "set theme live <id> [on|off|status]"
+    export QS_STATE_DIR="${QS_STATE_DIR:-$HOME/.local/state/flux}" QS_SETTINGS="$CONFIG_SETTINGS_JSON" FLUX_DIR
+    if [ "$action" = status ]; then
+        python3 "$engine" live "$id" status | jq -r '.live // .error'
+        return "${PIPESTATUS[0]}"
+    fi
+    python3 "$engine" live "$id" "$action"
+}
+
 cli_set_lang() {
     [ -n "$1" ] || cli_usage "set lang <code>"
     if [ ! -f "$I18N_DIR/$1.json" ]; then
@@ -710,7 +728,8 @@ cli_set() {
                 preset) cli_set_theme "$3" ;;
                 matugen) cli_matugen "$3" ;;
                 app) cli_app_theme "$3" "$4" ;;
-                *) cli_usage "set theme <preset <name>|matugen [on|off|toggle]|app <id> [on|off|toggle]>" ;;
+                live) cli_app_live "$3" "$4" ;;
+                *) cli_usage "set theme <preset <name>|matugen [on|off|toggle]|app <id> [on|off|toggle]|live <id> [on|off|status]>" ;;
             esac
             ;;
         lang) cli_set_lang "$2" ;;

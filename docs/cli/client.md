@@ -149,6 +149,7 @@ Changes a setting. Switches take `on`, `off` or `toggle` and default to `toggle`
 - `fluxsh set theme matugen [on|off|toggle]`
 - `fluxsh set theme preset <name>`: Apply a bundled preset and turn Matugen off.
 - `fluxsh set theme app <id> [on|off|toggle]`: Recolor an app with the shell palette. See [App theming](../configure/AppTheming.md).
+- `fluxsh set theme live <id> [on|off|status]`: Recolor an app while it runs. Only Zen Browser supports it, and turning it on needs `sudo`. See [Live colors in Zen Browser](../configure/AppTheming.md#live-colors-in-zen-browser).
 - `fluxsh set lang <code>`
 - `fluxsh set wallpaper <path|random|next|prev|play|pause|clear> [screen]`: `screen` is a monitor name and defaults to `all`. A path may also take a transition after the screen.
 

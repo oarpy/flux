@@ -3,6 +3,7 @@
   "category": "apps",
   "icon": "󰈹",
   "hint": "restart",
+  "live": "live.sh",
   "detect": {
     "bin": [
       "zen-browser",

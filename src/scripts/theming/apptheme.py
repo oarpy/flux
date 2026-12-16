@@ -336,6 +336,14 @@ def validate_app(app_id, data, directory):
     for item in as_list(data.get("reload")):
         if not isinstance(item, str):
             raise AppError("reload entries must be strings")
+    if "live" in data:
+        if not isinstance(data["live"], str):
+            raise AppError("live must be a script path")
+        script = (directory / data["live"]).resolve()
+        if directory.resolve() not in script.parents:
+            raise AppError("live script must stay inside the app folder")
+        if not script.is_file():
+            raise AppError("missing live script " + data["live"])
 
 
 class App:
@@ -1326,6 +1334,46 @@ def undo(ctx, ids):
         return {"ok": True, "undone": done}
 
 
+LIVE_STATES = ("on", "off", "unsupported", "foreign")
+
+
+def live_script(app):
+    return app.dir / app.data["live"] if app.data.get("live") and not app.error else None
+
+
+def live_status(app):
+    script = live_script(app)
+    if script is None:
+        return ""
+    try:
+        proc = subprocess.run(
+            ["bash", str(script), "status"],
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            timeout=5,
+            env=dict(os.environ, PATH=search_path()),
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+    state = proc.stdout.decode("utf-8", "replace").strip()
+    return state if state in LIVE_STATES else ""
+
+
+def live(ctx, app_id, action):
+    app = load_apps(ctx).get(app_id)
+    if app is None:
+        raise AppError("unknown app")
+    script = live_script(app)
+    if script is None:
+        raise AppError("no live reload")
+    if action == "status":
+        return {"ok": True, "live": live_status(app)}
+    # interactive: the script asks before it changes anything
+    sys.stdout.flush()
+    os.execvpe("bash", ["bash", str(script), action], dict(os.environ, PATH=search_path()))
+
+
 def list_apps(ctx):
     apps = load_apps(ctx)
     enabled = enabled_ids(ctx, apps)
@@ -1364,12 +1412,14 @@ def list_apps(ctx):
         error = app.error or ""
         if not error and result and not result.get("ok"):
             error = result.get("detail") or result.get("error") or ""
+        live_state = live_status(app) if is_installed and app.id in enabled else ""
         out.append({
             "id": app.id,
             "name": app.name,
             "category": app.data.get("category") if app.data.get("category") in CATEGORIES else "apps",
             "icon": app.data.get("icon", ""),
-            "hint": app.data.get("hint", ""),
+            "hint": "live" if live_state == "on" else app.data.get("hint", ""),
+            "live": live_state,
             "installed": is_installed,
             "enabled": app.id in enabled,
             "default": bool(app.data.get("default")) and app.builtin,
@@ -1439,6 +1489,9 @@ def main(argv=None):
     p_custom.add_argument("id")
     p_reset = sub.add_parser("reset")
     p_reset.add_argument("id")
+    p_live = sub.add_parser("live")
+    p_live.add_argument("id")
+    p_live.add_argument("action", choices=["status", "enable", "disable"])
     args = parser.parse_args(argv)
     ctx = Context()
     try:
@@ -1452,6 +1505,8 @@ def main(argv=None):
             result = undo(ctx, args.ids)
         elif args.cmd == "customize":
             result = customize(ctx, args.id)
+        elif args.cmd == "live":
+            result = live(ctx, args.id, args.action)
         else:
             result = reset(ctx, args.id)
     except AppError as exc:

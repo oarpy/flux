@@ -1168,7 +1168,8 @@
           "emacs": "Ejecuta M-x load-theme flux para usarlo",
           "steam": "Instala Material-Theme con Millennium y luego elige Matugen en sus ajustes de color",
           "heroic": "Configura la ruta de temas personalizados de Heroic en su carpeta de temas y luego elige flux",
-          "telegram": "Carga el archivo del tema desde los ajustes de chat de Telegram"
+          "telegram": "Carga el archivo del tema desde los ajustes de chat de Telegram",
+          "live": "Los colores se actualizan en vivo"
         },
         "list": {
           "title": "Aplicaciones con tema",
@@ -1177,7 +1178,11 @@
         "add": {
           "title": "Añadir aplicación"
         },
-        "empty": "Aún no hay aplicaciones con tema. Añade una desde la lista"
+        "empty": "Aún no hay aplicaciones con tema. Añade una desde la lista",
+        "live": {
+          "turn_on": "Activar colores en vivo (abre una terminal)",
+          "turn_off": "Desactivar colores en vivo (abre una terminal)"
+        }
       },
       "mode": {
         "title": "Modo de color",
@@ -2497,7 +2502,22 @@
     "pomodoro_desc": "Iniciar, pausar u omitir fases de pomodoro y cambiar su duración",
     "error_invalid_duration": "Error: duración no válida: {VALUE}. Usa 25, 25m, 1h30m, 90s o 05:00",
     "error_stopwatch_not_running": "Error: el cronómetro no está en marcha",
-    "error_value_range": "Error: {VALUE} está fuera de rango, usa de {MIN} a {MAX}"
+    "error_value_range": "Error: {VALUE} está fuera de rango, usa de {MIN} a {MAX}",
+    "zen_live": {
+      "title": "Colores en vivo para Zen Browser",
+      "loader": "Flux instalará el cargador de fx-autoconfig en {DIR}. Hace falta sudo.",
+      "warning": "El cargador ejecuta cualquier script de la carpeta chrome/JS de un perfil de Zen con todos los permisos del navegador.",
+      "confirm": "¿Continuar? [s/N]",
+      "cancelled": "No se ha cambiado nada.",
+      "unsupported": "No se encontró la carpeta de instalación de Zen. Un Zen de Flatpak no puede cargar scripts, así que sus colores se aplican al reiniciar Zen.",
+      "foreign": "{FILE} es otro script de autoconfig. Flux no lo toca.",
+      "no_profile": "Zen todavía no tiene perfil. Ábrelo una vez y vuelve a intentarlo.",
+      "enabled": "Los colores en vivo están activados.",
+      "disabled": "Los colores en vivo están desactivados.",
+      "restart": "Reinicia Zen si está abierto.",
+      "kept": "El cargador de {DIR} se queda: un perfil todavía usa sus propios scripts.",
+      "failed": "No se pudo cambiar {DIR}."
+    }
   },
   "daemon": {
     "already_running": "El demonio ya está en ejecución. Saliendo...",

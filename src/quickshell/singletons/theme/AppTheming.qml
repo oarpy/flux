@@ -12,6 +12,7 @@ Item {
     property bool loaded: false
     readonly property bool busy: applyProcess.running
     readonly property bool listing: listProcess.running
+    readonly property bool liveLaunching: liveProcess.running || livePoll.running
 
     property bool _applyPending: false
     property bool _forcePending: false
@@ -112,6 +113,58 @@ Item {
 
     function reset(appId) {
         _runAction("reset", ["reset", appId]);
+    }
+
+    // Live reload changes files outside the user's home (Zen's install
+    // folder), so it runs in a terminal where sudo can ask for a password.
+    // The list is polled until the app reports the new state.
+    function setLive(appId, on) {
+        if (liveLaunching || !Updater.terminalScript) return;
+        livePoll.appId = appId;
+        livePoll.target = on ? "on" : "off";
+        livePoll.ticks = 0;
+        liveProcess.environment = AppMatcher.launchEnvironment;
+        liveProcess.command = [
+            "bash",
+            Updater.terminalScript,
+            Updater.launcherTerminalCommand(),
+            I18n.t("updater.terminal.close_prompt") || "Press Enter to close this window.",
+            Updater.cliPath,
+            "set", "theme", "live", appId, on ? "on" : "off"
+        ];
+        liveProcess.running = true;
+    }
+
+    function _liveState(appId) {
+        for (let i = 0; i < apps.length; i++) {
+            if (apps[i].id === appId) return apps[i].live || "";
+        }
+        return "";
+    }
+
+    Process {
+        id: liveProcess
+        running: false
+        onExited: function(code, status) {
+            if (code === 0) livePoll.start();
+        }
+    }
+
+    Timer {
+        id: livePoll
+        property string appId: ""
+        property string target: ""
+        property int ticks: 0
+        interval: 2000
+        repeat: true
+        onTriggered: {
+            ticks++;
+            if (root._liveState(appId) === target || ticks > 90) {
+                stop();
+                return;
+            }
+            root.refresh();
+        }
     }
 
 

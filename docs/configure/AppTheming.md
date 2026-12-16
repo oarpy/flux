@@ -79,12 +79,25 @@ Apps are only reloaded when their colors actually changed. A broken template onl
 | Wofi | `~/.config/wofi/flux.css` | `@import` at the top of `style.css` |
 | Vicinae | `~/.local/share/vicinae/themes/flux.toml` | None, pick it in the settings |
 | Firefox (userChrome; also LibreWolf, Floorp) | `chrome/flux.css` in every profile | `@import` in `chrome/userChrome.css` and the `toolkit.legacyUserProfileCustomizations.stylesheets` pref in `user.js` |
-| Zen Browser | `chrome/flux.css` in every profile | Same as Firefox |
+| Zen Browser | `chrome/flux.css` in every profile | Same as Firefox. Optional live colors, see below |
 | Halloy | `~/.config/halloy/themes/flux.toml` | `theme` in `config.toml` |
 | aerc | `~/.config/aerc/stylesets/flux` | `styleset-name` under `[ui]` in `aerc.conf` |
 | spotify-player | A `[[themes]]` entry in `theme.toml` | `theme` in `app.toml` |
 
 Compositor borders are never themed. They stay in your compositor config.
+
+## Live colors in Zen Browser
+
+Zen reads `flux.css` only when it starts, so by default new colors show after a restart. The theme covers the window background, every workspace (Zen's own gradient, accent and text color are replaced), the address bar, tabs, menus and dialogs, and follows Flux's light or dark mode. Private windows keep Zen's look.
+
+To recolor Zen while it runs, press the lightning button on its tile, or run `fluxsh set theme live zen-browser on`. A terminal opens and asks before it changes anything:
+
+- [fx-autoconfig](https://github.com/MrOtherGuy/fx-autoconfig)'s loader (MPL-2.0) goes into Zen's install folder, such as `/opt/zen-browser-bin`. This needs `sudo`.
+- Every profile gets `chrome/JS/flux-zen.sys.mjs`, which loads each new `flux.css` within a second, and the loader's `chrome/utils/`. A `chrome/utils/` from your own fx-autoconfig setup is left alone.
+
+The loader runs any script in a profile's `chrome/JS/` folder with the browser's full rights, which is why this is off until you turn it on. Restart Zen once afterwards.
+
+`fluxsh set theme live zen-browser off` removes it again. The loader stays in the install folder while another profile still uses its own fx-autoconfig scripts. A Flatpak Zen can't load scripts, and an install folder that already holds another autoconfig script is left untouched; the lightning button doesn't show in either case. Profiles created later are covered the next time you turn it on.
 
 ## Customizing a built-in app
 
@@ -101,4 +114,5 @@ Only built-in apps can be customized this way. Folders with other names are igno
 ```sh
 fluxsh info theme apps
 fluxsh set theme app <id> [on|off|toggle]
+fluxsh set theme live zen-browser [on|off|status]
 ```

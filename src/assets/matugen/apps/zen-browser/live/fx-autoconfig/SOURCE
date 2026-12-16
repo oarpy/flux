@@ -1,0 +1,5 @@
+fx-autoconfig by MrOtherGuy, MPL-2.0 (see LICENSE).
+https://github.com/MrOtherGuy/fx-autoconfig
+Commit dfdab5684faffc112b76ccb1d8cab7f75da0102c, unmodified:
+  program/       is profile-independent; it goes into Zen's install folder
+  utils/         is profile/chrome/utils upstream
