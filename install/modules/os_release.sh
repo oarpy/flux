@@ -61,3 +61,40 @@ os_release_get() {
 
     printf '%s\n' "$val"
 }
+
+os_release_is_arch() {
+    local file="${1:-$(os_release_path)}"
+    [ -f "$file" ] || return 1
+
+    local id like tok
+    local -a like_tokens=()
+    id="$(os_release_get ID "$file")"
+    like="$(os_release_get ID_LIKE "$file")"
+
+    [ "${id,,}" = "arch" ] && return 0
+
+    read -r -a like_tokens <<< "${like,,}"
+    for tok in "${like_tokens[@]}"; do
+        case "$tok" in
+            arch|archlinux) return 0 ;;
+        esac
+    done
+    return 1
+}
+
+# Translate a key, falling back to an English default when the key is
+# missing from the language files or jq is not available yet.
+t_or() {
+    local key="$1" fallback="$2" out="" arg
+    shift 2
+    if declare -f t >/dev/null; then
+        out="$(t "$key" "$@")"
+    fi
+    if [ -z "$out" ] || [ "$out" = "$key" ]; then
+        out="$fallback"
+        for arg in "$@"; do
+            out="${out//\{${arg%%=*}\}/${arg#*=}}"
+        done
+    fi
+    printf '%s' "$out"
+}

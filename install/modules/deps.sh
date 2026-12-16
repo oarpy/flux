@@ -4,51 +4,6 @@ if ! declare -f os_release_get >/dev/null; then
     source "$(dirname "$(realpath "${BASH_SOURCE[0]}")")/os_release.sh"
 fi
 
-SUPPORTED_DISTROS=(
-    "arch"
-    "endeavouros"
-    "manjaro"
-    "cachyos"
-    "garuda"
-    "arcolinux"
-    "archcraft"
-    "artix"
-    "blackarch"
-    "rebornos"
-    "mabox"
-    "blendos"
-    "parch"
-    "parchlinux"
-    "biglinux"
-    "archlabs"
-    "archman"
-    "alci"
-    "bluestar"
-    "archbang"
-    "archex"
-    "archstrike"
-    "athena"
-    "athenaos"
-    "chimeraos"
-    "ctlos"
-    "crystal"
-    "hefftorlinux"
-    "instantos"
-    "nyarch"
-    "obarun"
-    "hyperbola"
-    "parabola"
-    "salientos"
-    "snal"
-    "steamos"
-    "holo"
-    "stormos"
-    "tearch"
-    "xerolinux"
-    "axyl"
-    "omarchy"
-)
-
 REQUIRED_PKGS=(
     "kitty" "zbar" "tesseract" "tesseract-data-eng"
     "wl-clipboard" "qt6-multimedia"
@@ -70,33 +25,27 @@ suppress_tty_sleep() {
 
 check_supported_os() {
     if [ "$EUID" -eq 0 ]; then
-        echo "$(t "installer.os.error_root")" >&2
+        echo "$(t_or "installer.os.error_root" "Error: Do not run this script directly with root/sudo. Run as normal user.")" >&2
         exit 1
     fi
 
     local os_release
     os_release="$(os_release_path)"
-    if [ -f "$os_release" ]; then
-        local DETECTED_OS detected_os_lower
-        DETECTED_OS="$(os_release_get ID "$os_release")"
-        detected_os_lower="${DETECTED_OS,,}"
-
-        for os in "${SUPPORTED_DISTROS[@]}"; do
-            if [ "$detected_os_lower" = "$os" ]; then
-                return 0
-            fi
-        done
-
-        if declare -f pm_supports_os >/dev/null && pm_supports_os; then
-            return 0
-        fi
-
-        echo "$(t "installer.os.error_unsupported" "os=$DETECTED_OS")"
-        exit 1
-    else
-        echo "$(t "installer.os.error_not_found")"
+    if [ ! -f "$os_release" ]; then
+        echo "$(t_or "installer.os.error_not_found" "Cannot detect OS. /etc/os-release not found.")" >&2
         exit 1
     fi
+
+    if os_release_is_arch "$os_release"; then
+        return 0
+    fi
+
+    local detected_os
+    detected_os="$(os_release_get ID "$os_release")"
+    echo "$(t_or "installer.os.error_unsupported_arch" \
+        "Unsupported OS ({os}). Flux supports only Arch Linux and Arch-based distributions such as CachyOS, EndeavourOS, Manjaro and Garuda." \
+        "os=${detected_os:-unknown}")" >&2
+    exit 1
 }
 
 bootstrap_installer_deps() {
@@ -218,7 +167,7 @@ sddm_has_xorg() {
 }
 
 sddm_packages() {
-    printf '%s\n' sddm qt6-declarative qt6-svg "${PM_SDDM_EXTRA_PKGS[@]}"
+    printf '%s\n' sddm qt6-declarative qt6-svg
     if [ "$SDDM_WAYLAND" = true ] \
         && ! find_sddm_binary kwin_wayland >/dev/null \
         && ! find_sddm_binary weston >/dev/null; then
@@ -243,7 +192,7 @@ ensure_quickshell_version() {
     quickshell_is_current && return 0
 
     echo -e "\n\e[33m  $(t "installer.deps.quickshell_outdated" "version=$(quickshell_version)" "minimum=$MIN_QUICKSHELL_VERSION")\e[0m"
-    if declare -f pm_upgrade_quickshell >/dev/null; then pm_upgrade_quickshell || true; fi
+    pm_upgrade_quickshell || true
     hash -r
 
     if ! quickshell_is_current; then
@@ -292,16 +241,14 @@ install_dependencies() {
         echo -e "\n\e[33m  $(t "installer.deps.missing_count" "count=${#MISSING_PKGS[@]}")\e[0m"
         echo -e "\n\e[36m[ INFO ]\e[0m $(t "installer.deps.installing_title")\n"
 
-        declare -f pm_sync_repos >/dev/null && pm_sync_repos
+        pm_sync_repos
 
         local SAFE_JOBS=$(( $(nproc) / 2 ))
         [[ $SAFE_JOBS -lt 1 ]] && SAFE_JOBS=1
         [[ $SAFE_JOBS -gt 4 ]] && SAFE_JOBS=4
 
-        if declare -f pm_install_batch >/dev/null; then
-            pm_install_batch "${MISSING_PKGS[@]}"
-            MISSING_PKGS=("${PM_BATCH_LEFT[@]}")
-        fi
+        pm_install_batch "${MISSING_PKGS[@]}"
+        MISSING_PKGS=("${PM_BATCH_LEFT[@]}")
 
         [ "${SELF_UPDATE_MODE:-false}" = true ] || pm_bootstrap_helper
 

@@ -155,14 +155,14 @@ assert_true "multi: mango config.conf deployed" test -f "$C/home/.config/mango/c
 assert_true "multi: umbriel config.toml deployed" test -f "$C/home/.config/umbriel/config.toml"
 
 C="$TMP_ROOT/case_ro_symlink"
-mkdir -p "$C/nixstore/hypr" "$C/home/.config"
-printf 'nix_conf' > "$C/nixstore/hypr/hyprland.conf"
-chmod -R 555 "$C/nixstore/hypr"
-ln -s "$C/nixstore/hypr" "$C/home/.config/hypr"
+mkdir -p "$C/ro_store/hypr" "$C/home/.config"
+printf 'ro_conf' > "$C/ro_store/hypr/hyprland.conf"
+chmod -R 555 "$C/ro_store/hypr"
+ln -s "$C/ro_store/hypr" "$C/home/.config/hypr"
 run_deploy "$C" fresh false hyprland
 assert_true "ro_symlink: replaced with real dir" test -d "$C/home/.config/hypr" -a ! -L "$C/home/.config/hypr"
 assert_true "ro_symlink: hyprland.lua deployed" test -f "$C/home/.config/hypr/hyprland.lua"
-assert_true "ro_symlink: nixstore untouched" test -f "$C/nixstore/hypr/hyprland.conf"
+assert_true "ro_symlink: ro_store untouched" test -f "$C/ro_store/hypr/hyprland.conf"
 BACKUP_PATH="$(find "$C/home/.config/hypr_backup" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
 assert_true "ro_symlink: backup created and writable" test -f "$BACKUP_PATH/hyprland.conf" -a -w "$BACKUP_PATH"
 
@@ -206,13 +206,13 @@ assert_true "stow_per_file: deployed hyprland.lua is regular file" test -f "$C/h
 assert_true "stow_per_file: stale per-file link removed" test ! -L "$C/home/.config/hypr/old.conf"
 
 C="$TMP_ROOT/case_ro_per_file"
-mkdir -p "$C/nixstore" "$C/home/.config/hypr"
-printf 'NIX_ORIG' > "$C/nixstore/hyprland.lua"
-chmod 444 "$C/nixstore/hyprland.lua"
-ln -s "$C/nixstore/hyprland.lua" "$C/home/.config/hypr/hyprland.lua"
+mkdir -p "$C/ro_store" "$C/home/.config/hypr"
+printf 'RO_ORIG' > "$C/ro_store/hyprland.lua"
+chmod 444 "$C/ro_store/hyprland.lua"
+ln -s "$C/ro_store/hyprland.lua" "$C/home/.config/hypr/hyprland.lua"
 run_deploy "$C" fresh false hyprland
 assert_true "ro_per_file: deployed cleanly" test -f "$C/home/.config/hypr/hyprland.lua" -a ! -L "$C/home/.config/hypr/hyprland.lua"
-assert_eq "ro_per_file: nixstore file untouched" "NIX_ORIG" "$(cat "$C/nixstore/hyprland.lua")"
+assert_eq "ro_per_file: ro_store file untouched" "RO_ORIG" "$(cat "$C/ro_store/hyprland.lua")"
 
 C="$TMP_ROOT/case_subdir_symlink"
 mkdir -p "$C/dotfiles/hypr_config" "$C/dotfiles/custom_dir" "$C/home/.config/hypr"
@@ -228,14 +228,14 @@ assert_true "subdir_symlink: unrelated subdir link unlinked" test ! -L "$C/home/
 assert_true "subdir_symlink: unrelated subdir target untouched" test -f "$C/dotfiles/custom_dir/important.txt"
 
 C="$TMP_ROOT/case_ro_subdir_symlink"
-mkdir -p "$C/nix_config" "$C/home/.config/hypr"
-printf 'nix_kb' > "$C/nix_config/keybinds.lua"
-chmod -R 555 "$C/nix_config"
-ln -s "$C/nix_config" "$C/home/.config/hypr/config"
+mkdir -p "$C/ro_config" "$C/home/.config/hypr"
+printf 'ro_kb' > "$C/ro_config/keybinds.lua"
+chmod -R 555 "$C/ro_config"
+ln -s "$C/ro_config" "$C/home/.config/hypr/config"
 run_deploy "$C" fresh false hyprland
 assert_true "ro_subdir_symlink: replaced with real config dir" test -d "$C/home/.config/hypr/config" -a ! -L "$C/home/.config/hypr/config"
 assert_true "ro_subdir_symlink: keybinds.lua deployed" test -f "$C/home/.config/hypr/config/keybinds.lua"
-assert_eq "ro_subdir_symlink: nix target untouched" "nix_kb" "$(cat "$C/nix_config/keybinds.lua")"
+assert_eq "ro_subdir_symlink: read-only target untouched" "ro_kb" "$(cat "$C/ro_config/keybinds.lua")"
 
 C="$TMP_ROOT/case_collisions"
 mkdir -p "$C/home/.config/hypr/hyprland.lua"
@@ -306,9 +306,9 @@ assert_true "kitty_dangling: replaced with real dir" test -d "$C/home/.config/ki
 assert_true "kitty_dangling: kitty.conf deployed" test -f "$C/home/.config/kitty/kitty.conf"
 
 C="$TMP_ROOT/case_kitty_ro"
-mkdir -p "$C/nix_kitty" "$C/home/.config"
-chmod 555 "$C/nix_kitty"
-ln -s "$C/nix_kitty" "$C/home/.config/kitty"
+mkdir -p "$C/ro_kitty" "$C/home/.config"
+chmod 555 "$C/ro_kitty"
+ln -s "$C/ro_kitty" "$C/home/.config/kitty"
 run_deploy "$C" fresh false
 assert_true "kitty_ro: replaced with real dir" test -d "$C/home/.config/kitty" -a ! -L "$C/home/.config/kitty"
 assert_true "kitty_ro: kitty.conf deployed" test -f "$C/home/.config/kitty/kitty.conf"

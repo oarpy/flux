@@ -7,8 +7,10 @@ import select
 import subprocess
 import sys
 import tempfile
+import struct
 import time
 import unittest
+import zlib
 from pathlib import Path
 from unittest import mock
 
@@ -16,9 +18,14 @@ REPO = Path(__file__).resolve().parents[2]
 TUI_PATH = REPO / "install" / "tui.py"
 I18N_DIR = REPO / "src" / "assets" / "languages"
 
-spec = importlib.util.spec_from_file_location("serp_tui", TUI_PATH)
+LOGO_PATH = REPO / "install" / "logo_pixel.py"
+logo_spec = importlib.util.spec_from_file_location("flux_logo_pixel_test", LOGO_PATH)
+logo_pixel = importlib.util.module_from_spec(logo_spec)
+logo_spec.loader.exec_module(logo_pixel)
+
+spec = importlib.util.spec_from_file_location("flux_tui", TUI_PATH)
 tui = importlib.util.module_from_spec(spec)
-sys.modules["serp_tui"] = tui
+sys.modules["flux_tui"] = tui
 spec.loader.exec_module(tui)
 
 
@@ -319,6 +326,234 @@ class InteractionAndPreviewSafetyTests(unittest.TestCase):
         self.assertIn("installer", data)
         self.assertIn("steps", data["installer"])
         self.assertIn("section_config", data["installer"]["ui"])
+
+
+class FluxDesignTests(unittest.TestCase):
+    def make_app(self, cols=120, rows=36, state_mode="current", lang="en"):
+        return RenderAndAlignmentTests.make_app(self, cols=cols, rows=rows, state_mode=state_mode, lang=lang)
+
+    def frame_text(self, app):
+        app.draw()
+        return [tui.strip_ansi(ln) for ln in app.term.frames[-1]]
+
+    def start_run(self, app, mode="install", running=3):
+        app.run_mode = mode
+        app.steps = app.build_steps(mode)
+        for idx, st in enumerate(app.steps):
+            if st.status == "skipped":
+                continue
+            if idx < running:
+                st.status = "done"
+                st.duration = 1.5
+            elif idx == running:
+                st.status = "running"
+                st.sub_ratio = 0.5
+                st.sub_text = "quickshell (3/6)"
+        app.active_step_idx = running
+        app.run_started_at = time.monotonic() - 30
+        app.log_lines.extend([":: Installing quickshell (3/6)...", "[ OK ] Successfully installed matugen"])
+        app.screen = "progress"
+
+    def test_wordmarks_spell_flux_and_are_rectangular(self):
+        old_name = "SERP" + "ANTINUM"
+        self.assertFalse(any(name.startswith("WORDMARK_") and name[9:].isdigit() for name in dir(tui)))
+        widths = []
+        for wm in tui.WORDMARKS:
+            self.assertTrue(wm)
+            self.assertEqual(len({len(row) for row in wm}), 1, wm)
+            self.assertNotIn(old_name, "".join(wm).upper())
+            widths.append(len(wm[0]))
+        self.assertEqual(widths, sorted(widths, reverse=True))
+        self.assertEqual(tui.WORDMARK_XS, ("F L U X",))
+        self.assertEqual([len(tui.WORDMARK_L), len(tui.WORDMARK_M), len(tui.WORDMARK_S)], [5, 3, 2])
+
+    def test_gradient_runs_cyan_to_violet_with_256_fallback(self):
+        true = tui.Theme(depth=24).gradient("FLUX")
+        self.assertIn("38;2;34;211;238", true)
+        self.assertIn("38;2;139;92;246", true)
+        c256 = tui.Theme(depth=8).gradient("FLUX")
+        self.assertIn("38;5;", c256)
+        self.assertNotIn("38;2;", c256)
+        self.assertEqual(tui.strip_ansi(tui.Theme(depth=0).gradient("FLUX")), "FLUX")
+
+    def test_welcome_shows_brand_version_and_distro(self):
+        app = self.make_app()
+        text = "\n".join(self.frame_text(app))
+        self.assertIn("v" + app.state.target_version, text)
+        self.assertIn("◆ Arch Linux", text)
+        self.assertIn("Configuration", text)
+        app.state.os_name = "CachyOS"
+        text = "\n".join(self.frame_text(app))
+        self.assertIn("◆ CachyOS · Arch Linux", text)
+
+    def test_progress_rail_lists_every_step_with_state_glyphs(self):
+        app = self.make_app(cols=140, rows=40)
+        self.start_run(app)
+        app.steps[-2].status = "skipped"
+        app.steps[-3].status = "failed"
+        lines = self.frame_text(app)
+        rail = [ln.split("│")[0] for ln in lines if "│" in ln]
+        rail_text = "\n".join(rail)
+        for st in app.steps:
+            self.assertIn(st.label[:12], rail_text)
+        for glyph in ("●", "✕", "–", "○"):
+            self.assertIn(glyph, rail_text)
+        self.assertTrue(any(ch in rail_text for ch in tui.SPINNER_FRAMES))
+        joined = "\n".join(lines)
+        self.assertIn("Overall", joined)
+        self.assertIn("Current step", joined)
+        self.assertIn("quickshell (3/6)", joined)
+        self.assertIn("Live output", joined)
+        self.assertIn("Successfully installed matugen", joined)
+
+    def test_progress_collapses_rail_at_80x24(self):
+        app = self.make_app(cols=80, rows=24)
+        self.start_run(app)
+        lines = self.frame_text(app)
+        self.assertEqual(len(lines), 24)
+        joined = "\n".join(lines)
+        self.assertNotIn(" │ ", joined)
+        self.assertIn(f"Step 4 of {len(app.steps)}", joined)
+        self.assertIn(app.steps[3].label, joined)
+
+    def test_progress_handles_resize_between_frames(self):
+        app = self.make_app(cols=140, rows=40)
+        self.start_run(app)
+        for cols, rows in ((140, 40), (80, 24), (61, 18), (50, 12), (100, 30)):
+            app.term.cols, app.term.rows = cols, rows
+            app.draw()
+            frame = app.term.frames[-1]
+            self.assertLessEqual(len(frame), rows)
+            for ln in frame:
+                self.assertLessEqual(tui.display_width(ln), cols)
+
+    def test_failed_step_offers_retry_continue_abort(self):
+        app = self.make_app(cols=80, rows=24)
+        self.start_run(app)
+        app.steps[3].status = "failed"
+        app.step_failed = True
+        joined = "\n".join(self.frame_text(app))
+        for key in ("installer.ui.progress_retry", "installer.ui.progress_continue", "installer.ui.progress_abort"):
+            self.assertIn(app.t(key), joined)
+
+    def test_summary_lists_failures_and_next_steps(self):
+        for cols, rows in ((120, 36), (80, 24)):
+            app = self.make_app(cols=cols, rows=rows)
+            self.start_run(app, mode="install", running=len(app.build_steps("install")))
+            app.state.failed_pkgs = ["satty", "gpu-screen-recorder"]
+            app.screen = "complete"
+            joined = "\n".join(self.frame_text(app))
+            self.assertIn("satty, gpu-screen-recorder", joined)
+            self.assertIn("Next steps", joined)
+            self.assertIn("fluxd start", joined)
+            self.assertIn("Hyprland", joined)
+
+    def test_missing_translation_uses_default(self):
+        i18n = tui.I18n(str(I18N_DIR), lang_override="en")
+        self.assertEqual(i18n.t("installer.ui.__missing__", default="Fallback {n}", n=3), "Fallback 3")
+        self.assertEqual(i18n.t("installer.ui.__missing__"), "installer.ui.__missing__")
+
+    def test_snapshot_cli_renders_demo_frames(self):
+        for size in ("120x36", "80x24"):
+            cols, rows = (int(v) for v in size.split("x"))
+            proc = subprocess.run(
+                [sys.executable, str(TUI_PATH), "--demo", "--snapshot", "-", "--size", size, "--lang", "en"],
+                capture_output=True, text=True, timeout=60,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            frames = proc.stdout.split("===== ")[1:]
+            names = [f.split(" ", 1)[0] for f in frames]
+            self.assertEqual(names, ["welcome", "packages", "progress", "progress-log", "progress-failed", "summary"])
+            for frame in frames:
+                body = frame.split("\n")[1:]
+                body = body[:rows]
+                for ln in body:
+                    self.assertLessEqual(tui.display_width(ln), cols, ln)
+            self.assertNotIn("\x1b[", proc.stdout)
+
+    def test_no_terminal_exits_with_fallback_status(self):
+        proc = subprocess.run(
+            [sys.executable, str(TUI_PATH), "--demo"],
+            stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=30, start_new_session=True,
+        )
+        self.assertEqual(proc.returncode, tui.EXIT_NO_TERMINAL)
+
+
+def make_png(width, height, color_type, bit_depth, rows, plte=None, trns=None):
+    def chunk(tag, data):
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+
+    raw = b"".join(b"\x00" + bytes(r) for r in rows)
+    out = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, bit_depth, color_type, 0, 0, 0))
+    if plte:
+        out += chunk(b"PLTE", plte)
+    if trns:
+        out += chunk(b"tRNS", trns)
+    return out + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
+
+
+def disc_rows(width, height, channels=2):
+    rows = []
+    cx, cy, r = width / 2, height / 2, min(width, height) / 2.2
+    for y in range(height):
+        row = []
+        for x in range(width):
+            inside = (x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2 <= r * r
+            row.extend([255, 255 if inside else 0] if channels == 2 else [255, 255, 255, 255 if inside else 0])
+        rows.append(row)
+    return rows
+
+
+class LogoPixelTests(unittest.TestCase):
+    def test_bundled_logo_loads(self):
+        mark = logo_pixel.LogoMark.load()
+        self.assertIsNotNone(mark)
+        self.assertGreater(mark.width, 0)
+        self.assertGreater(mark.height, 0)
+
+    def test_decodes_palette_gray_and_16bit_pngs(self):
+        pal = make_png(8, 2, 3, 4, [[0x01, 0x10, 0x01, 0x10], [0x11, 0x11, 0x00, 0x00]],
+                       plte=bytes([0, 0, 0, 255, 255, 255]), trns=bytes([0]))
+        w, h, data = logo_pixel.decode_png_rgba(pal)
+        self.assertEqual((w, h), (8, 2))
+        self.assertEqual([data[i + 3] for i in range(0, 32, 4)], [0, 255, 255, 0, 0, 255, 255, 0])
+
+        gray16 = make_png(2, 1, 0, 16, [[0xFF, 0xFF, 0x00, 0x00]])
+        self.assertEqual(logo_pixel.decode_png_rgba(gray16)[2], bytes([255, 255, 255, 255, 0, 0, 0, 255]))
+        self.assertIsNone(logo_pixel.decode_png_rgba(b"not a png"))
+
+    def test_any_aspect_ratio_fits_its_box(self):
+        for w, h in ((64, 64), (120, 30), (30, 120), (7, 5)):
+            mark = logo_pixel.LogoMark.from_rgba(logo_pixel.decode_png_rgba(make_png(w, h, 4, 8, disc_rows(w, h))))
+            self.assertIsNotNone(mark, (w, h))
+            for max_cols, max_rows in ((40, 12), (12, 4), (80, 6)):
+                cols, rows = mark.fit(max_cols, max_rows)
+                self.assertLessEqual(cols, max_cols)
+                self.assertLessEqual(rows, max_rows)
+                for lines in (mark.render_blocks(cols, rows, depth=24), mark.render_braille(cols, rows, depth=8)):
+                    self.assertEqual(len(lines), rows)
+                    for ln in lines:
+                        self.assertEqual(tui.display_width(ln), cols)
+
+    def test_mark_is_tinted_with_brand_gradient(self):
+        mark = logo_pixel.LogoMark.from_rgba(logo_pixel.decode_png_rgba(make_png(40, 40, 6, 8, disc_rows(40, 40, 4))))
+        lines = mark.render_blocks(20, 10, depth=24)
+        joined = "".join(lines)
+        self.assertIn("38;2;", joined)
+        _w, _h, rgba = mark.tinted_rgba(max_dim=32)
+        colours = {tuple(rgba[i:i + 3]) for i in range(0, len(rgba), 4) if rgba[i + 3] > 200}
+        self.assertTrue(any(c[0] < 80 and c[1] > 150 for c in colours))
+        self.assertTrue(any(c[0] > 110 and c[1] < 120 for c in colours))
+        seq = mark.kitty_seq(1, 1, 10, 5)
+        self.assertIn("f=32", seq)
+        self.assertIn("c=10,r=5", seq)
+
+    def test_opaque_logo_uses_contrast_mask(self):
+        rows = []
+        for y in range(10):
+            rows.append(sum(([0, 0, 0] if 3 <= x < 7 and 2 <= y < 8 else [255, 255, 255] for x in range(10)), []))
+        mark = logo_pixel.LogoMark.from_rgba(logo_pixel.decode_png_rgba(make_png(10, 10, 2, 8, rows)))
+        self.assertEqual((mark.width, mark.height), (4, 6))
 
 
 class DepsProgressTests(unittest.TestCase):

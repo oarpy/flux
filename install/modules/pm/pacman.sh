@@ -134,9 +134,9 @@ pm_install_batch() {
     [ "${SELF_UPDATE_MODE:-false}" = true ] || pm_start_helper_preclone
     if sudo pacman -S --noconfirm --needed "${batch[@]}"; then
         local ok_tpl
-        ok_tpl="$(t "installer.deps.install_ok" "pkg=__SERP_PKG__")"
+        ok_tpl="$(t "installer.deps.install_ok" "pkg=__FLUX_PKG__")"
         for pkg in "${batch[@]}"; do
-            echo -e "\n\e[32m[ OK ] ${ok_tpl//__SERP_PKG__/$pkg}\e[0m"
+            echo -e "\n\e[32m[ OK ] ${ok_tpl//__FLUX_PKG__/$pkg}\e[0m"
         done
         PM_BATCH_LEFT=("${rest[@]}")
     fi

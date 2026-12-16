@@ -39,15 +39,15 @@ if [ -n "${SELECTED_COMPOSITORS_STR:-}" ]; then
 fi
 
 FAILED_PKGS=()
-if [ -n "${SERP_FAILED_PKGS_FILE:-}" ] && [ -f "$SERP_FAILED_PKGS_FILE" ]; then
+if [ -n "${FLUX_FAILED_PKGS_FILE:-}" ] && [ -f "$FLUX_FAILED_PKGS_FILE" ]; then
     while IFS= read -r line; do
         [ -n "$line" ] && FAILED_PKGS+=("$line")
-    done < "$SERP_FAILED_PKGS_FILE"
+    done < "$FLUX_FAILED_PKGS_FILE"
 fi
 
 save_failed_pkgs() {
-    if [ -n "${SERP_FAILED_PKGS_FILE:-}" ] && [ -d "$(dirname "$SERP_FAILED_PKGS_FILE")" ]; then
-        printf '%s\n' "${FAILED_PKGS[@]}" > "$SERP_FAILED_PKGS_FILE"
+    if [ -n "${FLUX_FAILED_PKGS_FILE:-}" ] && [ -d "$(dirname "$FLUX_FAILED_PKGS_FILE")" ]; then
+        printf '%s\n' "${FAILED_PKGS[@]}" > "$FLUX_FAILED_PKGS_FILE"
     fi
 }
 trap save_failed_pkgs EXIT
