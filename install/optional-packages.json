@@ -4,7 +4,7 @@
       "id": "browsers",
       "label": "Browsers",
       "packages": [
-        {"name": "zen-browser-bin", "label": "Zen Browser", "aur": true},
+        {"name": "zen-browser-bin", "label": "Zen Browser", "aur": true, "theme": "zen-browser"},
         {"name": "firefox", "label": "Firefox"},
         {"name": "chromium", "label": "Chromium"},
         {"name": "brave-bin", "label": "Brave", "aur": true}

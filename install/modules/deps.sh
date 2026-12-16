@@ -228,6 +228,28 @@ for cat in data.get("categories", []) if isinstance(data, dict) else []:
 PY
 }
 
+# The app theme (src/assets/matugen/apps/<id>) of each picked optional app
+# that names one in the catalog with "theme".
+optional_theme_ids() {
+    [ ${#OPTIONAL_PKGS[@]} -gt 0 ] || return 0
+    local catalog
+    catalog="$(optional_catalog_file)"
+    [ -f "$catalog" ] || return 0
+    python3 -I - "$catalog" "${OPTIONAL_PKGS[@]}" <<'PY' 2>/dev/null || true
+import json, sys
+try:
+    with open(sys.argv[1], encoding="utf-8") as fh:
+        data = json.load(fh)
+except (OSError, ValueError):
+    sys.exit(0)
+picked = set(sys.argv[2:])
+for cat in data.get("categories", []) if isinstance(data, dict) else []:
+    for pkg in cat.get("packages", []):
+        if isinstance(pkg, dict) and pkg.get("name") in picked and isinstance(pkg.get("theme"), str):
+            print(pkg["theme"])
+PY
+}
+
 optional_catalog_names() {
     optional_catalog_entries | cut -f1
 }

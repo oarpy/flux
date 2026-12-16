@@ -47,6 +47,8 @@ FLUX_OPTIONAL_PKGS="zen-browser-bin github-cli glab" bash install/install.sh --p
 
 Only names from [`install/optional-packages.json`](https://github.com/oarpy/flux/blob/trunk/install/optional-packages.json) are accepted; to offer another app, add it there.
 
+An optional app that Flux can theme has its theming turned on when you pick it. Zen Browser picked here follows your wallpaper colors without a trip to **Theme -> Apps**; its [live colors](../configure/AppTheming.md#live-colors-in-zen-browser) stay off until you turn them on. In the catalog, an entry's `theme` names its app theme in `src/assets/matugen/apps`.
+
 :::info[NOTE]
 Once installed, Flux updates automatically in the background and prompts you to restart when a new release is ready. You can also run `fluxsh update` in a terminal, or disable background downloads in **Settings -> General -> Automatic updates**. With automatic updates off, the shell only tells you when a new release is out, and you install it with `fluxsh update`.
 :::

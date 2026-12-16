@@ -341,6 +341,7 @@ install_wallpapers "$INSTALL_FULL_WALLPAPERS"
 plain_step_begin config "$(t "installer.steps.config")"
 WALLPAPER_DIR=$(get_wallpaper_dir)
 init_flux_config "$PROJECT_ROOT" "$WALLPAPER_DIR" "$INSTALL_STATE" "$IS_REINSTALL"
+enable_optional_app_themes "$PROJECT_ROOT"
 configure_ski_defaults
 
 setup_services

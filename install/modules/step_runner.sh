@@ -106,6 +106,7 @@ case "$STEP" in
     config)
         WALLPAPER_DIR="$(get_wallpaper_dir)"
         init_flux_config "$PROJECT_ROOT" "$WALLPAPER_DIR" "$INSTALL_STATE" "$IS_REINSTALL"
+        enable_optional_app_themes "$PROJECT_ROOT"
         configure_ski_defaults
         setup_services
         start_audio_engine
