@@ -6,3 +6,4 @@ LauncherControlGlow 1.0 LauncherControlGlow.qml
 LauncherHighlightDecor 1.0 LauncherHighlightDecor.qml
 LauncherInputChristmasDecor 1.0 LauncherInputChristmasDecor.qml
 LauncherSwitchChristmasDecor 1.0 LauncherSwitchChristmasDecor.qml
+PackageTerminal 1.0 PackageTerminal.qml

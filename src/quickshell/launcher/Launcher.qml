@@ -23,7 +23,9 @@ ShellOverlayWindow {
     carveBarHole: true
     barHoleThickness: SurfaceRegistry.barInset
     dismissOnOutsideClick: true
-    focusTarget: searchInput
+    focusTarget: (packageTerminalVisible && PackageInstaller.awaitingPassword && pkgTerminalLoader.item)
+                 ? pkgTerminalLoader.item.passwordField
+                 : searchInput
     focusRetryInterval: 60
     maxFocusRetries: 4
 
@@ -58,8 +60,11 @@ ShellOverlayWindow {
         { id: "apps", labelKey: "applauncher.tab_applications", fallback: "Applications", placeholderKey: "applauncher.placeholder", placeholderFallback: "Start with > for a command...", debounce: 80, run: q => launcherWindow.executeFilter(q) },
         { id: "files", labelKey: "applauncher.tab_files", fallback: "Files", placeholderKey: "applauncher.placeholder_files", placeholderFallback: "Search files or enter path...", debounce: 80, run: q => launcherWindow.executeFileSearch(q) },
         { id: "emojis", labelKey: "applauncher.tab_emojis", fallback: "Emojis", placeholderKey: "applauncher.placeholder_emojis", placeholderFallback: "Search emojis by name or keyword...", debounce: 60, run: q => launcherWindow.executeEmojiFilter(q) },
-        { id: "windows", labelKey: "applauncher.tab_windows", fallback: "Windows", placeholderKey: "applauncher.placeholder_windows", placeholderFallback: "Search open windows...", debounce: 60, run: q => launcherWindow.executeWindowFilter(q) }
+        { id: "windows", labelKey: "applauncher.tab_windows", fallback: "Windows", placeholderKey: "applauncher.placeholder_windows", placeholderFallback: "Search open windows...", debounce: 60, run: q => launcherWindow.executeWindowFilter(q) },
+        { id: "packages", labelKey: "applauncher.tab_packages", fallback: "Packages", placeholderKey: "applauncher.placeholder_packages", placeholderFallback: "Search official repositories and the AUR...", debounce: 350, run: q => launcherWindow.executePackageSearch(q) }
     ]
+    readonly property int packagesTabIndex: 4
+    readonly property bool packageTerminalVisible: currentTabIndex === packagesTabIndex && PackageInstaller.sessionOpen
 
     readonly property var activeTab: tabs[currentTabIndex] || tabs[0]
     readonly property var tabTitles: {
@@ -73,6 +78,9 @@ ShellOverlayWindow {
     }
 
     function scheduleCurrentTabFilter(query) {
+        if (currentTabIndex === packagesTabIndex && PackageInstaller.sessionOpen && !PackageInstaller.running) {
+            PackageInstaller.dismiss();
+        }
         launcherWindow.pendingQuery = query;
         let tab = tabs[currentTabIndex] || tabs[0];
         filterDebounceTimer.interval = tab ? tab.debounce : 80;
@@ -121,7 +129,7 @@ ShellOverlayWindow {
             let val = lastTabWatcher.text().trim();
             if (val !== "") {
                 let idx = parseInt(val);
-                if (!isNaN(idx) && (idx >= 0 && idx <= 3)) {
+                if (!isNaN(idx) && (idx >= 0 && idx < launcherWindow.tabs.length)) {
                     launcherWindow._lastSavedTab = String(idx);
                     launcherWindow._applyingSavedTab = true;
                     launcherWindow.currentTabIndex = idx;
@@ -327,6 +335,9 @@ ShellOverlayWindow {
 
     property real targetLauncherHeight: {
         let headerH = s(36) + s(28) + s(8) + s(28);
+        if (packageTerminalVisible) {
+            return headerH + s(8) + Math.max(customItemCount * s(48), s(340));
+        }
         if (currentTabIndex === 2) {
             let totalRows = Math.ceil(emojiTargetCount / 5);
             if (totalRows <= 0) {
@@ -369,7 +380,7 @@ ShellOverlayWindow {
     property bool isKeyboardNav: false
     property string pendingQuery: ""
 
-    function makeItem(kind, name, description, icon, fontIcon, score, payload) {
+    function makeItem(kind, name, description, icon, fontIcon, score, payload, tag, flag) {
         return {
             kind: kind,
             payload: payload || "",
@@ -377,7 +388,9 @@ ShellOverlayWindow {
             description: description || "",
             icon: icon || "",
             fontIcon: fontIcon || "",
-            score: score || 0
+            score: score || 0,
+            tag: tag || "",
+            flag: flag || ""
         };
     }
 
@@ -489,6 +502,11 @@ ShellOverlayWindow {
     function applyVisibleState() {
         if (isVisible) {
             launcherWindow.applySavedTab();
+            if (PackageInstaller.running && launcherWindow.currentTabIndex !== launcherWindow.packagesTabIndex) {
+                launcherWindow._applyingSavedTab = true;
+                launcherWindow.currentTabIndex = launcherWindow.packagesTabIndex;
+                launcherWindow._applyingSavedTab = false;
+            }
             tabSwitch.currentIndex = launcherWindow.currentTabIndex;
             restartItemsIntro();
             if (!launcherWindow.appsLoaded || launcherWindow.ranksDirty) {
@@ -516,6 +534,8 @@ ShellOverlayWindow {
             if (fileSearchProcess.running) {
                 fileSearchProcess.running = false;
             }
+            stopPackageSearches();
+            launcherWindow.pkgQuery = "\0";
         }
     }
 
@@ -785,6 +805,206 @@ ShellOverlayWindow {
         fileSearchProcess.running = true;
     }
 
+    // ---- Packages tab -------------------------------------------------
+    // Official results (pacman) always come first, then the AUR (yay/paru).
+    // Each search runs its own process so a stale one can be dropped.
+
+    property string pkgQuery: ""
+    property var pkgRepoResults: []
+    property var pkgAurResults: []
+    property bool pkgRepoPending: false
+    property bool pkgAurPending: false
+    property string pkgRepoError: ""
+    property string pkgAurError: ""
+    property var _pkgSearchProcs: []
+
+    function pkgText(key, fallback, args) {
+        if (typeof I18n === "undefined") return fallback;
+        if (args) {
+            let t = I18n.t(key, args);
+            return t === key ? fallback : t;
+        }
+        return I18n.t(key, fallback);
+    }
+
+    function stopPackageSearches() {
+        let procs = launcherWindow._pkgSearchProcs;
+        launcherWindow._pkgSearchProcs = [];
+        for (let i = 0; i < procs.length; i++) {
+            procs[i].stale = true;
+            procs[i].running = false;
+            procs[i].destroy(2000);
+        }
+    }
+
+    function executePackageSearch(query) {
+        launcherWindow.isKeyboardNav = false;
+        if (keyboardNavTimer.running) keyboardNavTimer.stop();
+
+        let q = (query || "").trim().replace(/\s+/g, " ");
+        let unchanged = q === launcherWindow.pkgQuery && q.length >= 2;
+        if (unchanged) {
+            renderPackageResults(false);
+            return;
+        }
+
+        stopPackageSearches();
+        launcherWindow.pkgQuery = q;
+        launcherWindow.pkgRepoResults = [];
+        launcherWindow.pkgAurResults = [];
+        launcherWindow.pkgRepoError = "";
+        launcherWindow.pkgAurError = "";
+        launcherWindow.pkgRepoPending = q.length >= 2;
+        launcherWindow.pkgAurPending = q.length >= 2;
+
+        if (q.length >= 2) {
+            let terms = q.split(" ");
+            let started = [];
+            let sources = ["repo", "aur"];
+            for (let i = 0; i < sources.length; i++) {
+                let p = pkgSearchComp.createObject(launcherWindow, {
+                    source: sources[i],
+                    forQuery: q,
+                    command: ["python3", "-I", PackageInstaller.scriptPath, "search", sources[i]].concat(terms)
+                });
+                if (p) {
+                    started.push(p);
+                    p.running = true;
+                }
+            }
+            launcherWindow._pkgSearchProcs = started;
+        }
+        renderPackageResults(true);
+    }
+
+    function handlePackageSearchResult(proc, text) {
+        let procs = launcherWindow._pkgSearchProcs;
+        let idx = procs.indexOf(proc);
+        if (idx >= 0) {
+            procs.splice(idx, 1);
+            launcherWindow._pkgSearchProcs = procs;
+        }
+        proc.destroy(2000);
+        if (proc.stale || proc.forQuery !== launcherWindow.pkgQuery) return;
+
+        let data = null;
+        try {
+            data = JSON.parse(text);
+        } catch (e) {
+            data = null;
+        }
+        let results = (data && Array.isArray(data.results)) ? data.results : [];
+        let error = data ? (data.error || "") : "failed";
+        if (proc.source === "repo") {
+            launcherWindow.pkgRepoResults = results;
+            launcherWindow.pkgRepoError = error;
+            launcherWindow.pkgRepoPending = false;
+        } else {
+            launcherWindow.pkgAurResults = results;
+            launcherWindow.pkgAurError = error;
+            launcherWindow.pkgAurPending = false;
+        }
+        renderPackageResults(false);
+    }
+
+    function packageItem(r) {
+        let official = r.source === "repo";
+        let parts = official ? [r.repo, r.version] : [r.version, "+" + (r.votes || 0)];
+        if (r.outOfDate) parts.push(pkgText("applauncher.packages.out_of_date", "out of date"));
+        let desc = parts.join(" · ") + (r.description ? "  —  " + r.description : "");
+        let payload = JSON.stringify({
+            source: r.source,
+            target: official ? (r.repo + "/" + r.name) : r.name,
+            name: r.name
+        });
+        return makeItem("package", r.name, desc, "", official ? "󰏖" : "󰏗", 0, payload,
+                        official ? "official" : "aur", r.installed ? "installed" : "");
+    }
+
+    function renderPackageResults(resetSelection) {
+        if (launcherWindow.currentTabIndex !== launcherWindow.packagesTabIndex) return;
+        let items = [];
+        let q = launcherWindow.pkgQuery;
+        let hint = (name, desc, icon) => makeItem("hint", name, desc, "", icon, 0, "");
+
+        if (q.length < 2) {
+            items.push(hint(pkgText("applauncher.packages.hint_title", "Search packages"),
+                            pkgText("applauncher.packages.hint_body", "Type at least 2 characters to search the official repositories and the AUR"),
+                            "󰏖"));
+            applyModelItems(items);
+            return;
+        }
+
+        for (let i = 0; i < launcherWindow.pkgRepoResults.length; i++) items.push(packageItem(launcherWindow.pkgRepoResults[i]));
+        if (launcherWindow.pkgRepoPending) {
+            items.push(hint(pkgText("applauncher.packages.searching_official", "Searching official repositories…"), "", "󰔟"));
+        } else if (launcherWindow.pkgRepoError !== "" && launcherWindow.pkgRepoError !== "short_query") {
+            items.push(hint(pkgText("applauncher.packages.official_failed", "Could not search the official repositories"), "", "󰅚"));
+        }
+
+        for (let j = 0; j < launcherWindow.pkgAurResults.length; j++) items.push(packageItem(launcherWindow.pkgAurResults[j]));
+        if (launcherWindow.pkgAurPending) {
+            items.push(hint(pkgText("applauncher.packages.searching_aur", "Searching the AUR…"), "", "󰔟"));
+        } else if (launcherWindow.pkgAurError === "no_helper") {
+            items.push(hint(pkgText("applauncher.packages.no_helper", "AUR search needs yay or paru"),
+                            pkgText("applauncher.packages.no_helper_body", "Install yay or paru to search and install AUR packages"), "󰋼"));
+        } else if (launcherWindow.pkgAurError !== "" && launcherWindow.pkgAurError !== "short_query") {
+            items.push(hint(pkgText("applauncher.packages.aur_failed", "Could not search the AUR"), "", "󰅚"));
+        }
+
+        if (items.length === 0) {
+            items.push(hint(pkgText("applauncher.packages.no_results", "No packages found for \"" + q + "\"", { query: q }), "", "󰍉"));
+        }
+        applyModelItems(items, !resetSelection);
+    }
+
+    FontMetrics {
+        id: pkgMonoMetrics
+        font.family: "monospace"
+        font.pixelSize: launcherWindow.s(10)
+    }
+
+    function startPackageInstall(info) {
+        if (!info || !info.source || !info.target) return;
+        if (PackageInstaller.running) return;
+        let w = pkgTerminalLoader.item ? pkgTerminalLoader.item.columns : 0;
+        if (!w) {
+            let avail = listContainer.width - launcherWindow.s(20);
+            w = Math.floor(avail / Math.max(1, pkgMonoMetrics.averageCharacterWidth));
+        }
+        PackageInstaller.install(info.source, info.target, info.name, w);
+    }
+
+    Connections {
+        target: PackageInstaller
+        function onInstallFinished(name, ok) {
+            if (!ok) return;
+            // Refresh the installed badges once the terminal is closed.
+            launcherWindow.pkgQuery = "\0";
+        }
+        function onSessionOpenChanged() {
+            if (!PackageInstaller.sessionOpen && launcherWindow.isVisible
+                    && launcherWindow.currentTabIndex === launcherWindow.packagesTabIndex) {
+                launcherWindow.executePackageSearch(searchInput.text);
+                launcherWindow.grabInputFocus();
+            }
+        }
+    }
+
+    Component {
+        id: pkgSearchComp
+        Process {
+            id: pkgSearchProc
+            property string source: ""
+            property string forQuery: ""
+            property bool stale: false
+            running: false
+            stdout: StdioCollector {
+                onStreamFinished: launcherWindow.handlePackageSearchResult(pkgSearchProc, this.text || "")
+            }
+        }
+    }
+
     readonly property bool windowsTabActive: isVisible && currentTabIndex === 3
 
     SubscriptionGate {
@@ -870,7 +1090,8 @@ ShellOverlayWindow {
         return i === sub.length;
     }
 
-    function applyModelItems(filtered) {
+    function applyModelItems(filtered, keepSelection) {
+        let prevSelected = launcherWindow.selectedAppIndex;
         let minCount = Math.min(appModel.count, filtered.length);
         for (let i = 0; i < minCount; i++) {
             let cur = appModel.get(i);
@@ -881,7 +1102,9 @@ ShellOverlayWindow {
                 || cur.description !== target.description
                 || cur.icon !== target.icon
                 || cur.fontIcon !== target.fontIcon
-                || cur.score !== target.score) {
+                || cur.score !== target.score
+                || cur.tag !== target.tag
+                || cur.flag !== target.flag) {
                 appModel.set(i, target);
             }
         }
@@ -892,6 +1115,11 @@ ShellOverlayWindow {
             for (let i = appModel.count; i < filtered.length; i++) {
                 appModel.append(filtered[i]);
             }
+        }
+
+        if (keepSelection && prevSelected >= 0 && prevSelected < appModel.count) {
+            launcherWindow.selectedAppIndex = prevSelected;
+            return;
         }
 
         if (appListLoader.item) appListLoader.item.resetScroll();
@@ -1089,6 +1317,16 @@ ShellOverlayWindow {
             Quickshell.execDetached(["wl-copy", "--", item.payload]);
             closeLauncher();
             return;
+        case "package": {
+            let info = null;
+            try {
+                info = JSON.parse(item.payload);
+            } catch (e) {
+                return;
+            }
+            startPackageInstall(info);
+            return;
+        }
         case "widget":
             launchWidget(item.name, item.payload);
             return;
@@ -1345,7 +1583,9 @@ ShellOverlayWindow {
 
                     onHasFocusChanged: {
                         if (!searchInput.hasFocus && launcherWindow.isVisible) {
-                            if (launcherWindow.currentTabIndex === 2) {
+                            if (launcherWindow.packageTerminalVisible) {
+                                return;
+                            } else if (launcherWindow.currentTabIndex === 2) {
                                 if (emojiGridLoader.item) emojiGridLoader.item.focusView();
                             } else if (launcherWindow.appGridActive) {
                                 if (appGridLoader.item) appGridLoader.item.focusView();
@@ -1363,12 +1603,12 @@ ShellOverlayWindow {
                     }
 
                     Keys.onTabPressed: function(event) {
-                        launcherWindow.currentTabIndex = (launcherWindow.currentTabIndex + 1) % 4;
+                        launcherWindow.currentTabIndex = (launcherWindow.currentTabIndex + 1) % launcherWindow.tabs.length;
                         tabSwitch.currentIndex = launcherWindow.currentTabIndex;
                         event.accepted = true;
                     }
                     Keys.onBacktabPressed: function(event) {
-                        launcherWindow.currentTabIndex = (launcherWindow.currentTabIndex + 3) % 4;
+                        launcherWindow.currentTabIndex = (launcherWindow.currentTabIndex + launcherWindow.tabs.length - 1) % launcherWindow.tabs.length;
                         tabSwitch.currentIndex = launcherWindow.currentTabIndex;
                         event.accepted = true;
                     }
@@ -1447,7 +1687,9 @@ ShellOverlayWindow {
                         }
                     }
                     Keys.onReturnPressed: function(event) {
-                        if (launcherWindow.currentTabIndex === 2) {
+                        if (launcherWindow.packageTerminalVisible) {
+                            if (pkgTerminalLoader.item) pkgTerminalLoader.item.focusInput();
+                        } else if (launcherWindow.currentTabIndex === 2) {
                             activateEmoji(launcherWindow.selectedEmojiIndex);
                         } else {
                             activateIndex(launcherWindow.selectedAppIndex);
@@ -1504,7 +1746,7 @@ ShellOverlayWindow {
                     Loader {
                         id: appListLoader
                         anchors.fill: parent
-                        active: launcherWindow.visible && launcherWindow.currentTabIndex !== 2 && !launcherWindow.appGridActive
+                        active: launcherWindow.visible && launcherWindow.currentTabIndex !== 2 && !launcherWindow.appGridActive && !launcherWindow.packageTerminalVisible
                         visible: active
                         sourceComponent: Component {
                             Item {
@@ -1801,6 +2043,9 @@ ShellOverlayWindow {
                                         z: 1
 
                                         readonly property bool isSelected: index === launcherWindow.selectedAppIndex
+                                        readonly property string itemKind: model.kind || ""
+                                        readonly property string itemTag: model.tag || ""
+                                        readonly property string itemFlag: model.flag || ""
                                         readonly property bool pressed: ma.pressed
                                         readonly property bool inViewport: appList.height > 0 && (y + height) > appList.contentY && y < (appList.contentY + appList.height)
                                         Component.onDestruction: {
@@ -1988,6 +2233,42 @@ ShellOverlayWindow {
                                                         Behavior on color { ColorAnimation { duration: 150; easing.type: Easing.OutCubic } }
                                                     }
                                                 }
+
+                                                Repeater {
+                                                    model: delegateRoot.itemKind === "package"
+                                                           ? (delegateRoot.itemFlag === "installed" ? [delegateRoot.itemTag, "installed"] : [delegateRoot.itemTag])
+                                                           : []
+                                                    delegate: Rectangle {
+                                                        required property string modelData
+                                                        readonly property color tone: modelData === "aur" ? ThemeBackend.peach
+                                                                                    : (modelData === "installed" ? ThemeBackend.green : ThemeBackend.blue)
+                                                        Layout.alignment: Qt.AlignVCenter
+                                                        Layout.preferredHeight: launcherWindow.s(18)
+                                                        Layout.preferredWidth: badgeText.implicitWidth + launcherWindow.s(14)
+                                                        radius: height / 2
+                                                        color: delegateRoot.isSelected && !ThemeBackend.liquidGlass ? Qt.alpha(ThemeBackend.crust, 0.18) : Qt.alpha(tone, 0.18)
+                                                        Text {
+                                                            id: badgeText
+                                                            anchors.centerIn: parent
+                                                            text: {
+                                                                let _lang = (typeof I18n !== "undefined") ? I18n.currentLang : "";
+                                                                if (modelData === "aur") return launcherWindow.pkgText("applauncher.packages.badge_aur", "AUR");
+                                                                if (modelData === "installed") return launcherWindow.pkgText("applauncher.packages.badge_installed", "Installed");
+                                                                return launcherWindow.pkgText("applauncher.packages.badge_official", "Official");
+                                                            }
+                                                            font.family: ThemeBackend.fontFamily
+                                                            font.pixelSize: launcherWindow.s(9)
+                                                            font.weight: Font.Bold
+                                                            color: delegateRoot.isSelected && !ThemeBackend.liquidGlass ? (Festive.decorations ? Festive.cream : ThemeBackend.crust) : parent.tone
+                                                        }
+                                                    }
+                                                }
+
+                                                Item {
+                                                    visible: delegateRoot.itemKind === "package"
+                                                    Layout.preferredWidth: pkgInstallButton.width
+                                                    Layout.preferredHeight: 1
+                                                }
                                             }
 
                                             MouseArea {
@@ -1998,12 +2279,76 @@ ShellOverlayWindow {
                                                 onClicked: {
                                                     launcherWindow.isKeyboardNav = false;
                                                     launcherWindow.selectedAppIndex = index;
-                                                    activateIndex(index);
+                                                    // Package rows only select; installing takes the Install button or Enter.
+                                                    if (model.kind !== "package") activateIndex(index);
+                                                }
+                                            }
+
+                                            Rectangle {
+                                                id: pkgInstallButton
+                                                visible: delegateRoot.itemKind === "package"
+                                                anchors.verticalCenter: parent.verticalCenter
+                                                anchors.right: I18n.rtl ? undefined : parent.right
+                                                anchors.left: I18n.rtl ? parent.left : undefined
+                                                anchors.rightMargin: launcherWindow.s(10)
+                                                anchors.leftMargin: launcherWindow.s(10)
+                                                height: launcherWindow.s(24)
+                                                width: visible ? installLabel.implicitWidth + launcherWindow.s(20) : 0
+                                                radius: ThemeBackend.borderRadius
+                                                readonly property color accent: Festive.decorations ? Festive.gold : ThemeBackend.mauve
+                                                readonly property bool busy: PackageInstaller.running
+                                                opacity: busy ? 0.45 : 1.0
+                                                color: delegateRoot.isSelected
+                                                       ? (installMa.containsMouse ? Qt.alpha(ThemeBackend.crust, 0.32) : Qt.alpha(ThemeBackend.crust, 0.2))
+                                                       : (installMa.containsMouse ? accent : Qt.alpha(accent, 0.16))
+                                                border.width: 1
+                                                border.color: delegateRoot.isSelected ? Qt.alpha(ThemeBackend.crust, 0.35) : Qt.alpha(accent, 0.5)
+
+                                                Text {
+                                                    id: installLabel
+                                                    anchors.centerIn: parent
+                                                    text: {
+                                                        let _lang = (typeof I18n !== "undefined") ? I18n.currentLang : "";
+                                                        return delegateRoot.itemFlag === "installed"
+                                                            ? launcherWindow.pkgText("applauncher.packages.reinstall", "Reinstall")
+                                                            : launcherWindow.pkgText("applauncher.packages.install", "Install");
+                                                    }
+                                                    font.family: ThemeBackend.fontFamily
+                                                    font.pixelSize: launcherWindow.s(10)
+                                                    font.weight: Font.Bold
+                                                    color: delegateRoot.isSelected && !ThemeBackend.liquidGlass
+                                                           ? (Festive.decorations ? Festive.cream : ThemeBackend.crust)
+                                                           : (installMa.containsMouse ? ThemeBackend.crust : pkgInstallButton.accent)
+                                                }
+
+                                                MouseArea {
+                                                    id: installMa
+                                                    anchors.fill: parent
+                                                    hoverEnabled: true
+                                                    enabled: !pkgInstallButton.busy
+                                                    cursorShape: Qt.PointingHandCursor
+                                                    onClicked: {
+                                                        launcherWindow.isKeyboardNav = false;
+                                                        launcherWindow.selectedAppIndex = index;
+                                                        activateIndex(index);
+                                                    }
                                                 }
                                             }
                                         }
                                     }
                                 }
+                            }
+                        }
+                    }
+
+                    Loader {
+                        id: pkgTerminalLoader
+                        anchors.fill: parent
+                        active: launcherWindow.visible && launcherWindow.packageTerminalVisible
+                        visible: active
+                        sourceComponent: Component {
+                            PackageTerminal {
+                                host: launcherWindow
                             }
                         }
                     }
