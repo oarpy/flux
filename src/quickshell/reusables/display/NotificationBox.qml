@@ -253,12 +253,12 @@ Item {
                             visible: true
 
                             ImageBox {
-                                id: pushyImg
+                                id: emptyGraphicImg
                                 anchors.fill: parent
                                 size: root.emptyGraphicSize
                                 cornerRadius: root.s(0)
                                 imageRadius: root.s(0)
-                                readonly property string defaultGif: Festive.decorations ? "pushy-christmas.gif" : "pushy.gif"
+                                readonly property string defaultGif: Festive.decorations ? "flux-idle-festive.gif" : "flux-idle.gif"
                                 source: root.emptyGraphicPath !== "" ? ("file://" + root.emptyGraphicPath) : (Caching.fluxDir ? ("file://" + Caching.fluxDir + "/assets/" + defaultGif) : Qt.resolvedUrl("../../../assets/" + defaultGif))
                                 isGif: root.emptyGraphicPath === ""
                                 playing: true
