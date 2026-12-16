@@ -38,6 +38,11 @@ if [ -n "${SELECTED_COMPOSITORS_STR:-}" ]; then
     read -r -a SELECTED_COMPOSITORS <<< "$SELECTED_COMPOSITORS_STR"
 fi
 
+if [ -n "${OPTIONAL_PKGS_STR:-}" ]; then
+    read -r -a _optional_requested <<< "$OPTIONAL_PKGS_STR"
+    set_optional_pkgs "${_optional_requested[@]}"
+fi
+
 FAILED_PKGS=()
 if [ -n "${FLUX_FAILED_PKGS_FILE:-}" ] && [ -f "$FLUX_FAILED_PKGS_FILE" ]; then
     while IFS= read -r line; do

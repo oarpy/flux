@@ -200,6 +200,54 @@ ensure_quickshell_version() {
     fi
 }
 
+# Optional apps the user picked in the installer (install/optional-packages.json).
+OPTIONAL_PKGS=()
+
+optional_catalog_file() {
+    printf '%s/install/optional-packages.json' "${PROJECT_ROOT:-$(dirname "$(dirname "$(realpath "${BASH_SOURCE[0]}")")")}"
+}
+
+# Package names offered as optional, one per line. A missing or broken
+# catalog offers nothing.
+optional_catalog_names() {
+    local catalog
+    catalog="$(optional_catalog_file)"
+    [ -f "$catalog" ] || return 0
+    python3 -I - "$catalog" <<'PY' 2>/dev/null || true
+import json, sys
+try:
+    with open(sys.argv[1], encoding="utf-8") as fh:
+        data = json.load(fh)
+except (OSError, ValueError):
+    sys.exit(0)
+for cat in data.get("categories", []) if isinstance(data, dict) else []:
+    for pkg in cat.get("packages", []):
+        if isinstance(pkg, dict) and pkg.get("name"):
+            print(pkg["name"])
+PY
+}
+
+# Sets OPTIONAL_PKGS to the given names that are in the catalog, without
+# duplicates. Anything else is skipped with a warning, so a typo never turns
+# into an arbitrary package install.
+set_optional_pkgs() {
+    OPTIONAL_PKGS=()
+    [ $# -gt 0 ] || return 0
+    local -A known=()
+    local name
+    while IFS= read -r name; do
+        [ -n "$name" ] && known["$name"]=1
+    done < <(optional_catalog_names)
+    for name in "$@"; do
+        [ -n "$name" ] || continue
+        if [ -z "${known[$name]:-}" ]; then
+            echo -e "\e[33m[ WARN ]\e[0m $(t_or "installer.deps.optional_unknown" "Skipping {pkg}: it is not in the optional package list." "pkg=$name")" >&2
+        elif [[ " ${OPTIONAL_PKGS[*]} " != *" $name "* ]]; then
+            OPTIONAL_PKGS+=("$name")
+        fi
+    done
+}
+
 install_dependencies() {
     local install_state="${1:-$INSTALL_STATE}"
     local is_reinstall="${2:-$IS_REINSTALL}"
@@ -219,6 +267,7 @@ install_dependencies() {
         target_list+=("${sddm_pkgs[@]}")
     fi
     target_list+=("${PM_EXTRA_PKGS[@]}")
+    target_list+=("${OPTIONAL_PKGS[@]}")
 
     if [[ ("$install_state" == "fresh" || "$install_state" == "legacy") && "$is_reinstall" != "true" ]]; then
         pm_full_upgrade

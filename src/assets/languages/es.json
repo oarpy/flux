@@ -2671,7 +2671,17 @@
       "next_login": "Cierra sesión y elige {compositor} en la pantalla de inicio.",
       "next_cli": "Controla el shell desde una terminal con fluxsh --help.",
       "plain_confirm": "¿Continuar con esta configuración? [S/n]",
-      "plain_noninteractive": "No se encontró una terminal interactiva. Vuelve a ejecutar con FLUX_ASSUME_YES=1 para instalar con la configuración anterior."
+      "plain_noninteractive": "No se encontró una terminal interactiva. Vuelve a ejecutar con FLUX_ASSUME_YES=1 para instalar con la configuración anterior.",
+      "pkg_tab_optional": "Opcionales",
+      "optional_hint": "Apps extra, Flux no las necesita. Espacio para elegir.",
+      "optional_count": "{count} opcionales",
+      "optional_category": {
+        "browsers": "Navegadores",
+        "communication": "Comunicación",
+        "development": "Desarrollo",
+        "media": "Multimedia",
+        "productivity": "Productividad"
+      }
     },
     "steps": {
       "prepare": "Preparar telemetría y entorno",
@@ -2702,7 +2712,8 @@
       "enabling_repo": "Habilitando el repositorio {repo}...",
       "enabling_terra": "Habilitando el repositorio Terra...",
       "quickshell_outdated": "Quickshell {version} es demasiado antiguo, se requiere {minimum} o posterior. Actualizando...",
-      "quickshell_still_old": "Quickshell sigue siendo anterior a {minimum}. Actualízalo manualmente, de lo contrario los ajustes no se abrirán."
+      "quickshell_still_old": "Quickshell sigue siendo anterior a {minimum}. Actualízalo manualmente, de lo contrario los ajustes no se abrirán.",
+      "optional_unknown": "Se omite {pkg}: no está en la lista de paquetes opcionales."
     },
     "deploy": {
       "configuring_sddm": "Configurando el gestor de pantalla SDDM...",

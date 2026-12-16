@@ -131,6 +131,34 @@ DEFAULT_REQUIRED_PKGS = (
 )
 
 
+PKG_TAB_OPTIONAL = 3
+OPTIONAL_CATALOG_FILE = os.path.join("install", "optional-packages.json")
+
+
+def load_optional_catalog(project_root):
+    """Optional apps offered by the installer, grouped by category.
+
+    A missing or malformed catalog yields no optional packages rather than
+    breaking the installer.
+    """
+    path = os.path.join(project_root, OPTIONAL_CATALOG_FILE)
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return []
+    cats = []
+    for cat in data.get("categories", []) if isinstance(data, dict) else []:
+        pkgs = [
+            {"name": str(p["name"]), "label": str(p.get("label") or p["name"]), "aur": bool(p.get("aur", False))}
+            for p in cat.get("packages", [])
+            if isinstance(p, dict) and p.get("name")
+        ]
+        if pkgs and cat.get("id"):
+            cats.append({"id": str(cat["id"]), "label": str(cat.get("label") or cat["id"]), "packages": pkgs})
+    return cats
+
+
 def strip_ansi(text):
     return ANSI_RE.sub("", text)
 
@@ -873,6 +901,8 @@ class InstallerState:
     is_reinstall: bool = False
     do_uninstall: bool = False
     failed_pkgs: list = dataclasses.field(default_factory=list)
+    optional_catalog: list = dataclasses.field(default_factory=list)
+    optional_selected: list = dataclasses.field(default_factory=list)
     action_result: str = "exit"
     log_path: str = ""
 
@@ -891,7 +921,13 @@ class InstallerState:
         for pkg in self.pm_extra_pkgs:
             if pkg not in pkgs:
                 pkgs.append(pkg)
+        for pkg in self.optional_selected:
+            if pkg not in pkgs:
+                pkgs.append(pkg)
         return pkgs
+
+    def optional_names(self):
+        return [p["name"] for cat in self.optional_catalog for p in cat["packages"]]
 
 
 def build_preview_state(project_root, state_mode, auth_demo):
@@ -914,6 +950,11 @@ def build_preview_state(project_root, state_mode, auth_demo):
     for pkg in sddm_pkgs:
         pkg_status[pkg] = pkg != "sddm"
     pkg_status["weston"] = False
+    optional_catalog = load_optional_catalog(project_root)
+    simulated_optional_installed = {"firefox", "neovim", "mpv", "btop"}
+    for cat in optional_catalog:
+        for pkg in cat["packages"]:
+            pkg_status[pkg["name"]] = pkg["name"] in simulated_optional_installed
     user_name = os.environ.get("USER") or "flux"
     return InstallerState(
         preview=True,
@@ -953,12 +994,15 @@ def build_preview_state(project_root, state_mode, auth_demo):
         sddm_pkgs=sddm_pkgs,
         sddm_needs_weston=False,
         package_installed=pkg_status,
+        optional_catalog=optional_catalog,
     )
 
 
 def load_real_state(context_path):
     with open(context_path, "r", encoding="utf-8") as fh:
         d = json.load(fh)
+    catalog = load_optional_catalog(d["project_root"])
+    catalog_names = {p["name"] for cat in catalog for p in cat["packages"]}
     return InstallerState(
         preview=False,
         auth_demo=False,
@@ -991,6 +1035,8 @@ def load_real_state(context_path):
         sddm_pkgs=list(d.get("sddm_pkgs", ["sddm", "qt6-declarative", "qt6-svg"])),
         sddm_needs_weston=bool(d.get("sddm_needs_weston", False)),
         package_installed=dict(d.get("package_installed", {})),
+        optional_catalog=catalog,
+        optional_selected=[p for p in d.get("optional_selected", []) if p in catalog_names],
     )
 
 
@@ -1205,6 +1251,44 @@ class InstallerTUI:
                 continue
             out.append((pkg, installed))
         return out
+
+    def optional_rows(self):
+        """Category headers followed by their packages, filtered by the search query."""
+        q = self.pkg_query.strip().lower()
+        rows = []
+        for cat in self.state.optional_catalog:
+            label = self.tr(f"installer.ui.optional_category.{cat['id']}", cat["label"])
+            matches = [p for p in cat["packages"] if not q or q in p["name"].lower() or q in p["label"].lower()]
+            if not matches:
+                continue
+            rows.append({"kind": "header", "label": label})
+            for p in matches:
+                rows.append({
+                    "kind": "pkg",
+                    "name": p["name"],
+                    "label": p["label"],
+                    "aur": p["aur"],
+                    "installed": bool(self.state.package_installed.get(p["name"], False)),
+                    "selected": p["name"] in self.state.optional_selected,
+                })
+        return rows
+
+    def pkg_item_count(self):
+        if self.pkg_tab == PKG_TAB_OPTIONAL:
+            return sum(1 for r in self.optional_rows() if r["kind"] == "pkg")
+        return len(self.filtered_packages())
+
+    def toggle_optional_at_cursor(self):
+        pkgs = [r for r in self.optional_rows() if r["kind"] == "pkg"]
+        if not (0 <= self.pkg_cursor < len(pkgs)):
+            return
+        row = pkgs[self.pkg_cursor]
+        if row["installed"]:
+            return
+        if row["selected"]:
+            self.state.optional_selected.remove(row["name"])
+        else:
+            self.state.optional_selected.append(row["name"])
 
     def toggle_compositor(self, comp_id):
         if comp_id in self.state.selected_compositors:
@@ -1493,6 +1577,11 @@ class InstallerTUI:
             pkg_meta += th.style(self.t("installer.ui.status_missing_count", missing=missing_count), fg=th.c_warn, bold=True)
         else:
             pkg_meta += th.style(self.t("installer.ui.status_all_installed"), fg=th.c_success)
+        if self.state.optional_selected:
+            pkg_meta += th.style(" · ", fg=th.c_dim) + th.style(
+                self.tr("installer.ui.optional_count", "{count} optional", count=len(self.state.optional_selected)),
+                fg=th.c_violet, bold=True,
+            )
 
         if self.state.selected_compositors:
             comp_meta = th.style(self.compositor_names(), fg=th.c_accent, bold=True)
@@ -1637,15 +1726,29 @@ class InstallerTUI:
         all_pkgs = self.state.active_packages()
         installed_total = sum(1 for p in all_pkgs if self.state.package_installed.get(p, False))
         missing_total = len(all_pkgs) - installed_total
-        filtered = self.filtered_packages()
-        if self.pkg_cursor >= len(filtered):
-            self.pkg_cursor = max(0, len(filtered) - 1)
+        optional_tab = self.pkg_tab == PKG_TAB_OPTIONAL
+        if optional_tab:
+            opt_rows = self.optional_rows()
+            pkg_row_idx = [i for i, r in enumerate(opt_rows) if r["kind"] == "pkg"]
+            item_count = len(pkg_row_idx)
+        else:
+            filtered = self.filtered_packages()
+            item_count = len(filtered)
+        if self.pkg_cursor >= item_count:
+            self.pkg_cursor = max(0, item_count - 1)
 
         list_h = max(4, min(16, rows - 10))
-        if self.pkg_cursor < self.pkg_scroll:
-            self.pkg_scroll = self.pkg_cursor
-        elif self.pkg_cursor >= self.pkg_scroll + list_h:
-            self.pkg_scroll = self.pkg_cursor - list_h + 1
+        # Scroll works on display rows; on the optional tab the cursor counts
+        # packages only, so map it to its row (and keep its header visible).
+        if optional_tab and pkg_row_idx:
+            cursor_row = pkg_row_idx[self.pkg_cursor]
+            top_row = cursor_row - 1 if cursor_row > 0 and opt_rows[cursor_row - 1]["kind"] == "header" else cursor_row
+        else:
+            cursor_row = top_row = self.pkg_cursor
+        if top_row < self.pkg_scroll:
+            self.pkg_scroll = top_row
+        elif cursor_row >= self.pkg_scroll + list_h:
+            self.pkg_scroll = cursor_row - list_h + 1
 
         lines = []
         summary = self.t("installer.ui.pkg_summary", total=len(all_pkgs), installed=installed_total, missing=missing_total)
@@ -1656,6 +1759,8 @@ class InstallerTUI:
             f"{self.t('installer.ui.pkg_tab_missing')} {missing_total}",
             f"{self.t('installer.ui.pkg_tab_installed')} {installed_total}",
         ]
+        if self.state.optional_catalog:
+            tabs.append(f"{self.tr('installer.ui.pkg_tab_optional', 'Optional')} {len(self.state.optional_selected)}")
         tab_parts = []
         for idx, lbl in enumerate(tabs):
             if idx == self.pkg_tab:
@@ -1672,7 +1777,15 @@ class InstallerTUI:
         lines.append(search_line)
         lines.append("__SEP__")
 
-        total_items = len(filtered)
+        total_items = len(opt_rows) if optional_tab else len(filtered)
+        if optional_tab:
+            hint = self.tr("installer.ui.optional_hint", "Extra apps, not needed by Flux. Space to select.")
+            lines.insert(len(lines) - 1, "  " + th.style(truncate_plain(hint, inner_w - 4), fg=th.c_dim))
+            list_h = max(3, list_h - 1)
+            if self.pkg_scroll > max(0, total_items - list_h):
+                self.pkg_scroll = max(0, total_items - list_h)
+            if optional_tab and pkg_row_idx and cursor_row >= self.pkg_scroll + list_h:
+                self.pkg_scroll = cursor_row - list_h + 1
         if total_items == 0:
             for i in range(list_h):
                 if i == list_h // 2:
@@ -1692,7 +1805,9 @@ class InstallerTUI:
                     sb_char = th.style("┃", fg=th.c_accent) if thumb_top <= row_i < thumb_top + thumb_h else th.style("│", fg=th.c_rule)
                 else:
                     sb_char = " "
-                if item_i < total_items:
+                if item_i < total_items and optional_tab:
+                    lines.append(self.optional_row_line(opt_rows[item_i], item_i == cursor_row, inner_w, badge_w) + " " + sb_char + " ")
+                elif item_i < total_items:
                     pkg, is_inst = filtered[item_i]
                     focused = item_i == self.pkg_cursor
                     icon = th.style("●", fg=th.c_success) if is_inst else th.style("↓", fg=th.c_warn, bold=True)
@@ -1708,10 +1823,37 @@ class InstallerTUI:
         hints = [
             ("↑↓", self.t("installer.ui.hint_scroll")),
             ("←→", self.t("installer.ui.hint_filter")),
+        ]
+        if optional_tab:
+            hints.append(("Space", self.t("installer.ui.action_toggle")))
+        hints += [
             ("/", self.t("installer.ui.hint_search")),
             ("Esc", self.t("installer.ui.hint_back")),
         ]
         return self.render_centered(box, self.render_key_hints(hints))
+
+    def optional_row_line(self, row, focused, inner_w, badge_w):
+        th = self.theme
+        width = inner_w - 3
+        if row["kind"] == "header":
+            return pad_right("  " + th.style(truncate_plain(row["label"], width - 2).upper(), fg=th.c_accent, bold=True), width)
+        if row["installed"]:
+            chk = th.style("●", fg=th.c_success)
+            badge_txt, badge_fg = self.t("installer.ui.pkg_badge_installed"), th.c_dim
+        elif row["selected"]:
+            chk = th.style("◉", fg=th.c_accent, bold=True)
+            badge_txt, badge_fg = ("AUR" if row["aur"] else ""), th.c_violet
+        else:
+            chk = th.style("○", fg=th.c_dim)
+            badge_txt, badge_fg = ("AUR" if row["aur"] else ""), th.c_dim
+        badge = th.style(truncate_plain(badge_txt, badge_w).rjust(badge_w), fg=badge_fg)
+        name_w = max(10, width - badge_w - 6)
+        label_w = min(display_width(row["label"]), max(6, name_w // 2 + 4))
+        label = truncate_plain(row["label"], label_w)
+        rest = max(0, name_w - display_width(label) - 2)
+        pkg = truncate_plain(row["name"], rest) if rest >= 4 and row["name"] != row["label"].lower() else ""
+        name = th.style(label, bold=focused or row["selected"]) + ("  " + th.style(pkg, fg=th.c_dim) if pkg else "")
+        return self.selection_row(focused, "  " + chk + " " + pad_right(name, name_w) + badge, width)
 
     def render_compositors_screen(self):
         th = self.theme
@@ -2534,6 +2676,7 @@ class InstallerTUI:
             "IS_REINSTALL": "true" if self.state.is_reinstall else "false",
             "DO_UNINSTALL": "true" if self.state.do_uninstall else "false",
             "SELECTED_COMPOSITORS_STR": " ".join(self.state.selected_compositors),
+            "OPTIONAL_PKGS_STR": " ".join(self.state.optional_selected),
             "FLUX_FAILED_PKGS_FILE": self.failed_pkgs_file,
             "FLUX_STAGE_LIBEXEC_DIR": getattr(self, "stage_libexec_dir", ""),
             "FLUX_INSTALLER": "1",
@@ -3038,35 +3181,38 @@ class InstallerTUI:
                 return True
             return True
 
-        filtered = self.filtered_packages()
-        if key in ("ESC", "q", "Q", "ENTER"):
+        n_tabs = 4 if self.state.optional_catalog else 3
+        count = self.pkg_item_count()
+        if key in ("SPACE", " ") and self.pkg_tab == PKG_TAB_OPTIONAL:
+            self.toggle_optional_at_cursor()
+        elif key in ("ESC", "q", "Q", "ENTER"):
             self.screen = "main"
         elif key == "/":
             self.pkg_searching = True
         elif key in ("LEFT", "h", "H", "SHIFT_TAB"):
-            self.pkg_tab = (self.pkg_tab - 1) % 3
+            self.pkg_tab = (self.pkg_tab - 1) % n_tabs
             self.pkg_cursor = 0
             self.pkg_scroll = 0
         elif key in ("RIGHT", "l", "L", "TAB"):
-            self.pkg_tab = (self.pkg_tab + 1) % 3
+            self.pkg_tab = (self.pkg_tab + 1) % n_tabs
             self.pkg_cursor = 0
             self.pkg_scroll = 0
         elif key in ("UP", "k", "K"):
-            if filtered:
+            if count:
                 self.pkg_cursor = max(0, self.pkg_cursor - 1)
         elif key in ("DOWN", "j", "J"):
-            if filtered:
-                self.pkg_cursor = min(len(filtered) - 1, self.pkg_cursor + 1)
+            if count:
+                self.pkg_cursor = min(count - 1, self.pkg_cursor + 1)
         elif key == "PGUP":
-            if filtered:
+            if count:
                 self.pkg_cursor = max(0, self.pkg_cursor - 8)
         elif key == "PGDN":
-            if filtered:
-                self.pkg_cursor = min(len(filtered) - 1, self.pkg_cursor + 8)
+            if count:
+                self.pkg_cursor = min(count - 1, self.pkg_cursor + 8)
         elif key == "HOME":
             self.pkg_cursor = 0
-        elif key == "END" and filtered:
-            self.pkg_cursor = len(filtered) - 1
+        elif key == "END" and count:
+            self.pkg_cursor = count - 1
         elif key == "BACKSPACE" and self.pkg_query:
             self.pkg_query = self.pkg_query[:-1]
             self.pkg_cursor = 0
@@ -3311,6 +3457,12 @@ def render_snapshots(state, i18n, cols, rows, logo_mode, depth):
     grab("welcome")
     app.open_packages()
     grab("packages")
+    if state.optional_catalog:
+        saved = list(state.optional_selected)
+        state.optional_selected = [n for n in ("zen-browser-bin", "github-cli", "glab") if n in state.optional_names()]
+        app.pkg_tab = PKG_TAB_OPTIONAL
+        grab("packages-optional")
+        state.optional_selected = saved
     app.screen = "main"
     _simulate_progress(app, "update" if state.install_state == "current" else "install", 2)
     app.spinner_idx = 3

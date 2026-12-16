@@ -35,6 +35,18 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/oarpy/flux/trunk/install
 
 The script installs dependencies with `pacman` (setting up `yay` for AUR packages if you have no AUR helper), deploys Flux, its configs and the bundled daemons, and sets up services and the SDDM login screen.
 
+### Optional apps
+
+The **Optional** tab of the package overview offers extra apps that Flux doesn't need, such as Zen Browser, Teams for Linux, GitHub CLI and GitLab CLI. Select them with <kbd>Space</kbd> and they are installed with the rest of the packages; AUR ones are built with your AUR helper. If one fails, the installer goes on and lists it in the summary.
+
+Without the interactive installer (`--plain`, or no terminal), pass them in `FLUX_OPTIONAL_PKGS`:
+
+```bash
+FLUX_OPTIONAL_PKGS="zen-browser-bin github-cli glab" bash install/install.sh --plain
+```
+
+Only names from [`install/optional-packages.json`](https://github.com/oarpy/flux/blob/trunk/install/optional-packages.json) are accepted; to offer another app, add it there.
+
 :::info[NOTE]
 Once installed, Flux updates automatically in the background and prompts you to restart when a new release is ready. You can also run `fluxsh update` in a terminal, or disable background downloads in **Settings -> General -> Automatic updates**. With automatic updates off, the shell only tells you when a new release is out, and you install it with `fluxsh update`.
 :::

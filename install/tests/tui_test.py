@@ -463,7 +463,7 @@ class FluxDesignTests(unittest.TestCase):
             self.assertEqual(proc.returncode, 0, proc.stderr)
             frames = proc.stdout.split("===== ")[1:]
             names = [f.split(" ", 1)[0] for f in frames]
-            self.assertEqual(names, ["welcome", "packages", "progress", "progress-log", "progress-failed", "summary"])
+            self.assertEqual(names, ["welcome", "packages", "packages-optional", "progress", "progress-log", "progress-failed", "summary"])
             for frame in frames:
                 body = frame.split("\n")[1:]
                 body = body[:rows]
@@ -607,6 +607,117 @@ class DepsProgressTests(unittest.TestCase):
         ], {"kitty": False, "jq": False})
         self.assertEqual(ratios, sorted(ratios))
         self.assertEqual(ratios[-1], 0.95)
+
+
+class OptionalPackagesTests(unittest.TestCase):
+    CATALOG = REPO / "install" / "optional-packages.json"
+
+    def make_app(self, cols=110, rows=36, lang="en"):
+        state = tui.build_preview_state(str(REPO), "fresh", False)
+        i18n = tui.I18n(str(I18N_DIR), lang_override=lang)
+        return tui.InstallerTUI(state, i18n, term=FakeTerminal(cols=cols, rows=rows))
+
+    def open_optional_tab(self, app):
+        app.open_packages()
+        app.pkg_tab = tui.PKG_TAB_OPTIONAL
+        app.draw()
+        return [tui.strip_ansi(ln) for ln in app.term.frames[-1]]
+
+    def test_catalog_is_well_formed_and_disjoint_from_required(self):
+        cats = tui.load_optional_catalog(str(REPO))
+        self.assertGreater(len(cats), 0)
+        names = [p["name"] for c in cats for p in c["packages"]]
+        self.assertEqual(len(names), len(set(names)), "duplicate optional package")
+        for wanted in ("zen-browser-bin", "teams-for-linux", "github-cli", "glab"):
+            self.assertIn(wanted, names)
+        required = set(tui.DEFAULT_REQUIRED_PKGS)
+        deps_sh = (REPO / "install" / "modules" / "deps.sh").read_text(encoding="utf-8")
+        required |= set(__import__("re").findall(r'"([a-z0-9][a-z0-9+._-]*)"', deps_sh.split("REQUIRED_PKGS=(", 1)[1].split(")", 1)[0]))
+        self.assertFalse(required & set(names), f"optional packages already required: {required & set(names)}")
+        for c in cats:
+            self.assertTrue(c["id"] and c["label"])
+            for pkg in c["packages"]:
+                self.assertRegex(pkg["name"], r"^[a-z0-9][a-z0-9+._-]*$")
+                self.assertTrue(pkg["label"])
+
+    def test_missing_or_broken_catalog_is_empty(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(tui.load_optional_catalog(tmp), [])
+            (Path(tmp) / "install").mkdir()
+            (Path(tmp) / "install" / "optional-packages.json").write_text("{not json", encoding="utf-8")
+            self.assertEqual(tui.load_optional_catalog(tmp), [])
+
+    def test_optional_tab_lists_categories_and_packages(self):
+        app = self.make_app()
+        text = "\n".join(self.open_optional_tab(app))
+        self.assertIn("Optional", text)
+        self.assertIn("BROWSERS", text)
+        self.assertIn("Zen Browser", text)
+        self.assertIn("AUR", text)
+
+    def test_space_selects_and_feeds_the_install(self):
+        app = self.make_app()
+        self.open_optional_tab(app)
+        rows = app.optional_rows()
+        target = next(i for i, r in enumerate(r for r in rows if r["kind"] == "pkg") if r["name"] == "zen-browser-bin")
+        app.pkg_cursor = target
+        app.handle_packages_key("SPACE")
+        self.assertIn("zen-browser-bin", app.state.optional_selected)
+        self.assertIn("zen-browser-bin", app.state.active_packages())
+        self.assertEqual(app._step_env()["OPTIONAL_PKGS_STR"], "zen-browser-bin")
+        app.handle_packages_key("SPACE")
+        self.assertNotIn("zen-browser-bin", app.state.optional_selected)
+        self.assertNotIn("zen-browser-bin", app.state.active_packages())
+        self.assertEqual(app._step_env()["OPTIONAL_PKGS_STR"], "")
+
+    def test_installed_optional_package_cannot_be_selected(self):
+        app = self.make_app()
+        self.open_optional_tab(app)
+        pkgs = [r for r in app.optional_rows() if r["kind"] == "pkg"]
+        idx = next(i for i, r in enumerate(pkgs) if r["installed"])
+        app.pkg_cursor = idx
+        app.handle_packages_key("SPACE")
+        self.assertEqual(app.state.optional_selected, [])
+
+    def test_search_filters_optional_packages(self):
+        app = self.make_app()
+        self.open_optional_tab(app)
+        app.pkg_query = "glab"
+        names = [r["name"] for r in app.optional_rows() if r["kind"] == "pkg"]
+        self.assertEqual(names, ["glab"])
+        headers = [r["label"] for r in app.optional_rows() if r["kind"] == "header"]
+        self.assertEqual(headers, ["Development"])
+
+    def test_welcome_row_counts_selected_optionals(self):
+        app = self.make_app()
+        app.state.optional_selected = ["github-cli", "glab"]
+        app.screen = "main"
+        app.draw()
+        text = tui.strip_ansi("\n".join(app.term.frames[-1]))
+        self.assertIn("2 optional", text)
+
+    def test_optional_tab_fits_small_terminals_and_languages(self):
+        for cols, rows in ((120, 40), (80, 24), (66, 20)):
+            for lang in ("en", "es", "ja"):
+                app = self.make_app(cols=cols, rows=rows, lang=lang)
+                app.state.optional_selected = ["zen-browser-bin"]
+                lines = self.open_optional_tab(app)
+                self.assertLessEqual(len(app.term.frames[-1]), rows)
+                for ln in app.term.frames[-1]:
+                    self.assertLessEqual(tui.display_width(ln), cols)
+
+    def test_real_context_loads_catalog(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ctx = Path(tmp) / "ctx.json"
+            ctx.write_text(json.dumps({
+                "project_root": str(REPO),
+                "modules_dir": str(REPO / "install" / "modules"),
+                "package_installed": {"firefox": True},
+                "optional_selected": ["glab", "not-in-catalog"],
+            }), encoding="utf-8")
+            state = tui.load_real_state(str(ctx))
+        self.assertTrue(state.optional_catalog)
+        self.assertEqual(state.optional_selected, ["glab"])
 
 
 if __name__ == "__main__":

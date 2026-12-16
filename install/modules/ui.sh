@@ -330,7 +330,7 @@ run_plain_ui() {
         tel_label="$(t "installer.ui.status_disabled")"
     fi
 
-    local pkg_targets=("${REQUIRED_PKGS[@]}" "${PM_EXTRA_PKGS[@]}") missing_count=0 line
+    local pkg_targets=("${REQUIRED_PKGS[@]}" "${PM_EXTRA_PKGS[@]}" "${OPTIONAL_PKGS[@]}") missing_count=0 line
     for comp in "${SELECTED_COMPOSITORS[@]}"; do
         pkg_targets+=("$(compositor_package_name "$comp")")
     done
@@ -346,6 +346,9 @@ run_plain_ui() {
     ui_kv "$(t "installer.ui.install_mode")" "$mode_label"
     ui_kv "$(t "installer.ui.compositors_row")" "$comps_label"
     ui_kv "$(t "installer.ui.packages_row")" "$pkgs_label"
+    if [ ${#OPTIONAL_PKGS[@]} -gt 0 ]; then
+        ui_kv "$(t_or "installer.ui.pkg_tab_optional" "Optional")" "${C_ACCENT}${OPTIONAL_PKGS[*]}${RESET}"
+    fi
     ui_kv "$(t "installer.ui.menu_sddm")" "$sddm_label"
     ui_kv "$(t "installer.ui.menu_wallpapers")" "$wp_label"
     ui_kv "$(t "installer.ui.menu_telemetry")" "$tel_label"
@@ -404,6 +407,9 @@ run_installer_ui() {
     for comp in hyprland niri sway mango umbriel; do
         all_candidates+=("$(compositor_package_name "$comp")")
     done
+    local optional_names=()
+    mapfile -t optional_names < <(optional_catalog_names)
+    all_candidates+=("${optional_names[@]}")
 
     local missing_raw
     missing_raw="$(pm_missing_pkgs "${all_candidates[@]}")"
@@ -439,6 +445,7 @@ run_installer_ui() {
     CTX_COMP_INSTALLED="$comp_installed_pairs" \
     CTX_REQUIRED_PKGS="$(printf '%s\n' "${REQUIRED_PKGS[@]}")" \
     CTX_PM_EXTRA_PKGS="$(printf '%s\n' "${PM_EXTRA_PKGS[@]}")" \
+    CTX_OPTIONAL_SELECTED="$(printf '%s\n' "${OPTIONAL_PKGS[@]}")" \
     CTX_SDDM_PKGS="$(printf '%s\n' "${base_sddm_pkgs[@]}")" \
     CTX_SDDM_NEEDS_WESTON="$sddm_needs_weston" \
     CTX_ALL_CANDIDATES="$(printf '%s\n' "${all_candidates[@]}")" \
@@ -488,6 +495,7 @@ payload = {
     "compositor_installed": comp_installed,
     "required_pkgs": lines("CTX_REQUIRED_PKGS"),
     "pm_extra_pkgs": lines("CTX_PM_EXTRA_PKGS"),
+    "optional_selected": lines("CTX_OPTIONAL_SELECTED"),
     "sddm_pkgs": lines("CTX_SDDM_PKGS"),
     "sddm_needs_weston": to_bool("CTX_SDDM_NEEDS_WESTON"),
     "package_installed": pkg_status,

@@ -2670,7 +2670,17 @@
       "next_login": "Log out and choose {compositor} on the login screen.",
       "next_cli": "Control the shell from a terminal with fluxsh --help.",
       "plain_confirm": "Continue with these settings? [Y/n]",
-      "plain_noninteractive": "No interactive terminal found. Re-run with FLUX_ASSUME_YES=1 to install with the settings above."
+      "plain_noninteractive": "No interactive terminal found. Re-run with FLUX_ASSUME_YES=1 to install with the settings above.",
+      "pkg_tab_optional": "Optional",
+      "optional_hint": "Extra apps, not needed by Flux. Space to select.",
+      "optional_count": "{count} optional",
+      "optional_category": {
+        "browsers": "Browsers",
+        "communication": "Communication",
+        "development": "Development",
+        "media": "Media",
+        "productivity": "Productivity"
+      }
     },
     "steps": {
       "prepare": "Prepare telemetry and environment",
@@ -2701,7 +2711,8 @@
       "install_ok": "Successfully installed {pkg}",
       "install_failed": "Failed to install {pkg}",
       "quickshell_outdated": "Quickshell {version} is too old, {minimum} or newer is required. Upgrading...",
-      "quickshell_still_old": "Quickshell is still older than {minimum}. Update it manually, otherwise settings will not open."
+      "quickshell_still_old": "Quickshell is still older than {minimum}. Update it manually, otherwise settings will not open.",
+      "optional_unknown": "Skipping {pkg}: it is not in the optional package list."
     },
     "ski": {
       "installing": "Installing the Ski file manager...",
