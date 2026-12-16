@@ -28,7 +28,7 @@ optdepends=(
     'qt6-declarative: Login screen theme'
     'qt6-svg: Login screen theme'
 )
-conflicts=('quickshell-git')
+conflicts=('quickshell-git' 'fluxcd')  # fluxcd also ships /usr/bin/flux
 backup=('etc/pam.d/flux')
 install=flux.install
 _skiver=0.7.12
