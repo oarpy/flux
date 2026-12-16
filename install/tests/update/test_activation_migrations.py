@@ -94,22 +94,16 @@ def stage_commit(upaths, repo: Path, root: Path, version: str, origin: str = "se
 class TestActivationMigrationsTelemetry(unittest.TestCase):
     def setUp(self):
         self._old_retry = os.environ.get("FLUX_UPDATE_RETRY_DELAY")
-        self._old_os_rel = os.environ.get("FLUX_OS_RELEASE")
         self._os_tmp = tempfile.TemporaryDirectory()
         self._os_rel = Path(self._os_tmp.name) / "os-release"
         self._os_rel.write_text('ID=cachyos\nPRETTY_NAME="CachyOS Linux"\n', encoding="utf-8")
         os.environ["FLUX_UPDATE_RETRY_DELAY"] = "0.01"
-        os.environ["FLUX_OS_RELEASE"] = str(self._os_rel)
 
     def tearDown(self):
         if self._old_retry is None:
             os.environ.pop("FLUX_UPDATE_RETRY_DELAY", None)
         else:
             os.environ["FLUX_UPDATE_RETRY_DELAY"] = self._old_retry
-        if self._old_os_rel is None:
-            os.environ.pop("FLUX_OS_RELEASE", None)
-        else:
-            os.environ["FLUX_OS_RELEASE"] = self._old_os_rel
         self._os_tmp.cleanup()
 
     def test_activate_preserves_state_keys_and_confirm_sends_telemetry_once(self):

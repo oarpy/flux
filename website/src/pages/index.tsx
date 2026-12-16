@@ -2,6 +2,7 @@ import {useState, useRef, useEffect, type ReactNode, type CSSProperties} from 'r
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import Layout from '@theme/Layout';
 import Head from '@docusaurus/Head';
 import DesktopPreviews from '@site/src/components/DesktopPreviews';
@@ -149,6 +150,11 @@ function HomepageHeader() {
 
 export default function Home(): ReactNode {
   const {siteConfig} = useDocusaurusContext();
+  const logoUrl = useBaseUrl('/img/logo.svg');
+  const festiveLogoUrl = useBaseUrl('/img/logo-festive.webp');
+  const preview800 = useBaseUrl('/img/previews/preview_4-800.webp');
+  const preview1280 = useBaseUrl('/img/previews/preview_4-1280.webp');
+  const preview1920 = useBaseUrl('/img/previews/preview_4.webp');
   return (
     <Layout
       title={siteConfig.title}
@@ -158,18 +164,18 @@ export default function Home(): ReactNode {
         <meta property="og:title" content="Flux - a desktop shell built for YOU" />
         <link
           rel="preload"
-          href="/img/logo.svg"
+          href={logoUrl}
           as="image"
           type="image/svg+xml"
           fetchPriority="high"
         />
         {FESTIVE && (
-          <link rel="preload" href="/img/logo-festive.webp" as="image" type="image/webp" />
+          <link rel="preload" href={festiveLogoUrl} as="image" type="image/webp" />
         )}
         <link
           rel="preload"
-          href="/img/previews/preview_4-1280.webp"
-          imageSrcSet="/img/previews/preview_4-800.webp 800w, /img/previews/preview_4-1280.webp 1280w, /img/previews/preview_4.webp 1920w"
+          href={preview1280}
+          imageSrcSet={`${preview800} 800w, ${preview1280} 1280w, ${preview1920} 1920w`}
           imageSizes="(max-width: 768px) calc(100vw - 1.5rem), (max-width: 1380px) calc(100vw - 12rem), 1200px"
           as="image"
           type="image/webp"

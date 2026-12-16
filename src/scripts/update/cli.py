@@ -254,10 +254,6 @@ def _check_kind_gate(
     emit_text: bool = True,
     repair: bool = False,
 ) -> int | None:
-    if kind_name == "nix":
-        if emit_text:
-            print(tr.t("cli.update.external_nix"))
-        return 2
     if kind_name == "package":
         if emit_text:
             print(tr.t("cli.update.external_package"))
@@ -288,7 +284,7 @@ def _cmd_check(paths: UpdatePaths, tr: Translator, as_json: bool) -> int:
     kind_name = detect_kind(running_tree, base=paths.base)
     auto_update = read_auto_update_setting(paths)
 
-    if kind_name in ("nix", "package", "dev"):
+    if kind_name in ("package", "dev"):
         payload = {
             "kind": kind_name,
             "current": current_ver,
@@ -442,7 +438,7 @@ def _cmd_status(paths: UpdatePaths, tr: Translator, as_json: bool, verify: bool)
             st["state"] = "needs_installer"
     elif kind_name == "legacy":
         st["state"] = "needs_installer"
-    elif kind_name in ("nix", "package"):
+    elif kind_name == "package":
         if st.get("state") == "idle":
             st["state"] = "external"
     elif kind_name == "dev":

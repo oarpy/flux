@@ -6,15 +6,6 @@ const sidebars: SidebarsConfig = {
     'installation/installation',
     {
       type: 'category',
-      label: 'NixOS',
-      collapsible: false,
-      items: [
-        'installation/nixos/flake',
-        'installation/nixos/home-manager',
-      ],
-    },
-    {
-      type: 'category',
       label: 'Configure',
       collapsible: false,
       items: [

@@ -26,7 +26,6 @@
 - feat(website): label merge commits in the changelog
 - fix(theme): rebuild font cache when cached paths are gone or from another install
 - feat(website): add a changelog page grouped by release with commit links
-- chore: update flake.lock
 - fix(guide): show 12h AM/PM and drop fake seconds in time style previews
 - chore: pin serpantinum-core 0.9.1
 - fix(mango): open launcher and popups on the focused monitor
@@ -51,7 +50,6 @@
 - perf(presets): rebuild the new preset pool at most hourly
 - fix(daemon): filter noisy Quickshell D-Bus MPRIS and SNI watcher warnings
 - perf(media): optimize MusicPopup, audio/lyrics components, and media scripts
-- fix(nix): update serpantinum-gamma 0.7.1 cargoHash
 - perf: optimize SystemPanel, NotificationBox, and shared blur/mask controls
 - perf(wallpaper): optimize WallpaperPicker and classic, grid, and gallery looks
 - fix: guard Dropdown search field refs now that it's loaded lazily
@@ -89,7 +87,6 @@
 - fix(widgets): use a shared selection frame in the widget redactor
 - perf(widgets): optimize widget redactor and desktop menu open
 - perf: stage preset application and reduce redundant updates
-- chore: update flake.lock
 - fix(guide): truncate long preset names and drop the snake from the install popup
 - fix(update): take the fallback Ski requirement from the bundled PKGBUILD version
 - chore(install): require Ski 0.7.5
@@ -143,7 +140,6 @@
 - style(widgets): give calendar week days the weather hour tile look
 - feat(widgets): add material weather face and restore the original full face
 - fix(cli): ignore inherited FLUX_DIR from old or pruned install trees
-- chore: update flake.lock
 - feat(widgets): restyle the full weather widget and fix the calendar wind unit
 - fix(updater): stop warning about missing status and last notified files
 
@@ -156,7 +152,7 @@
 - fix(config): turn do not disturb off by default
 - fix(update): report up to date when the latest release has no manifest
 - fix(update): restart into the active tree after rollback from the CLI
-- fix(i18n): add missing launcher layout, Gentoo and wallpaper pack translations
+- fix(i18n): add missing launcher layout and wallpaper pack translations
 - feat(widgets): month variant for the calendar widget, restyled date header and week number
 - feat(widgets): show visualizer toggle for the full and cover music widgets
 - feat(widgets): duplicate button in the widget redactor
@@ -200,7 +196,6 @@
 - feat(widgets): opacity slider fades only the widget background
 - fix(clipboard): round image rows with a shader instead of a masked layer
 - fix(clipboard): keep rows visible when the list's add transition is interrupted
-- chore: update flake.lock
 - chore(aur): bundle Ski 0.7.4
 
 ### 2.6.4
@@ -430,12 +425,10 @@
 - fix(quickshell): stop JsonStreamProcess re-evaluating its running binding during teardown
 - perf(icons): check for missing icons after the async load instead of blocking the main thread
 - fix(workspaces): only count a monitor's own occupied workspaces on Hyprland
-- fix(launcher): start apps without the shell's Nix Qt plugin and QML paths
 - fix(icons): fall back to the letter badge when an app icon is missing from the theme
 - fix(workspaces): show occupied workspaces beyond the configured count on Hyprland and Sway
 - fix(i18n): format day and month names in the shell language
 - fix(weather): reload the cache when it changes so the bar shows fresh data
-- chore: update flake.lock
 - fix(quickshell): fix relative asset paths, frame-driven animations, and binding/teardown warnings
 - fix(quickshell): merge duplicate Component.onCompleted handler in Polkit
 - fix(quickshell): coerce JsonStreamProcess running bindings to bool
@@ -464,7 +457,7 @@
 - perf(guide): cache sorted theme presets across theme tab visits
 - fix(guide): open bar modules tab directly on the last edited module
 - docs: add telemetry page
-- fix(installer): drop machine-id fallback for telemetry id and stop skipping Fedora
+- fix(installer): drop machine-id fallback for telemetry id
 - feat(telemetry): add anonymous daily ping with a setting to turn it off
 - feat(workspaces): add liquid glass variant to the morph face
 - fix(glass): stop active binding loop in dropdown items and guard null backdrop
@@ -482,7 +475,6 @@
 - chore: pin serpantinum-core 0.8.1
 - refactor(bar): drop redundant ambient media art background toggle
 - chore(aur): bundle Ski 0.7.0
-- chore: update flake.lock
 - refactor(bar): build pill time style on click button
 - fix(bar): vertically align date with time in pill style
 - feat(inputs): morph the last hidden character in password input
@@ -505,7 +497,6 @@
 - feat(bar): add clipboard button to actions face with translations
 - chore(i18n): add color picker menu button translations
 - feat(bar): add color picker menu button and rename LeftFace to ActionsFace
-- feat(install): add Gentoo Linux support with a Portage backend
 
 ### 2.5.4
 
@@ -521,7 +512,6 @@
 - fix(media): keep seek bar progress line at full color when paused
 - feat(bar): add morph and trace workspace style variants
 - fix(bar): keep workspace pills length stable during rapid switches
-- fix(nix): drop nonexistent bars sysmon style
 - feat(bar): add ambient media style and sysmon style variants
 - perf(website): optimize LCP rendering, responsive WebP assets, and docs INP
 - fix(mango): use exclusive focus on modal overlays and prevent bottom dock/bar overlap
@@ -562,7 +552,6 @@
 - feat(syspanel): left click keeps caffeine on indefinitely, right click starts or extends it by an hour
 - feat(bar): keep caffeine on until manually turned off when toggled from the bar
 - feat(i18n): add Serbian Cyrillic translation (#603)
-- fix(install): detect package manager from os-release so Fedora isn't routed to pacman
 - feat(i18n): add Croatian translation (#598)
 - Merge pull request #596 from gouthamkrishnap/perf/notes-large-note-lag
 - perf(quickactions): reduce notes panel lag with large notes
@@ -583,11 +572,10 @@
 - fix(theme): generate colors from the frame snapshot when switching mode on a video wallpaper
 - perf(glass): evaluate the surface field once per pixel and drop arrays from the liquid glass shader
 - fix(glass): inline field distances so the GLES shader variant compiles
-- fix: pin serpantinum-core 0.6.1 and link system sqlite in the Nix build
+- fix: pin serpantinum-core 0.6.1
 - perf(calendar): skip redundant weather rebuilds, update grid in place, speed up intro
 - fix(calendar): keep sun arc inside panel top when bar is on the side
 - fix(calendar): fit sun arc within panel when bar is on the side
-- chore: update flake.lock
 
 ### 2.5.1
 
@@ -746,7 +734,6 @@
 - fix(inputs): keep bound error state in password input
 - fix(wallpaper): guard search cleanup against empty paths (#460)
 - feat: add favorites tab and star toggle to the wallpaper picker
-- fix: install matugen 4.x from upstream release on Fedora
 - refactor: extract collapsible section and revealable row from dock tab
 - refactor: extract shared usage face base components
 - refactor: share screen-toggle and hover-menu logic across widget controllers
@@ -787,7 +774,6 @@
 - feat(sddm): redesign theme with Material clock, lock-style password input, dark mode and animated theme toggle
 - chore: drop Qt5 and qt5compat dependencies, port SDDM theme to MultiEffect
 - feat(screenshot): choose the screenshot save directory in settings
-- flake.lock update
 
 ### 2.3.4
 
@@ -817,7 +803,6 @@
 - feat(workspaces): track the active workspace per monitor on Hyprland and Sway
 - perf(sway): share one IPC event stream through a SwayState singleton
 - fix(website): link Arch card to the distro list in docs instead of the overflowing popout
-- docs(nix): install Ski alongside the package when skipping the system module
 - fix(notifications): keep live notification after popup closes so center actions invoke
 - fix(install): deploy an up-to-date version.txt so updates stop reporting a stale version
 - perf: drop redundant polling, duplicate reads and shell-spawned file writes
@@ -831,14 +816,9 @@
 - chore(aur): bundle Ski 0.4.8
 - fix(network): clear stuck connect state when the popup closes
 - feat(lock): reveal the wallpaper behind curvier, layered intro waves
-- chore: update flake.lock
-- fix(nix): keep the saved version in sync with the installed package so updates show the new version
-- chore: bump bundled Ski to 0.4.6 in the AUR packages and flake lock
+- chore: bump bundled Ski to 0.4.6 in the AUR packages
 - chore: bump bundled serpantinum-audio to 0.3.0
-- fix(install): fall back to a full system upgrade when Quickshell can't be upgraded alone on Void
-- fix(install): parse lowercase Quickshell versions and upgrade Fedora installs from the COPR
 - fix(music): size device and source pills from the popup width so they no longer collapse to ellipses
-- chore: update flake.lock
 - chore: bump bundled Ski to 0.4.5 in the AUR packages
 
 ### 2.3.3
@@ -855,9 +835,9 @@
 - feat(widgets): add text widget
 - fix(audio): ignore the serpantinum-audio output stream when detecting active playback
 - fix(lock): don't auto-repeat characters in the password field (#513)
-- chore: bump bundled Ski to 0.4.3 in the AUR packages and flake lock
+- chore: bump bundled Ski to 0.4.3 in the AUR packages
 - fix(audio): use the real default output now that serpantinum-audio 0.2.0 routes streams instead of taking the default
-- chore: bump bundled Ski to 0.4.1 in the AUR packages and flake lock
+- chore: bump bundled Ski to 0.4.1 in the AUR packages
 - fix(network): connect after pairing once the pairing link drops (#514)
 
 ### 2.3.2
@@ -865,16 +845,13 @@
 - fix(media): restore the test tone paths so the audio test plays through serpantinum-audio
 - docs: describe the narrower EasyEffects handover and how to turn EasyEffects off
 - fix(audio): limit the EasyEffects handover to what Flux set up and notify once instead of killing it on every start
-- fix(nix): put serpantinum-audio on PATH alongside the shell binaries
 - feat(media): show the dynamic EQ as a labelled button with a toggle and let Toggle take a track size
 - feat(audio): replace EasyEffects with the serpantinum-audio engine and add a dynamic EQ toggle
 - docs: document the serpantinum-audio engine and drop EasyEffects from the guides
-- feat(install): add Void Linux support with an xbps backend
 - chore: bump bundled Ski to 0.4.0 in the AUR packages
 - fix(bluelight): anchor wl-gammarelay-rs process match and guard FLUX_DIR under nounset
 - fix(bluelight): prevent unbound variable in caching.sh under nounset and fix process matching (#510)
 - chore: bump bundled Ski to 0.3.0 in the AUR packages
-- chore: update flake.lock
 - fix(network): raise lightning beam cap to 16 so a third Bluetooth device gets its beams
 - chore: bump bundled Ski to 0.2.2 in the AUR packages
 - fix(glass): defer backdrop resolve until the fill is completed to stop binding loop warnings
@@ -913,7 +890,6 @@
 - fix(launcher): localize settings entry and match desktop keywords
 - fix(brightness): skip invalid displays when detecting the DDC bus
 - chore: add qylock GPL-3.0 license
-- chore: update flake.lock
 - style(clipboard): use a faint tint for the selected entry
 - chore: ignore the audio binary
 - fix(settings): restore the sidebar highlight morph and tint the selected clipboard image
@@ -994,7 +970,7 @@
 - fix(settings): animate the sidebar collapse smoothly instead of snapping
 - fix(settings): make the settings window freely resizable with a compact sidebar and stacked rows on narrow widths
 - feat(settings): run settings as a standalone window and rename guide to settings with a deprecated alias
-- feat(packaging): add flux settings desktop entry and icon to nix, aur and installer
+- feat(packaging): add flux settings desktop entry and icon to aur and installer
 - feat(i18n): add OCR language warning translations
 - feat(screenshot): warn when OCR text may be in an uninstalled language
 - perf(guide): virtualize OCR language list and keep its order stable
@@ -1023,7 +999,6 @@
 - fix(ui): use theme fonts and colors in reusables, expose ThemeBackend.primary, align guide margins
 - fix(i18n): localize relative time strings and copy settings button
 - fix(installer): skip qt5ct/qt6ct mkdir when it fails because the path already exists
-- chore: update flake.lock
 - perf(guide): pause lock screen preview video while its tab is hidden
 - fix(network,installer): delay bluetooth connect after scan stop and stop enabling pipewire globally (#468)
 - fix(password): rename reserved word char property to glyph (#321)
@@ -1235,13 +1210,12 @@
 - feat(inputs): repeat number selector step while arrow is held
 - refactor(widgets): use number selector for usage circle thickness
 - feat(widgets): add circle variant to battery widget
-- chore: update flake.lock
 - fix(bar): sync fill outer corners with bar width/height transitions
 - fix(audio): avoid undefined assignments in pipewire tracker and active stream
 - fix: make seek bar wave visible at the start of a track
 - refactor: use wavy seek bar in side music popout
 - feat(bar): add center by edges option and rounded edge-attached fill bar length
-- feat: highlight bash, ini, json, lua and nix code blocks on the website
+- feat: highlight bash, ini, json and lua code blocks on the website
 - style: fit docs tables to their content width
 - docs: condense Arch distribution list into a single paragraph
 - chore: remove tests directory
@@ -1269,12 +1243,11 @@
 
 ### 2.2.10
 
-- docs: mention fedora and mango support in readme
+- docs: mention mango support in readme
 - feat: add mango compositor support
 - feat(website): add mango to supported compositors
 - feat(mango): hide ui scale setting in display tab
 - feat(focus): support sway in focus daemon
-- feat(installer): add terra repository for mangowm on fedora
 - fix(mango): adapt config and docs to mango 0.18 option names
 - docs: add mango compositor guide
 - feat(installer): add mango compositor option
@@ -1302,18 +1275,12 @@
 - Merge PR #436: treat a comma as the decimal separator in the launcher calculator
 - style(launcher): drop comments from decimal comma normalizer
 - fix(launcher): treat a comma as the decimal separator in the calculator
-- fix(docs): use bracket title syntax for the Home Manager note admonition
-- docs: rename NixOS pages to Flake input and Home Manager and note shared options
 - chore: update 2.2.9 changelog
-- docs: add Fedora to the site and split installation and NixOS pages
-- fix(install): install adwaita cursor theme for the fedora sddm greeter
 - revert: set SDDM cursor theme on every distribution
 - fix: set SDDM cursor theme on every distribution
 
 ### 2.2.9
 
-- fix(install): install adwaita cursor theme for the fedora sddm greeter
-- docs: add Fedora to the site and split installation and NixOS pages
 - chore: ignore python cache directories
 - perf(theme): build theme tiles progressively on first open
 - perf(theme): scan fonts with a single fc-scan call
@@ -1321,16 +1288,12 @@
 - perf(bar): render pacman face with a shader instead of canvas
 - perf(calendar): draw orbit ellipse with a shader instead of canvas
 - fix(website): overlay focused navbar search on mobile
-- feat(install): port fedora fixes to the dnf backend
 - fix(website): collapse navbar search into icon button on mobile
-- feat(install): add fedora dnf backend
 - chore: update .gitignore
-- chore: flake update
 - refactor(install): abstract package management behind pm backend
 - fix(bar): resolve media face implicit height binding loop and undefined marquee state
 - docs(configure): document missing theme, display, dock, bar and idle options
 - refactor(bar): remove legacy side bar setting fallbacks
-- feat(nix): add missing bar, dock, location and inputs settings options
 - fix(bar): show the default media icon instead of live album art in the preview
 - fix(bar): give media faces an explicit size in the guide preview
 - feat(bar): add media module settings for duration, icon and controls
@@ -1441,7 +1404,6 @@
 - feat(osd): add value readout for volume and brightness sliders
 - fix(clipboard): prevent image preview flicker during expansion animation
 - feat: add reverse exit animations for all window registry components
-- chore: flake update
 - fix(screenshot): toggle audio mute on right click instead of closing overlay
 - feat: default idle actions to media inhibit and increase expanded header spacing
 - feat(screenshot): toggle audio sliders on click and merge audio tracks into single stream
@@ -1526,7 +1488,6 @@
 - fix(widgets): subscribe music visualizer faces to Cava only once (#393)
 - fix(sysnotif): ensure i18n is ready when sysnotif dispatches battery check notifications on laptops
 - fix(focus): track WindowOpenedOrChanged events for focused windows in niri
-- fix(nix): fix version.txt file not being deleted
 - fix(wallpaper): add ffmpeg fallback to convert WebP images to JPEG in ddg_search
 - fix(wellbeing): prevent invalid image request when selectedAppIcon is empty
 - fix(guide/display): guard wallpaper source and monitor name in SavePresetPopup
@@ -1674,8 +1635,6 @@
 - fix: switch the power performance profile position in the systempanel with the power saver profile for a more logical positioning from left to right
 - feat: add support for local lrc files for a lyrics widget
 - feat: add a new lyrics widget
-- chore: update flake.lock
-- fix: add all of the new missing setting fields into the settings-options.nix
 - style: improve the blur effect on the lockscreen and decrease the dimming
 - fix: remove the stutter of the second circle on the  clock widget material analog style
 - style: change the dropdown glyph animation with the one similar to the flipicon animation
@@ -1685,7 +1644,6 @@
 - style: remove the border for numberselector
 - fix: wrap the osd tab settings text so long translations don't overflow (#310)
 - added the Ukrainian language option (#315)
-- chore: update flake.lock
 - fix: make batteryface inner wave fill correctly follow the themebackend border radius
 
 ### 2.1.9
@@ -1737,7 +1695,6 @@
 - fix: fix the bug with the launcher items being offset wrongly during search, clipboard image attirbute fixes
 - refactor: remove logging in the widgetsync
 - fix: follow bigdatacloud's redirect when reverse-geocoding manual location (#288)
-- nix: update flake.lock
 - fix: improve scrolling animation for the launcher and the clipboard and make them smooth without wrong y-animation
 - style: move the dock applications list to the top
 - feat: add 4 more wallpaper changing animations
@@ -1809,7 +1766,6 @@
 
 - feat: add a dock functionality: dock.qml, dock settings
 - feat: make clicking on a random area in the screenposition selector not relocate the item for usability
-- flake.lock update
 - fix: detach OSD from the bar in autohide mode
 - fix: make sure the bar doesn't disappear on startup
 - fix: a bug with duplicated bar modules
@@ -1925,20 +1881,15 @@
 - style: change the volume of the whoosh sound in the MusicPopup equalizer
 - feat: BlueLight singleton to ensure that bluelight applies on shell startup
 - fix: stale thumbnails in the music player due to asynchronious loading
-- fix: flux --version flag to display version correctly on nix
 - fix: make sure focus_daemon.py doesn't self-duplicate on reload and doesn't inflate the usage time
 - feat: change the default icon in grouped notificatoins in the NotificationBox to use the icon of the grouped notifications that it contains
-- fix(nix): add a ... to declare rev from flake.nix
 - fix: return the expand functionality for the clipboard
 - feat(i18n): add vietnamese translation
 - fix: fix the FontAwesome icons being loaded in the widget redactor and making all of the icon glyps offset to the side
 - fix: Weather location doesn't expire after 24h if manually set and doesn't get overwrriten on generaltab changes. fixes #195
 - Fix switch.qml option text being outside of bounds on some translations
-- docs: add autostart instructions for nix and the instructions on how to update for nixos
-- fix(nix): make the version file help the Updater.qml display the correct version for about tab in the settings
 - fix(i18n): fix the translation having a wrong key for widget tab
 - fix: reroute lockscreen calls from systemctl to scripts that fix non-working buttons for niri or systems not on systemd
-- nix: update the lockfile
 - feat: add DDC brightness fallback (#193)
 
 ### 2.0.5
@@ -1967,7 +1918,6 @@
 
 - fix: system options in the systempanel not being adapted to different init systems and different compositors
 - feat: allow the launcher and the clipboard to close by clicking outside of their area- fix: make the draggable for changing sfx volume in the generaltab change the sound volume immidiatly on drag to allow the user to listen to how loud the sfx is directly
-- Remove update notifications in the abouttab for nixos as redundant and disable updater singleton for nixos
 - style: improve the appearing and disappearing animation for a volume/brightness osd when not attached to a bar)
 - feat(notifications): add toggle for empty center graphic
 - fix: make i18n fallback to english if a language misses a key, and only then fallback to a key

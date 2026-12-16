@@ -50,10 +50,10 @@ The bar, widget, lock screen and music popup visualizers read their spectrum fro
 
 ### Installing and updating
 
-The install script and self-updater download the pinned release for `x86_64` or `aarch64`, check it against the published checksums, and store it inside the versioned install tree (symlinked from `/usr/local/bin` and `~/.local/bin`). Prebuilt binaries need glibc 2.39 or newer. On other systems, such as Void Linux musl, the installer or `flux update` installs a compiler and the PipeWire development files and builds it from source. Updating Flux updates the bundled binary together with the shell.
+The install script and self-updater download the pinned release for `x86_64` or `aarch64`, check it against the published checksums, and store it inside the versioned install tree (symlinked from `/usr/local/bin` and `~/.local/bin`). Prebuilt binaries need glibc 2.39 or newer. If the prebuilt binary cannot be used, the installer or `flux update` installs a compiler and the PipeWire development files and builds it from source. Updating Flux updates the bundled binary together with the shell.
 
-The Arch packages bundle a release, and the Nix flake builds it from source.
+The AUR packages bundle a release.
 
 ### EasyEffects
 
-EasyEffects can interfere with the audio engine, so turn it off unless you use it for something else, such as microphone effects, which Flux does not do. Depending on how you set it up, that means `systemctl --user disable --now easyeffects`, turning off its start-at-login option in EasyEffects, or removing `services.easyeffects.enable` from your Home Manager configuration.
+EasyEffects can interfere with the audio engine, so turn it off unless you use it for something else, such as microphone effects, which Flux does not do. Depending on how you set it up, that means `systemctl --user disable --now easyeffects`, or turning off its start-at-login option in EasyEffects.

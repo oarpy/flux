@@ -77,7 +77,14 @@ def make_installer_repo(root: Path, version: str = "2.7.0", system_rev: int = 1)
         shutil.copy2(p, repo / "src" / "scripts" / "update" / p.name)
     shutil.copy2(UPDATE_DIR / "migrate_lib.sh", repo / "src" / "scripts" / "update" / "migrate_lib.sh")
     (repo / "install" / "requirements.json").write_text(
-        json.dumps({"system_rev": system_rev, "ski": "0.7.4"}) + "\n",
+        json.dumps(
+            {
+                "system_rev": system_rev,
+                "ski": "0.7.4",
+                "daemons": {"core": "0.9.0", "audio": "0.4.1", "gamma": "0.7.0"},
+            }
+        )
+        + "\n",
         encoding="utf-8",
     )
     tsb.run_git(repo, "add", "-A")

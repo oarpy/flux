@@ -18,30 +18,9 @@ REQUIRED_USER_LINKS = (
 )
 
 
-def is_nixos(os_release_path: Path | None = None) -> bool:
-    target = os_release_path if os_release_path is not None else Path(
-        os.environ.get("FLUX_OS_RELEASE", "").strip() or "/etc/os-release"
-    )
-    try:
-        for line in target.read_text(encoding="utf-8").splitlines():
-            stripped = line.strip()
-            if stripped.startswith("ID="):
-                val = stripped.split("=", 1)[1].strip().strip('"').strip("'")
-                if val == "nixos":
-                    return True
-    except OSError:
-        pass
-    return False
-
-
-def is_nix_path(path: Path) -> bool:
-    resolved = str(path.resolve())
-    return resolved == "/nix/store" or resolved.startswith("/nix/store/")
-
-
 def resolve_running_tree(paths: UpdatePaths) -> Path:
     tree = paths.tree_root.resolve()
-    if (tree / "package-managed").is_file() or is_nix_path(tree):
+    if (tree / "package-managed").is_file():
         return tree
     try:
         cache_root = paths.update_cache_dir.resolve()
@@ -56,13 +35,9 @@ def resolve_running_tree(paths: UpdatePaths) -> Path:
 def detect_kind(
     tree_root: Path,
     base: Path | None = None,
-    os_release_path: Path | None = None,
     running_dir: Path | None = None,
 ) -> str:
     check_path = (running_dir or tree_root).resolve()
-
-    if is_nix_path(check_path) or is_nixos(os_release_path):
-        return "nix"
 
     if (check_path / "package-managed").is_file():
         return "package"

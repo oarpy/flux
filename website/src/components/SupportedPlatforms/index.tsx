@@ -82,92 +82,12 @@ export default function SupportedPlatforms(): ReactNode {
         </Heading>
         <div className={styles.distroRow}>
           <Link
-            to="/installation/nixos"
+            to="/installation"
             className={clsx(styles.card, isRevealed && styles.cardRevealed)}
             style={{'--card-delay': '0ms'} as React.CSSProperties}>
             <div
               className={clsx(styles.logoWrapper, isRevealed && styles.logoRevealed)}
               style={{'--logo-delay': '80ms'} as React.CSSProperties}>
-              <img
-                src={useBaseUrl('/img/logos/nixos.webp')}
-                alt="NixOS logo"
-                width={82}
-                height={82}
-                decoding="async"
-                className={styles.logoImage}
-                loading="lazy"
-              />
-            </div>
-            <span className={styles.platformName}>NixOS</span>
-          </Link>
-
-          <Link
-            to="/installation"
-            className={clsx(styles.card, isRevealed && styles.cardRevealed)}
-            style={{'--card-delay': '60ms'} as React.CSSProperties}>
-            <div
-              className={clsx(styles.logoWrapper, isRevealed && styles.logoRevealed)}
-              style={{'--logo-delay': '140ms'} as React.CSSProperties}>
-              <img
-                src={useBaseUrl('/img/logos/fedora.webp')}
-                alt="Fedora logo"
-                width={82}
-                height={82}
-                decoding="async"
-                className={styles.logoImage}
-                loading="lazy"
-              />
-            </div>
-            <span className={styles.platformName}>Fedora</span>
-          </Link>
-
-          <Link
-            to="/installation"
-            className={clsx(styles.card, isRevealed && styles.cardRevealed)}
-            style={{'--card-delay': '120ms'} as React.CSSProperties}>
-            <div
-              className={clsx(styles.logoWrapper, isRevealed && styles.logoRevealed)}
-              style={{'--logo-delay': '200ms'} as React.CSSProperties}>
-              <img
-                src={useBaseUrl('/img/logos/void.webp')}
-                alt="Void Linux logo"
-                width={82}
-                height={82}
-                decoding="async"
-                className={styles.logoImage}
-                loading="lazy"
-              />
-            </div>
-            <span className={styles.platformName}>Void</span>
-          </Link>
-
-          <Link
-            to="/installation#gentoo"
-            className={clsx(styles.card, isRevealed && styles.cardRevealed)}
-            style={{'--card-delay': '180ms'} as React.CSSProperties}>
-            <div
-              className={clsx(styles.logoWrapper, isRevealed && styles.logoRevealed)}
-              style={{'--logo-delay': '260ms'} as React.CSSProperties}>
-              <img
-                src={useBaseUrl('/img/logos/gentoo.webp')}
-                alt="Gentoo logo"
-                width={82}
-                height={82}
-                decoding="async"
-                className={styles.logoImage}
-                loading="lazy"
-              />
-            </div>
-            <span className={styles.platformName}>Gentoo</span>
-          </Link>
-
-          <Link
-            to="/installation#arch-linux-and-derivatives"
-            className={clsx(styles.card, isRevealed && styles.cardRevealed)}
-            style={{'--card-delay': '240ms'} as React.CSSProperties}>
-            <div
-              className={clsx(styles.logoWrapper, isRevealed && styles.logoRevealed)}
-              style={{'--logo-delay': '320ms'} as React.CSSProperties}>
               <img
                 src={useBaseUrl('/img/logos/arch.webp')}
                 alt="Arch Linux logo"

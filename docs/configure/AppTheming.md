@@ -29,7 +29,7 @@ If one of your existing lines would override the theme (for example another `the
 
 When you switch an app off, Flux removes its block, restores the lines it commented out, deletes the generated theme file and puts back any setting values it changed. A config file it had to create is removed again if nothing else was added to it.
 
-When a config can't be edited safely, for example because it is a read-only file managed by Home Manager or its structure is unusual, nothing is changed. A warning button appears on the app's tile. Click it to see what went wrong and the exact line to add yourself, with buttons to copy it and to open the folder.
+When a config can't be edited safely, for example because it is a read-only file or its structure is unusual, nothing is changed. A warning button appears on the app's tile. Click it to see what went wrong and the exact line to add yourself, with buttons to copy it and to open the folder.
 
 Apps are only reloaded when their colors actually changed. A broken template only affects its own app, never the shell or other apps.
 

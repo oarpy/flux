@@ -23,7 +23,6 @@ from tree import atomic_symlink, build_tree, prune_base, read_link_target, remov
 from versions import is_valid_version, parse_version
 
 
-NIX_VERSION_RE = re.compile(r'version\s*=\s*"(\d+\.\d+\.\d+)"')
 QUICKSHELL_MIN_RE = re.compile(r'MIN_QUICKSHELL_VERSION="(\d+\.\d+\.\d+)"')
 SKIVER_RE = re.compile(r"^_skiver=(\d+\.\d+\.\d+)$", re.MULTILINE)
 COMMIT40_RE = re.compile(r"^[0-9a-f]{40}$")
@@ -86,22 +85,23 @@ def _read_local_requires(repo_root: Path) -> dict:
 
 def _read_local_daemon_pins(repo_root: Path) -> dict[str, str]:
     mapping = (
-        ("serpantinum-core", "nix/core.nix", "0.9.0"),
-        ("serpantinum-audio", "nix/audio.nix", "0.4.1"),
-        ("serpantinum-gamma", "nix/gamma.nix", "0.7.1"),
+        ("serpantinum-core", "core", "0.11.1"),
+        ("serpantinum-audio", "audio", "0.4.2"),
+        ("serpantinum-gamma", "gamma", "0.7.1"),
     )
+    daemons: dict = {}
+    req_path = repo_root / "install" / "requirements.json"
+    if req_path.is_file():
+        try:
+            req = json.loads(req_path.read_text(encoding="utf-8"))
+            if isinstance(req, dict) and isinstance(req.get("daemons"), dict):
+                daemons = req["daemons"]
+        except (OSError, ValueError):
+            pass
     pins: dict[str, str] = {}
-    for name, nix_rel, default_ver in mapping:
-        ver = default_ver
-        nix_file = repo_root / nix_rel
-        if nix_file.is_file():
-            try:
-                m = NIX_VERSION_RE.search(nix_file.read_text(encoding="utf-8"))
-                if m and is_valid_version(m.group(1)):
-                    ver = m.group(1)
-            except OSError:
-                pass
-        pins[name] = ver
+    for name, key, default_ver in mapping:
+        ver = daemons.get(key)
+        pins[name] = ver if isinstance(ver, str) and is_valid_version(ver) else default_ver
     return pins
 
 

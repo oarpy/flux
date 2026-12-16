@@ -9,7 +9,7 @@ slug: /overview
 
 ![Flux Banner](./assets/banner.png)
 
-**Flux** is a Wayland desktop shell. It started as oarpy's `nixos-configuration` dotfiles and became a dedicated shell.
+**Flux** is a Wayland desktop shell. It started as oarpy's personal dotfiles and became a dedicated shell for Arch Linux and its derivatives.
 
 ## Compositor configuration
 
@@ -29,8 +29,7 @@ Recolor GTK, Qt, terminals, editors and other apps with the shell palette: [App 
 
 ## Installation
 
-- [Arch Linux, Fedora, Void Linux, Gentoo, and derivatives](./installation/installation.md)
-- [NixOS](./installation/nixos/flake.md)
+- [Arch Linux and derivatives](./installation/installation.md): install script, AUR packages, or build from source
 
 ## Components
 

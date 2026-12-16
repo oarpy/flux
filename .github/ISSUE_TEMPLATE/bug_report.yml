@@ -64,7 +64,7 @@ body:
     id: distro
     attributes:
       label: Distribution
-      description: For example Arch Linux, CachyOS, Fedora 43, NixOS 26.05, Void (musl), Gentoo (OpenRC)
+      description: Flux supports Arch Linux and Arch-based distributions only. For example Arch Linux, CachyOS, EndeavourOS, Manjaro, Artix (OpenRC)
     validations:
       required: true
 
@@ -87,7 +87,8 @@ body:
       label: Install method
       options:
         - Install script (curl)
-        - NixOS flake / Home Manager
+        - AUR package (flux / flux-git)
+        - Package built from source (makepkg)
         - Git checkout (dev)
     validations:
       required: true

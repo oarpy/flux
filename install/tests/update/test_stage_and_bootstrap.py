@@ -117,21 +117,31 @@ def make_fixture_repo(root: Path, version: str = "2.7.0", system_rev: int = 1) -
 
     (repo / "install" / "modules").mkdir(parents=True)
     (repo / "install" / "requirements.json").write_text(
-        json.dumps({"system_rev": system_rev, "ski": "0.7.4"}) + "\n",
+        json.dumps(
+            {
+                "system_rev": system_rev,
+                "ski": "0.7.4",
+                "daemons": {"core": "0.9.0", "audio": "0.4.1", "gamma": "0.7.0"},
+            }
+        )
+        + "\n",
         encoding="utf-8",
     )
     (repo / "install" / "modules" / "deps.sh").write_text(
         '#!/usr/bin/env bash\nMIN_QUICKSHELL_VERSION="0.3.0"\n',
         encoding="utf-8",
     )
-    (repo / "nix").mkdir()
-    (repo / "nix" / "core.nix").write_text('version = "0.9.0";\n', encoding="utf-8")
-    (repo / "nix" / "audio.nix").write_text('version = "0.4.1";\n', encoding="utf-8")
-    (repo / "nix" / "gamma.nix").write_text('version = "0.7.0";\n', encoding="utf-8")
 
     run_git(repo, "add", "-A")
     run_git(repo, "commit", "-m", "chore: initial")
     return repo
+
+
+def set_daemon_pin(repo: Path, key: str, version: str) -> None:
+    req_path = repo / "install" / "requirements.json"
+    req = json.loads(req_path.read_text(encoding="utf-8"))
+    req.setdefault("daemons", {})[key] = version
+    req_path.write_text(json.dumps(req) + "\n", encoding="utf-8")
 
 
 def install_initial_tree(root: Path, repo: Path, version: str = "2.7.0", system_rev: int = 1, populate_store: bool = True) -> tuple[paths.UpdatePaths, dict]:
@@ -200,23 +210,13 @@ def install_initial_tree(root: Path, repo: Path, version: str = "2.7.0", system_
 class TestStageAndBootstrap(unittest.TestCase):
     def setUp(self):
         self._old_retry = os.environ.get("FLUX_UPDATE_RETRY_DELAY")
-        self._old_os_rel = os.environ.get("FLUX_OS_RELEASE")
-        self._os_tmp = tempfile.TemporaryDirectory()
-        os_rel = Path(self._os_tmp.name) / "os-release"
-        os_rel.write_text("ID=cachyos\n", encoding="utf-8")
         os.environ["FLUX_UPDATE_RETRY_DELAY"] = "0.01"
-        os.environ["FLUX_OS_RELEASE"] = str(os_rel)
 
     def tearDown(self):
         if self._old_retry is None:
             os.environ.pop("FLUX_UPDATE_RETRY_DELAY", None)
         else:
             os.environ["FLUX_UPDATE_RETRY_DELAY"] = self._old_retry
-        if self._old_os_rel is None:
-            os.environ.pop("FLUX_OS_RELEASE", None)
-        else:
-            os.environ["FLUX_OS_RELEASE"] = self._old_os_rel
-        self._os_tmp.cleanup()
 
     def test_reuse_existing_files_and_download_only_changed(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -276,7 +276,7 @@ class TestStageAndBootstrap(unittest.TestCase):
             upaths, _ = install_initial_tree(root, repo, version="2.7.0", populate_store=True)
 
             (repo / "version.txt").write_text("2.7.1\n", encoding="utf-8")
-            (repo / "nix" / "core.nix").write_text('version = "0.9.1";\n', encoding="utf-8")
+            set_daemon_pin(repo, "core", "0.9.1")
             run_git(repo, "add", "-A")
             run_git(repo, "commit", "-m", "chore: bump core")
 
@@ -406,7 +406,7 @@ class TestStageAndBootstrap(unittest.TestCase):
                 "#!/usr/bin/env bash\n# scope: system\nset -euo pipefail\n",
                 encoding="utf-8",
             )
-            (repo / "nix" / "core.nix").write_text('version = "0.9.5";\n', encoding="utf-8")
+            set_daemon_pin(repo, "core", "0.9.5")
             run_git(repo, "add", "-A")
             run_git(repo, "commit", "-m", "v2.8.0")
 

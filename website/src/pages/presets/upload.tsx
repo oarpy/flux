@@ -756,7 +756,7 @@ function Upload(): ReactNode {
       {incomplete && (
         <div className={styles.notice} style={{marginTop: '1.4rem'}}>
           This preset is incomplete: it has no settings, so applying it would only change the wallpaper. Update Flux with{' '}
-          <code>flux update</code> (or see the <a href="/installation">installation guide</a>), then share the preset again.
+          <code>flux update</code> (or see the <Link to="/installation">installation guide</Link>), then share the preset again.
         </div>
       )}
 

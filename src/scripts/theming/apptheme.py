@@ -23,10 +23,7 @@ STATE_VERSION = 1
 MATUGEN_TIMEOUT = 60
 EXTRA_BIN_DIRS = (
     "~/.local/bin",
-    "~/.nix-profile/bin",
     "~/.cargo/bin",
-    "/run/current-system/sw/bin",
-    "/etc/profiles/per-user/{user}/bin",
     "/var/lib/flatpak/exports/bin",
     "~/.local/share/flatpak/exports/bin",
     "/usr/local/bin",
@@ -178,9 +175,8 @@ def atomic_write(path, data, follow_symlink=False, sync=True):
 
 def search_path():
     dirs = [d for d in os.environ.get("PATH", "").split(":") if d]
-    user = os.environ.get("USER", "")
     for extra in EXTRA_BIN_DIRS:
-        dirs.append(os.path.expanduser(extra.replace("{user}", user)))
+        dirs.append(os.path.expanduser(extra))
     seen, out = set(), []
     for d in dirs:
         if d not in seen:

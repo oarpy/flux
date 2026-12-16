@@ -16,19 +16,6 @@ Configuration is stored in `~/.config/umbriel`. The main file is `config.toml`, 
 
 The bundled files use the current action syntax, where an action and its arguments are separated by spaces (`workspace-switch --index 3`, `spawn kitty`). Older Umbriel builds used a colon (`spawn:kitty`) and reject these files, so use a current build. Validate a config without starting the compositor using `umbriel config validate -c ~/.config/umbriel/config.toml`.
 
-:::warning[NixOS]
-Nixpkgs currently ships an older snapshot of Umbriel that still uses the colon syntax and rejects these files. Use the upstream flake, which provides current builds. Add `inputs.umbriel.url = "github:noctalia-dev/umbriel";`, then import its module and enable it:
-
-```nix
-{ inputs, ... }:
-{
-  imports = [ inputs.umbriel.nixosModules.default ];
-
-  programs.umbriel.enable = true;
-}
-```
-:::
-
 ## Autostart
 
 The shell daemon is launched from `config/autostart.toml`:

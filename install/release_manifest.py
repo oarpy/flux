@@ -24,13 +24,13 @@ from status import atomic_write_json
 from versions import parse_version
 
 
+# (binary name, key under "daemons" in install/requirements.json, upstream repo name)
 DAEMON_SPECS = (
-    ("serpantinum-core", "nix/core.nix", "serpantinum-core"),
-    ("serpantinum-audio", "nix/audio.nix", "serpantinum-audio"),
-    ("serpantinum-gamma", "nix/gamma.nix", "serpantinum-gamma"),
+    ("serpantinum-core", "core", "serpantinum-core"),
+    ("serpantinum-audio", "audio", "serpantinum-audio"),
+    ("serpantinum-gamma", "gamma", "serpantinum-gamma"),
 )
 
-NIX_VERSION_RE = re.compile(r'version\s*=\s*"(\d+\.\d+\.\d+)"')
 QUICKSHELL_MIN_RE = re.compile(r'MIN_QUICKSHELL_VERSION="(\d+\.\d+\.\d+)"')
 ASSET_ARCH_RE = re.compile(r"-(x86_64|aarch64)-linux\.tar\.gz$")
 
@@ -60,7 +60,7 @@ def detect_repo_slug(repo_root: Path) -> str:
     return "oarpy/flux"
 
 
-def read_requirements(repo_root: Path, ref: str) -> dict:
+def load_requirements_json(repo_root: Path, ref: str) -> dict:
     raw_req = git_show(repo_root, ref, "install/requirements.json")
     if raw_req is None:
         fallback = repo_root / "install" / "requirements.json"
@@ -69,6 +69,13 @@ def read_requirements(repo_root: Path, ref: str) -> dict:
         else:
             raise RuntimeError(f"install/requirements.json not found at {ref}")
     req_data = json.loads(raw_req)
+    if not isinstance(req_data, dict):
+        raise RuntimeError(f"install/requirements.json at {ref} is not a JSON object")
+    return req_data
+
+
+def read_requirements(repo_root: Path, ref: str) -> dict:
+    req_data = load_requirements_json(repo_root, ref)
     sys_rev = req_data.get("system_rev")
     ski_ver = req_data.get("ski")
     if not isinstance(sys_rev, int) or isinstance(sys_rev, bool) or sys_rev < 1:
@@ -92,15 +99,14 @@ def read_requirements(repo_root: Path, ref: str) -> dict:
 
 
 def read_pinned_daemon_versions(repo_root: Path, ref: str) -> dict[str, str]:
+    daemons = load_requirements_json(repo_root, ref).get("daemons")
+    if not isinstance(daemons, dict):
+        raise RuntimeError(f"\"daemons\" pins missing from install/requirements.json at {ref}")
     pins: dict[str, str] = {}
-    for bin_name, nix_path, _ in DAEMON_SPECS:
-        content = git_show(repo_root, ref, nix_path)
-        if content is None:
-            raise RuntimeError(f"{nix_path} not found at {ref}")
-        match = NIX_VERSION_RE.search(content)
-        if not match:
-            raise RuntimeError(f"version pin not found in {nix_path} at {ref}")
-        ver = match.group(1)
+    for bin_name, key, _ in DAEMON_SPECS:
+        ver = daemons.get(key)
+        if not isinstance(ver, str):
+            raise RuntimeError(f"daemons.{key} pin missing from install/requirements.json at {ref}")
         parse_version(ver)
         pins[bin_name] = ver
     return pins

@@ -185,9 +185,6 @@ GuideTab {
                                     if (Updater.state === "error") {
                                         return Updater.errorMessage || Updater.errorCode || I18n.t("updater.about.failed_generic") || "Could not complete the update.";
                                     }
-                                    if (Updater.kind === "nix") {
-                                        return I18n.t("updater.about.external_nix", { version: Updater.remoteVersion }) || ("Version " + Updater.remoteVersion + " is available. Update your flake input to install it.");
-                                    }
                                     return I18n.t("updater.about.external_package", { version: Updater.remoteVersion }) || ("Version " + Updater.remoteVersion + " is available. Update it through your package manager.");
                                 }
                                 font.family: ThemeBackend.fontFamily

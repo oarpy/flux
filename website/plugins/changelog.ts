@@ -171,7 +171,7 @@ export default function changelogPlugin(context: LoadContext): Plugin<LoadedPack
         const releasesData = await actions.createData(`changelog-${source.id}.json`, JSON.stringify(releases));
         const packageData = await actions.createData(`changelog-${source.id}-package.json`, JSON.stringify(source));
         actions.addRoute({
-          path: source.path,
+          path: `${context.baseUrl.replace(/\/+$/, '')}${source.path}`,
           component: '@site/src/components/Changelog/index.tsx',
           modules: {releases: releasesData, packages: packagesData, current: packageData},
           exact: true,

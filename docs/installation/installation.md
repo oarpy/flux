@@ -11,9 +11,17 @@ slug: /installation
 **Migrating from v1:** All previous configuration will be backed up and unused. Configuration of compositor settings such as monitors, keybinds, and autostart is now up to you, as the project migrated from being dotfiles to being a shell.
 :::
 
-Flux installs through an automated script on Arch Linux, Fedora, Void Linux, Gentoo, and their derivatives. The script detects your distribution and uses the matching package manager (`pacman`, `dnf`, `xbps`, or `emerge`). On NixOS, use the [flake and modules](/installation/nixos) instead.
+Flux supports Arch Linux and Arch-based distributions such as EndeavourOS, Manjaro, CachyOS, Garuda and Artix, on systemd, OpenRC and other init systems. Other distributions are not supported.
 
-Use this installer:
+There are three ways to install it:
+
+- [Install script](#install-script): installs everything, sets up your configs, services and login screen, and keeps Flux up to date on its own. Recommended for most people.
+- [AUR packages](#aur-packages): `flux` or `flux-git`, installed and updated with your AUR helper.
+- [Build from source](#build-from-source): build the same package yourself from this repository with `makepkg`.
+
+The packages and the install script conflict with each other, so pick one.
+
+## Install script
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/oarpy/flux/trunk/install/get.sh | bash
@@ -25,11 +33,13 @@ If this doesn't work, use:
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/oarpy/flux/trunk/install/install.sh)"
 ```
 
+The script installs dependencies with `pacman` (setting up `yay` for AUR packages if you have no AUR helper), deploys Flux, its configs and the bundled daemons, and sets up services and the SDDM login screen.
+
 :::info[NOTE]
 Once installed, Flux updates automatically in the background and prompts you to restart when a new release is ready. You can also run `flux update` in a terminal, or disable background downloads in **Settings -> General -> Automatic updates**. With automatic updates off, the shell only tells you when a new release is out, and you install it with `flux update`.
 :::
 
-## Updating
+### Updating
 
 Script-installed copies of Flux live in versioned trees under `${XDG_DATA_HOME:-$HOME/.local/share}/flux` (using the same `XDG_DATA_HOME` for the installer and your desktop session).
 
@@ -38,59 +48,30 @@ Script-installed copies of Flux live in versioned trees under `${XDG_DATA_HOME:-
 - **Automatic rollback:** if a freshly activated version exits before confirming startup (within 30 seconds) while your session is still running, `fluxd` rolls back to the previous version and blocks that release from re-staging automatically. Logging out during that window doesn't count as a crash. A shell that hangs instead of exiting can be reverted manually with `flux update rollback`.
 - **Command links:** `flux`, `fluxd` and the bundled daemons are linked from `/usr/local/bin` and `~/.local/bin` once, at install time. If those links are missing or point to an old copy, the About tab shows **Repair**, and `flux update` fixes them, asking for your password.
 - **Terminal for password prompts:** the **Update** and **Repair** buttons open the terminal set in Settings › Launcher › Terminal command. If that program isn't installed, they use `$TERMINAL`, `xdg-terminal-exec`, or the first of kitty, foot, Alacritty, Ghostty, WezTerm, Konsole, GNOME Terminal, Console, Xfce Terminal or xterm that is installed.
-- **Nix and package-managed installs:** NixOS/Nix-store installs show a notice to update your flake input, and manual PKGBUILD installs show a notice to update through your package manager. Neither ever downloads files or opens the installer.
+- **Package installs:** installs from the AUR or a locally built package show a notice to update through your package manager. They never download files or open the installer.
 - **Local code edits:** installed version trees are read-only content-addressed hardlinks shared between versions, so editing a file under `~/.local/share/flux/versions/` fails with "permission denied". Forcing the edit with `chmod` changes every version that shares the file, and `flux update status --verify` reports it. To edit QML or scripts, run Flux from a git checkout instead (detected automatically as a `dev` install).
 - **Installer compatibility:** re-running the curl installer remains supported for fresh installs, repairs, and migrating installs from v2.6.4 or older onto the self-updating layout.
 
-## Fedora
+## AUR packages
 
-Fedora and its derivatives, such as **Nobara** and **Ultramarine**, are installed with `dnf`. Fedora does not package `gpu-screen-recorder`, so screen recording is unavailable there. SDDM is set up with its Wayland greeter, since Fedora ships no Xorg server. Mango and Umbriel are installed from the [Terra](https://terra.fyralabs.com) repository, which the installer enables when needed.
-
-## Void Linux
-
-Void Linux, both glibc and musl, is installed with `xbps`. Everything comes from the official repositories except:
-
-- **Hyprland**, which Void does not package. When you select it, the installer adds the third-party [black-hole.dev](https://mirror.black-hole.dev) repository in `/etc/xbps.d/20-flux-hyprland.conf` and accepts its signing key.
-- **Umbriel**, which Void does not package either. When you select it, the installer adds the third-party [UniversalRepository](https://universalrepo.pages.dev) in `/etc/xbps.d/10-universalrepository.conf` and accepts its signing key.
-
-Niri, Sway, and Mango come from the official repositories.
-- **adw-gtk3** and **JetBrains Mono**, which are downloaded from their latest GitHub releases into `/usr/share/themes` and `/usr/share/fonts`.
-
-Services are enabled through runit. `dbus`, `bluetoothd`, and `power-profiles-daemon` start right away. `NetworkManager` and `sddm` start from the next boot, so the installer does not cut your network or take over the screen while it runs. If `dhcpcd` or `wpa_supplicant` were enabled, they are kept from starting at the next boot, since they conflict with NetworkManager. Wi-Fi networks must then be connected again through Flux or `nmcli`. Display managers being replaced keep running until you reboot.
-
-PipeWire is configured system-wide to launch WirePlumber and `pipewire-pulse`, with ALSA routed through it. Sessions started from SDDM get a D-Bus session bus and PipeWire automatically. If you start your compositor from a TTY instead, launch it with `dbus-run-session` and start `pipewire` from its autostart.
-
-## Gentoo
-
-Gentoo and its derivatives are installed with `emerge` on both glibc and musl, with systemd or OpenRC. Before emerging packages, the installer writes the required USE flags (including `sound-server`, `pipewire-alsa`, `bluetooth`, `dbus`, and `echo-cancel` on `media-video/pipewire`, `vulkan` on `media-video/ffmpeg`, Qt6 Wayland/PipeWire/QML flags, and `weston` for the SDDM Wayland greeter) and testing keywords (`~amd64` / `~arm64`) to `/etc/portage/package.use/flux` and `/etc/portage/package.accept_keywords/flux` (or appends to `/etc/portage/package.use` and `/etc/portage/package.accept_keywords` when those are files).
-
-Packages outside the main `gentoo` tree are pulled from overlays enabled via `eselect repository`:
-
-- **GURU** (`eselect repository enable guru` and `emaint sync -r guru`), which provides `quickshell`, `matugen`, `satty`, `gpu-screen-recorder`, `adw-gtk3`, `xwayland-satellite`, **Niri**, **Mango**, and **Umbriel**.
-- **hyproverlay** (`eselect repository enable hyproverlay`), which is only enabled when you select **Hyprland**.
-
-**Sway** comes from the main `gentoo` repository.
-
-On systemd, the installer enables `NetworkManager`, `bluetooth`, `power-profiles-daemon`, and `sddm.service`, along with the `pipewire.socket`, `pipewire-pulse.socket`, and `wireplumber.service` user units.
-
-On OpenRC, the installer adds `dbus`, `elogind`, `bluetooth`, `power-profiles-daemon`, and `NetworkManager` to the `default` runlevel. If `dhcpcd` or `wpa_supplicant` are enabled, they are removed from `default`, while an active `dhcpcd` or `net.*` connection stays running until reboot so your network is not interrupted. SDDM is enabled through `gui-libs/display-manager-init` by setting `DISPLAYMANAGER="sddm"` in `/etc/conf.d/display-manager` and adding `display-manager` to `default`. SDDM Wayland sessions are wrapped with `dbus-run-session` and `gentoo-pipewire-launcher` so D-Bus and PipeWire start automatically; if you launch your compositor from a TTY instead, start it with `dbus-run-session` and run `gentoo-pipewire-launcher` from its autostart.
-
-## Arch Linux and derivatives
-
-Arch Linux and its derivatives (EndeavourOS, Manjaro, CachyOS, Garuda, Artix and others) are supported on systemd, OpenRC and other init systems.
-
-## Build from source on Arch
-
-Arch-based distributions can build Flux as a native package from this repository instead of running the installer script. The package installs the shell system-wide and pulls in every runtime dependency the installer would. The parts of the installer that change your home directory, services, or login screen are not done by a package, so you run them yourself afterwards.
-
-The repository contains two PKGBUILDs in `packaging/aur`, and they conflict with each other:
+Flux is packaged in the AUR in two variants, which conflict with each other:
 
 | Package | Builds |
 | --- | --- |
 | `flux` | The latest tagged release |
-| `flux-git` | The latest commit on `master` |
+| `flux-git` | The latest commit on `trunk` |
 
-Install the build tools:
+Install one with your AUR helper, for example:
+
+```bash
+paru -S flux
+```
+
+or `yay -S flux-git` for the latest commit. The package installs the shell system-wide and pulls in every runtime dependency the installer would. The parts of the installer that change your home directory, services, or login screen are not done by a package, so follow the [package setup](#package-setup) steps afterwards.
+
+## Build from source
+
+You can also build the same package yourself from the PKGBUILDs in `packaging/aur` of this repository. Install the build tools:
 
 ```bash
 sudo pacman -S --needed base-devel git
@@ -104,10 +85,14 @@ cd flux/packaging/aur/flux
 makepkg -si
 ```
 
-For the latest commit instead of the latest release, use `cd flux/packaging/aur/flux-git`. `makepkg -si` installs the remaining dependencies with `pacman`, builds the package, and installs it.
+For the latest commit instead of the latest release, use `cd flux/packaging/aur/flux-git`. `makepkg -si` installs the remaining dependencies with `pacman`, builds the package, and installs it. Then follow the [package setup](#package-setup) steps.
+
+## Package setup
+
+These steps apply to both the AUR packages and a package you built yourself.
 
 :::warning[IMPORTANT]
-Do not run the installer script on a system where Flux is installed this way. It would place a second copy in `~/.local/share/flux` and link it over the packaged one. Update by rebuilding the package, as described below, and use the steps that follow for anything the installer would otherwise do. The in-app updater detects package-managed installs and reminds you to update through your package manager instead of downloading updates.
+Do not run the installer script on a system where Flux is installed as a package. It would place a second copy in `~/.local/share/flux` and link it over the packaged one. Update through your AUR helper or by rebuilding the package, as described below, and use the steps that follow for anything the installer would otherwise do. The in-app updater detects package-managed installs and reminds you to update through your package manager instead of downloading updates.
 :::
 
 ### What the package does
@@ -287,7 +272,9 @@ Log in to your compositor. The configs from step 1 start Flux on login. If you k
 
 ### Updating and removing
 
-To update, pull the repository and build again. The new package replaces the installed one:
+With an AUR helper, update as usual, for example `paru -Syu`. For `flux-git`, ask your helper to rebuild development packages (`paru -Syu --devel` or `yay -Syu --devel`).
+
+If you built the package yourself, pull the repository and build again. The new package replaces the installed one:
 
 ```bash
 cd flux
@@ -301,5 +288,7 @@ Removing the package leaves everything in your home directory alone:
 ```bash
 sudo pacman -Rns flux
 ```
+
+Use `flux-git` instead of `flux` if that is the variant you installed.
 
 Delete `~/.config/flux`, `~/.local/state/flux`, and `~/.cache/flux` yourself if you also want your settings gone.

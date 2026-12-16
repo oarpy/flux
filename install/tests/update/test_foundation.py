@@ -335,32 +335,25 @@ class TestKindAndEngineCli(unittest.TestCase):
     def test_detect_kinds(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            fake_os = root / "os-release"
-            fake_os.write_text('ID=arch\n', encoding="utf-8")
-
             dev_tree = root / "repo"
             dev_tree.mkdir()
-            self.assertEqual(kind.detect_kind(dev_tree, os_release_path=fake_os), "dev")
+            self.assertEqual(kind.detect_kind(dev_tree), "dev")
 
             pkg_tree = root / "pkg"
             pkg_tree.mkdir()
             (pkg_tree / "package-managed").write_text("pacman\n", encoding="utf-8")
-            self.assertEqual(kind.detect_kind(pkg_tree, os_release_path=fake_os), "package")
-
-            nixos_os = root / "nixos-release"
-            nixos_os.write_text('ID=nixos\n', encoding="utf-8")
-            self.assertEqual(kind.detect_kind(dev_tree, os_release_path=nixos_os), "nix")
+            self.assertEqual(kind.detect_kind(pkg_tree), "package")
 
             base = root / "flux"
             vtree = base / "versions" / "2.7.0-aaaaaaaaaaaa"
             vtree.mkdir(parents=True)
             tree.atomic_symlink(base / "current", "versions/2.7.0-aaaaaaaaaaaa")
-            self.assertEqual(kind.detect_kind(vtree, base=base, os_release_path=fake_os), "script")
+            self.assertEqual(kind.detect_kind(vtree, base=base), "script")
 
             legacy_base = root / "legacy_serp"
             (legacy_base / "bin").mkdir(parents=True)
             (legacy_base / "src").mkdir(parents=True)
-            self.assertEqual(kind.detect_kind(legacy_base, base=legacy_base, os_release_path=fake_os), "legacy")
+            self.assertEqual(kind.detect_kind(legacy_base, base=legacy_base), "legacy")
 
     def test_check_layout_links(self):
         with tempfile.TemporaryDirectory() as tmp:

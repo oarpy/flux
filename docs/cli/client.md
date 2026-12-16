@@ -107,7 +107,7 @@ Stops the daemon and starts it again.
 Manages self-updates for script-installed copies of Flux:
 
 - `flux update [--yes] [--no-restart]`: Check for a new release, download changed files, run any administrator system steps if required, and prompt to restart the shell.
-- `flux update check [--json]`: Check for available updates without downloading. Exits `0` when up to date, `10` when an update is available, `2` for Nix or package-managed installs, and `1` on error.
+- `flux update check [--json]`: Check for available updates without downloading. Exits `0` when up to date, `10` when an update is available, `2` for package-managed installs and git checkouts, and `1` on error.
 - `flux update status [--json]`: Show current updater state, installed version, pending target, tier, and log path.
 - `flux update rollback [--yes] [--no-restart]`: Switch back to the previous installed version and prompt to restart.
 

@@ -198,7 +198,7 @@ def classify_manifest(
     if kind_name == "dev":
         return {"action": "stop", "state": "dev", "tier": None, "reasons": [], "update_available": False}
 
-    if kind_name in ("nix", "package"):
+    if kind_name == "package":
         avail = bool(current_version and is_valid_version(current_version) and is_newer(target_version, current_version))
         return {
             "action": "stop",
@@ -883,7 +883,7 @@ def check_for_update(
         logger.info(f"background check skipped ({exc})")
         existing = read_status(paths.status_file)
         state_val = existing.get("state") if existing.get("state") in ("ready", "rolled_back") else (
-            "external" if kind_name in ("nix", "package") else "idle"
+            "external" if kind_name == "package" else "idle"
         )
         out = {
             "kind": kind_name,
@@ -918,7 +918,7 @@ def check_for_update(
     target_version = parsed["version"]
 
     if parsed["format"] > SUPPORTED_FORMAT:
-        if kind_name in ("nix", "package"):
+        if kind_name == "package":
             avail = target_version if (current_version and is_valid_version(current_version) and is_newer(target_version, current_version)) else None
             write_status(
                 paths.status_file,

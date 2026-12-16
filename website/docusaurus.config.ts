@@ -4,6 +4,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 import changelogPlugin from './plugins/changelog';
 
 const CF_BEACON_TOKEN = 'c2690c3444a34bc4aed5966aa3778e88';
+const BASE_URL = '/flux/';
 const FONT_STYLESHEET_URL =
   'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap';
 
@@ -16,8 +17,8 @@ const config: Config = {
     v4: true,
   },
 
-  url: 'https://oarpy.github.io/flux',
-  baseUrl: '/',
+  url: 'https://oarpy.github.io',
+  baseUrl: BASE_URL,
   trailingSlash: false,
 
   organizationName: 'oarpy',
@@ -88,15 +89,15 @@ const config: Config = {
     },
     {
       tagName: 'link',
-      attributes: {rel: 'icon', href: '/favicon-48.png', type: 'image/png', sizes: '48x48'},
+      attributes: {rel: 'icon', href: `${BASE_URL}favicon-48.png`, type: 'image/png', sizes: '48x48'},
     },
     {
       tagName: 'link',
-      attributes: {rel: 'icon', href: '/favicon-192.png', type: 'image/png', sizes: '192x192'},
+      attributes: {rel: 'icon', href: `${BASE_URL}favicon-192.png`, type: 'image/png', sizes: '192x192'},
     },
     {
       tagName: 'link',
-      attributes: {rel: 'apple-touch-icon', href: '/apple-touch-icon.png'},
+      attributes: {rel: 'apple-touch-icon', href: `${BASE_URL}apple-touch-icon.png`},
     },
   ],
 
@@ -123,7 +124,7 @@ const config: Config = {
           sidebarPath: './sidebars.ts',
           routeBasePath: '/',
           path: '../docs',
-          editUrl: 'https://github.com/oarpy/flux/edit/master/docs/',
+          editUrl: 'https://github.com/oarpy/flux/edit/trunk/docs/',
         },
         blog: false,
         theme: {
@@ -270,7 +271,7 @@ const config: Config = {
     prism: {
       theme: prismThemes.github,
       darkTheme: prismThemes.dracula,
-      additionalLanguages: ['bash', 'ini', 'json', 'lua', 'nix'],
+      additionalLanguages: ['bash', 'ini', 'json', 'lua'],
     },
   } satisfies Preset.ThemeConfig,
 };

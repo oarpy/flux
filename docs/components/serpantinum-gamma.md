@@ -103,7 +103,7 @@ All properties emit `PropertiesChanged`. The full list of members is in the [ser
 
 The install script and self-updater download the pinned release for `x86_64`, check it against the published checksums, and store it inside the versioned install tree (symlinked from `/usr/local/bin` and `~/.local/bin`). On other architectures it prints a warning and leaves the shell without the blue light filter, so build it from source there. Updating Flux updates the bundled binary together with the shell.
 
-The Arch packages bundle a release, and the Nix flake builds it from source.
+The AUR packages bundle a release.
 
 ### Checking the installation
 
@@ -129,18 +129,9 @@ The package installs `share/dbus-1/services/org.serpantinum.Gamma.service`, so t
 ### Building from source
 
 ```sh
-nix-shell
+sudo pacman -S --needed rust
 cargo build --release
 packaging/stage.sh /tmp/stage
 ```
 
 Any Rust toolchain with edition 2024 works. `stage.sh` lays out `usr/bin`, the D-Bus service file and the licence.
-
-On NixOS, add the package to both lists, so that D-Bus can start the daemon:
-
-```nix
-let gamma = pkgs.callPackage /path/to/serpantinum-gamma { }; in {
-  environment.systemPackages = [ gamma ];
-  services.dbus.packages = [ gamma ];
-}
-```

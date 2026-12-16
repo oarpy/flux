@@ -75,7 +75,14 @@ def make_temp_repo(root: Path, version: str = "2.7.0", system_rev: int = 1) -> P
     (repo / "docs" / "outside.md").write_text("doc\n", encoding="utf-8")
 
     (repo / "install" / "requirements.json").write_text(
-        json.dumps({"system_rev": system_rev, "ski": "0.7.4"}) + "\n",
+        json.dumps(
+            {
+                "system_rev": system_rev,
+                "ski": "0.7.4",
+                "daemons": {"core": "0.9.0", "audio": "0.4.1", "gamma": "0.7.0"},
+            }
+        )
+        + "\n",
         encoding="utf-8",
     )
     (repo / "install" / "modules" / "deps.sh").write_text(
@@ -87,10 +94,6 @@ def make_temp_repo(root: Path, version: str = "2.7.0", system_rev: int = 1) -> P
         encoding="utf-8",
     )
 
-    (repo / "nix").mkdir()
-    (repo / "nix" / "core.nix").write_text('version = "0.9.0";\n', encoding="utf-8")
-    (repo / "nix" / "audio.nix").write_text('version = "0.4.1";\n', encoding="utf-8")
-    (repo / "nix" / "gamma.nix").write_text('version = "0.7.0";\n', encoding="utf-8")
 
     run_git(repo, "add", "-A")
     run_git(repo, "commit", "-m", "chore: initial")
@@ -170,6 +173,42 @@ class TestReleaseManifest(unittest.TestCase):
                     version="2.8.0",
                     dry_run_binaries=True,
                 )
+
+    def test_daemon_pins_read_from_requirements_at_ref(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            repo = make_temp_repo(root, version="2.7.0")
+            req_path = repo / "install" / "requirements.json"
+            req = json.loads(req_path.read_text(encoding="utf-8"))
+            req["daemons"]["core"] = "0.9.3"
+            req_path.write_text(json.dumps(req) + "\n", encoding="utf-8")
+            run_git(repo, "commit", "-am", "chore: bump core")
+
+            self.assertEqual(
+                release_manifest.read_pinned_daemon_versions(repo, "HEAD~1"),
+                {"serpantinum-core": "0.9.0", "serpantinum-audio": "0.4.1", "serpantinum-gamma": "0.7.0"},
+            )
+            self.assertEqual(release_manifest.read_pinned_daemon_versions(repo, "HEAD")["serpantinum-core"], "0.9.3")
+
+            data = release_manifest.build_release_manifest(
+                repo_root=repo,
+                ref="HEAD",
+                version="2.7.0",
+                dry_run_binaries=True,
+            )
+            self.assertEqual(data["binaries"]["serpantinum-core"], {"version": "0.9.3", "assets": {}})
+
+    def test_missing_daemon_pin_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            repo = make_temp_repo(root, version="2.7.0")
+            req_path = repo / "install" / "requirements.json"
+            req = json.loads(req_path.read_text(encoding="utf-8"))
+            del req["daemons"]["gamma"]
+            req_path.write_text(json.dumps(req) + "\n", encoding="utf-8")
+            run_git(repo, "commit", "-am", "chore: drop gamma pin")
+            with self.assertRaisesRegex(RuntimeError, "daemons.gamma"):
+                release_manifest.read_pinned_daemon_versions(repo, "HEAD")
 
     def test_fixture_builder_and_breaks(self):
         with tempfile.TemporaryDirectory() as tmp:

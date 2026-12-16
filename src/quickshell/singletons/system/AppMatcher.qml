@@ -8,7 +8,7 @@ Item {
 
     signal indexChanged()
 
-    readonly property var wrapperExecs: ["env", "sh", "bash", "zsh", "fish", "flatpak", "snap", "gtk-launch", "xdg-open", "gio", "systemd-run", "uwsm", "uwsm-app", "nix", "nix-shell", "java", "python", "python3", "wine", "electron", "dex", "sudo", "pkexec"]
+    readonly property var wrapperExecs: ["env", "sh", "bash", "zsh", "fish", "flatpak", "snap", "gtk-launch", "xdg-open", "gio", "systemd-run", "uwsm", "uwsm-app", "java", "python", "python3", "wine", "electron", "dex", "sudo", "pkexec"]
 
     function canonicalId(id) {
         if (!id) return "";
@@ -96,12 +96,6 @@ Item {
 
     readonly property var launchEnvironment: {
         let env = {};
-        for (let name of ["QT_PLUGIN_PATH", "QML2_IMPORT_PATH", "NIXPKGS_QT6_QML_IMPORT_PATH"]) {
-            let value = Quickshell.env(name);
-            if (value === null || value === undefined) continue;
-            let kept = String(value).split(":").filter(p => p !== "" && !p.startsWith("/nix/store/"));
-            env[name] = kept.length > 0 ? kept.join(":") : null;
-        }
         if (Quickshell.env("FLUX_SET_RHI_BACKEND") === "1") {
             env["QSG_RHI_BACKEND"] = null;
             env["FLUX_SET_RHI_BACKEND"] = null;

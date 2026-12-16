@@ -10,6 +10,7 @@ import {
   type PresetSummary,
 } from './api';
 import {preloadImage} from './media';
+import siteConfig from '@generated/docusaurus.config';
 
 interface CacheEntry<T> {
   value: T;
@@ -457,7 +458,7 @@ export function preloadViewRoute(): void {
   routePreloaded = true;
   const docusaurus = (window as unknown as {docusaurus?: {preload?: (path: string) => unknown}}).docusaurus;
   try {
-    docusaurus?.preload?.('/presets/view');
+    docusaurus?.preload?.(`${siteConfig.baseUrl.replace(/\/+$/, '')}/presets/view`);
   } catch {}
 }
 

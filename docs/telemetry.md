@@ -18,7 +18,7 @@ Once a day, the shell sends one empty `POST` request to `https://dots-telemetry.
 - To keep the count honest, the server counts at most 10 pings per IP address per day, enough for a household or office with several machines, but not for someone spamming requests. It never stores the address. It keeps a one-way hash of the address, salted with a secret key and the current date, only until the day ends, then deletes it. Hashes from different days cannot be linked to each other, and the hash cannot be turned back into an address.
 - The only thing kept long term is a number per day, such as `2026-11-27: 412`.
 
-This applies to every install method, including the AUR and Nix packages.
+This applies to every install method, including the AUR packages.
 
 To turn it off, uncheck **Settings → General → Daily ping**, or set it in `~/.config/flux/settings.json`:
 
@@ -32,7 +32,7 @@ To turn it off, uncheck **Settings → General → Daily ping**, or set it in `~
 
 ## Installer telemetry
 
-The `install.sh` installer reports when an install starts and finishes, so failed installs and broken packages show up. Package installs from the AUR or Nix send none of this.
+The `install.sh` installer reports when an install starts and finishes, so failed installs and broken packages show up. Package installs from the AUR or a self-built package send none of this.
 
 When the installer finishes, it sends the report below. Automatic updates and `flux update` send the same report when an update is installed, and follow the same setting.
 

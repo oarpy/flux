@@ -21,7 +21,7 @@ import tree
 
 
 class TestUpdateCli(unittest.TestCase):
-    def _cli_env(self, root: Path, upaths, os_rel: Path, lang: str = "en_US.UTF-8", update_url: str = "") -> dict:
+    def _cli_env(self, root: Path, upaths, lang: str = "en_US.UTF-8", update_url: str = "") -> dict:
         home = root / "home"
         env = dict(os.environ)
         env["HOME"] = str(home)
@@ -35,7 +35,6 @@ class TestUpdateCli(unittest.TestCase):
         env.pop("FLUX_DIR", None)
         env.pop("I18N_DIR", None)
         env["FLUX_SYSTEM_PREFIX"] = str(upaths.system_prefix)
-        env["FLUX_OS_RELEASE"] = str(os_rel)
         env["FLUX_DAEMON_PID_FILE"] = str(root / "no_daemon.pid")
         env["FLUX_UPDATE_RETRY_DELAY"] = "0.01"
         env["LANG"] = lang
@@ -69,15 +68,13 @@ class TestUpdateCli(unittest.TestCase):
     def test_cli_ignores_inherited_dir_from_old_layout(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            os_rel = root / "os-release"
-            os_rel.write_text("ID=cachyos\n", encoding="utf-8")
 
             repo = self._make_full_repo(root, version="2.7.0")
             upaths, _ = tsb.install_initial_tree(root, repo, version="2.7.0", system_rev=1)
             cli_bin = upaths.user_bin_dir / "flux"
 
             for stale in (upaths.base / "src", upaths.versions_dir / "2.6.4-000000000000" / "src"):
-                env = self._cli_env(root, upaths, os_rel)
+                env = self._cli_env(root, upaths)
                 env["FLUX_DIR"] = str(stale)
                 proc = subprocess.run([str(cli_bin), "update", "status", "--json"], env=env, capture_output=True, text=True)
                 self.assertEqual(proc.returncode, 0, proc.stderr)
@@ -86,8 +83,6 @@ class TestUpdateCli(unittest.TestCase):
     def test_update_check_status_apply_and_rollback(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            os_rel = root / "os-release"
-            os_rel.write_text("ID=cachyos\n", encoding="utf-8")
 
             repo = self._make_full_repo(root, version="2.7.0")
             upaths, _ = tsb.install_initial_tree(root, repo, version="2.7.0", system_rev=1)
@@ -96,7 +91,7 @@ class TestUpdateCli(unittest.TestCase):
             serve_same = root / "serve_same"
             with tsb.CountingServer(serve_same) as srv:
                 fixture.build_fixture_release(repo, "HEAD", "2.7.0", serve_same, srv.base_url)
-                env = self._cli_env(root, upaths, os_rel, update_url=f"{srv.base_url}/latest/manifest.json")
+                env = self._cli_env(root, upaths, update_url=f"{srv.base_url}/latest/manifest.json")
                 proc = subprocess.run([str(cli_bin), "update", "check", "--json"], env=env, capture_output=True, text=True)
                 self.assertEqual(proc.returncode, 0, proc.stderr)
                 parsed = json.loads(proc.stdout)
@@ -106,7 +101,7 @@ class TestUpdateCli(unittest.TestCase):
             serve_none = root / "serve_none"
             serve_none.mkdir()
             with tsb.CountingServer(serve_none) as srv:
-                env = self._cli_env(root, upaths, os_rel, update_url=f"{srv.base_url}/latest/manifest.json")
+                env = self._cli_env(root, upaths, update_url=f"{srv.base_url}/latest/manifest.json")
                 proc = subprocess.run([str(cli_bin), "update", "check", "--json"], env=env, capture_output=True, text=True)
                 self.assertEqual(proc.returncode, 0, proc.stderr)
                 self.assertEqual(json.loads(proc.stdout)["state"], "idle")
@@ -119,7 +114,7 @@ class TestUpdateCli(unittest.TestCase):
 
             proc_rb = subprocess.run(
                 [str(cli_bin), "update", "rollback"],
-                env=self._cli_env(root, upaths, os_rel),
+                env=self._cli_env(root, upaths),
                 capture_output=True,
                 text=True,
             )
@@ -133,7 +128,7 @@ class TestUpdateCli(unittest.TestCase):
             serve_new = root / "serve_new"
             with tsb.CountingServer(serve_new) as srv:
                 fixture.build_fixture_release(repo, "HEAD", "2.7.1", serve_new, srv.base_url)
-                env = self._cli_env(root, upaths, os_rel, update_url=f"{srv.base_url}/latest/manifest.json")
+                env = self._cli_env(root, upaths, update_url=f"{srv.base_url}/latest/manifest.json")
 
                 proc_chk = subprocess.run([str(cli_bin), "update", "check", "--json"], env=env, capture_output=True, text=True)
                 self.assertEqual(proc_chk.returncode, 10, proc_chk.stderr)
@@ -162,7 +157,7 @@ class TestUpdateCli(unittest.TestCase):
             self.assertEqual(activation.preflight(upaths, qs_probe=False, ski_probe=False), "activate")
             proc_rb2 = subprocess.run(
                 [str(cli_bin), "update", "rollback", "--no-restart"],
-                env=self._cli_env(root, upaths, os_rel),
+                env=self._cli_env(root, upaths),
                 capture_output=True,
                 text=True,
             )
@@ -173,13 +168,11 @@ class TestUpdateCli(unittest.TestCase):
     def test_external_legacy_and_localized_help(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            os_rel = root / "os-release"
-            os_rel.write_text("ID=cachyos\n", encoding="utf-8")
             repo = self._make_full_repo(root, version="2.7.0")
             upaths, _ = tsb.install_initial_tree(root, repo, version="2.7.0", system_rev=1)
             cli_bin = upaths.user_bin_dir / "flux"
 
-            env_en = self._cli_env(root, upaths, os_rel, lang="en_US.UTF-8")
+            env_en = self._cli_env(root, upaths, lang="en_US.UTF-8")
             p_en = subprocess.run([str(cli_bin), "update", "--help"], env=env_en, capture_output=True, text=True)
             self.assertEqual(p_en.returncode, 0)
             self.assertIn("flux update rollback", p_en.stdout)
@@ -187,17 +180,10 @@ class TestUpdateCli(unittest.TestCase):
             cfg_file = upaths.config_dir / "settings.json"
             cfg_file.parent.mkdir(parents=True, exist_ok=True)
             cfg_file.write_text('{"general": {"language": "ru"}}\n', encoding="utf-8")
-            env_ru = self._cli_env(root, upaths, os_rel, lang="ru_RU.UTF-8")
+            env_ru = self._cli_env(root, upaths, lang="ru_RU.UTF-8")
             p_ru = subprocess.run([str(cli_bin), "update", "--help"], env=env_ru, capture_output=True, text=True)
             self.assertEqual(p_ru.returncode, 0)
             self.assertIn("Использование:", p_ru.stdout)
-
-            nix_os = root / "nixos-release"
-            nix_os.write_text("ID=nixos\n", encoding="utf-8")
-            env_nix = self._cli_env(root, upaths, nix_os, lang="en_US.UTF-8")
-            p_nix = subprocess.run([str(cli_bin), "update"], env=env_nix, capture_output=True, text=True)
-            self.assertEqual(p_nix.returncode, 2)
-            self.assertIn("Nix", p_nix.stdout)
 
             (upaths.system_bin_dir / "serpantinum-core").unlink()
             no_sudo_bin = root / "no_sudo_bin"
@@ -231,8 +217,6 @@ class TestUpdateCli(unittest.TestCase):
     def test_update_repairs_broken_command_links(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            os_rel = root / "os-release"
-            os_rel.write_text("ID=cachyos\n", encoding="utf-8")
             repo = self._make_full_repo(root, version="2.7.0")
             upaths, _ = tsb.install_initial_tree(root, repo, version="2.7.0", system_rev=1)
             cli_bin = upaths.user_bin_dir / "flux"
@@ -252,7 +236,7 @@ class TestUpdateCli(unittest.TestCase):
             serve = root / "serve"
             with tsb.CountingServer(serve) as srv:
                 fixture.build_fixture_release(repo, "HEAD", "2.7.0", serve, srv.base_url)
-                env = self._cli_env(root, upaths, os_rel, update_url=f"{srv.base_url}/latest/manifest.json")
+                env = self._cli_env(root, upaths, update_url=f"{srv.base_url}/latest/manifest.json")
                 env["PATH"] = f"{stub_bin}:{env.get('PATH', '')}"
 
                 chk = subprocess.run([str(cli_bin), "update", "check", "--json"], env=env, capture_output=True, text=True)
@@ -274,8 +258,6 @@ class TestUpdateCli(unittest.TestCase):
     def test_update_reports_failed_link_repair(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            os_rel = root / "os-release"
-            os_rel.write_text("ID=cachyos\n", encoding="utf-8")
             repo = self._make_full_repo(root, version="2.7.0")
             upaths, _ = tsb.install_initial_tree(root, repo, version="2.7.0", system_rev=1)
             cli_bin = upaths.user_bin_dir / "flux"
@@ -286,7 +268,7 @@ class TestUpdateCli(unittest.TestCase):
             sudo = stub_bin / "sudo"
             sudo.write_text("#!/usr/bin/env bash\nexit 1\n", encoding="utf-8")
             sudo.chmod(0o755)
-            env = self._cli_env(root, upaths, os_rel, update_url="http://127.0.0.1:1/latest/manifest.json")
+            env = self._cli_env(root, upaths, update_url="http://127.0.0.1:1/latest/manifest.json")
             env["PATH"] = f"{stub_bin}:{env.get('PATH', '')}"
             proc = subprocess.run([str(cli_bin), "update", "--yes"], env=env, capture_output=True, text=True)
             self.assertEqual(proc.returncode, 3, proc.stderr + proc.stdout)
@@ -296,8 +278,6 @@ class TestUpdateCli(unittest.TestCase):
     def test_update_reports_system_steps_that_left_ski_outdated(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            os_rel = root / "os-release"
-            os_rel.write_text("ID=cachyos\n", encoding="utf-8")
             repo = self._make_full_repo(root, version="2.7.0")
             upaths, _ = tsb.install_initial_tree(root, repo, version="2.7.0", system_rev=1)
             cli_bin = upaths.user_bin_dir / "flux"
@@ -316,7 +296,7 @@ class TestUpdateCli(unittest.TestCase):
             serve = root / "serve"
             with tsb.CountingServer(serve) as srv:
                 fixture.build_fixture_release(repo, "HEAD", "2.7.1", serve, srv.base_url, ski_min="0.7.9")
-                env = self._cli_env(root, upaths, os_rel, update_url=f"{srv.base_url}/latest/manifest.json")
+                env = self._cli_env(root, upaths, update_url=f"{srv.base_url}/latest/manifest.json")
                 ski = root / "guard_bin" / "ski"
                 ski.write_text("#!/usr/bin/env bash\n", encoding="utf-8")
                 ski.chmod(0o755)

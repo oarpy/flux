@@ -142,7 +142,7 @@ The full list of members is in the [serpantinum-core README](https://github.com/
 
 The install script and self-updater download the pinned release for `x86_64`, check it against the published checksums, and store it inside the versioned install tree (symlinked from `/usr/local/bin` and `~/.local/bin`). On other architectures it prints a warning and leaves the shell without the core services, so build it from source there. Updating Flux updates the bundled binary together with the shell.
 
-The Arch packages bundle a release, and the Nix flake builds it from source.
+The AUR packages bundle a release.
 
 ### Checking the installation
 
@@ -160,12 +160,12 @@ The second command should print one JSON object with your CPU, memory, temperatu
 ### Building from source
 
 ```sh
-nix-shell
+sudo pacman -S --needed rust
 cargo build --release
 packaging/stage.sh /tmp/stage
 ```
 
-Any Rust toolchain with edition 2024 works. `stage.sh` lays out `usr/bin`, the D-Bus service file and the licence. On NixOS, adding the package to `services.dbus.packages` lets D-Bus start the daemon on first use.
+Any Rust toolchain with edition 2024 works. `stage.sh` lays out `usr/bin`, the D-Bus service file and the licence.
 
 ### If something looks stuck
 

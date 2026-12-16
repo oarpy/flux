@@ -16,11 +16,9 @@ Flux is a **desktop shell**: the bar, launcher, notifications, widgets, lock scr
 It does not run on KDE Plasma or GNOME, because it needs one of the compositors above.
 
 ### 2. Which distros are supported? What about Ubuntu or Debian?
-- **Installer:** Arch and derivatives (CachyOS, EndeavourOS, Manjaro, Garuda, Artix; systemd and OpenRC), Fedora (Nobara, Ultramarine), Void (glibc/musl) and Gentoo (systemd/OpenRC).
-- **NixOS:** use the flake with its NixOS and Home Manager modules (see [NixOS](/installation/nixos)). The curl installer does **not** work on NixOS.
-- **Not supported:** Debian, Ubuntu, Mint, Astra and other apt-based distros. Windows and macOS are not supported either.
+- **Supported:** Arch Linux and Arch-based distros (CachyOS, EndeavourOS, Manjaro, Garuda, Artix; systemd and OpenRC), through the installer or the `flux` / `flux-git` AUR packages (see [Installation](/installation)).
+- **Not supported:** every other distribution, including Debian, Ubuntu, Mint and Astra. Windows and macOS are not supported either.
 - **New to Linux?** CachyOS is the easiest base.
-- **Fedora:** no built-in screen recording, because Fedora doesn't package gpu-screen-recorder. Quickshell must be 0.3 or newer.
 
 ### 3. How do I install it? Do I need to install Hyprland first?
 No. The installer brings in the compositor you choose, Quickshell and everything else. Run this from any terminal or TTY:
@@ -37,7 +35,7 @@ GPU drivers are **not** installed for you. NVIDIA users need working drivers bef
 - Reboot, then pick your compositor session (Hyprland, Niri, …) in the login manager.
 - From inside a compositor, run `fluxd start` (with the **d**). `flux start` is not a command.
 - **Another shell already installed?** CachyOS ships Noctalia; other setups include Caelestia, Omarchy, DankMaterialShell and end-4. Remove that shell, or disable its autostart, **before** installing. Two shells running at once cause broken keybinds, double bars and unstyled notifications.
-- **NixOS:** add `fluxd start` to your compositor's autostart yourself, or set `programs.flux.systemd.enable = true;` in the Home Manager module.
+- **AUR or self-built package with your own compositor config:** add `fluxd start` to your compositor's autostart yourself.
 
 ### 5. What are the default keybinds?
 These are the Hyprland defaults. Niri, Sway, Mango and Umbriel use the same keys where the compositor allows it.
@@ -130,7 +128,7 @@ remember_window_size no
 ### 12. How do I update? Will I lose my settings?
 - **2.7.0 and newer:** updates arrive automatically and the shell asks you to restart. You can also run `flux update` at any time. `flux update rollback` returns to the previous version.
 - **2.6.4 or older:** run the install command once more (choose **Update**) to move to the self-updating version.
-- **NixOS:** `nix flake update flux`, then rebuild.
+- **AUR or self-built package:** update through your AUR helper or rebuild the package. The in-app updater only tells you a new version is out.
 - **Update keeps** your settings and compositor configs. Config files are intentionally not overwritten.
 - **Reinstall** deletes all Flux files and resets the compositor defaults (keybinds, layouts, monitors). Back up `~/.config/flux` and `~/.config/hypr` (or niri/…) first, and don't click it by accident.
 - Restart (or reboot) after an update before reporting bugs. Many "it broke after the update" reports are fixed by a reboot.
@@ -214,7 +212,7 @@ Laptops use `brightnessctl`. External monitors need DDC: install `ddcutil` and l
 - **The picker stays open after choosing:** that's intended. Press **Esc** to close it.
 - **Different wallpaper per monitor:** supported.
 - **Where to find wallpapers:** Ilya's pack (installer option), the built-in Wallhaven search (2.6.0+), motionbgs.com, moewalls.com.
-- **Picker shows a solid color instead of the image:** the core is out of date. Update (on NixOS, also `nix flake update flux`).
+- **Picker shows a solid color instead of the image:** the core is out of date. Update Flux.
 
 ### 25. Desktop widgets and presets
 - **Edit widgets:** right-click the desktop, or open **Settings → Display → widget redactor**. To show a GIF, add an Image widget and choose the GIF.
@@ -225,7 +223,6 @@ Laptops use `brightnessctl`. External monitors need DDC: install `ddcutil` and l
 - **Screenshots:** Print = region, Shift + Print = region with editor, Super + Print = full screen.
 - **Recording:** open the screenshot tool and switch it to **record**. Microphone and system audio go into one track.
 - **OCR:** text recognition is in the screenshot editor.
-- **Fedora:** recording isn't available.
 
 ### 27. Equalizer, serpantinum-audio and EasyEffects
 - Since 2.3.2 the equalizer runs on [**serpantinum-audio**](/audio), which replaced EasyEffects. Your EasyEffects setup is left untouched.
@@ -259,8 +256,8 @@ The installer menu has an **Uninstall** option. To simply go back to KDE/GNOME, 
 - **Installer report:** the installer and updates report version, distro, compositor and hardware model, plus any failed packages, so broken installs can be found. Turn it off with **Anonymous telemetry** in the installer menu.
 - Full details: [Telemetry](/telemetry).
 
-### 33. Will you add a keybind editor, display settings, VPN toggle, AI chat, Ubuntu support, your own distro…?
-No. Keybinds, monitors, keyboard and input belong to the compositor. A VPN toggle, AI assistant widget, own distro and apt-based distros are out of scope. **Plugins** are planned, and niche features will be able to live there.
+### 33. Will you add a keybind editor, display settings, VPN toggle, AI chat, support for other distros, your own distro…?
+No. Keybinds, monitors, keyboard and input belong to the compositor. A VPN toggle, AI assistant widget, own distro and distros other than Arch and its derivatives are out of scope. **Plugins** are planned, and niche features will be able to live there.
 
 ### 34. Where do I report bugs, suggest features or contribute?
 - **Bugs:** open an issue with the [bug report form](https://github.com/oarpy/flux/issues/new?template=bug_report.yml). Fill in every field: your version (`flux -V`), distro, compositor, GPU, exact steps, and logs from running `fluxd start` in a terminal. Reports without these details usually can't be fixed.

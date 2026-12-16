@@ -433,8 +433,8 @@ html[data-scrolled='true'] .navbar {
   position: absolute;
   inset: 0;
   background-color: var(--ifm-color-primary);
-  -webkit-mask: url('/img/logo.svg') center / contain no-repeat;
-  mask: url('/img/logo.svg') center / contain no-repeat;
+  -webkit-mask: url('../../static/img/logo.svg') center / contain no-repeat;
+  mask: url('../../static/img/logo.svg') center / contain no-repeat;
   transition: background-color 420ms var(--ease-out);
 }
 
@@ -930,8 +930,8 @@ html[data-theme-ready='true'] .footer {
   position: absolute;
   inset: 0;
   background-color: var(--ifm-color-primary);
-  -webkit-mask: url('/img/logo.svg') center / contain no-repeat;
-  mask: url('/img/logo.svg') center / contain no-repeat;
+  -webkit-mask: url('../../static/img/logo.svg') center / contain no-repeat;
+  mask: url('../../static/img/logo.svg') center / contain no-repeat;
   opacity: 0.9;
   transition:
     background-color 420ms var(--ease-out),

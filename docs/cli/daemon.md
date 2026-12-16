@@ -38,7 +38,7 @@ The shell renders with OpenGL by default. Pass `--vulkan` to render it with Vulk
 fluxd --vulkan start
 ```
 
-To keep it across logins, add the flag to your autostart line, for example `spawn-at-startup "fluxd" "--vulkan" "start"` on Niri. With the [Home Manager module](/installation/nixos/home-manager), set `programs.flux.vulkan = true;`.
+To keep it across logins, add the flag to your autostart line, for example `spawn-at-startup "fluxd" "--vulkan" "start"` on Niri.
 
 - Your GPU driver needs working Vulkan support (Mesa RADV or ANV, or the proprietary NVIDIA driver).
 - On laptops with an NVIDIA GPU next to an integrated one, the NVIDIA Vulkan driver is hidden from the shell so the dedicated GPU stays asleep.

@@ -185,14 +185,10 @@ Singleton {
                 }
             });
         } else if (st === "external") {
-            let hintKey = root.kind === "nix" ? "updater.about.external_nix" : "updater.about.external_package";
-            let fallback = root.kind === "nix"
-                ? ("Version " + ver + " is available. Update your flake input to install it.")
-                : ("Version " + ver + " is available. Update it through your package manager.");
             SysNotif.send({
                 app: appName,
                 title: I18n.t("updater.notification.update_available_title") || "Update available",
-                body: I18n.t(hintKey, { version: ver }) || fallback,
+                body: I18n.t("updater.about.external_package", { version: ver }) || ("Version " + ver + " is available. Update it through your package manager."),
                 icon: "software-update-available"
             });
         }
@@ -231,7 +227,7 @@ Singleton {
 
         if (root.kind === "dev") {
             nextState = "dev";
-        } else if (root.kind === "nix" || root.kind === "package") {
+        } else if (root.kind === "package") {
             nextState = "external";
         } else if (engState === "downloading") {
             nextState = "downloading";

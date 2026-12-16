@@ -1,4 +1,5 @@
 import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
+import siteConfig from '@generated/docusaurus.config';
 
 const HERO_ROUTES = new Set(['/', '/getting-started']);
 
@@ -19,7 +20,12 @@ function syncScrolledState() {
 
 function syncChromeState() {
   const root = document.documentElement;
-  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  const baseUrl = siteConfig.baseUrl.replace(/\/+$/, '');
+  let path = window.location.pathname;
+  if (baseUrl && (path === baseUrl || path.startsWith(`${baseUrl}/`))) {
+    path = path.slice(baseUrl.length);
+  }
+  path = path.replace(/\/+$/, '') || '/';
   const nextHero = HERO_ROUTES.has(path);
   if (nextHero !== isHeroPage) {
     isHeroPage = nextHero;

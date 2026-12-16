@@ -63,7 +63,7 @@ def cmd_status(args: argparse.Namespace) -> int:
             status["state"] = "needs_installer"
     elif kind == "legacy":
         status["state"] = "needs_installer"
-    elif kind in ("nix", "package"):
+    elif kind == "package":
         if status.get("state") == "idle":
             status["state"] = "external"
     elif kind == "dev":

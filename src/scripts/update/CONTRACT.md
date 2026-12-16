@@ -41,7 +41,6 @@ These environment variables are read only by the update engine and shell integra
 | `FLUX_UPDATE_CONFIRM_DELAY` | Seconds after shell load before `confirm` | `20` |
 | `FLUX_UPDATE_CRASH_WINDOW` | Crash-guard window in seconds | `30` |
 | `FLUX_SYSTEM_PREFIX` | Override `/usr/local` link prefix in host tests | `/usr/local` |
-| `FLUX_OS_RELEASE` | Override `/etc/os-release` path in host tests | `/etc/os-release` |
 | `FLUX_DAEMON_PID_FILE` | Override the daemon PID file path in host tests | `$XDG_RUNTIME_DIR/fluxd.pid` |
 
 ## Start confirmation
