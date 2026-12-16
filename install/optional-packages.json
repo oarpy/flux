@@ -56,7 +56,9 @@
       "label": "Productivity",
       "packages": [
         {"name": "obsidian", "label": "Obsidian"},
-        {"name": "libreoffice-fresh", "label": "LibreOffice"},
+        {"name": "wordcraft", "label": "Wordcraft", "aur": true},
+        {"name": "gridcraft", "label": "Gridcraft", "aur": true},
+        {"name": "pdfcraft", "label": "Pdfcraft", "aur": true},
         {"name": "bitwarden", "label": "Bitwarden"},
         {"name": "keepassxc", "label": "KeePassXC"},
         {"name": "btop", "label": "btop"}
