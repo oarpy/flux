@@ -184,20 +184,6 @@ const config: Config = {
           className: 'navbar-reddit-link',
           'aria-label': 'Reddit community',
         },
-        {
-          href: 'https://t.me/flux_git',
-          label: 'Telegram',
-          position: 'right',
-          className: 'navbar-telegram-link',
-          'aria-label': 'Telegram channel',
-        },
-        {
-          href: 'https://ko-fi.com/oarpy',
-          label: 'Support',
-          position: 'right',
-          className: 'navbar-kofi-link',
-          'aria-label': 'Support the creator on Ko-fi',
-        },
       ],
     },
     footer: {
@@ -230,14 +216,6 @@ const config: Config = {
         {
           title: 'Community',
           items: [
-            {
-              label: 'Telegram',
-              href: 'https://t.me/flux_git',
-            },
-            {
-              label: 'Support on Ko-fi',
-              href: 'https://ko-fi.com/oarpy',
-            },
             {
               label: 'GitHub',
               href: 'https://github.com/oarpy/flux',

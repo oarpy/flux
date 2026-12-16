@@ -1566,7 +1566,6 @@ class InstallerTUI:
         else:
             toast_line = ""
 
-        sep = th.style("  ·  ", fg=th.c_dim)
         sys_line = center_styled(
             th.style(truncate_plain(
                 f"{self.state.user_name}  ·  {self.state.cpu_info}  ·  {self.state.gpu_info}", block_w - 2
@@ -1575,9 +1574,7 @@ class InstallerTUI:
         )
         gh_url = f"https://github.com/{self.state.repo_slug}"
         links_line = center_styled(
-            th.link(gh_url, f"github.com/{self.state.repo_slug}", fg=th.c_muted)
-            + sep + th.link("https://t.me/flux_git", "t.me/flux_git", fg=th.c_muted)
-            + sep + th.link("https://ko-fi.com/oarpy", "♥ ko-fi.com/oarpy", fg=th.c_violet),
+            th.link(gh_url, f"github.com/{self.state.repo_slug}", fg=th.c_muted),
             block_w,
         )
 
@@ -2278,18 +2275,12 @@ class InstallerTUI:
         ]
         footer = self.render_key_hints(hints, cols - 2)
 
-        support = (
-            th.style("♥ ", fg=th.c_violet)
-            + th.style(truncate_plain(self.t("installer.ui.buy_coffee"), max(10, block_w - 24)), fg=th.c_muted)
-            + "  "
-            + th.link("https://ko-fi.com/oarpy", "ko-fi.com/oarpy", fg=th.c_violet, bold=True)
-        )
         next_items = self.next_step_lines(inner_w) if self.run_mode != "uninstall" else []
         fixed = 3  # toast, buttons, footer
         min_header = 3
 
         # Progressively simplify until everything fits: full card, then a
-        # compact card, then no support line, then fewer next steps.
+        # compact card, then fewer next steps.
         full_card = self.summary_card(inner_w, False)
         compact_card = self.summary_card(inner_w, True)
         n_all = len(next_items)
@@ -2297,30 +2288,26 @@ class InstallerTUI:
         def next_height(n):
             return sum(len(item) for item in next_items[:n])
 
-        can_support = self.run_mode != "uninstall"
         plans = [
-            (full_card, can_support, n_all, 4),
-            (full_card, False, n_all, 4),
-            (compact_card, False, n_all, 4),
-            (compact_card, False, n_all, min_header),
+            (full_card, n_all, 4),
+            (compact_card, n_all, 4),
+            (compact_card, n_all, min_header),
         ]
-        plans += [(compact_card, False, n, min_header) for n in range(n_all - 1, 1, -1)]
-        plans.append((compact_card, False, 0, min_header))
+        plans += [(compact_card, n, min_header) for n in range(n_all - 1, 1, -1)]
+        plans.append((compact_card, 0, min_header))
         chosen = plans[-1]
         for plan in plans:
-            card, with_support, n_next, header_need = plan
-            height = len(card) + 2 + (next_height(n_next) + 2 if n_next else 0) + (1 if with_support else 0)
+            card, n_next, header_need = plan
+            height = len(card) + 2 + (next_height(n_next) + 2 if n_next else 0)
             if height + fixed + header_need <= rows:
                 chosen = plan
                 break
-        card, with_support, n_next, _need = chosen
+        card, n_next, _need = chosen
 
         sections = [self.frame_box(card, block_w, border_color=box_bc, title=summary_title, right_badge=preview_badge)]
         if n_next:
             sections.append(self.frame_box([ln for item in next_items[:n_next] for ln in item], block_w, border_color=th.c_rule,
                                            title=th.gradient(self.tr("installer.ui.next_steps", "Next steps"), bold=True)))
-        if with_support:
-            sections.append([center_styled(support, block_w)])
         sections_h = sum(len(s) for s in sections)
 
         header_budget = min(9, rows - fixed - sections_h - 1)

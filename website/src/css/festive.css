@@ -5,13 +5,10 @@
   --festive-sparkle-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23facb46' d='M10,0C10.8,6 14,9.2 20,10C14,10.8 10.8,14 10,20C9.2,14 6,10.8 0,10C6,9.2 9.2,6 10,0Z'/%3E%3C/svg%3E");
   --festive-sparkle-snow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23fbfdff' d='M10,0C10.8,6 14,9.2 20,10C14,10.8 10.8,14 10,20C9.2,14 6,10.8 0,10C6,9.2 9.2,6 10,0Z'/%3E%3C/svg%3E");
   --festive-sparkle-ice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%2364aafa' d='M10,0C10.8,6 14,9.2 20,10C14,10.8 10.8,14 10,20C9.2,14 6,10.8 0,10C6,9.2 9.2,6 10,0Z'/%3E%3C/svg%3E");
-  --festive-holly: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 16'%3E%3Cpath fill='%232c8a3e' stroke='%231d5e2a' stroke-width='.6' d='M11,9C8.5,5.5 4.5,4 0.8,5.2C2,6.4 1.4,8 2.8,8.8C5,10.2 8.4,10.4 11,9Z'/%3E%3Cpath fill='%2337a04a' stroke='%231d5e2a' stroke-width='.6' d='M11,9C13.5,5.5 17.5,4 21.2,5.2C20,6.4 20.6,8 19.2,8.8C17,10.2 13.6,10.4 11,9Z'/%3E%3Ccircle cx='9.4' cy='8.4' r='2.3' fill='%23d8293a' stroke='%238f1520' stroke-width='.5'/%3E%3Ccircle cx='12.6' cy='8.4' r='2.3' fill='%23d8293a' stroke='%238f1520' stroke-width='.5'/%3E%3Ccircle cx='11' cy='6' r='2.1' fill='%23e33a4a' stroke='%238f1520' stroke-width='.5'/%3E%3C/svg%3E");
 }
 
 html[data-festive] .navbar__item.navbar-github-link::after,
-html[data-festive] .navbar__item.navbar-reddit-link::after,
-html[data-festive] .navbar__item.navbar-telegram-link::after,
-html[data-festive] .navbar__item.navbar-kofi-link::after {
+html[data-festive] .navbar__item.navbar-reddit-link::after {
   content: '';
   position: absolute;
   top: -2px;
@@ -26,48 +23,13 @@ html[data-festive] .navbar__item.navbar-kofi-link::after {
 }
 
 html[data-festive][data-theme='light'] .navbar__item.navbar-github-link::after,
-html[data-festive][data-theme='light'] .navbar__item.navbar-reddit-link::after,
-html[data-festive][data-theme='light'] .navbar__item.navbar-telegram-link::after,
-html[data-festive][data-theme='light'] .navbar__item.navbar-kofi-link::after {
+html[data-festive][data-theme='light'] .navbar__item.navbar-reddit-link::after {
   background: var(--festive-snow-fill-light);
 }
 
 html[data-festive] .navbar__item.navbar-reddit-link::after {
   -webkit-mask-position: -17px 0;
   mask-position: -17px 0;
-}
-
-html[data-festive] .navbar__item.navbar-telegram-link::after {
-  -webkit-mask-position: -33px 0;
-  mask-position: -33px 0;
-}
-
-html[data-festive] .navbar__item.navbar-kofi-link {
-  position: relative;
-}
-
-html[data-festive] .navbar__item.navbar-kofi-link::after {
-  -webkit-mask-position: -8px 0;
-  mask-position: -8px 0;
-}
-
-html[data-festive] .navbar__item.navbar-kofi-link > svg {
-  display: block;
-  position: absolute;
-  top: -7px;
-  right: -6px;
-  width: 20px;
-  height: 15px;
-  margin: 0;
-  opacity: 1;
-  background: var(--festive-holly) center / contain no-repeat;
-  transform: rotate(14deg);
-  pointer-events: none;
-  z-index: 1;
-}
-
-html[data-festive] .navbar__item.navbar-kofi-link > svg > * {
-  display: none;
 }
 
 html[data-festive] .navbar__brand {

@@ -7,7 +7,7 @@ description: Answers to the questions people ask most about installing, configur
 
 # Frequently asked questions
 
-The questions people ask most in the Telegram group and in GitHub issues. Search this page before opening an issue: most problems have a known fix.
+The questions people ask most in GitHub issues. Search this page before opening an issue: most problems have a known fix.
 
 ## Getting started
 
@@ -260,8 +260,7 @@ The installer menu has an **Uninstall** option. To simply go back to KDE/GNOME, 
 No. Keybinds, monitors, keyboard and input belong to the compositor. A VPN toggle, AI assistant widget, own distro and distros other than Arch and its derivatives are out of scope. **Plugins** are planned, and niche features will be able to live there.
 
 ### 34. Where do I report bugs, suggest features or contribute?
-- **Bugs:** open an issue with the [bug report form](https://github.com/oarpy/flux/issues/new?template=bug_report.yml). Fill in every field: your version (`flux -V`), distro, compositor, GPU, exact steps, and logs from running `fluxd start` in a terminal. Reports without these details usually can't be fixed.
-- **Community:** this Telegram group and **r/flux**. There's no Discord.
+- **Bugs:** open an issue with the [bug report form](https://github.com/oarpy/flux/issues/new?template=bug_report.yml). Fill in every field: your version (`fluxsh -V`), distro, compositor, GPU, exact steps, and logs from running `fluxd start` in a terminal. Reports without these details usually can't be fixed.
+- **Community:** **r/flux**. There's no Discord.
 - **PRs:** welcome, but keep them small and focused. Translations are a single `src/assets/languages/<code>.json` file.
 - **Reusing the design:** allowed under AGPL-3.0, with credit.
-- **Support:** Ko-fi (ko-fi.com/oarpy).
