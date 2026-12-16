@@ -4,7 +4,7 @@ STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 STATE_DIR="${QS_STATE_DIR:-$STATE_HOME/flux}"
 VERSION_FILE="$STATE_DIR/version"
 LEGACY_VERSION_FILE="$STATE_HOME/imperative-dots-version"
-DEFAULT_FALLBACK_VERSION="2.0.0"
+DEFAULT_FALLBACK_VERSION="0.1.0"
 
 format_uuid() {
     local raw

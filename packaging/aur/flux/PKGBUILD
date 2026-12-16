@@ -1,5 +1,5 @@
 pkgname=flux
-pkgver=2.2.10
+pkgver=0.1.0
 pkgrel=1
 pkgdesc='A shell for Wayland compositors built on Quickshell'
 arch=('x86_64')

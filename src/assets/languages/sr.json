@@ -2932,13 +2932,6 @@
   },
   "whatsnew": {
     "title": "Шта је ново",
-    "exit": "Изађи",
-    "notes": {
-      "prism_focus": "Novi Prism izgled za modul fokusa",
-      "preset_leaderboard": "Rang lista autora preseta, sortirana po preuzimanjima, lajkovima ili popularnosti",
-      "dock_reorder": "Prevucite da promenite redosled aplikacija u doku trake",
-      "gallery_drag": "Skrolovanje prevlačenjem u galeriji pozadina",
-      "performance": "Poboljšanja performansi: manja potrošnja CPU-a i memorije u celoj ljusci"
-    }
+    "exit": "Изађи"
   }
 }

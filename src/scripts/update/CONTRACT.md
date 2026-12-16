@@ -52,7 +52,7 @@ A new tree stays unconfirmed until the shell has run for `FLUX_UPDATE_CONFIRM_DE
 
 A start that is stopped on purpose within the crash window (restart, logout, reboot, or a `SIGHUP`, `SIGINT` or `SIGTERM` sent to Quickshell) leaves a `clean_stop` marker in the update state directory, and the next `preflight` takes that start off the count.
 
-When both trees have the same version, `rolled_back_from` and `rolled_back_to` also name the commits, for example `2.7.3 (f231d6a)`.
+When both trees have the same version, `rolled_back_from` and `rolled_back_to` also name the commits, for example `0.1.0 (f231d6a)`.
 
 ## Migrations note
 

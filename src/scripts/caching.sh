@@ -69,7 +69,7 @@ if [ -z "${FLUX_INSTALLER:-}" ]; then
         read -r ver < "${FLUX_DIR%/*}/version.txt" 2>/dev/null
     fi
     if [ ! -f "$QS_STATE_DIR/version" ]; then
-        [ -z "$ver" ] && ver="${FLUX_VERSION:-2.0.0}"
+        [ -z "$ver" ] && ver="${FLUX_VERSION:-0.1.0}"
         printf 'FLUX_VERSION="%s"\n' "$ver" > "$QS_STATE_DIR/version"
     elif [ -n "$ver" ]; then
         _ver_match=0

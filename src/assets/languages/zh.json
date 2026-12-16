@@ -2923,13 +2923,6 @@
   },
   "whatsnew": {
     "title": "新功能",
-    "exit": "退出",
-    "notes": {
-      "prism_focus": "专注模块新增 Prism 外观",
-      "preset_leaderboard": "预设作者排行榜，可按下载量、点赞数或热度排序",
-      "dock_reorder": "拖动以重新排列栏 Dock 中的应用",
-      "gallery_drag": "图库壁纸选择器支持拖动滚动",
-      "performance": "性能改进：降低整个 Shell 的 CPU 和内存占用"
-    }
+    "exit": "退出"
   }
 }

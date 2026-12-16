@@ -2923,13 +2923,6 @@
   },
   "whatsnew": {
     "title": "Yenilikler",
-    "exit": "Çık",
-    "notes": {
-      "prism_focus": "Odak modülü için yeni Prism görünümü",
-      "preset_leaderboard": "İndirme, beğeni veya trende göre sıralanan hazır ayar yazarları sıralaması",
-      "dock_reorder": "Çubuk dock'undaki uygulamaları sürükleyerek yeniden sıralayın",
-      "gallery_drag": "Galeri duvar kâğıdı seçicide sürükleyerek kaydırma",
-      "performance": "Performans iyileştirmeleri: tüm kabukta daha az CPU ve bellek kullanımı"
-    }
+    "exit": "Çık"
   }
 }

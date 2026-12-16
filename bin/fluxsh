@@ -195,7 +195,7 @@ get_installed_version() {
         fi
     fi
     if [ -z "$ver" ]; then
-        ver="2.0.0"
+        ver="0.1.0"
     fi
     echo "$ver"
 }
@@ -497,7 +497,7 @@ cli_check_updates() {
     local status_json out
     status_json="$(python3 -I "$FLUX_DIR/scripts/update/engine.py" status --json)"
     [ -n "$status_json" ] || exit 1
-    out="$(jq -c '{local: (.current // "2.0.0"), remote: (.target // .current // "2.0.0"), has_update: ((.target != null) and (.target != .current))}' <<< "$status_json")"
+    out="$(jq -c '{local: (.current // "0.1.0"), remote: (.target // .current // "0.1.0"), has_update: ((.target != null) and (.target != .current))}' <<< "$status_json")"
     [ -n "$out" ] || exit 1
     if [[ "$1" == "--json" ]]; then
         echo "$out"

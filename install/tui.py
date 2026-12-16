@@ -922,7 +922,7 @@ def build_preview_state(project_root, state_mode, auth_demo):
         modules_dir=os.path.join(project_root, "install", "modules"),
         repo_slug=os.environ.get("REPO_SLUG", "oarpy/flux"),
         install_state=state_mode,
-        old_version="2.3.8" if state_mode == "current" else "1.9.4",
+        old_version="0.0.9" if state_mode == "current" else "0.0.1",
         target_version=target_version,
         target_commit="9a311fd",
         old_commit="6bf19be" if state_mode == "current" else "",

@@ -2934,11 +2934,10 @@
     "title": "Novedades",
     "exit": "Salir",
     "notes": {
-      "prism_focus": "Nuevo aspecto Prism para el módulo de enfoque",
-      "preset_leaderboard": "Clasificación de autores de presets, ordenada por descargas, me gusta o tendencias",
-      "dock_reorder": "Arrastra para reordenar las apps en el dock de la barra",
-      "gallery_drag": "Desplazamiento por arrastre en el selector de fondos en galería",
-      "performance": "Mejoras de rendimiento: menor uso de CPU y memoria en todo el shell"
+      "identity": "Nueva identidad de Flux: un logotipo escrito con un único trazo",
+      "flow_widget": "Widget Flow: líneas animadas que recorren tu escritorio",
+      "installer": "Nuevo instalador para Arch Linux y sus derivadas",
+      "cli": "El cliente de línea de comandos ahora es fluxsh"
     }
   }
 }

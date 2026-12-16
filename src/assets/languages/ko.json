@@ -2923,13 +2923,6 @@
   },
   "whatsnew": {
     "title": "새로운 기능",
-    "exit": "나가기",
-    "notes": {
-      "prism_focus": "포커스 모듈의 새로운 Prism 스타일",
-      "preset_leaderboard": "다운로드, 좋아요, 트렌드순으로 정렬되는 프리셋 작성자 순위",
-      "dock_reorder": "드래그하여 바 독의 앱 순서 변경",
-      "gallery_drag": "갤러리 배경화면 선택기에서 드래그 스크롤",
-      "performance": "성능 개선: 셸 전체의 CPU 및 메모리 사용량 감소"
-    }
+    "exit": "나가기"
   }
 }

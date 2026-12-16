@@ -691,7 +691,7 @@ deploy_package() {
 
     local target_ver
     target_ver="${TARGET_VERSION:-$(cat "$REPO_ROOT/version.txt" 2>/dev/null | xargs)}"
-    [ -n "$target_ver" ] || target_ver="2.0.0"
+    [ -n "$target_ver" ] || target_ver="0.1.0"
 
     local libexec_dir
     libexec_dir="$(daemon_libexec_dir)"

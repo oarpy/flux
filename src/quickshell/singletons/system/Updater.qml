@@ -8,7 +8,7 @@ Singleton {
     id: root
 
     property bool isChecking: false
-    property string localVersion: "2.0.0"
+    property string localVersion: "0.1.0"
     property string remoteVersion: ""
     property bool updateAvailable: false
     property string lastNotifiedVersion: ""

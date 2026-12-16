@@ -240,7 +240,7 @@ GuideTab {
                                 onTriggered: {
                                     let url = Updater.remoteVersion
                                         ? ("https://github.com/oarpy/flux/releases/tag/v" + Updater.remoteVersion)
-                                        : "https://github.com/oarpy/flux/blob/master/CHANGELOG.md";
+                                        : "https://github.com/oarpy/flux/blob/trunk/CHANGELOG.md";
                                     AppMatcher.execDetached(["xdg-open", url]);
                                 }
                             }
