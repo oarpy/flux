@@ -86,7 +86,7 @@ Nothing below has been run. Do it in this order.
 1. **Data repo**: `oarpy/flux-presets` must exist with at least one commit on `main` (a README is enough). Only the worker writes to it.
 2. **D1**: `npx wrangler d1 create presets_db`, copy the printed `database_id` into `wrangler.jsonc` (`d1_databases[0].database_id`, top level, not `env.dev`).
 3. **Migrations**: `npx wrangler d1 migrations apply presets_db --remote`.
-4. **GitHub OAuth app** (Settings, Developer settings, OAuth Apps): homepage `https://oarpy.github.io/flux`, callback URL `https://flux-presets.oarpy-work.workers.dev/v1/auth/callback`. No scopes are requested. Note the client id and generate a client secret.
+4. **GitHub OAuth app** (Settings, Developer settings, OAuth Apps): homepage `https://flux.oarpy.com`, callback URL `https://flux-presets.oarpy-work.workers.dev/v1/auth/callback`. No scopes are requested. Note the client id and generate a client secret.
 5. **Fine-grained PAT** (Settings, Developer settings, Fine-grained tokens): resource owner `oarpy`, repository access only `oarpy/flux-presets`, permission Contents: read and write (Metadata read is implicit). It expires, so put the expiry date in your calendar and rotate it before then with `npx wrangler secret put GITHUB_TOKEN`. When it expires every upload and delete fails with `github_failed`.
 6. **Secrets** (`npx wrangler secret put <NAME>`):
    - `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` from step 4
@@ -94,7 +94,7 @@ Nothing below has been run. Do it in this order.
    - `SESSION_SECRET`: `openssl rand -hex 32`
    - `IP_SALT`: `openssl rand -hex 32`
    - optional `TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID` for new-upload notifications
-7. **Vars** in `wrangler.jsonc` are already set: `GITHUB_REPO=oarpy/flux-presets`, `GITHUB_BRANCH=main`, `ADMIN_LOGINS=oarpy`, `ALLOWED_ORIGINS=https://oarpy.github.io` (an origin, never a path; dev adds `http://localhost:3000`), `SITE_URL=https://oarpy.github.io/flux` (used for links back to the site), `ENVIRONMENT=production`. Do not set `ENVIRONMENT=dev` in production: it enables dev-login.
+7. **Vars** in `wrangler.jsonc` are already set: `GITHUB_REPO=oarpy/flux-presets`, `GITHUB_BRANCH=main`, `ADMIN_LOGINS=oarpy`, `ALLOWED_ORIGINS=https://flux.oarpy.com` (an origin, never a path; dev adds `http://localhost:3000`), `SITE_URL=https://flux.oarpy.com` (used for links back to the site), `ENVIRONMENT=production`. Do not set `ENVIRONMENT=dev` in production: it enables dev-login.
 8. **Deploy**: `npx wrangler deploy`.
 9. **Domain**: the worker is served from `flux-presets.oarpy-work.workers.dev` (`workers_dev: true`), which is what `apiBase` in `CommunityPresets.qml` points at. To use a custom domain later, add a `routes` entry with `custom_domain: true` and update `apiBase` and the site config.
 10. **Smoke test**: `curl https://flux-presets.oarpy-work.workers.dev/v1/presets` returns `{"presets":[],"next":null}`; `https://flux-presets.oarpy-work.workers.dev/v1/auth/dev-login?login=x` returns 404; sign in through the site, upload a preset, check the release `p-<id>` and `presets/<id>/` in the data repo.

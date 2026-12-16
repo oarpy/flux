@@ -24,7 +24,7 @@ The packages and the install script conflict with each other, so pick one.
 ## Install script
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/oarpy/flux/trunk/install/get.sh | bash
+curl -fsSL https://flux.oarpy.com/install | bash
 ```
 
 If this doesn't work, use:

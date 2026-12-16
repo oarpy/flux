@@ -11,7 +11,7 @@ Item {
     id: root
 
     readonly property string apiBase: (Quickshell.env("FLUX_PRESETS_API") || "https://flux-presets.oarpy-work.workers.dev").replace(/\/+$/, "")
-    readonly property string siteBase: (Quickshell.env("FLUX_SITE") || "https://oarpy.github.io/flux").replace(/\/+$/, "")
+    readonly property string siteBase: (Quickshell.env("FLUX_SITE") || "https://flux.oarpy.com").replace(/\/+$/, "")
     readonly property string siteOrigin: (root.siteBase.match(/^https?:\/\/[^\/]+/) || [root.siteBase])[0]
     readonly property string uploadUrl: root.siteBase + "/presets/upload"
     readonly property string browseUrl: root.siteBase + "/presets"

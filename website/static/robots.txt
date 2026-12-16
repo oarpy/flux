@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://oarpy.github.io/flux/sitemap.xml
+Sitemap: https://flux.oarpy.com/sitemap.xml

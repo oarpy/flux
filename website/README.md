@@ -28,6 +28,6 @@ This command generates static content into the `build` directory and can be serv
 
 ## Deployment
 
-The site is published to GitHub Pages at <https://oarpy.github.io/flux/> by the `Deploy site` workflow (`.github/workflows/deploy-site.yml`), which runs on every push to `trunk` that touches `website/`, `docs/` or `CHANGELOG.md`, and can also be started by hand. In the repository settings, **Pages → Build and deployment → Source** must be set to **GitHub Actions**.
+The site is published to GitHub Pages at <https://flux.oarpy.com/> by the `Deploy site` workflow (`.github/workflows/deploy-site.yml`), which runs on every push to `trunk` that touches `website/`, `docs/` or `CHANGELOG.md`, and can also be started by hand. In the repository settings, **Pages → Build and deployment → Source** must be set to **GitHub Actions**.
 
 The site is served under the `/flux/` base URL, so link to pages with `@docusaurus/Link`, resolve static files with `useBaseUrl`, and use relative paths for files referenced from CSS.

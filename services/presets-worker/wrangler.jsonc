@@ -17,8 +17,8 @@
     "GITHUB_REPO": "oarpy/flux-presets",
     "GITHUB_BRANCH": "main",
     "ADMIN_LOGINS": "oarpy",
-    "ALLOWED_ORIGINS": "https://oarpy.github.io",
-    "SITE_URL": "https://oarpy.github.io/flux"
+    "ALLOWED_ORIGINS": "https://flux.oarpy.com",
+    "SITE_URL": "https://flux.oarpy.com"
   },
   "env": {
     "dev": {
@@ -28,7 +28,7 @@
         "GITHUB_REPO": "oarpy/flux-presets",
         "GITHUB_BRANCH": "main",
         "ADMIN_LOGINS": "admin",
-        "ALLOWED_ORIGINS": "https://oarpy.github.io,http://localhost:3000",
+        "ALLOWED_ORIGINS": "https://flux.oarpy.com,http://localhost:3000",
         "SITE_URL": "http://localhost:3000"
       },
       "d1_databases": [

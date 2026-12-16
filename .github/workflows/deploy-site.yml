@@ -6,6 +6,7 @@ on:
       - website/**
       - docs/**
       - CHANGELOG.md
+      - install/get.sh
       - .github/workflows/deploy-site.yml
   workflow_dispatch:
 permissions:

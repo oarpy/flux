@@ -16,7 +16,7 @@ import Heading from '@theme/Heading';
 
 import styles from './index.module.css';
 
-const INSTALL_COMMAND = 'curl -fsSL https://raw.githubusercontent.com/oarpy/flux/trunk/install/get.sh | bash';
+const INSTALL_COMMAND = 'curl -fsSL https://flux.oarpy.com/install | bash';
 
 function HomepageHeader() {
   const {siteConfig} = useDocusaurusContext();

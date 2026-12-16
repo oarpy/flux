@@ -24,7 +24,7 @@ from tree import read_link_target, read_tree_manifest, verify_tree
 from versions import is_newer, is_valid_version
 
 
-CURL_INSTALL_CMD = "curl -fsSL https://raw.githubusercontent.com/oarpy/flux/trunk/install/get.sh | bash"
+CURL_INSTALL_CMD = "curl -fsSL https://flux.oarpy.com/install | bash"
 
 
 class Translator:

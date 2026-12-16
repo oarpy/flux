@@ -7,7 +7,7 @@ body:
       value: |
         Thanks for taking the time to report a bug.
 
-        **Before you open an issue, read the [FAQ](https://oarpy.github.io/flux/faq).** Most questions (keybinds, keyboard layouts, monitors, weather, kitty opening fullscreen, unstyled notifications, Bluetooth, black screen after install) already have an answer there.
+        **Before you open an issue, read the [FAQ](https://flux.oarpy.com/faq).** Most questions (keybinds, keyboard layouts, monitors, weather, kitty opening fullscreen, unstyled notifications, Bluetooth, black screen after install) already have an answer there.
 
         Please be as detailed as possible. A report like "it doesn't work" can't be fixed: describe exactly what you did, what happened, and include logs and screenshots. Reports missing the details below may be closed.
 
@@ -16,7 +16,7 @@ body:
     attributes:
       label: Before submitting
       options:
-        - label: I read the [FAQ](https://oarpy.github.io/flux/faq) and my problem isn't answered there.
+        - label: I read the [FAQ](https://flux.oarpy.com/faq) and my problem isn't answered there.
           required: true
         - label: I searched the [existing issues](https://github.com/oarpy/flux/issues?q=is%3Aissue) and this isn't a duplicate.
           required: true

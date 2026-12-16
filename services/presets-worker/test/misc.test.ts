@@ -73,14 +73,14 @@ describe("signed state", () => {
   const now = 1_800_000_000_000;
 
   it("round-trips", async () => {
-    const state = await signState(secret, "https://oarpy.github.io/flux/presets", now);
+    const state = await signState(secret, "https://flux.oarpy.com/presets", now);
     const payload = await verifyState(secret, state, now + 1000);
-    expect(payload?.return).toBe("https://oarpy.github.io/flux/presets");
+    expect(payload?.return).toBe("https://flux.oarpy.com/presets");
     expect(payload?.ts).toBe(now);
   });
 
   it("rejects tampering, wrong secrets and malformed input", async () => {
-    const state = await signState(secret, "https://oarpy.github.io/flux/", now);
+    const state = await signState(secret, "https://flux.oarpy.com/", now);
     const [body, sig] = state.split(".");
     const forged = Buffer.from(JSON.stringify({ return: "https://evil.example/", ts: now, nonce: "x" })).toString("base64url");
     expect(await verifyState(secret, `${forged}.${sig}`, now)).toBeNull();
@@ -91,13 +91,13 @@ describe("signed state", () => {
   });
 
   it("expires", async () => {
-    const state = await signState(secret, "https://oarpy.github.io/flux/", now);
+    const state = await signState(secret, "https://flux.oarpy.com/", now);
     expect(await verifyState(secret, state, now + STATE_MAX_AGE_MS + 1)).toBeNull();
     expect(await verifyState(secret, state, now + STATE_MAX_AGE_MS - 1)).not.toBeNull();
   });
 
   it("uses a fresh nonce each time", async () => {
-    expect(await signState(secret, "https://oarpy.github.io/flux/", now)).not.toBe(await signState(secret, "https://oarpy.github.io/flux/", now));
+    expect(await signState(secret, "https://flux.oarpy.com/", now)).not.toBe(await signState(secret, "https://flux.oarpy.com/", now));
   });
 });
 

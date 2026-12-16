@@ -1,10 +1,10 @@
 blank_issues_enabled: true
 contact_links:
   - name: FAQ
-    url: https://oarpy.github.io/flux/faq
+    url: https://flux.oarpy.com/faq
     about: Answers to the most common questions and problems. Please read this before opening an issue.
   - name: Documentation
-    url: https://oarpy.github.io/flux/overview
+    url: https://flux.oarpy.com/overview
     about: Installation, configuration, compositors and CLI reference.
   - name: Reddit
     url: https://www.reddit.com/r/flux

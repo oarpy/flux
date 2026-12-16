@@ -23,7 +23,7 @@ It does not run on KDE Plasma or GNOME, because it needs one of the compositors 
 ### 3. How do I install it? Do I need to install Hyprland first?
 No. The installer brings in the compositor you choose, Quickshell and everything else. Run this from any terminal or TTY:
 ```bash
-curl -fsSL https://raw.githubusercontent.com/oarpy/flux/trunk/install/get.sh | bash
+curl -fsSL https://flux.oarpy.com/install | bash
 ```
 If that URL doesn't work:
 ```bash
@@ -217,7 +217,7 @@ Laptops use `brightnessctl`. External monitors need DDC: install `ddcutil` and l
 
 ### 25. Desktop widgets and presets
 - **Edit widgets:** right-click the desktop, or open **Settings → Display → widget redactor**. To show a GIF, add an Image widget and choose the GIF.
-- **Presets:** saved layouts with everything included (widgets, bar, theme, wallpaper, lock screen). Browse and share them at **oarpy.github.io/flux/presets**.
+- **Presets:** saved layouts with everything included (widgets, bar, theme, wallpaper, lock screen). Browse and share them at **flux.oarpy.com/presets**.
 - **"Install" link does nothing:** update to the latest version first. The `flux://` link handler only exists in recent versions.
 
 ### 26. Screenshots and screen recording

@@ -2,9 +2,10 @@ import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import changelogPlugin from './plugins/changelog';
+import installScriptPlugin from './plugins/install-script';
 
-const CF_BEACON_TOKEN = 'c2690c3444a34bc4aed5966aa3778e88';
-const BASE_URL = '/flux/';
+const SITE_URL = 'https://flux.oarpy.com';
+const BASE_URL = '/';
 const FONT_STYLESHEET_URL =
   'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap';
 
@@ -17,7 +18,7 @@ const config: Config = {
     v4: true,
   },
 
-  url: 'https://oarpy.github.io',
+  url: SITE_URL,
   baseUrl: BASE_URL,
   trailingSlash: false,
 
@@ -38,17 +39,9 @@ const config: Config = {
         : 'https://flux-presets.oarpy-work.workers.dev',
   },
 
-  plugins: [changelogPlugin],
+  plugins: [changelogPlugin, installScriptPlugin],
 
   clientModules: [require.resolve('./src/clientModules/themeMotion.ts')],
-
-  scripts: [
-    {
-      src: 'https://static.cloudflareinsights.com/beacon.min.js',
-      defer: true,
-      'data-cf-beacon': JSON.stringify({token: CF_BEACON_TOKEN, spa: true}),
-    },
-  ],
 
   headTags: [
     {
