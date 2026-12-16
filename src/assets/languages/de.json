@@ -2671,7 +2671,7 @@
       "backup": "Vorhandene Compositor-Konfigurationen sichern",
       "deps": "Systempakete und Schriftarten installieren",
       "ski": "Dateimanager Ski installieren",
-      "audio": "Serpantinum-Audio-Engine installieren",
+      "audio": "Flux-Audio-Engine installieren",
       "gamma": "Flux-Blaulichtfilter installieren",
       "core": "Flux-Kerndienste installieren",
       "deploy": "Shell und Compositor-Konfigurationen bereitstellen",
@@ -2710,11 +2710,11 @@
     "audio": {
       "building": "Keine vorkompilierte Audio-Engine für dieses System, wird aus dem Quellcode gebaut...",
       "checksum_failed": "Der Download der Audio-Engine hat die Prüfsummenprüfung nicht bestanden, wird übersprungen.",
-      "download_failed": "Die Serpantinum-Audio-Engine konnte nicht heruntergeladen werden, wird übersprungen. Du kannst sie später über github.com/oarpy/serpantinum-audio installieren.",
-      "installed": "Serpantinum-Audio-Engine {version} installiert",
-      "install_failed": "Die Serpantinum-Audio-Engine konnte nicht installiert werden. Der Equalizer funktioniert erst, wenn sie über github.com/oarpy/serpantinum-audio installiert wird.",
-      "installing": "Serpantinum-Audio-Engine wird installiert...",
-      "up_to_date": "-> Serpantinum-Audio-Engine {version} ist bereits installiert."
+      "download_failed": "Die Flux-Audio-Engine konnte nicht heruntergeladen werden, wird übersprungen. Du kannst sie später über github.com/oarpy/serpantinum-audio installieren.",
+      "installed": "Flux-Audio-Engine {version} installiert",
+      "install_failed": "Die Flux-Audio-Engine konnte nicht installiert werden. Der Equalizer funktioniert erst, wenn sie über github.com/oarpy/serpantinum-audio installiert wird.",
+      "installing": "Flux-Audio-Engine wird installiert...",
+      "up_to_date": "-> Flux-Audio-Engine {version} ist bereits installiert."
     },
     "core": {
       "checksum_failed": "Der Download der Kerndienste hat die Prüfsummenprüfung nicht bestanden, wird übersprungen.",

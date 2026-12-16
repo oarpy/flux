@@ -166,6 +166,11 @@ def load_optional_catalog(project_root):
     return cats
 
 
+def fit_column(needed, minimum, available):
+    """Width for a column: what its content needs, within what the row leaves."""
+    return max(minimum, min(needed, available))
+
+
 def strip_ansi(text):
     return ANSI_RE.sub("", text)
 
@@ -1626,14 +1631,19 @@ class InstallerTUI:
         block_w = min(cols - 2, max(MIN_COLS - 2, min(cols - 4, 100)))
         cfg_in = block_w - 2
 
-        label_w = min(26, max(16, cfg_in // 3))
-        action_w = min(14, max(8, max(display_width(r[2]) for r in self.main_config_rows()) + 1))
-        meta_w = max(10, cfg_in - label_w - action_w - 3)
+        config_rows = self.main_config_rows()
+        room = cfg_in - 3
+        # Actions first, then values; labels take whatever is left, and are
+        # only cut when the terminal is too narrow for all three.
+        action_w = fit_column(max(display_width(r[2]) for r in config_rows) + 1, 8, room // 4)
+        meta_need = max(display_width(r[1]) for r in config_rows) + 1
+        label_w = fit_column(max(display_width(r[0]) for r in config_rows) + 2, 16, room - action_w - meta_need)
+        meta_w = max(10, room - label_w - action_w)
         cfg_lines = []
-        for idx, (label, meta, act) in enumerate(self.main_config_rows()):
+        for idx, (label, meta, act) in enumerate(config_rows):
             focused = self.main_focus_section == "config" and self.main_config_idx == idx
             l_s = th.style(pad_right(truncate_plain(label, label_w - 1), label_w), bold=focused)
-            m_s = pad_right(meta, meta_w)
+            m_s = pad_right(truncate_styled(meta, meta_w - 1), meta_w)
             a_s = th.style(truncate_plain(act, action_w).rjust(action_w), fg=th.c_accent if focused else th.c_dim, bold=focused)
             cfg_lines.append(self.selection_row(focused, l_s + m_s + a_s, cfg_in))
 
@@ -2285,7 +2295,10 @@ class InstallerTUI:
         body_h = rows - len(header) - len(footer)
         full = width >= 92 and rows >= 22 and not self.log_expanded
         if full:
-            rail_w = min(40, max(30, width * 8 // 25))
+            # Room for the longest step and its timer, but never squeezing
+            # the progress pane below 60 columns.
+            rail_need = max((display_width(st.label) for st in self.steps), default=0) + 11
+            rail_w = fit_column(rail_need, 30, min(width * 2 // 5, width - 63))
             main_w = width - rail_w - 3
             rail = self.render_rail(rail_w, body_h)
             pane = self.main_pane(main_w, body_h, compact=False)
@@ -2370,7 +2383,7 @@ class InstallerTUI:
                 + th.style(f"   ✕ {failed}", fg=th.c_danger if failed else th.c_dim)
             )
             summary_rows.append((self.t("installer.ui.progress_steps_title"), steps_s))
-        key_w = min(22, max(display_width(k) for k, _ in summary_rows) + 3)
+        key_w = fit_column(max(display_width(k) for k, _ in summary_rows) + 3, 12, inner_w // 2)
         for k, v in summary_rows:
             card.append("  " + th.style(pad_right(truncate_plain(k, key_w - 2), key_w), fg=th.c_muted) + truncate_styled(v, inner_w - key_w - 3))
         if self.state.failed_pkgs:

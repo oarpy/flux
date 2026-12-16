@@ -732,5 +732,58 @@ class OptionalPackagesTests(unittest.TestCase):
         self.assertEqual(state.optional_selected, ["glab"])
 
 
+class ColumnWidthTests(unittest.TestCase):
+    """Labels are shown whole whenever the row has room for them."""
+
+    def make_app(self, lang, cols, rows=36, state_mode="current"):
+        state = tui.build_preview_state(str(REPO), state_mode, False)
+        i18n = tui.I18n(str(I18N_DIR), lang_override=lang)
+        return tui.InstallerTUI(state, i18n, term=FakeTerminal(cols=cols, rows=rows))
+
+    def frame_text(self, app, screen):
+        app.screen = screen
+        app.draw()
+        return [tui.strip_ansi(ln) for ln in app.term.frames[-1]]
+
+    def test_welcome_labels_and_actions_are_not_cut(self):
+        for lang in ("es", "de", "fr", "ru", "pt"):
+            app = self.make_app(lang, 110)
+            text = "\n".join(self.frame_text(app, "main"))
+            for label, _meta, action in app.main_config_rows():
+                self.assertIn(label, text, f"{lang}: welcome label cut")
+                self.assertIn(action, text, f"{lang}: welcome action cut")
+
+    def test_summary_keys_are_not_cut(self):
+        app = self.make_app("de", 110)
+        app.steps = app.build_steps("update")
+        for st in app.steps:
+            st.status = "done"
+        text = "\n".join(self.frame_text(app, "complete"))
+        self.assertIn("Installationsschritte", text)
+
+    def test_step_rail_grows_with_the_terminal(self):
+        app = self.make_app("de", 160, rows=40)
+        app.steps = app.build_steps("update")
+        app.active_step_idx = 0
+        app.steps[0].status = "running"
+        app.steps[0].duration = 12.4
+        app.run_started_at = time.monotonic() - 12.0
+        text = "\n".join(self.frame_text(app, "progress"))
+        for st in app.steps:
+            self.assertIn(st.label, text, "step label cut on a wide terminal")
+
+    def test_narrow_terminals_still_fit(self):
+        for lang in ("es", "de"):
+            for cols, rows in ((92, 24), (84, 24), (80, 24)):
+                app = self.make_app(lang, cols, rows)
+                app.steps = app.build_steps("update")
+                app.steps[0].status = "running"
+                for screen in ("main", "progress", "complete"):
+                    app.screen = screen
+                    app.draw()
+                    for ln in app.term.frames[-1]:
+                        self.assertLessEqual(tui.display_width(ln), cols, f"{lang} {screen} {cols}x{rows}")
+
+
 if __name__ == "__main__":
     unittest.main()
