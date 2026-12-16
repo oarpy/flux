@@ -515,6 +515,70 @@
           "title": "Background blur",
           "desc": "How strongly the lock screen background is blurred"
         }
+      },
+      "preview": {
+        "scale": "Scale",
+        "wide": "Wide color",
+        "off": "Off"
+      },
+      "resolution": {
+        "title": "Resolution",
+        "desc": "Pixels the monitor shows"
+      },
+      "refresh": {
+        "title": "Refresh rate",
+        "desc": "Times per second the screen redraws"
+      },
+      "rotation": {
+        "title": "Rotation",
+        "desc": "Turn or flip the picture",
+        "normal": "Normal",
+        "r90": "90°",
+        "r180": "180°",
+        "r270": "270°",
+        "flipped": "Flipped",
+        "flipped90": "Flipped, 90°",
+        "flipped180": "Flipped, 180°",
+        "flipped270": "Flipped, 270°"
+      },
+      "vrr": {
+        "title": "Variable refresh rate",
+        "desc": "Match the refresh rate to the frame rate (FreeSync / G-Sync)",
+        "off": "Off",
+        "on": "Always",
+        "fullscreen": "Fullscreen only",
+        "content": "Games and video only"
+      },
+      "hdr": {
+        "title": "HDR",
+        "desc": "High dynamic range: brighter highlights and more color"
+      },
+      "sdrbrightness": {
+        "title": "SDR brightness",
+        "desc": "Brightness of regular content while HDR is on"
+      },
+      "sdrsaturation": {
+        "title": "SDR saturation",
+        "desc": "Color strength of regular content while HDR is on"
+      },
+      "widecolor": {
+        "title": "Wide color gamut",
+        "desc": "Use the panel's full color range instead of sRGB"
+      },
+      "bitdepth": {
+        "title": "10-bit color",
+        "desc": "Smoother gradients, needed for HDR on most panels"
+      },
+      "mirror": {
+        "title": "Mirror",
+        "desc": "Show the same picture as another monitor",
+        "none": "Don't mirror"
+      },
+      "confirm": {
+        "title": "Keep these display settings?",
+        "desc": "Reverting in {seconds} s",
+        "keep": "Keep",
+        "revert": "Revert"
       }
     },
     "bar": {

@@ -11,3 +11,6 @@ DisplayLockscreenState 1.0 DisplayLockscreenState.qml
 LockBackgroundPreview 1.0 LockBackgroundPreview.qml
 singleton DisplayCache 1.0 DisplayCache.qml
 LockIntroTile 1.0 LockIntroTile.qml
+singleton MonitorSession 1.0 MonitorSession.qml
+MonitorPreview 1.0 MonitorPreview.qml
+MonitorConfirmBar 1.0 MonitorConfirmBar.qml

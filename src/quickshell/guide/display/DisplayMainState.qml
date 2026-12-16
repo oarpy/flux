@@ -17,6 +17,10 @@ GuideTab {
 
     readonly property string compositor: Compositor.name
 
+    // After every read of the monitors, even one that found nothing new, so
+    // cards can drop a choice the compositor did not take.
+    signal monitorsReloaded()
+
     property string pendingMonName: ""
     property real pendingMonTemp: 50
 
@@ -235,7 +239,9 @@ GuideTab {
     Process {
         id: monitorDetector
         running: false
-        command: ["bash", "-c", Compositor.outputQueryCommand()]
+        command: displayTabRoot.compositor === "hyprland"
+            ? ["python3", "-I", MonitorSession.scriptPath, "query"]
+            : ["bash", "-c", Compositor.outputQueryCommand()]
         stdout: StdioCollector {
             onStreamFinished: {
                 let out = this.text;
@@ -314,22 +320,11 @@ GuideTab {
                             }
                         }
                     } else if (displayTabRoot.compositor === "hyprland") {
+                        // Already normalized by scripts/display/monitors.py: unique
+                        // modes, capabilities and the spec that reproduces each monitor.
                         if (Array.isArray(data)) {
                             for (let i = 0; i < data.length; i++) {
-                                let item = data[i];
-                                let name = item.name || "";
-                                let w = item.width || 0;
-                                let h = item.height || 0;
-                                let rr = item.refreshRate ? Math.round(item.refreshRate) : 60;
-                                let sc = item.scale !== undefined ? item.scale : 1.0;
-                                let isOff = item.disabled === true;
-                                mList.push({
-                                    name: name,
-                                    dimensions: w + "x" + h,
-                                    framerate: rr.toString(),
-                                    scale: sc,
-                                    active: !isOff
-                                });
+                                if (data[i] && data[i].name) mList.push(data[i]);
                             }
                         }
                     }
@@ -341,6 +336,7 @@ GuideTab {
                         DisplayCache.monitors = mList;
                     }
                     displayTabRoot.refreshDisplaySettings();
+                    displayTabRoot.monitorsReloaded();
                     Qt.callLater(function() { displayTabRoot.animateCards = true; });
                 }
             }
@@ -390,8 +386,23 @@ GuideTab {
         }
     }
 
+    // Hyprland: a live change to one monitor, confirmed or reverted from the
+    // Keep / Revert bar. `patch` holds the spec fields that change.
+    function changeMonitor(monName, patch) {
+        let mon = displayTabRoot.monitorsList.find(m => m.name === monName);
+        if (!mon || !mon.spec) return;
+        let base = MonitorSession.pendingSpec(monName) || mon.spec;
+        let next = JSON.parse(JSON.stringify(base));
+        for (let k in patch) next[k] = patch[k];
+        MonitorSession.apply(monName, mon.spec, next);
+    }
+
     function applyMonitorScale(monName, scaleVal) {
         if (!monName || !scaleVal) return;
+        if (displayTabRoot.compositor === "hyprland") {
+            displayTabRoot.changeMonitor(monName, { "scale": scaleVal });
+            return;
+        }
         let mon = displayTabRoot.monitorsList.find(m => m.name === monName);
         let modeStr = mon ? (mon.dimensions + "@" + mon.framerate) : "preferred";
         let cmd = Compositor.outputScaleCommand(monName, scaleVal, modeStr);
@@ -488,6 +499,13 @@ GuideTab {
         enabled: displayTabRoot.visible
         function onScreensChanged() {
             displayTabRoot.refreshDisplaySettings();
+            reloadMonitorsDebounceTimer.restart();
+        }
+    }
+
+    Connections {
+        target: MonitorSession
+        function onApplied() {
             reloadMonitorsDebounceTimer.restart();
         }
     }

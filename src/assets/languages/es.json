@@ -515,6 +515,70 @@
           "title": "Desenfoque del fondo",
           "desc": "Cuánto se desenfoca el fondo de la pantalla de bloqueo"
         }
+      },
+      "preview": {
+        "scale": "Escala",
+        "wide": "Gamut amplio",
+        "off": "Apagado"
+      },
+      "resolution": {
+        "title": "Resolución",
+        "desc": "Píxeles que muestra el monitor"
+      },
+      "refresh": {
+        "title": "Tasa de refresco",
+        "desc": "Veces por segundo que se redibuja la pantalla"
+      },
+      "rotation": {
+        "title": "Rotación",
+        "desc": "Girar o voltear la imagen",
+        "normal": "Normal",
+        "r90": "90°",
+        "r180": "180°",
+        "r270": "270°",
+        "flipped": "Volteada",
+        "flipped90": "Volteada, 90°",
+        "flipped180": "Volteada, 180°",
+        "flipped270": "Volteada, 270°"
+      },
+      "vrr": {
+        "title": "Frecuencia variable (VRR)",
+        "desc": "Ajusta el refresco a los cuadros por segundo (FreeSync / G-Sync)",
+        "off": "Apagado",
+        "on": "Siempre",
+        "fullscreen": "Solo en pantalla completa",
+        "content": "Solo juegos y video"
+      },
+      "hdr": {
+        "title": "HDR",
+        "desc": "Alto rango dinámico: brillos más intensos y más color"
+      },
+      "sdrbrightness": {
+        "title": "Brillo SDR",
+        "desc": "Brillo del contenido normal con HDR activado"
+      },
+      "sdrsaturation": {
+        "title": "Saturación SDR",
+        "desc": "Intensidad del color del contenido normal con HDR activado"
+      },
+      "widecolor": {
+        "title": "Gamut amplio",
+        "desc": "Usa todo el rango de color del panel en lugar de sRGB"
+      },
+      "bitdepth": {
+        "title": "Color de 10 bits",
+        "desc": "Degradados más suaves; la mayoría de los paneles lo necesitan para HDR"
+      },
+      "mirror": {
+        "title": "Espejar",
+        "desc": "Muestra la misma imagen que otro monitor",
+        "none": "No espejar"
+      },
+      "confirm": {
+        "title": "¿Mantener esta configuración de pantalla?",
+        "desc": "Se revierte en {seconds} s",
+        "keep": "Mantener",
+        "revert": "Revertir"
       }
     },
     "bar": {
