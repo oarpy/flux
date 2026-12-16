@@ -1,4 +1,4 @@
-import {useState, useRef, useEffect, type ReactNode, type CSSProperties} from 'react';
+import {useState, useRef, useEffect, type ReactNode} from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
@@ -81,15 +81,9 @@ function HomepageHeader() {
       {FESTIVE && <Snowfall />}
       <div className={clsx('container', styles.heroContent)}>
         <AnimatedLogo />
-        <Heading as="h1" className={clsx('hero__title', styles.waveTitle)}>
-          {Array.from(titleText).map((char, index) => (
-            <span
-              key={index}
-              className={styles.waveChar}
-              style={{'--char-index': index} as CSSProperties}>
-              {char === ' ' ? '\u00A0' : char}
-            </span>
-          ))}
+        {/* The animated wordmark above is the visible title. */}
+        <Heading as="h1" className={clsx('hero__title', styles.visuallyHidden)}>
+          {titleText}
         </Heading>
         <p className={clsx('hero__subtitle', styles.heroSubtitle)}>
           {siteConfig.tagline}
@@ -150,8 +144,6 @@ function HomepageHeader() {
 
 export default function Home(): ReactNode {
   const {siteConfig} = useDocusaurusContext();
-  const logoUrl = useBaseUrl('/img/logo.svg');
-  const festiveLogoUrl = useBaseUrl('/img/logo-festive.webp');
   const preview800 = useBaseUrl('/img/previews/preview_4-800.webp');
   const preview1280 = useBaseUrl('/img/previews/preview_4-1280.webp');
   const preview1920 = useBaseUrl('/img/previews/preview_4.webp');
@@ -162,16 +154,6 @@ export default function Home(): ReactNode {
       <Head>
         <title>Flux - a desktop shell built for YOU</title>
         <meta property="og:title" content="Flux - a desktop shell built for YOU" />
-        <link
-          rel="preload"
-          href={logoUrl}
-          as="image"
-          type="image/svg+xml"
-          fetchPriority="high"
-        />
-        {FESTIVE && (
-          <link rel="preload" href={festiveLogoUrl} as="image" type="image/webp" />
-        )}
         <link
           rel="preload"
           href={preview1280}

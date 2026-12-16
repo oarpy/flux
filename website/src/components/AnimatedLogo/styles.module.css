@@ -1,14 +1,12 @@
 .logoContainer {
-  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 0 auto 0.4rem auto;
-  width: 378px;
-  height: 378px;
+  margin: 0 auto 0.6rem auto;
+  width: min(520px, 88vw);
+  aspect-ratio: 412 / 212;
   cursor: pointer;
   user-select: none;
-  contain: layout style;
   transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -16,61 +14,62 @@
   transform: scale(0.97);
 }
 
-.shadowCanvas {
-  position: absolute;
-  inset: -48px;
-  width: calc(100% + 96px);
-  height: calc(100% + 96px);
-  pointer-events: none;
-  user-select: none;
-  display: block;
+.mark {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 10px 28px color-mix(in srgb, var(--ifm-color-primary) 35%, transparent));
 }
 
-.canvas {
-  position: relative;
-  z-index: 1;
-  width: 378px;
-  height: 378px;
-  display: block;
+.stopFrom {
+  stop-color: var(--flux-logo-from, #22d3ee);
 }
 
-.decorations {
-  position: absolute;
-  z-index: 2;
-  top: -4.11%;
-  left: -2.66%;
-  width: 107.7%;
-  max-width: none;
-  height: auto;
-  pointer-events: none;
+.stopTo {
+  stop-color: var(--flux-logo-to, #8b5cf6);
 }
 
-[data-theme='light'] .decorations {
-  filter: drop-shadow(0 0 1px rgba(58, 78, 120, 0.6)) drop-shadow(0 1px 2px rgba(58, 78, 120, 0.3));
+.stroke {
+  stroke-dasharray: var(--len) calc(var(--len) + 100);
+  /* start one cap past the beginning so no round cap shows before the pen arrives */
+  stroke-dashoffset: calc(var(--len) + 24);
+  animation: write var(--duration) linear var(--delay) forwards;
 }
 
-@media screen and (max-width: 768px) {
-  .logoContainer {
-    width: 294px;
-    height: 294px;
-    margin-bottom: 0.35rem;
-  }
+/* The first and last pieces ease in and out so the whole stroke reads as one gesture. */
+.stroke:first-child {
+  animation-timing-function: cubic-bezier(0.4, 0, 1, 1);
+}
 
-  .canvas {
-    width: 294px;
-    height: 294px;
+.stroke:last-child {
+  animation-timing-function: cubic-bezier(0, 0, 0.3, 1);
+}
+
+@keyframes write {
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
-@media screen and (max-width: 480px) {
-  .logoContainer {
-    width: 224px;
-    height: 224px;
-    margin-bottom: 0.25rem;
+.candy {
+  opacity: 0;
+  animation: candyIn 600ms ease-out var(--write) forwards;
+}
+
+@keyframes candyIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stroke {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 
-  .canvas {
-    width: 224px;
-    height: 224px;
+  .candy {
+    animation: none;
+    opacity: 1;
   }
 }
