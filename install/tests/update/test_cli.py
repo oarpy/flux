@@ -52,8 +52,8 @@ class TestUpdateCli(unittest.TestCase):
 
     def _make_full_repo(self, root: Path, version: str = "2.7.0") -> Path:
         repo = tsb.make_fixture_repo(root, version=version, system_rev=1)
-        shutil.copy2(REPO / "bin" / "flux", repo / "bin" / "flux")
-        (repo / "bin" / "flux").chmod(0o755)
+        shutil.copy2(REPO / "bin" / "fluxsh", repo / "bin" / "fluxsh")
+        (repo / "bin" / "fluxsh").chmod(0o755)
         for s in ("caching.sh", "config.sh", "i18n.sh"):
             shutil.copy2(REPO / "src" / "scripts" / s, repo / "src" / "scripts" / s)
         (repo / "src" / "assets" / "languages").mkdir(parents=True, exist_ok=True)
@@ -71,7 +71,7 @@ class TestUpdateCli(unittest.TestCase):
 
             repo = self._make_full_repo(root, version="2.7.0")
             upaths, _ = tsb.install_initial_tree(root, repo, version="2.7.0", system_rev=1)
-            cli_bin = upaths.user_bin_dir / "flux"
+            cli_bin = upaths.user_bin_dir / "fluxsh"
 
             for stale in (upaths.base / "src", upaths.versions_dir / "2.6.4-000000000000" / "src"):
                 env = self._cli_env(root, upaths)
@@ -86,7 +86,7 @@ class TestUpdateCli(unittest.TestCase):
 
             repo = self._make_full_repo(root, version="2.7.0")
             upaths, _ = tsb.install_initial_tree(root, repo, version="2.7.0", system_rev=1)
-            cli_bin = upaths.user_bin_dir / "flux"
+            cli_bin = upaths.user_bin_dir / "fluxsh"
 
             serve_same = root / "serve_same"
             with tsb.CountingServer(serve_same) as srv:
@@ -170,12 +170,12 @@ class TestUpdateCli(unittest.TestCase):
             root = Path(tmp)
             repo = self._make_full_repo(root, version="2.7.0")
             upaths, _ = tsb.install_initial_tree(root, repo, version="2.7.0", system_rev=1)
-            cli_bin = upaths.user_bin_dir / "flux"
+            cli_bin = upaths.user_bin_dir / "fluxsh"
 
             env_en = self._cli_env(root, upaths, lang="en_US.UTF-8")
             p_en = subprocess.run([str(cli_bin), "update", "--help"], env=env_en, capture_output=True, text=True)
             self.assertEqual(p_en.returncode, 0)
-            self.assertIn("flux update rollback", p_en.stdout)
+            self.assertIn("fluxsh update rollback", p_en.stdout)
 
             cfg_file = upaths.config_dir / "settings.json"
             cfg_file.parent.mkdir(parents=True, exist_ok=True)
@@ -209,7 +209,7 @@ class TestUpdateCli(unittest.TestCase):
             self.assertEqual(p_pkg_check.returncode, 0, p_pkg_check.stderr)
             pkg_data = json.loads(p_pkg_check.stdout)
             self.assertEqual(pkg_data["kind"], "package")
-            p_pkg_cli = subprocess.run([str(pkg_tree / "bin" / "flux"), "update"], env=env_en, capture_output=True, text=True)
+            p_pkg_cli = subprocess.run([str(pkg_tree / "bin" / "fluxsh"), "update"], env=env_en, capture_output=True, text=True)
             self.assertEqual(p_pkg_cli.returncode, 2)
             self.assertIn("package manager", p_pkg_cli.stdout.lower())
 
@@ -219,7 +219,7 @@ class TestUpdateCli(unittest.TestCase):
             root = Path(tmp)
             repo = self._make_full_repo(root, version="2.7.0")
             upaths, _ = tsb.install_initial_tree(root, repo, version="2.7.0", system_rev=1)
-            cli_bin = upaths.user_bin_dir / "flux"
+            cli_bin = upaths.user_bin_dir / "fluxsh"
 
             sys_bin = upaths.system_bin_dir
             (sys_bin / "serpantinum-core").unlink()
@@ -260,7 +260,7 @@ class TestUpdateCli(unittest.TestCase):
             root = Path(tmp)
             repo = self._make_full_repo(root, version="2.7.0")
             upaths, _ = tsb.install_initial_tree(root, repo, version="2.7.0", system_rev=1)
-            cli_bin = upaths.user_bin_dir / "flux"
+            cli_bin = upaths.user_bin_dir / "fluxsh"
             (upaths.system_bin_dir / "fluxd").unlink()
 
             stub_bin = root / "stub_bin"
@@ -280,7 +280,7 @@ class TestUpdateCli(unittest.TestCase):
             root = Path(tmp)
             repo = self._make_full_repo(root, version="2.7.0")
             upaths, _ = tsb.install_initial_tree(root, repo, version="2.7.0", system_rev=1)
-            cli_bin = upaths.user_bin_dir / "flux"
+            cli_bin = upaths.user_bin_dir / "fluxsh"
             stamp = upaths.state_dir / "ski-version"
             stamp.parent.mkdir(parents=True, exist_ok=True)
             stamp.write_text("0.7.4\n", encoding="utf-8")

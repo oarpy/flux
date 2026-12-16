@@ -1636,7 +1636,7 @@
       "app_name": "Ažuriranje",
       "update_available_title": "Dostupno ažuriranje",
       "failed_title": "Ažuriranje nije uspjelo",
-      "available_body": "Flux {version} je dostupan. Pokrenite flux update da biste ga instalirali.",
+      "available_body": "Flux {version} je dostupan. Pokrenite fluxsh update da biste ga instalirali.",
       "ready_body": "Flux {version} je spreman. Ponovno pokrenite za ažuriranje.",
       "needs_system_body": "Flux {version} treba vašu lozinku za dovršetak instalacije.",
       "action_restart": "Ponovno pokreni sada",
@@ -1651,7 +1651,7 @@
     },
     "about": {
       "available": "Verzija {version} je dostupna",
-      "available_cli": "Pokrenite flux update u terminalu da biste ga instalirali.",
+      "available_cli": "Pokrenite fluxsh update u terminalu da biste ga instalirali.",
       "downloading": "Preuzimanje ažuriranja…",
       "ready": "Verzija {version} je spremna",
       "needs_system_title": "Ažuriranje zahtijeva vašu lozinku",
@@ -1680,7 +1680,7 @@
     },
     "terminal": {
       "close_prompt": "Pritisnite Enter da biste zatvorili ovaj prozor.",
-      "not_found": "Nije pronađena aplikacija terminala. Otvorite terminal i pokrenite flux update."
+      "not_found": "Nije pronađena aplikacija terminala. Otvorite terminal i pokrenite fluxsh update."
     }
   },
   "polkit": {
@@ -2375,7 +2375,7 @@
     }
   },
   "cli": {
-    "usage": "Upotreba: flux [naredba] [opcije...]",
+    "usage": "Upotreba: fluxsh [naredba] [opcije...]",
     "description": "Ljuska radne površine za Waylandove upravitelje kompozicije.",
     "commands": "Naredbe:",
     "script_commands": "Naredbe skripte:",
@@ -2393,19 +2393,19 @@
     "daemon_restarted": "Flux servis je ponovno pokrenut.",
     "starting_daemon": "Servis nije pokrenut. Pokreće se fluxd u pozadini...",
     "error_missing_qml": "Pogreška: nedostaje odredište za pokretanje.",
-    "launch_usage": "Upotreba: flux launch <start> [argumenti...]",
+    "launch_usage": "Upotreba: fluxsh launch <start> [argumenti...]",
     "error_qml_not_found": "Pogreška: nije moguće pronaći {NAME}.qml u {DIR}",
     "error_shell_qml_not_found": "Pogreška: nije moguće pronaći putanju do shell.qml u {DIR}",
     "error_unknown_command": "Pogreška: nepoznata naredba '{CMD}'.",
     "error_unknown_target": "Pogreška: nepoznato odredište '{TARGET}'.",
     "launch_help": {
-      "usage": "Upotreba: flux launch <start> [argumenti...]",
+      "usage": "Upotreba: fluxsh launch <start> [argumenti...]",
       "description": "Pokreni samostalne komponente izravno u načinu pokretača.",
       "available_targets": "Dostupna odredišta:",
       "target_start": "Pokreni sučelje za početno postavljanje"
     },
     "msg_help": {
-      "usage": "Upotreba: flux msg <command|workspace> [argumenti...]",
+      "usage": "Upotreba: fluxsh msg <command|workspace> [argumenti...]",
       "description": "Izravno šalji poruke za upravljanje rasporedom, radnim prostorima i prozorima.",
       "available_commands": "Dostupne poruke:",
       "cmd_workspace": "Prijeđi na radni prostor <num> (dodaj 'move' za premještanje aktivnog prozora)",
@@ -2414,7 +2414,7 @@
       "cmd_close": "Zatvori sve aktivne slojeve ljuske"
     },
     "ipc_help": {
-      "usage": "Upotreba: flux ipc call <target> <method> [argumenti...]",
+      "usage": "Upotreba: fluxsh ipc call <target> <method> [argumenti...]",
       "description": "Izravno pošalji IPC poziv pokrenutoj instanci Quickshella."
     },
     "scripts": {
@@ -2454,7 +2454,7 @@
     "error_unknown_app": "Pogreška: nepoznata aplikacija '{ID}'.",
     "update_desc": "Provjeri, preuzmi, primijeni ili vrati ažuriranja Fluxa",
     "update": {
-      "help_usage": "Upotreba: flux update [check|status|rollback] [opcije]",
+      "help_usage": "Upotreba: fluxsh update [check|status|rollback] [opcije]",
       "help_desc": "Provjeri, preuzmi, primijeni ili vrati ažuriranja Fluxa.",
       "help_cmd_update": "Provjeri, preuzmi, primijeni sistemske korake ako treba i ponovno pokreni",
       "help_cmd_check": "Provjeri dostupna ažuriranja bez preuzimanja",
@@ -2491,7 +2491,7 @@
       "repairing_links": "Popravljanje poveznica naredbi Fluxa. Možda će biti potrebna administratorska dozvola.",
       "links_repaired": "Poveznice naredbi su popravljene.",
       "repair_failed": "Nije moguće popraviti poveznice naredbi.",
-      "requirements_missing": "Flux {version} još treba sistemske komponente koje se nisu instalirale. Provjerite upozorenja iznad, zatim ponovno pokrenite flux update."
+      "requirements_missing": "Flux {version} još treba sistemske komponente koje se nisu instalirale. Provjerite upozorenja iznad, zatim ponovno pokrenite fluxsh update."
     },
     "timer_desc": "Pokreni, pauziraj ili poništi odbrojavanje",
     "stopwatch_desc": "Pokreni, pauziraj, zabilježi krug ili poništi štopericu",
@@ -2671,7 +2671,7 @@
       "pkg_count_short": "{count} pak.",
       "hint_fast_forward": "Premotaj naprijed",
       "preview_mode_switched": "Način pregleda: {mode}",
-      "self_update_hint": "Sljedeći put pokrenite flux update ili jednostavno ponovno pokrenite kada ljuska javi da je ažuriranje spremno."
+      "self_update_hint": "Sljedeći put pokrenite fluxsh update ili jednostavno ponovno pokrenite kada ljuska javi da je ažuriranje spremno."
     },
     "deps": {
       "syncing": "Sinkronizacija i ažuriranje sistemskih paketa (pacman -syyu)...",
@@ -2716,7 +2716,7 @@
       "sddm_no_backend": "Ni Xorg ni podržani Waylandov kompozitor za zaslon dobrodošlice (kwin_wayland/weston) nisu pronađeni u direktorijima /usr/local/bin, /usr/bin ili /bin.",
       "sddm_skipped": "Preskače se postavljanje SDDM-a: nije pronađen upotrebljiv poslužitelj zaslona ni kompozitor za zaslon dobrodošlice. Trenutačni upravitelj zaslona ostaje nepromijenjen.",
       "waiting_lock": "Čekanje završetka pozadinskog ažuriranja...",
-      "links_failed": "Nije moguće stvoriti poveznice naredbi u {dir}. Pokrenite flux update da biste ih popravili."
+      "links_failed": "Nije moguće stvoriti poveznice naredbi u {dir}. Pokrenite fluxsh update da biste ih popravili."
     },
     "gamma": {
       "installing": "Instaliranje filtra plavog svjetla Flux...",

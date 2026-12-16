@@ -1636,7 +1636,7 @@
       "app_name": "Yeniləmə",
       "update_available_title": "Yeniləmə mövcuddur",
       "failed_title": "Yeniləmə uğursuz oldu",
-      "available_body": "Flux {version} mövcuddur. Quraşdırmaq üçün flux update əmrini işə salın.",
+      "available_body": "Flux {version} mövcuddur. Quraşdırmaq üçün fluxsh update əmrini işə salın.",
       "ready_body": "Flux {version} hazırdır. Yeniləmək üçün yenidən başladın.",
       "needs_system_body": "Flux {version} quraşdırmasını tamamlamaq üçün şifrəniz tələb olunur.",
       "action_restart": "İndi yenidən başlat",
@@ -1651,7 +1651,7 @@
     },
     "about": {
       "available": "{version} versiyası mövcuddur",
-      "available_cli": "Quraşdırmaq üçün terminalda flux update əmrini işə salın.",
+      "available_cli": "Quraşdırmaq üçün terminalda fluxsh update əmrini işə salın.",
       "downloading": "Yeniləmə yüklənir…",
       "ready": "{version} versiyası hazırdır",
       "needs_system_title": "Yeniləmə şifrənizi tələb edir",
@@ -1680,7 +1680,7 @@
     },
     "terminal": {
       "close_prompt": "Bu pəncərəni bağlamaq üçün Enter düyməsini basın.",
-      "not_found": "Terminal tətbiqi tapılmadı. Terminal açın və flux update əmrini işə salın."
+      "not_found": "Terminal tətbiqi tapılmadı. Terminal açın və fluxsh update əmrini işə salın."
     }
   },
   "polkit": {
@@ -2375,7 +2375,7 @@
     }
   },
   "cli": {
-    "usage": "İstifadə: flux [command] [options...]",
+    "usage": "İstifadə: fluxsh [command] [options...]",
     "description": "Wayland görüntü birləşdiriciləri üçün iş masası qabığı.",
     "commands": "Əmrlər:",
     "script_commands": "Skript əmrləri:",
@@ -2393,19 +2393,19 @@
     "daemon_restarted": "Flux arxa plan xidməti yenidən başladıldı.",
     "starting_daemon": "Arxa plan xidməti işləmir. fluxd arxa planda başladılır...",
     "error_missing_qml": "Xəta: başladılacaq hədəf göstərilməyib.",
-    "launch_usage": "İstifadə: flux launch <start> [args...]",
+    "launch_usage": "İstifadə: fluxsh launch <start> [args...]",
     "error_qml_not_found": "Xəta: {DIR} daxilində {NAME}.qml tapılmadı",
     "error_shell_qml_not_found": "Xəta: {DIR} daxilində shell.qml yolu tapılmadı",
     "error_unknown_command": "Xəta: naməlum əmr '{CMD}'.",
     "error_unknown_target": "Xəta: naməlum hədəf '{TARGET}'.",
     "launch_help": {
-      "usage": "İstifadə: flux launch <start> [arguments...]",
+      "usage": "İstifadə: fluxsh launch <start> [arguments...]",
       "description": "Müstəqil tərkib hissələrini birbaşa icra rejimində başlat.",
       "available_targets": "Mövcud hədəflər:",
       "target_start": "İlkin quraşdırma interfeysini başlat"
     },
     "msg_help": {
-      "usage": "İstifadə: flux msg <command|workspace> [arguments...]",
+      "usage": "İstifadə: fluxsh msg <command|workspace> [arguments...]",
       "description": "Düzülüş, iş sahəsi və pəncərə idarəetmə mesajlarını birbaşa göndər.",
       "available_commands": "Mövcud mesajlar:",
       "cmd_workspace": "<num> nömrəli iş sahəsinə keç (fəal pəncərəni ora köçürmək üçün 'move' əlavə et)",
@@ -2414,7 +2414,7 @@
       "cmd_close": "Qabığın hər hansı fəal üst qatını bağla"
     },
     "ipc_help": {
-      "usage": "İstifadə: flux ipc call <target> <method> [arguments...]",
+      "usage": "İstifadə: fluxsh ipc call <target> <method> [arguments...]",
       "description": "IPC çağırışını birbaşa işləyən Quickshell nüsxəsinə göndər."
     },
     "scripts": {
@@ -2454,7 +2454,7 @@
     "error_unknown_app": "Xəta: naməlum tətbiq '{ID}'.",
     "update_desc": "Flux yeniləmələrini yoxla, yüklə, tətbiq et və ya geri qaytar",
     "update": {
-      "help_usage": "İstifadə: flux update [check|status|rollback] [seçimlər]",
+      "help_usage": "İstifadə: fluxsh update [check|status|rollback] [seçimlər]",
       "help_desc": "Flux yeniləmələrini yoxla, yüklə, tətbiq et və ya geri qaytar.",
       "help_cmd_update": "Yoxla, yüklə, lazım olduqda sistem addımlarını icra et və yenidən başlat",
       "help_cmd_check": "Yükləmədən mövcud yeniləmələri yoxla",
@@ -2491,7 +2491,7 @@
       "repairing_links": "Flux əmr keçidləri bərpa olunur. Administrator icazəsi tələb oluna bilər.",
       "links_repaired": "Əmr keçidləri bərpa olundu.",
       "repair_failed": "Əmr keçidləri bərpa oluna bilmədi.",
-      "requirements_missing": "Flux {version} üçün quraşdırılmayan sistem komponentləri hələ də lazımdır. Yuxarıdakı xəbərdarlıqları yoxlayın və flux update əmrini yenidən işə salın."
+      "requirements_missing": "Flux {version} üçün quraşdırılmayan sistem komponentləri hələ də lazımdır. Yuxarıdakı xəbərdarlıqları yoxlayın və fluxsh update əmrini yenidən işə salın."
     },
     "timer_desc": "Geri sayım taymerini başlat, dayandır və ya sıfırla",
     "stopwatch_desc": "Saniyəölçəni başlat, dayandır, dövrə qeyd et və ya sıfırla",
@@ -2671,7 +2671,7 @@
       "pkg_count_short": "{count} paket",
       "hint_fast_forward": "İrəli ötür",
       "preview_mode_switched": "Önizləmə rejimi: {mode}",
-      "self_update_hint": "Növbəti dəfə flux update əmrini işə salın və ya qabıq yeniləmənin hazır olduğunu bildirdikdə yenidən başladın."
+      "self_update_hint": "Növbəti dəfə fluxsh update əmrini işə salın və ya qabıq yeniləmənin hazır olduğunu bildirdikdə yenidən başladın."
     },
     "steps": {
       "prepare": "Telemetriya və mühiti hazırla",
@@ -2716,7 +2716,7 @@
       "sddm_no_backend": "/usr/local/bin, /usr/bin və ya /bin içində nə Xorg, nə də giriş ekranı üçün dəstəklənən Wayland kompozitoru (kwin_wayland/weston) tapıldı.",
       "sddm_skipped": "SDDM quraşdırılması ötürüldü: istifadə oluna bilən ekran serveri və ya giriş kompozitoru tapılmadı. Cari ekran meneceri dəyişdirilmədi.",
       "waiting_lock": "Arxa plan yeniləməsinin bitməsi gözlənilir...",
-      "links_failed": "{dir} qovluğunda əmr keçidləri yaradıla bilmədi. Onları düzəltmək üçün flux update əmrini işə salın."
+      "links_failed": "{dir} qovluğunda əmr keçidləri yaradıla bilmədi. Onları düzəltmək üçün fluxsh update əmrini işə salın."
     },
     "audio": {
       "building": "Bu sistem üçün hazır səs mühərriki yoxdur, mənbədən qurulur...",

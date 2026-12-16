@@ -30,7 +30,7 @@ optdepends=(
     'qt6-svg: Login screen theme'
 )
 provides=('flux')
-conflicts=('flux' 'quickshell-git' 'fluxcd')  # fluxcd also ships /usr/bin/flux
+conflicts=('flux' 'quickshell-git')
 backup=('etc/pam.d/flux')
 install=flux-git.install
 _skiver=0.7.12
@@ -67,7 +67,7 @@ package() {
     find "$share/src" -type f \( -name '*.sh' -o -name '*.py' \) -exec chmod 755 {} +
 
     install -d "$pkgdir/usr/bin"
-    ln -s ../share/flux/bin/flux "$pkgdir/usr/bin/flux"
+    ln -s ../share/flux/bin/fluxsh "$pkgdir/usr/bin/fluxsh"
     ln -s ../share/flux/bin/fluxd "$pkgdir/usr/bin/fluxd"
 
     install -d "$pkgdir/usr/share/sddm/themes"

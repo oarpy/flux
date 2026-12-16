@@ -5,7 +5,7 @@ from paths import UpdatePaths, home_dir, xdg_data_home
 
 
 REQUIRED_SYSTEM_LINKS = (
-    ("flux", "bin/flux"),
+    ("fluxsh", "bin/fluxsh"),
     ("fluxd", "bin/fluxd"),
     ("serpantinum-core", "libexec/serpantinum-core"),
     ("serpantinum-audio", "libexec/serpantinum-audio"),
@@ -13,7 +13,7 @@ REQUIRED_SYSTEM_LINKS = (
 )
 
 REQUIRED_USER_LINKS = (
-    ("flux", "bin/flux"),
+    ("fluxsh", "bin/fluxsh"),
     ("fluxd", "bin/fluxd"),
 )
 

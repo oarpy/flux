@@ -549,6 +549,6 @@ draw_completion_screen() {
     if [ -n "$comps_label" ]; then
         printf '  %s›%s %s\n' "$C_ACCENT" "$RESET" "$(t_or "installer.ui.next_login" "Log out and choose {compositor} on the login screen." "compositor=$comps_label")"
     fi
-    printf '  %s›%s %s\n' "$C_ACCENT" "$RESET" "$(t_or "installer.ui.next_cli" "Control the shell from a terminal with flux --help.")"
+    printf '  %s›%s %s\n' "$C_ACCENT" "$RESET" "$(t_or "installer.ui.next_cli" "Control the shell from a terminal with fluxsh --help.")"
     printf '  %s›%s %s\n\n' "$C_ACCENT" "$RESET" "$(t "installer.ui.self_update_hint")"
 }

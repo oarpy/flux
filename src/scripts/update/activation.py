@@ -369,11 +369,11 @@ def rollback(
 def apply_update(paths: UpdatePaths, logger: UpdateLogger | None = None) -> int:
     logger = logger or UpdateLogger(paths.log_file, paths.log_rotated_file)
     with UpdateLock(paths.lock_file, blocking=True, timeout=LOCK_TIMEOUT_SEC):
-        cur_bin = paths.current_link / "bin" / "flux"
+        cur_bin = paths.current_link / "bin" / "fluxsh"
         if not cur_bin.is_file():
-            cur_bin = paths.tree_root / "bin" / "flux"
+            cur_bin = paths.tree_root / "bin" / "fluxsh"
         if not cur_bin.is_file():
-            logger.error("apply failed: flux binary not found")
+            logger.error("apply failed: fluxsh binary not found")
             return 1
 
     versions_prefix = str(paths.versions_dir) + os.sep

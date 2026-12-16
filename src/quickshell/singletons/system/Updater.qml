@@ -42,8 +42,8 @@ Singleton {
         ? (Caching.fluxDir + "/scripts/update/open_terminal.sh")
         : ""
     readonly property string cliPath: (typeof Caching !== "undefined" && Caching.fluxDir)
-        ? (Caching.fluxDir + "/../bin/flux")
-        : "flux"
+        ? (Caching.fluxDir + "/../bin/fluxsh")
+        : "fluxsh"
     readonly property string updateStateDir: (typeof Caching !== "undefined")
         ? (Caching.stateDir + "/update")
         : ""
@@ -131,7 +131,7 @@ Singleton {
             SysNotif.send({
                 app: appName,
                 title: I18n.t("updater.notification.update_available_title") || "Update available",
-                body: I18n.t("updater.notification.available_body", { version: ver }) || ("Flux " + ver + " is available. Run flux update to install it."),
+                body: I18n.t("updater.notification.available_body", { version: ver }) || ("Flux " + ver + " is available. Run fluxsh update to install it."),
                 icon: "software-update-available",
                 onAction: function() {
                     root._openAboutTab();
@@ -531,7 +531,7 @@ Singleton {
             SysNotif.send({
                 app: I18n.t("updater.notification.app_name") || "Update",
                 title: I18n.t("updater.notification.failed_title") || "Update failed",
-                body: I18n.t("updater.terminal.not_found") || "No terminal app was found. Open a terminal and run flux update.",
+                body: I18n.t("updater.terminal.not_found") || "No terminal app was found. Open a terminal and run fluxsh update.",
                 icon: "dialog-error"
             });
         }

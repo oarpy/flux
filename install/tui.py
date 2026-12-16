@@ -1014,7 +1014,7 @@ class PreviewSimulator:
                     (0.20, "[ OK ] System defaults restored.", -1, ""),
                 ],
                 "uninstall_remove": [
-                    (0.22, "[ INFO ] Removing /usr/local/bin/flux links...", -1, ""),
+                    (0.22, "[ INFO ] Removing /usr/local/bin/fluxsh links...", -1, ""),
                     (0.24, "[ INFO ] Removing SDDM Material You theme and PAM rule...", -1, ""),
                     (0.24, "[ INFO ] Cleaning ~/.local/share/flux and cache...", -1, ""),
                     (0.20, "[ OK ] Flux has been uninstalled.", -1, ""),
@@ -2185,7 +2185,7 @@ class InstallerTUI:
         comps = self.compositor_names()
         if comps:
             items.append(self.tr("installer.ui.next_login", "Log out and choose {compositor} on the login screen.", compositor=comps))
-        items.append(self.tr("installer.ui.next_cli", "Control the shell from a terminal with flux --help."))
+        items.append(self.tr("installer.ui.next_cli", "Control the shell from a terminal with fluxsh --help."))
         items.append(self.t("installer.ui.self_update_hint"))
         out = []
         for item in items:

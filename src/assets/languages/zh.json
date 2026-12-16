@@ -1636,7 +1636,7 @@
       "app_name": "更新",
       "update_available_title": "有可用更新",
       "failed_title": "更新失败",
-      "available_body": "Flux {version} 已发布。运行 flux update 进行安装。",
+      "available_body": "Flux {version} 已发布。运行 fluxsh update 进行安装。",
       "ready_body": "Flux {version} 已就绪，重启以完成更新。",
       "needs_system_body": "Flux {version} 需要您的密码以完成安装。",
       "action_restart": "立即重启",
@@ -1651,7 +1651,7 @@
     },
     "about": {
       "available": "版本 {version} 可用",
-      "available_cli": "在终端中运行 flux update 进行安装。",
+      "available_cli": "在终端中运行 fluxsh update 进行安装。",
       "downloading": "正在下载更新…",
       "ready": "版本 {version} 已就绪",
       "needs_system_title": "更新需要您的密码",
@@ -1680,7 +1680,7 @@
     },
     "terminal": {
       "close_prompt": "按 Enter 键关闭此窗口。",
-      "not_found": "未找到终端应用。请打开终端并运行 flux update。"
+      "not_found": "未找到终端应用。请打开终端并运行 fluxsh update。"
     }
   },
   "polkit": {
@@ -2375,7 +2375,7 @@
     }
   },
   "cli": {
-    "usage": "Usage: flux [command] [options...]",
+    "usage": "Usage: fluxsh [command] [options...]",
     "description": "专为 Wayland 合成器打造的桌面 Shell。",
     "commands": "命令：",
     "script_commands": "脚本命令：",
@@ -2393,19 +2393,19 @@
     "daemon_restarted": "Flux 守护进程已重启。",
     "starting_daemon": "守护进程未运行。正在后台启动 fluxd...",
     "error_missing_qml": "错误：缺少要启动的目标。",
-    "launch_usage": "Usage: flux launch <start> [args...]",
+    "launch_usage": "Usage: fluxsh launch <start> [args...]",
     "error_qml_not_found": "Error: could not resolve {NAME}.qml in {DIR}",
     "error_shell_qml_not_found": "Error: could not resolve path to shell.qml in {DIR}",
     "error_unknown_command": "Error: unknown command '{CMD}'.",
     "error_unknown_target": "Error: unknown target '{TARGET}'.",
     "launch_help": {
-      "usage": "Usage: flux launch <start> [arguments...]",
+      "usage": "Usage: fluxsh launch <start> [arguments...]",
       "description": "直接在运行器模式下启动独立组件。",
       "available_targets": "可用目标：",
       "target_start": "启动初始设置引导界面"
     },
     "msg_help": {
-      "usage": "Usage: flux msg <command|workspace> [arguments...]",
+      "usage": "Usage: fluxsh msg <command|workspace> [arguments...]",
       "description": "直接发送布局、工作区和窗口管理消息。",
       "available_commands": "可用消息：",
       "cmd_workspace": "切换至工作区 <num>（追加 'move' 将活动窗口一并移至该工作区）",
@@ -2414,7 +2414,7 @@
       "cmd_close": "关闭任何当前活动 Shell 覆盖层"
     },
     "ipc_help": {
-      "usage": "Usage: flux ipc call <target> <method> [arguments...]",
+      "usage": "Usage: fluxsh ipc call <target> <method> [arguments...]",
       "description": "直接向正在运行的 quickshell 实例发送 IPC 调用。"
     },
     "scripts": {
@@ -2454,7 +2454,7 @@
     "error_unknown_app": "错误：未知应用 '{ID}'。",
     "update_desc": "检查、下载、应用或回滚 Flux 更新",
     "update": {
-      "help_usage": "用法: flux update [check|status|rollback] [选项]",
+      "help_usage": "用法: fluxsh update [check|status|rollback] [选项]",
       "help_desc": "检查、下载、应用或回滚 Flux 更新。",
       "help_cmd_update": "检查、下载、按需执行系统步骤并重启",
       "help_cmd_check": "仅检查可用更新而不下载",
@@ -2491,7 +2491,7 @@
       "repairing_links": "正在修复 Flux 命令链接，可能需要管理员权限。",
       "links_repaired": "命令链接已修复。",
       "repair_failed": "无法修复命令链接。",
-      "requirements_missing": "Flux {version} 仍需要未能安装的系统组件。请查看上方的警告，然后重新运行 flux update。"
+      "requirements_missing": "Flux {version} 仍需要未能安装的系统组件。请查看上方的警告，然后重新运行 fluxsh update。"
     },
     "timer_desc": "开始、暂停或重置倒计时器",
     "stopwatch_desc": "开始、暂停、计圈或重置秒表",
@@ -2671,7 +2671,7 @@
       "pkg_count_short": "{count} 个包",
       "hint_fast_forward": "快进",
       "preview_mode_switched": "预览模式：{mode}",
-      "self_update_hint": "下次只需运行 flux update，或在桌面提示更新就绪时重启即可。"
+      "self_update_hint": "下次只需运行 fluxsh update，或在桌面提示更新就绪时重启即可。"
     },
     "deps": {
       "syncing": "正在同步并更新系统软件包 (pacman -Syyu)...",
@@ -2698,7 +2698,7 @@
       "sddm_no_backend": "在 /usr/local/bin、/usr/bin 或 /bin 中既未找到 Xorg，也未找到登录界面支持的 Wayland 合成器（kwin_wayland/weston）。",
       "sddm_skipped": "已跳过 SDDM 设置：未找到可用的显示服务器或登录合成器。当前显示管理器保持不变。",
       "waiting_lock": "正在等待后台更新完成...",
-      "links_failed": "无法在 {dir} 中创建命令链接。请运行 flux update 进行修复。"
+      "links_failed": "无法在 {dir} 中创建命令链接。请运行 fluxsh update 进行修复。"
     },
     "audio": {
       "building": "此系统没有预编译的音频引擎，正在从源代码构建...",

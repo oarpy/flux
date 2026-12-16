@@ -1636,7 +1636,7 @@
       "app_name": "Թարմացում",
       "update_available_title": "Թարմացում է հասանելի",
       "failed_title": "Թարմացումը ձախողվեց",
-      "available_body": "Flux {version}-ը հասանելի է։ Տեղադրելու համար գործարկեք flux update։",
+      "available_body": "Flux {version}-ը հասանելի է։ Տեղադրելու համար գործարկեք fluxsh update։",
       "ready_body": "Flux {version}-ը պատրաստ է։ Վերագործարկեք թարմացնելու համար։",
       "needs_system_body": "Flux {version}-ի տեղադրումն ավարտելու համար անհրաժեշտ է ձեր գաղտնաբառը։",
       "action_restart": "Վերագործարկել հիմա",
@@ -1651,7 +1651,7 @@
     },
     "about": {
       "available": "Տարբերակ {version}-ը հասանելի է",
-      "available_cli": "Տեղադրելու համար տերմինալում գործարկեք flux update։",
+      "available_cli": "Տեղադրելու համար տերմինալում գործարկեք fluxsh update։",
       "downloading": "Թարմացումը ներբեռնվում է…",
       "ready": "Տարբերակ {version}-ը պատրաստ է",
       "needs_system_title": "Թարմացման համար գաղտնաբառ է պետք",
@@ -1680,7 +1680,7 @@
     },
     "terminal": {
       "close_prompt": "Սեղմեք Enter՝ այս պատուհանը փակելու համար։",
-      "not_found": "Տերմինալի հավելված չի գտնվել։ Բացեք տերմինալ և գործարկեք flux update։"
+      "not_found": "Տերմինալի հավելված չի գտնվել։ Բացեք տերմինալ և գործարկեք fluxsh update։"
     }
   },
   "polkit": {
@@ -2375,7 +2375,7 @@
     }
   },
   "cli": {
-    "usage": "Օգտագործում՝ flux [command] [options...]",
+    "usage": "Օգտագործում՝ fluxsh [command] [options...]",
     "description": "Աշխատասեղանի թաղանթ Wayland կոմպոզիտորների համար։",
     "commands": "Հրամաններ՝",
     "script_commands": "Սկրիպտի հրամաններ՝",
@@ -2393,19 +2393,19 @@
     "daemon_restarted": "Flux-ի սպասարկիչը վերագործարկված է։",
     "starting_daemon": "Սպասարկիչը չի աշխատում։ fluxd-ը գործարկվում է հետնամասում...",
     "error_missing_qml": "Սխալ՝ գործարկման թիրախը նշված չէ։",
-    "launch_usage": "Օգտագործում՝ flux launch <start> [args...]",
+    "launch_usage": "Օգտագործում՝ fluxsh launch <start> [args...]",
     "error_qml_not_found": "Սխալ՝ {DIR}-ում չհաջողվեց գտնել {NAME}.qml-ը",
     "error_shell_qml_not_found": "Սխալ՝ չհաջողվեց գտնել shell.qml-ի ուղին {DIR}-ում",
     "error_unknown_command": "Սխալ՝ անհայտ հրաման՝ «{CMD}»։",
     "error_unknown_target": "Սխալ՝ անհայտ թիրախ՝ «{TARGET}»։",
     "launch_help": {
-      "usage": "Օգտագործում՝ flux launch <start> [arguments...]",
+      "usage": "Օգտագործում՝ fluxsh launch <start> [arguments...]",
       "description": "Առանձին բաղադրիչներն անմիջապես գործարկել runner ռեժիմով։",
       "available_targets": "Հասանելի թիրախներ՝",
       "target_start": "Գործարկել սկզբնական կարգավորման միջերեսը"
     },
     "msg_help": {
-      "usage": "Օգտագործում՝ flux msg <command|workspace> [arguments...]",
+      "usage": "Օգտագործում՝ fluxsh msg <command|workspace> [arguments...]",
       "description": "Անմիջապես ուղարկել դասավորության, աշխատատարածքի և պատուհանների կառավարման հաղորդագրություններ։",
       "available_commands": "Հասանելի հաղորդագրություններ՝",
       "cmd_workspace": "Անցնել <num> աշխատատարածքին (ակտիվ պատուհանն ուղարկելու համար ավելացրեք 'move')",
@@ -2414,7 +2414,7 @@
       "cmd_close": "Փակել թաղանթի ցանկացած ակտիվ վերադիր շերտ"
     },
     "ipc_help": {
-      "usage": "Օգտագործում՝ flux ipc call <target> <method> [arguments...]",
+      "usage": "Օգտագործում՝ fluxsh ipc call <target> <method> [arguments...]",
       "description": "IPC կանչն անմիջապես ուղարկել աշխատող Quickshell նմուշին։"
     },
     "scripts": {
@@ -2454,7 +2454,7 @@
     "error_unknown_app": "Սխալ՝ անհայտ հավելված '{ID}'։",
     "update_desc": "Ստուգել, ներբեռնել, կիրառել կամ հետ գլորել Flux-ի թարմացումները",
     "update": {
-      "help_usage": "Օգտագործում․ flux update [check|status|rollback] [ընտրանքներ]",
+      "help_usage": "Օգտագործում․ fluxsh update [check|status|rollback] [ընտրանքներ]",
       "help_desc": "Ստուգել, ներբեռնել, կիրառել կամ հետ գլորել Flux-ի թարմացումները։",
       "help_cmd_update": "Ստուգել, ներբեռնել, անհրաժեշտության դեպքում կատարել համակարգային քայլեր և վերագործարկել",
       "help_cmd_check": "Ստուգել հասանելի թարմացումները առանց ներբեռնելու",
@@ -2491,7 +2491,7 @@
       "repairing_links": "Flux-ի հրամանների հղումները վերականգնվում են։ Կարող է պահանջվել ադմինիստրատորի թույլտվություն։",
       "links_repaired": "Հրամանների հղումները վերականգնվեցին։",
       "repair_failed": "Չհաջողվեց վերականգնել հրամանների հղումները։",
-      "requirements_missing": "Flux {version}-ին դեռ անհրաժեշտ են համակարգային բաղադրիչներ, որոնք չտեղադրվեցին։ Ստուգեք վերևի զգուշացումները, ապա կրկին գործարկեք flux update։"
+      "requirements_missing": "Flux {version}-ին դեռ անհրաժեշտ են համակարգային բաղադրիչներ, որոնք չտեղադրվեցին։ Ստուգեք վերևի զգուշացումները, ապա կրկին գործարկեք fluxsh update։"
     },
     "timer_desc": "Սկսել, դադարեցնել կամ զրոյացնել հետհաշվարկի ժամաչափը",
     "stopwatch_desc": "Սկսել, դադարեցնել, շրջան գրանցել կամ զրոյացնել վայրկյանաչափը",
@@ -2671,7 +2671,7 @@
       "pkg_count_short": "{count} փաթեթ",
       "hint_fast_forward": "Արագ առաջ տալ",
       "preview_mode_switched": "Նախադիտման ռեժիմ՝ {mode}",
-      "self_update_hint": "Հաջորդ անգամ գործարկեք flux update կամ պարզապես վերագործարկեք, երբ շելը հայտնի, որ թարմացումը պատրաստ է։"
+      "self_update_hint": "Հաջորդ անգամ գործարկեք fluxsh update կամ պարզապես վերագործարկեք, երբ շելը հայտնի, որ թարմացումը պատրաստ է։"
     },
     "deps": {
       "syncing": "Համակարգային փաթեթների համաժամացում և թարմացում (pacman -syyu)...",
@@ -2698,7 +2698,7 @@
       "sddm_no_backend": "/usr/local/bin, /usr/bin կամ /bin թղթապանակներում չի գտնվել ո՛չ Xorg, ո՛չ մուտքի էկրանի համար աջակցվող Wayland կոմպոզիտոր (kwin_wayland/weston)։",
       "sddm_skipped": "SDDM-ի կարգավորումը բաց է թողնվել. օգտագործելի էկրանի սերվեր կամ մուտքի կոմպոզիտոր չի գտնվել։ Ընթացիկ էկրանի կառավարիչը չի փոփոխվել։",
       "waiting_lock": "Սպասում է ֆոնային թարմացման ավարտին...",
-      "links_failed": "Չհաջողվեց ստեղծել հրամանների հղումները {dir}-ում։ Գործարկեք flux update՝ դրանք ուղղելու համար։"
+      "links_failed": "Չհաջողվեց ստեղծել հրամանների հղումները {dir}-ում։ Գործարկեք fluxsh update՝ դրանք ուղղելու համար։"
     },
     "audio": {
       "building": "Այս համակարգի համար պատրաստի աուդիո շարժիչ չկա, կառուցվում է սկզբնական կոդից...",

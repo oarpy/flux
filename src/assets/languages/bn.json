@@ -1636,7 +1636,7 @@
       "app_name": "আপডেট",
       "update_available_title": "আপডেট পাওয়া গেছে",
       "failed_title": "আপডেট ব্যর্থ হয়েছে",
-      "available_body": "Flux {version} পাওয়া গেছে। ইনস্টল করতে flux update চালান।",
+      "available_body": "Flux {version} পাওয়া গেছে। ইনস্টল করতে fluxsh update চালান।",
       "ready_body": "Flux {version} প্রস্তুত। আপডেট করতে রিস্টার্ট করুন।",
       "needs_system_body": "ইনস্টল শেষ করতে Flux {version}-এর জন্য আপনার পাসওয়ার্ড প্রয়োজন।",
       "action_restart": "এখনই রিস্টার্ট করুন",
@@ -1651,7 +1651,7 @@
     },
     "about": {
       "available": "ভার্সন {version} পাওয়া গেছে",
-      "available_cli": "ইনস্টল করতে টার্মিনালে flux update চালান।",
+      "available_cli": "ইনস্টল করতে টার্মিনালে fluxsh update চালান।",
       "downloading": "আপডেট ডাউনলোড হচ্ছে…",
       "ready": "ভার্সন {version} প্রস্তুত",
       "needs_system_title": "আপডেটে পাসওয়ার্ড প্রয়োজন",
@@ -1680,7 +1680,7 @@
     },
     "terminal": {
       "close_prompt": "এই উইন্ডোটি বন্ধ করতে Enter চাপুন।",
-      "not_found": "কোনো টার্মিনাল অ্যাপ পাওয়া যায়নি। একটি টার্মিনাল খুলে flux update চালান।"
+      "not_found": "কোনো টার্মিনাল অ্যাপ পাওয়া যায়নি। একটি টার্মিনাল খুলে fluxsh update চালান।"
     }
   },
   "polkit": {
@@ -2375,7 +2375,7 @@
     }
   },
   "cli": {
-    "usage": "ব্যবহার: flux [command] [options...]",
+    "usage": "ব্যবহার: fluxsh [command] [options...]",
     "description": "Wayland কম্পোজিটরের জন্য একটি ডেস্কটপ শেল।",
     "commands": "কমান্ড:",
     "script_commands": "স্ক্রিপ্ট কমান্ড:",
@@ -2393,19 +2393,19 @@
     "daemon_restarted": "Flux ডেমন রিস্টার্ট হয়েছে।",
     "starting_daemon": "ডেমন চলছে না। ব্যাকগ্রাউন্ডে fluxd চালু হচ্ছে...",
     "error_missing_qml": "এরর: চালু করার টার্গেট নেই।",
-    "launch_usage": "ব্যবহার: flux launch <start> [args...]",
+    "launch_usage": "ব্যবহার: fluxsh launch <start> [args...]",
     "error_qml_not_found": "এরর: {DIR}-এ {NAME}.qml পাওয়া যায়নি",
     "error_shell_qml_not_found": "এরর: {DIR}-এ shell.qml-এর পাথ পাওয়া যায়নি",
     "error_unknown_command": "এরর: অজানা কমান্ড '{CMD}'।",
     "error_unknown_target": "এরর: অজানা টার্গেট '{TARGET}'।",
     "launch_help": {
-      "usage": "ব্যবহার: flux launch <start> [arguments...]",
+      "usage": "ব্যবহার: fluxsh launch <start> [arguments...]",
       "description": "রানার মোডে সরাসরি আলাদা কম্পোনেন্ট চালু করুন।",
       "available_targets": "উপলব্ধ টার্গেট:",
       "target_start": "স্টার্ট সেটআপ ইন্টারফেস চালু করুন"
     },
     "msg_help": {
-      "usage": "ব্যবহার: flux msg <command|workspace> [arguments...]",
+      "usage": "ব্যবহার: fluxsh msg <command|workspace> [arguments...]",
       "description": "সরাসরি লেআউট, ওয়ার্কস্পেস ও উইন্ডো ম্যানেজমেন্ট মেসেজ পাঠান।",
       "available_commands": "উপলব্ধ মেসেজ:",
       "cmd_workspace": "ওয়ার্কস্পেস <num>-এ যান (অ্যাক্টিভ উইন্ডো পাঠাতে 'move' যোগ করুন)",
@@ -2414,7 +2414,7 @@
       "cmd_close": "যেকোনো অ্যাক্টিভ শেল ওভারলে বন্ধ করুন"
     },
     "ipc_help": {
-      "usage": "ব্যবহার: flux ipc call <target> <method> [arguments...]",
+      "usage": "ব্যবহার: fluxsh ipc call <target> <method> [arguments...]",
       "description": "চলমান Quickshell ইনস্ট্যান্সে সরাসরি একটি IPC কল পাঠান।"
     },
     "scripts": {
@@ -2454,7 +2454,7 @@
     "error_unknown_app": "এরর: অজানা অ্যাপ '{ID}'।",
     "update_desc": "Flux আপডেট চেক, ডাউনলোড, অ্যাপ্লাই বা রোল ব্যাক করুন",
     "update": {
-      "help_usage": "ব্যবহার: flux update [check|status|rollback] [options]",
+      "help_usage": "ব্যবহার: fluxsh update [check|status|rollback] [options]",
       "help_desc": "Flux আপডেট চেক, ডাউনলোড, অ্যাপ্লাই বা রোল ব্যাক করুন।",
       "help_cmd_update": "চেক করুন, ডাউনলোড করুন, প্রয়োজনে সিস্টেম ধাপ চালিয়ে রিস্টার্ট করুন",
       "help_cmd_check": "ডাউনলোড না করেই আপডেট চেক করুন",
@@ -2491,7 +2491,7 @@
       "repairing_links": "Flux কমান্ড লিংকগুলো রিপেয়ার করা হচ্ছে। অ্যাডমিনিস্ট্রেটর পারমিশন লাগতে পারে।",
       "links_repaired": "কমান্ড লিংকগুলো রিপেয়ার হয়েছে।",
       "repair_failed": "কমান্ড লিংকগুলো রিপেয়ার করা যায়নি।",
-      "requirements_missing": "Flux {version}-এর এখনও কিছু সিস্টেম কম্পোনেন্ট দরকার যেগুলো ইনস্টল হয়নি। উপরের সতর্কবার্তাগুলো দেখুন, তারপর আবার flux update চালান।"
+      "requirements_missing": "Flux {version}-এর এখনও কিছু সিস্টেম কম্পোনেন্ট দরকার যেগুলো ইনস্টল হয়নি। উপরের সতর্কবার্তাগুলো দেখুন, তারপর আবার fluxsh update চালান।"
     },
     "timer_desc": "কাউন্টডাউন টাইমার শুরু, বিরতি বা রিসেট করুন",
     "stopwatch_desc": "স্টপওয়াচ শুরু, বিরতি, ল্যাপ বা রিসেট করুন",
@@ -2671,7 +2671,7 @@
       "pkg_count_short": "{count}টি প্যাকেজ",
       "hint_fast_forward": "ফাস্ট-ফরোয়ার্ড",
       "preview_mode_switched": "প্রিভিউ মোড: {mode}",
-      "self_update_hint": "পরের বার, flux update চালান অথবা শেল যখন জানাবে আপডেট রেডি তখন শুধু রিস্টার্ট করুন।"
+      "self_update_hint": "পরের বার, fluxsh update চালান অথবা শেল যখন জানাবে আপডেট রেডি তখন শুধু রিস্টার্ট করুন।"
     },
     "steps": {
       "prepare": "টেলিমেট্রি ও এনভায়রনমেন্ট প্রস্তুত করুন",
@@ -2734,7 +2734,7 @@
       "sddm_no_backend": "/usr/local/bin, /usr/bin বা /bin-এ Xorg কিংবা কোনো সমর্থিত Wayland গ্রিটার কম্পোজিটর (kwin_wayland/weston) পাওয়া যায়নি।",
       "sddm_skipped": "SDDM সেটআপ স্কিপ করা হচ্ছে: কার্যকর কোনো ডিসপ্লে সার্ভার বা গ্রিটার কম্পোজিটর পাওয়া যায়নি। বর্তমান ডিসপ্লে ম্যানেজার আগের মতোই রাখা হয়েছে।",
       "waiting_lock": "ব্যাকগ্রাউন্ড আপডেট শেষ হওয়ার জন্য অপেক্ষা করা হচ্ছে...",
-      "links_failed": "{dir}-এ কমান্ড লিংক তৈরি করা যায়নি। রিপেয়ার করতে flux update চালান।"
+      "links_failed": "{dir}-এ কমান্ড লিংক তৈরি করা যায়নি। রিপেয়ার করতে fluxsh update চালান।"
     },
     "gamma": {
       "installing": "Flux ব্লু লাইট ফিল্টার ইনস্টল হচ্ছে...",

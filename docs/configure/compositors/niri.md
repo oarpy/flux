@@ -28,7 +28,7 @@ spawn-at-startup "fluxd" "start"
 
 ## Keybindings
 
-Shell overlays and controls are bound in `config/keybinds.kdl` using `spawn "flux" "msg" "toggle" "<module>"`:
+Shell overlays and controls are bound in `config/keybinds.kdl` using `spawn "fluxsh" "msg" "toggle" "<module>"`:
 
 - `launcher` - application launcher (`Mod+D`)
 - `system` - system control panel (`Mod+B`)
@@ -43,16 +43,16 @@ Shell overlays and controls are bound in `config/keybinds.kdl` using `spawn "flu
 Workspace switching is routed through the shell to update bar indicators:
 
 ```kdl
-Mod+1 { spawn "flux" "msg" "workspace" "1"; }
-Mod+2 { spawn "flux" "msg" "workspace" "2"; }
+Mod+1 { spawn "fluxsh" "msg" "workspace" "1"; }
+Mod+2 { spawn "fluxsh" "msg" "workspace" "2"; }
 // ...
-Mod+Shift+1 { spawn "flux" "msg" "workspace" "1" "move"; }
+Mod+Shift+1 { spawn "fluxsh" "msg" "workspace" "1" "move"; }
 ```
 
 Quick utility actions:
-- Lock screen: `Mod+L { spawn "flux" "lock"; }`
-- Reload shell: `Mod+R { spawn "flux" "reload"; }`
-- Bar autohide: `Mod+A { spawn "flux" "msg" "bar" "autohide"; }`
-- Screenshots: `Print { spawn "flux" "screenshot"; }` (add `--edit` or `--full`)
+- Lock screen: `Mod+L { spawn "fluxsh" "lock"; }`
+- Reload shell: `Mod+R { spawn "fluxsh" "reload"; }`
+- Bar autohide: `Mod+A { spawn "fluxsh" "msg" "bar" "autohide"; }`
+- Screenshots: `Print { spawn "fluxsh" "screenshot"; }` (add `--edit` or `--full`)
 - Brightness: `XF86MonBrightnessDown` and `XF86MonBrightnessUp`
 - Volume: `XF86AudioLowerVolume`, `XF86AudioRaiseVolume`, and `XF86AudioMute`

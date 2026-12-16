@@ -256,19 +256,19 @@ show_help() {
     echo "  -h, --help                   $(t "cli.help_desc")"
     echo ""
     echo "$(t "cli.examples")"
-    echo "  flux launch start"
-    echo "  flux settings theme"
-    echo "  flux msg workspace 1"
-    echo "  flux msg workspace 2 move"
-    echo "  flux msg open network wifi"
-    echo "  flux msg toggle launcher"
-    echo "  flux msg toggle clipboard"
-    echo "  flux timer start 25m"
-    echo "  flux pomodoro toggle"
-    echo "  flux weather --current-temp"
-    echo "  flux kill"
-    echo "  flux restart"
-    echo "  flux update"
+    echo "  fluxsh launch start"
+    echo "  fluxsh settings theme"
+    echo "  fluxsh msg workspace 1"
+    echo "  fluxsh msg workspace 2 move"
+    echo "  fluxsh msg open network wifi"
+    echo "  fluxsh msg toggle launcher"
+    echo "  fluxsh msg toggle clipboard"
+    echo "  fluxsh timer start 25m"
+    echo "  fluxsh pomodoro toggle"
+    echo "  fluxsh weather --current-temp"
+    echo "  fluxsh kill"
+    echo "  fluxsh restart"
+    echo "  fluxsh update"
     echo ""
 }
 
@@ -368,7 +368,7 @@ stop_daemon() {
 }
 
 cli_usage() {
-    echo "$(t "cli.usage_label") flux $*" >&2
+    echo "$(t "cli.usage_label") fluxsh $*" >&2
     exit 1
 }
 

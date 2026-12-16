@@ -6,37 +6,37 @@
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Shift+F" = { action = "window-toggle-floating", repeat = false }
 
-"XF86MonBrightnessDown" = "spawn flux brightness lower"
-"XF86MonBrightnessUp" = "spawn flux brightness raise"
+"XF86MonBrightnessDown" = "spawn fluxsh brightness lower"
+"XF86MonBrightnessUp" = "spawn fluxsh brightness raise"
 
-"Print" = { action = "spawn flux screenshot", repeat = false }
-"Shift+Print" = { action = "spawn flux screenshot --edit", repeat = false }
-"Mod+Print" = { action = "spawn flux screenshot --full", repeat = false }
-"Mod+Shift+Print" = { action = "spawn flux screenshot --full --edit", repeat = false }
+"Print" = { action = "spawn fluxsh screenshot", repeat = false }
+"Shift+Print" = { action = "spawn fluxsh screenshot --edit", repeat = false }
+"Mod+Print" = { action = "spawn fluxsh screenshot --full", repeat = false }
+"Mod+Shift+Print" = { action = "spawn fluxsh screenshot --full --edit", repeat = false }
 
-"XF86PowerOff" = { action = "spawn flux lock", repeat = false }
-"Mod+L" = { action = "spawn flux lock", repeat = false }
+"XF86PowerOff" = { action = "spawn fluxsh lock", repeat = false }
+"Mod+L" = { action = "spawn fluxsh lock", repeat = false }
 
 "Mod+Space" = { action = "spawn playerctl play-pause", repeat = false }
 "XF86AudioPlay" = { action = "spawn playerctl play-pause", repeat = false }
 "XF86AudioPrev" = { action = "spawn playerctl previous", repeat = false }
 "XF86AudioNext" = { action = "spawn playerctl next", repeat = false }
-"XF86AudioMicMute" = { action = "spawn flux volume mic-toggle", repeat = false }
-"XF86AudioMute" = { action = "spawn flux volume mute-toggle", repeat = false }
-"XF86AudioLowerVolume" = "spawn flux volume lower"
-"XF86AudioRaiseVolume" = "spawn flux volume raise"
+"XF86AudioMicMute" = { action = "spawn fluxsh volume mic-toggle", repeat = false }
+"XF86AudioMute" = { action = "spawn fluxsh volume mute-toggle", repeat = false }
+"XF86AudioLowerVolume" = "spawn fluxsh volume lower"
+"XF86AudioRaiseVolume" = "spawn fluxsh volume raise"
 
-"Mod+R" = { action = "spawn flux reload", repeat = false }
-"Mod+C" = { action = "spawn flux msg toggle clipboard", repeat = false }
-"Mod+D" = { action = "spawn flux msg toggle launcher", repeat = false }
-"Mod+M" = { action = "spawn flux msg toggle music", repeat = false }
-"Mod+B" = { action = "spawn flux msg toggle system", repeat = false }
-"Mod+W" = { action = "spawn flux msg toggle wallpaper", repeat = false }
-"Mod+S" = { action = "spawn flux msg toggle calendar", repeat = false }
-"Mod+N" = { action = "spawn flux msg toggle network", repeat = false }
-"Mod+V" = { action = "spawn flux msg toggle volume", repeat = false }
-"Mod+H" = { action = "spawn flux msg toggle settings", repeat = false }
-"Mod+A" = { action = "spawn flux msg bar autohide", repeat = false }
+"Mod+R" = { action = "spawn fluxsh reload", repeat = false }
+"Mod+C" = { action = "spawn fluxsh msg toggle clipboard", repeat = false }
+"Mod+D" = { action = "spawn fluxsh msg toggle launcher", repeat = false }
+"Mod+M" = { action = "spawn fluxsh msg toggle music", repeat = false }
+"Mod+B" = { action = "spawn fluxsh msg toggle system", repeat = false }
+"Mod+W" = { action = "spawn fluxsh msg toggle wallpaper", repeat = false }
+"Mod+S" = { action = "spawn fluxsh msg toggle calendar", repeat = false }
+"Mod+N" = { action = "spawn fluxsh msg toggle network", repeat = false }
+"Mod+V" = { action = "spawn fluxsh msg toggle volume", repeat = false }
+"Mod+H" = { action = "spawn fluxsh msg toggle settings", repeat = false }
+"Mod+A" = { action = "spawn fluxsh msg bar autohide", repeat = false }
 
 "Mod+Left" = "window-focus-left"
 "Mod+Right" = "window-focus-right"

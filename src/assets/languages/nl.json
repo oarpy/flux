@@ -1636,7 +1636,7 @@
       "app_name": "Bijwerken",
       "update_available_title": "Update beschikbaar",
       "failed_title": "Update mislukt",
-      "available_body": "Flux {version} is beschikbaar. Voer flux update uit om het te installeren.",
+      "available_body": "Flux {version} is beschikbaar. Voer fluxsh update uit om het te installeren.",
       "ready_body": "Flux {version} is klaar. Herstart om bij te werken.",
       "needs_system_body": "Flux {version} heeft uw wachtwoord nodig om de installatie af te ronden.",
       "action_restart": "Nu herstarten",
@@ -1651,7 +1651,7 @@
     },
     "about": {
       "available": "Versie {version} is beschikbaar",
-      "available_cli": "Voer flux update uit in een terminal om het te installeren.",
+      "available_cli": "Voer fluxsh update uit in een terminal om het te installeren.",
       "downloading": "Update downloaden…",
       "ready": "Versie {version} is klaar",
       "needs_system_title": "Update heeft uw wachtwoord nodig",
@@ -1680,7 +1680,7 @@
     },
     "terminal": {
       "close_prompt": "Druk op Enter om dit venster te sluiten.",
-      "not_found": "Er is geen terminal-app gevonden. Open een terminal en voer flux update uit."
+      "not_found": "Er is geen terminal-app gevonden. Open een terminal en voer fluxsh update uit."
     }
   },
   "polkit": {
@@ -2375,7 +2375,7 @@
     }
   },
   "cli": {
-    "usage": "Gebruik: flux [opdracht] [opties...]",
+    "usage": "Gebruik: fluxsh [opdracht] [opties...]",
     "description": "Een desktopshell voor wayland-compositors.",
     "commands": "Opdrachten:",
     "script_commands": "Scriptopdrachten:",
@@ -2393,19 +2393,19 @@
     "daemon_restarted": "Flux-daemon opnieuw gestart.",
     "starting_daemon": "Daemon niet actief. fluxd wordt op de achtergrond gestart...",
     "error_missing_qml": "Fout: ontbrekend doel om te starten.",
-    "launch_usage": "Gebruik: flux launch <start> [argumenten...]",
+    "launch_usage": "Gebruik: fluxsh launch <start> [argumenten...]",
     "error_qml_not_found": "Fout: kan {NAME}.qml niet vinden in {DIR}",
     "error_shell_qml_not_found": "Fout: kan pad naar shell.qml niet vinden in {DIR}",
     "error_unknown_command": "Fout: onbekende opdracht '{CMD}'.",
     "error_unknown_target": "Fout: onbekend doel '{TARGET}'.",
     "launch_help": {
-      "usage": "Gebruik: flux launch <start> [argumenten...]",
+      "usage": "Gebruik: fluxsh launch <start> [argumenten...]",
       "description": "Zelfstandige componenten rechtstreeks starten in runner-modus.",
       "available_targets": "Beschikbare doelen:",
       "target_start": "Start de installatie-interface van de startwizard"
     },
     "msg_help": {
-      "usage": "Gebruik: flux msg <opdracht|werkblad> [argumenten...]",
+      "usage": "Gebruik: fluxsh msg <opdracht|werkblad> [argumenten...]",
       "description": "Direct layout-, werkblad- en vensterbeheerberichten verzenden.",
       "available_commands": "Beschikbare berichten:",
       "cmd_workspace": "Wissel naar werkblad <num> (voeg 'move' toe om actief venster te verplaatsen)",
@@ -2414,7 +2414,7 @@
       "cmd_close": "Sluit elke actieve shell-overlay"
     },
     "ipc_help": {
-      "usage": "Gebruik: flux ipc call <doel> <methode> [argumenten...]",
+      "usage": "Gebruik: fluxsh ipc call <doel> <methode> [argumenten...]",
       "description": "Stuur een IPC-aanroep direct naar het actieve quickshell-exemplaar."
     },
     "scripts": {
@@ -2454,7 +2454,7 @@
     "error_unknown_app": "Fout: onbekende app '{ID}'.",
     "update_desc": "Flux-updates controleren, downloaden, toepassen of terugdraaien",
     "update": {
-      "help_usage": "Gebruik: flux update [check|status|rollback] [opties]",
+      "help_usage": "Gebruik: fluxsh update [check|status|rollback] [opties]",
       "help_desc": "Flux-updates controleren, downloaden, toepassen of terugdraaien.",
       "help_cmd_update": "Controleren, downloaden, systeemstappen uitvoeren indien nodig en herstarten",
       "help_cmd_check": "Controleren op beschikbare updates zonder te downloaden",
@@ -2491,7 +2491,7 @@
       "repairing_links": "Opdrachtkoppelingen van Flux worden hersteld. Mogelijk zijn beheerdersrechten nodig.",
       "links_repaired": "Opdrachtkoppelingen hersteld.",
       "repair_failed": "Kan de opdrachtkoppelingen niet herstellen.",
-      "requirements_missing": "Flux {version} heeft nog systeemonderdelen nodig die niet zijn geïnstalleerd. Bekijk de waarschuwingen hierboven en voer flux update opnieuw uit."
+      "requirements_missing": "Flux {version} heeft nog systeemonderdelen nodig die niet zijn geïnstalleerd. Bekijk de waarschuwingen hierboven en voer fluxsh update opnieuw uit."
     },
     "timer_desc": "Afteltimer starten, pauzeren of resetten",
     "stopwatch_desc": "Stopwatch starten, pauzeren, ronde vastleggen of resetten",
@@ -2671,7 +2671,7 @@
       "pkg_count_short": "{count} pakk.",
       "hint_fast_forward": "Doorspoelen",
       "preview_mode_switched": "Voorbeeldmodus: {mode}",
-      "self_update_hint": "Voer de volgende keer flux update uit of herstart wanneer de shell aangeeft dat een update klaarstaat."
+      "self_update_hint": "Voer de volgende keer fluxsh update uit of herstart wanneer de shell aangeeft dat een update klaarstaat."
     },
     "steps": {
       "prepare": "Telemetrie en omgeving voorbereiden",
@@ -2716,7 +2716,7 @@
       "sddm_no_backend": "Noch Xorg noch een ondersteunde Wayland-compositor voor het inlogscherm (kwin_wayland/weston) is gevonden in /usr/local/bin, /usr/bin of /bin.",
       "sddm_skipped": "SDDM-configuratie overgeslagen: geen bruikbare displayserver of inlogcompositor gevonden. De huidige displaymanager blijft ongewijzigd.",
       "waiting_lock": "Wachten tot een achtergrond-update is voltooid...",
-      "links_failed": "Kan de opdrachtkoppelingen in {dir} niet aanmaken. Voer flux update uit om ze te herstellen."
+      "links_failed": "Kan de opdrachtkoppelingen in {dir} niet aanmaken. Voer fluxsh update uit om ze te herstellen."
     },
     "audio": {
       "building": "Geen vooraf gebouwde audio-engine voor dit systeem, wordt gebouwd vanuit de broncode...",

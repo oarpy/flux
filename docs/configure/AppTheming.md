@@ -99,6 +99,6 @@ Only built-in apps can be customized this way. Folders with other names are igno
 ## Command line
 
 ```sh
-flux info theme apps
-flux set theme app <id> [on|off|toggle]
+fluxsh info theme apps
+fluxsh set theme app <id> [on|off|toggle]
 ```

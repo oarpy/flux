@@ -1636,7 +1636,7 @@
       "app_name": "Aggiorna",
       "update_available_title": "Aggiornamento disponibile",
       "failed_title": "Aggiornamento non riuscito",
-      "available_body": "Flux {version} è disponibile. Esegui flux update per installarlo.",
+      "available_body": "Flux {version} è disponibile. Esegui fluxsh update per installarlo.",
       "ready_body": "Flux {version} è pronto. Riavvia per aggiornare.",
       "needs_system_body": "Flux {version} richiede la tua password per completare l'installazione.",
       "action_restart": "Riavvia ora",
@@ -1651,7 +1651,7 @@
     },
     "about": {
       "available": "La versione {version} è disponibile",
-      "available_cli": "Esegui flux update in un terminale per installarlo.",
+      "available_cli": "Esegui fluxsh update in un terminale per installarlo.",
       "downloading": "Download aggiornamento…",
       "ready": "La versione {version} è pronta",
       "needs_system_title": "L'aggiornamento richiede la password",
@@ -1680,7 +1680,7 @@
     },
     "terminal": {
       "close_prompt": "Premi Invio per chiudere questa finestra.",
-      "not_found": "Nessuna app terminale trovata. Apri un terminale ed esegui flux update."
+      "not_found": "Nessuna app terminale trovata. Apri un terminale ed esegui fluxsh update."
     }
   },
   "polkit": {
@@ -2375,7 +2375,7 @@
     }
   },
   "cli": {
-    "usage": "Uso: flux [comando] [opzioni...]",
+    "usage": "Uso: fluxsh [comando] [opzioni...]",
     "description": "Una shell desktop per compositor Wayland.",
     "commands": "Comandi:",
     "script_commands": "Comandi Script:",
@@ -2393,19 +2393,19 @@
     "daemon_restarted": "Demone di Flux riavviato.",
     "starting_daemon": "Demone non in esecuzione. Avvio di fluxd in background...",
     "error_missing_qml": "Errore: target da avviare mancante.",
-    "launch_usage": "Uso: flux launch <start> [argomenti...]",
+    "launch_usage": "Uso: fluxsh launch <start> [argomenti...]",
     "error_qml_not_found": "Errore: impossibile trovare {NAME}.qml in {DIR}",
     "error_shell_qml_not_found": "Errore: impossibile trovare il percorso di shell.qml in {DIR}",
     "error_unknown_command": "Errore: comando sconosciuto '{CMD}'.",
     "error_unknown_target": "Errore: target sconosciuto '{TARGET}'.",
     "launch_help": {
-      "usage": "Uso: flux launch <start> [argomenti...]",
+      "usage": "Uso: fluxsh launch <start> [argomenti...]",
       "description": "Avvia componenti autonomi direttamente in modalità esecuzione.",
       "available_targets": "Target disponibili:",
       "target_start": "Avvia l'interfaccia di configurazione iniziale"
     },
     "msg_help": {
-      "usage": "Uso: flux msg <comando|workspace> [argomenti...]",
+      "usage": "Uso: fluxsh msg <comando|workspace> [argomenti...]",
       "description": "Invia direttamente messaggi di gestione per layout, workspace e finestre.",
       "available_commands": "Messaggi disponibili:",
       "cmd_workspace": "Passa al workspace <num> (aggiungi 'move' per inviare la finestra attiva)",
@@ -2414,7 +2414,7 @@
       "cmd_close": "Chiude qualsiasi overlay attivo della shell"
     },
     "ipc_help": {
-      "usage": "Uso: flux ipc call <target> <metodo> [argomenti...]",
+      "usage": "Uso: fluxsh ipc call <target> <metodo> [argomenti...]",
       "description": "Invia una chiamata IPC direttamente all'istanza quickshell in esecuzione."
     },
     "scripts": {
@@ -2454,7 +2454,7 @@
     "error_unknown_app": "Errore: app sconosciuta '{ID}'.",
     "update_desc": "Controlla, scarica, applica o ripristina gli aggiornamenti di Flux",
     "update": {
-      "help_usage": "Uso: flux update [check|status|rollback] [opzioni]",
+      "help_usage": "Uso: fluxsh update [check|status|rollback] [opzioni]",
       "help_desc": "Controlla, scarica, applica o ripristina gli aggiornamenti di Flux.",
       "help_cmd_update": "Controlla, scarica, applica eventuali passaggi di sistema e riavvia",
       "help_cmd_check": "Controlla gli aggiornamenti disponibili senza scaricare",
@@ -2491,7 +2491,7 @@
       "repairing_links": "Riparazione dei collegamenti ai comandi di Flux. Potrebbe essere richiesta l'autorizzazione di amministratore.",
       "links_repaired": "Collegamenti ai comandi riparati.",
       "repair_failed": "Impossibile riparare i collegamenti ai comandi.",
-      "requirements_missing": "Flux {version} richiede ancora componenti di sistema che non sono stati installati. Controlla gli avvisi sopra, poi esegui di nuovo flux update."
+      "requirements_missing": "Flux {version} richiede ancora componenti di sistema che non sono stati installati. Controlla gli avvisi sopra, poi esegui di nuovo fluxsh update."
     },
     "timer_desc": "Avvia, metti in pausa o azzera il timer",
     "stopwatch_desc": "Avvia, metti in pausa, registra un giro o azzera il cronometro",
@@ -2671,7 +2671,7 @@
       "pkg_count_short": "{count} pacch.",
       "hint_fast_forward": "Avanzamento rapido",
       "preview_mode_switched": "Modalità anteprima: {mode}",
-      "self_update_hint": "La prossima volta esegui flux update oppure riavvia quando la shell segnala che un aggiornamento è pronto."
+      "self_update_hint": "La prossima volta esegui fluxsh update oppure riavvia quando la shell segnala che un aggiornamento è pronto."
     },
     "deps": {
       "syncing": "Sincronizzazione e aggiornamento dei pacchetti di sistema (pacman -syyu)...",
@@ -2698,7 +2698,7 @@
       "sddm_no_backend": "Né Xorg né un compositor Wayland supportato per la schermata di accesso (kwin_wayland/weston) sono stati trovati in /usr/local/bin, /usr/bin o /bin.",
       "sddm_skipped": "Configurazione di SDDM saltata: nessun server grafico o compositor di accesso utilizzabile trovato. Il display manager attuale resta invariato.",
       "waiting_lock": "In attesa del completamento di un aggiornamento in background...",
-      "links_failed": "Impossibile creare i collegamenti ai comandi in {dir}. Esegui flux update per ripararli."
+      "links_failed": "Impossibile creare i collegamenti ai comandi in {dir}. Esegui fluxsh update per ripararli."
     },
     "audio": {
       "building": "Nessun motore audio precompilato per questo sistema, compilazione dai sorgenti...",

@@ -5,38 +5,38 @@ bindsym $mod+BackSpace scratchpad show
 bindsym $mod+Q kill
 bindsym $mod+Shift+F floating toggle
 
-bindsym XF86MonBrightnessDown exec flux brightness lower
-bindsym XF86MonBrightnessUp exec flux brightness raise
+bindsym XF86MonBrightnessDown exec fluxsh brightness lower
+bindsym XF86MonBrightnessUp exec fluxsh brightness raise
 
-bindsym Print exec flux screenshot
-bindsym Shift+Print exec flux screenshot --edit
-bindsym $mod+Print exec flux screenshot --full
-bindsym $mod+Shift+Print exec flux screenshot --full --edit
+bindsym Print exec fluxsh screenshot
+bindsym Shift+Print exec fluxsh screenshot --edit
+bindsym $mod+Print exec fluxsh screenshot --full
+bindsym $mod+Shift+Print exec fluxsh screenshot --full --edit
 
-bindsym XF86PowerOff exec flux lock
-bindsym $mod+L exec flux lock
+bindsym XF86PowerOff exec fluxsh lock
+bindsym $mod+L exec fluxsh lock
 
 bindsym $mod+space exec playerctl play-pause
 bindsym XF86AudioPause exec playerctl play-pause
 bindsym XF86AudioPlay exec playerctl play-pause
 bindsym XF86AudioPrev exec playerctl previous
 bindsym XF86AudioNext exec playerctl next
-bindsym XF86AudioMicMute exec flux volume mic-toggle
-bindsym XF86AudioMute exec flux volume mute-toggle
-bindsym XF86AudioLowerVolume exec flux volume lower
-bindsym XF86AudioRaiseVolume exec flux volume raise
+bindsym XF86AudioMicMute exec fluxsh volume mic-toggle
+bindsym XF86AudioMute exec fluxsh volume mute-toggle
+bindsym XF86AudioLowerVolume exec fluxsh volume lower
+bindsym XF86AudioRaiseVolume exec fluxsh volume raise
 
-bindsym $mod+R exec flux reload
-bindsym $mod+C exec flux msg toggle clipboard
-bindsym $mod+D exec flux msg toggle launcher
-bindsym $mod+M exec flux msg toggle music
-bindsym $mod+B exec flux msg toggle system
-bindsym $mod+W exec flux msg toggle wallpaper
-bindsym $mod+S exec flux msg toggle calendar
-bindsym $mod+N exec flux msg toggle network
-bindsym $mod+V exec flux msg toggle volume
-bindsym $mod+H exec flux msg toggle settings
-bindsym $mod+A exec flux msg bar autohide
+bindsym $mod+R exec fluxsh reload
+bindsym $mod+C exec fluxsh msg toggle clipboard
+bindsym $mod+D exec fluxsh msg toggle launcher
+bindsym $mod+M exec fluxsh msg toggle music
+bindsym $mod+B exec fluxsh msg toggle system
+bindsym $mod+W exec fluxsh msg toggle wallpaper
+bindsym $mod+S exec fluxsh msg toggle calendar
+bindsym $mod+N exec fluxsh msg toggle network
+bindsym $mod+V exec fluxsh msg toggle volume
+bindsym $mod+H exec fluxsh msg toggle settings
+bindsym $mod+A exec fluxsh msg bar autohide
 
 bindsym $mod+Left focus left
 bindsym $mod+Right focus right
@@ -53,24 +53,24 @@ bindsym $mod+Shift+Right resize grow width 5 ppt
 bindsym $mod+Shift+Up resize shrink height 5 ppt
 bindsym $mod+Shift+Down resize grow height 5 ppt
 
-bindsym $mod+1 exec flux msg workspace 1
-bindsym $mod+2 exec flux msg workspace 2
-bindsym $mod+3 exec flux msg workspace 3
-bindsym $mod+4 exec flux msg workspace 4
-bindsym $mod+5 exec flux msg workspace 5
-bindsym $mod+6 exec flux msg workspace 6
-bindsym $mod+7 exec flux msg workspace 7
-bindsym $mod+8 exec flux msg workspace 8
-bindsym $mod+9 exec flux msg workspace 9
-bindsym $mod+0 exec flux msg workspace 10
+bindsym $mod+1 exec fluxsh msg workspace 1
+bindsym $mod+2 exec fluxsh msg workspace 2
+bindsym $mod+3 exec fluxsh msg workspace 3
+bindsym $mod+4 exec fluxsh msg workspace 4
+bindsym $mod+5 exec fluxsh msg workspace 5
+bindsym $mod+6 exec fluxsh msg workspace 6
+bindsym $mod+7 exec fluxsh msg workspace 7
+bindsym $mod+8 exec fluxsh msg workspace 8
+bindsym $mod+9 exec fluxsh msg workspace 9
+bindsym $mod+0 exec fluxsh msg workspace 10
 
-bindsym $mod+Shift+1 exec flux msg workspace 1 move
-bindsym $mod+Shift+2 exec flux msg workspace 2 move
-bindsym $mod+Shift+3 exec flux msg workspace 3 move
-bindsym $mod+Shift+4 exec flux msg workspace 4 move
-bindsym $mod+Shift+5 exec flux msg workspace 5 move
-bindsym $mod+Shift+6 exec flux msg workspace 6 move
-bindsym $mod+Shift+7 exec flux msg workspace 7 move
-bindsym $mod+Shift+8 exec flux msg workspace 8 move
-bindsym $mod+Shift+9 exec flux msg workspace 9 move
-bindsym $mod+Shift+0 exec flux msg workspace 10 move
+bindsym $mod+Shift+1 exec fluxsh msg workspace 1 move
+bindsym $mod+Shift+2 exec fluxsh msg workspace 2 move
+bindsym $mod+Shift+3 exec fluxsh msg workspace 3 move
+bindsym $mod+Shift+4 exec fluxsh msg workspace 4 move
+bindsym $mod+Shift+5 exec fluxsh msg workspace 5 move
+bindsym $mod+Shift+6 exec fluxsh msg workspace 6 move
+bindsym $mod+Shift+7 exec fluxsh msg workspace 7 move
+bindsym $mod+Shift+8 exec fluxsh msg workspace 8 move
+bindsym $mod+Shift+9 exec fluxsh msg workspace 9 move
+bindsym $mod+Shift+0 exec fluxsh msg workspace 10 move

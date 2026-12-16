@@ -30,7 +30,7 @@ end)
 
 ## Keybindings
 
-Shell overlays and controls are bound in `config/keybinds.lua` using `flux msg toggle <module>`:
+Shell overlays and controls are bound in `config/keybinds.lua` using `fluxsh msg toggle <module>`:
 
 - `launcher` - application launcher
 - `system` - system control panel
@@ -46,15 +46,15 @@ Workspace switching is routed through the shell to update bar indicators:
 
 ```lua
 for i = 1, 10 do
-  hl.bind("SUPER + " .. (i % 10), hl.dsp.exec_cmd("flux msg workspace " .. i))
-  hl.bind("SUPER + SHIFT + " .. (i % 10), hl.dsp.exec_cmd("flux msg workspace " .. i .. " move"))
+  hl.bind("SUPER + " .. (i % 10), hl.dsp.exec_cmd("fluxsh msg workspace " .. i))
+  hl.bind("SUPER + SHIFT + " .. (i % 10), hl.dsp.exec_cmd("fluxsh msg workspace " .. i .. " move"))
 end
 ```
 
 Quick utility actions:
-- Lock screen: `flux lock`
-- Reload shell: `flux reload`
-- Bar autohide: `flux msg bar autohide`
-- Screenshots: `flux screenshot` (add `--edit`, `--full`, or `--full --edit`)
-- Brightness: `flux brightness lower` and `flux brightness raise`
-- Volume: `flux volume lower`, `flux volume raise`, and `flux volume mute-toggle`
+- Lock screen: `fluxsh lock`
+- Reload shell: `fluxsh reload`
+- Bar autohide: `fluxsh msg bar autohide`
+- Screenshots: `fluxsh screenshot` (add `--edit`, `--full`, or `--full --edit`)
+- Brightness: `fluxsh brightness lower` and `fluxsh brightness raise`
+- Volume: `fluxsh volume lower`, `fluxsh volume raise`, and `fluxsh volume mute-toggle`

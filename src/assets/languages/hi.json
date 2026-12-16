@@ -1636,7 +1636,7 @@
       "app_name": "अपडेट",
       "update_available_title": "अपडेट उपलब्ध है",
       "failed_title": "अपडेट विफल रहा",
-      "available_body": "Flux {version} उपलब्ध है। इसे इंस्टॉल करने के लिए flux update चलाएँ।",
+      "available_body": "Flux {version} उपलब्ध है। इसे इंस्टॉल करने के लिए fluxsh update चलाएँ।",
       "ready_body": "Flux {version} तैयार है। अपडेट करने के लिए रीस्टार्ट करें।",
       "needs_system_body": "Flux {version} की स्थापना पूरी करने के लिए आपके पासवर्ड की आवश्यकता है।",
       "action_restart": "अभी रीस्टार्ट करें",
@@ -1651,7 +1651,7 @@
     },
     "about": {
       "available": "संस्करण {version} उपलब्ध है",
-      "available_cli": "इसे इंस्टॉल करने के लिए टर्मिनल में flux update चलाएँ।",
+      "available_cli": "इसे इंस्टॉल करने के लिए टर्मिनल में fluxsh update चलाएँ।",
       "downloading": "अपडेट डाउनलोड हो रहा है…",
       "ready": "संस्करण {version} तैयार है",
       "needs_system_title": "अपडेट के लिए पासवर्ड चाहिए",
@@ -1680,7 +1680,7 @@
     },
     "terminal": {
       "close_prompt": "इस विंडो को बंद करने के लिए Enter दबाएँ।",
-      "not_found": "कोई टर्मिनल ऐप नहीं मिला। एक टर्मिनल खोलें और flux update चलाएँ।"
+      "not_found": "कोई टर्मिनल ऐप नहीं मिला। एक टर्मिनल खोलें और fluxsh update चलाएँ।"
     }
   },
   "polkit": {
@@ -2375,7 +2375,7 @@
     }
   },
   "cli": {
-    "usage": "उपयोग: flux [कमांड] [विकल्प...]",
+    "usage": "उपयोग: fluxsh [कमांड] [विकल्प...]",
     "description": "वेरलैंड कंपोजिटर्स के लिए एक डेस्कटॉप शेल।",
     "commands": "कमांड:",
     "script_commands": "स्क्रिप्ट कमांड:",
@@ -2393,19 +2393,19 @@
     "daemon_restarted": "Flux डेमन पुनः आरंभ हुआ।",
     "starting_daemon": "डेमन नहीं चल रहा है। पृष्ठभूमि में fluxd शुरू किया जा रहा है...",
     "error_missing_qml": "त्रुटि: लॉन्च करने के लिए लक्ष्य अनुपलब्ध है।",
-    "launch_usage": "उपयोग: flux launch <start> [args...]",
+    "launch_usage": "उपयोग: fluxsh launch <start> [args...]",
     "error_qml_not_found": "त्रुटि: {DIR} में {NAME}.qml हल नहीं किया जा सका",
     "error_shell_qml_not_found": "त्रुटि: {DIR} में shell.qml का पथ हल नहीं किया जा सका",
     "error_unknown_command": "त्रुटि: अज्ञात कमांड '{CMD}'।",
     "error_unknown_target": "त्रुटि: अज्ञात लक्ष्य '{TARGET}'।",
     "launch_help": {
-      "usage": "उपयोग: flux launch <start> [तर्क...]",
+      "usage": "उपयोग: fluxsh launch <start> [तर्क...]",
       "description": "स्टैंडअलोन घटकों को सीधे रनर मोड में लॉन्च करें।",
       "available_targets": "उपलब्ध लक्ष्य:",
       "target_start": "प्रारंभिक सेटअप इंटरफ़ेस लॉन्च करें"
     },
     "msg_help": {
-      "usage": "उपयोग: flux msg <command|workspace> [तर्क...]",
+      "usage": "उपयोग: fluxsh msg <command|workspace> [तर्क...]",
       "description": "लेआउट, वर्कस्पेस और विंडो प्रबंधन संदेश सीधे भेजें।",
       "available_commands": "उपलब्ध संदेश:",
       "cmd_workspace": "वर्कस्पेस <num> पर जाएं (सक्रिय विंडो भेजने के लिए 'move' जोड़ें)",
@@ -2414,7 +2414,7 @@
       "cmd_close": "किसी भी सक्रिय शेल ओवरले को बंद करें"
     },
     "ipc_help": {
-      "usage": "उपयोग: flux ipc call <target> <method> [तर्क...]",
+      "usage": "उपयोग: fluxsh ipc call <target> <method> [तर्क...]",
       "description": "चल रहे quickshell इंस्टेंस को सीधे आईपीसी कॉल भेजें।"
     },
     "scripts": {
@@ -2454,7 +2454,7 @@
     "error_unknown_app": "त्रुटि: अज्ञात ऐप '{ID}'.",
     "update_desc": "Flux अपडेट जांचें, डाउनलोड करें, लागू करें या वापस लें",
     "update": {
-      "help_usage": "उपयोग: flux update [check|status|rollback] [विकल्प]",
+      "help_usage": "उपयोग: fluxsh update [check|status|rollback] [विकल्प]",
       "help_desc": "Flux अपडेट जांचें, डाउनलोड करें, लागू करें या वापस लें।",
       "help_cmd_update": "जांचें, डाउनलोड करें, ज़रूरत हो तो सिस्टम चरण चलाएँ और रीस्टार्ट करें",
       "help_cmd_check": "डाउनलोड किए बिना उपलब्ध अपडेट जांचें",
@@ -2491,7 +2491,7 @@
       "repairing_links": "Flux के कमांड लिंक ठीक किए जा रहे हैं। व्यवस्थापक अनुमति की आवश्यकता हो सकती है।",
       "links_repaired": "कमांड लिंक ठीक कर दिए गए।",
       "repair_failed": "कमांड लिंक ठीक नहीं किए जा सके।",
-      "requirements_missing": "Flux {version} को अभी भी ऐसे सिस्टम घटकों की ज़रूरत है जो इंस्टॉल नहीं हुए। ऊपर दी गई चेतावनियाँ देखें, फिर flux update दोबारा चलाएँ।"
+      "requirements_missing": "Flux {version} को अभी भी ऐसे सिस्टम घटकों की ज़रूरत है जो इंस्टॉल नहीं हुए। ऊपर दी गई चेतावनियाँ देखें, फिर fluxsh update दोबारा चलाएँ।"
     },
     "timer_desc": "काउंटडाउन टाइमर शुरू करें, रोकें या रीसेट करें",
     "stopwatch_desc": "स्टॉपवॉच शुरू करें, रोकें, लैप लें या रीसेट करें",
@@ -2671,7 +2671,7 @@
       "pkg_count_short": "{count} पैकेज",
       "hint_fast_forward": "तेज़ आगे बढ़ाएं",
       "preview_mode_switched": "पूर्वावलोकन मोड: {mode}",
-      "self_update_hint": "अगली बार flux update चलाएँ या जब शेल अपडेट तैयार होने की सूचना दे तो बस रीस्टार्ट करें।"
+      "self_update_hint": "अगली बार fluxsh update चलाएँ या जब शेल अपडेट तैयार होने की सूचना दे तो बस रीस्टार्ट करें।"
     },
     "deps": {
       "syncing": "सिस्टम पैकेज सिंक्रनाइज़ और अपडेट किए जा रहे हैं (pacman -syyu)...",
@@ -2698,7 +2698,7 @@
       "sddm_no_backend": "/usr/local/bin, /usr/bin या /bin में न Xorg मिला और न ही लॉगिन स्क्रीन के लिए समर्थित Wayland कंपोज़िटर (kwin_wayland/weston)।",
       "sddm_skipped": "SDDM सेटअप छोड़ा गया: कोई उपयोग योग्य डिस्प्ले सर्वर या लॉगिन कंपोज़िटर नहीं मिला। मौजूदा डिस्प्ले मैनेजर में कोई बदलाव नहीं किया गया।",
       "waiting_lock": "बैकग्राउंड अपडेट पूरा होने की प्रतीक्षा की जा रही है...",
-      "links_failed": "{dir} में कमांड लिंक नहीं बनाए जा सके। उन्हें ठीक करने के लिए flux update चलाएँ।"
+      "links_failed": "{dir} में कमांड लिंक नहीं बनाए जा सके। उन्हें ठीक करने के लिए fluxsh update चलाएँ।"
     },
     "audio": {
       "building": "इस सिस्टम के लिए पहले से बना ऑडियो इंजन उपलब्ध नहीं है, स्रोत से बनाया जा रहा है...",

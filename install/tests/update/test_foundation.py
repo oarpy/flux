@@ -105,7 +105,7 @@ class TestManifestValidation(unittest.TestCase):
             "version.txt": file_entry(self.ver_bytes, "644"),
             "src/version.txt": {"symlink": "../version.txt"},
             "src/scripts/update/engine.py": file_entry(self.eng_bytes, "755"),
-            "bin/flux": file_entry(b"#!/usr/bin/env bash\n", "755"),
+            "bin/fluxsh": file_entry(b"#!/usr/bin/env bash\n", "755"),
         }
 
     def test_valid_manifest(self):
@@ -184,7 +184,7 @@ class TestStoreAndTree(unittest.TestCase):
         blobs = {
             "version.txt": (ver, "644"),
             "src/scripts/update/engine.py": (eng, "755"),
-            "bin/flux": (bin_body, "755"),
+            "bin/fluxsh": (bin_body, "755"),
         }
         if extra:
             blobs.update(extra)
@@ -203,10 +203,10 @@ class TestStoreAndTree(unittest.TestCase):
 
     def test_tree_build_realpath_symlink_and_readonly(self):
         tdir, m = self._populate_and_build("2.7.0", "a" * 40, b"#!/usr/bin/env bash\necho hi\n")
-        bin_file = tdir / "bin" / "flux"
+        bin_file = tdir / "bin" / "fluxsh"
         self.assertTrue(bin_file.is_file())
         self.assertFalse(bin_file.is_symlink())
-        self.assertEqual(bin_file.resolve(), tdir.resolve() / "bin" / "flux")
+        self.assertEqual(bin_file.resolve(), tdir.resolve() / "bin" / "fluxsh")
         self.assertEqual(bin_file.resolve().parents[1], tdir.resolve())
 
         ver_link = tdir / "src" / "version.txt"

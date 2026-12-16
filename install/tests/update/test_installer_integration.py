@@ -185,7 +185,7 @@ class TestInstallerIntegration(unittest.TestCase):
                 os.readlink(sys_prefix / "bin" / "serpantinum-core"),
                 str(base / "current" / "libexec" / "serpantinum-core"),
             )
-            self.assertTrue((home / ".local" / "bin" / "flux").is_symlink())
+            self.assertTrue((home / ".local" / "bin" / "fluxsh").is_symlink())
 
             state_dir = home / ".local" / "state" / "flux"
             applied = (state_dir / "update" / "migrations.applied").read_text(encoding="utf-8").splitlines()
@@ -230,7 +230,7 @@ class TestInstallerIntegration(unittest.TestCase):
             subprocess.check_call(["bash", "-euo", "pipefail", "-c", uninstall_script], env=env)
             self.assertFalse(base.exists())
             self.assertFalse((sys_prefix / "bin" / "serpantinum-core").exists())
-            self.assertFalse((home / ".local" / "bin" / "flux").exists())
+            self.assertFalse((home / ".local" / "bin" / "fluxsh").exists())
             self.assertTrue((sys_prefix / "bin" / "foreign-tool").is_file())
             self.assertFalse((state_dir / "update").exists())
 
@@ -364,13 +364,13 @@ class TestInstallerIntegration(unittest.TestCase):
             (flat / "bin").mkdir(parents=True)
             (flat / "src").mkdir(parents=True)
             (flat / "tessdata").mkdir(parents=True)
-            for name in ("flux", "fluxd"):
+            for name in ("fluxsh", "fluxd"):
                 (flat / "bin" / name).write_text("#!/usr/bin/env bash\n", encoding="utf-8")
             user_bin = home / ".local" / "bin"
             user_bin.mkdir(parents=True)
             sys_bin = sys_prefix / "bin"
             sys_bin.mkdir(parents=True)
-            for name in ("flux", "fluxd"):
+            for name in ("fluxsh", "fluxd"):
                 (user_bin / name).symlink_to(flat / "bin" / name)
                 (sys_bin / name).symlink_to(flat / "bin" / name)
             for name in ("serpantinum-core", "serpantinum-audio", "serpantinum-gamma"):
@@ -393,7 +393,7 @@ class TestInstallerIntegration(unittest.TestCase):
             subprocess.check_call(["bash", "-euo", "pipefail", "-c", script], env=env, stdout=subprocess.DEVNULL)
             for name in ("flux", "fluxd", "serpantinum-core", "serpantinum-audio", "serpantinum-gamma"):
                 self.assertFalse((sys_bin / name).exists() or (sys_bin / name).is_symlink(), name)
-            for name in ("flux", "fluxd"):
+            for name in ("fluxsh", "fluxd"):
                 self.assertFalse((user_bin / name).is_symlink(), name)
             self.assertTrue((sys_bin / "foreign-tool").is_file())
             self.assertTrue((user_bin / "foreign-link").is_symlink())
@@ -436,7 +436,7 @@ class TestInstallerIntegration(unittest.TestCase):
             self.assertEqual(proc.returncode, 0, proc.stderr)
             self.assertIn("FAILED=flux-links", proc.stdout)
             self.assertIn("Could not create the command links in", proc.stdout)
-            self.assertTrue((root / "home" / ".local" / "bin" / "flux").is_symlink())
+            self.assertTrue((root / "home" / ".local" / "bin" / "fluxsh").is_symlink())
 
     def test_self_update_mode_step_order_and_sudo_cancel(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -33,7 +33,7 @@ GPU drivers are **not** installed for you. NVIDIA users need working drivers bef
 
 ### 4. I installed it and nothing changed. How do I start it?
 - Reboot, then pick your compositor session (Hyprland, Niri, …) in the login manager.
-- From inside a compositor, run `fluxd start` (with the **d**). `flux start` is not a command.
+- From inside a compositor, run `fluxd start` (with the **d**). `fluxsh start` is not a command.
 - **Another shell already installed?** CachyOS ships Noctalia; other setups include Caelestia, Omarchy, DankMaterialShell and end-4. Remove that shell, or disable its autostart, **before** installing. Two shells running at once cause broken keybinds, double bars and unstyled notifications.
 - **AUR or self-built package with your own compositor config:** add `fluxd start` to your compositor's autostart yourself.
 
@@ -121,12 +121,12 @@ remember_window_size no
 
 ### 11. Weather says offline / "--°", shows the wrong city, or asks for an API key
 - No API key is needed. v2 uses Open-Meteo.
-- Location is detected from your IP, so a VPN gives you the VPN's city. Set it by hand in **Settings → General → Location**, or with `flux location_manual <lat> <lon>`.
+- Location is detected from your IP, so a VPN gives you the VPN's city. Set it by hand in **Settings → General → Location**, or with `fluxsh location_manual <lat> <lon>`.
 - **Russia:** Open-Meteo is blocked there, so weather only works through a VPN.
 - After 24 hours of failed updates the widget shows "--°". Debug with `~/.local/share/flux/src/scripts/weather.sh --getdata -v`.
 
 ### 12. How do I update? Will I lose my settings?
-- **2.7.0 and newer:** updates arrive automatically and the shell asks you to restart. You can also run `flux update` at any time. `flux update rollback` returns to the previous version.
+- **2.7.0 and newer:** updates arrive automatically and the shell asks you to restart. You can also run `fluxsh update` at any time. `fluxsh update rollback` returns to the previous version.
 - **2.6.4 or older:** run the install command once more (choose **Update**) to move to the self-updating version.
 - **AUR or self-built package:** update through your AUR helper or rebuild the package. The in-app updater only tells you a new version is out.
 - **Update keeps** your settings and compositor configs. Config files are intentionally not overwritten.
@@ -148,7 +148,7 @@ remember_window_size no
 - **NVIDIA + SDDM login loop:** rerun the installer and choose the X11 greeter for SDDM, or skip SDDM. Check the logs with `journalctl -b -1 -u sddm`.
 - **Only a cursor after 2.6 on NVIDIA:** start with OpenGL: `QSG_RHI_BACKEND=opengl fluxd start` (OpenGL is the default again in current versions, so updating also fixes it).
 - **Quickshell won't start at all:** usually missing or broken GPU drivers. Flux doesn't install them.
-- **Garbled text after updating to 2.7.0:** `rm ~/.local/state/flux/fonts_cache.txt`, then `flux restart`.
+- **Garbled text after updating to 2.7.0:** `rm ~/.local/state/flux/fonts_cache.txt`, then `fluxsh restart`.
 
 ### 15. Notifications look like plain blue boxes, show in the wrong place, or don't appear in the notification center. Waybar shows up.
 Another notification daemon or bar is running: **mako, dunst, swaync, kdeconnect, Waybar**, or a leftover shell. Remove it from autostart or uninstall it, then reboot.
@@ -171,7 +171,7 @@ Install an icon theme (e.g. `papirus-icon-theme`) and select it with `qt6ct` / `
   sudo pacman -S bluez bluez-utils
   sudo systemctl enable --now bluetooth
   rfkill unblock bluetooth
-  flux restart
+  fluxsh restart
   ```
 - **Pairing doesn't stick:** pair and trust the device once with `bluetoothctl` (`pair`, `trust`, `connect`).
 - **Connected but no sound:** select the headphones as the output device in the volume popup (Super + V).
@@ -181,7 +181,7 @@ Install an icon theme (e.g. `papirus-icon-theme`) and select it with `qt6ct` / `
 Quickshell connects to BlueZ only once, when the shell starts. If `bluetoothd` starts later than the shell (common at boot), or restarts while the shell is running, the Bluetooth section stays missing until the shell restarts. A fix that makes Quickshell reconnect to BlueZ automatically is waiting to be merged upstream ([quickshell#1588](https://github.com/quickshell-mirror/quickshell/pull/1588)).
 Until then, restart the shell once Bluetooth is up:
 ```bash
-flux restart
+fluxsh restart
 ```
 Make sure the service starts at boot (`sudo systemctl enable bluetooth`) so it is usually ready before the shell.
 

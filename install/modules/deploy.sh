@@ -746,7 +746,7 @@ deploy_package() {
 
     local pair name rel target links_failed=false
     for pair in \
-        "flux:bin/flux" \
+        "fluxsh:bin/fluxsh" \
         "fluxd:bin/fluxd" \
         "serpantinum-core:libexec/serpantinum-core" \
         "serpantinum-audio:libexec/serpantinum-audio" \

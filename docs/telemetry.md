@@ -34,13 +34,13 @@ To turn it off, uncheck **Settings → General → Daily ping**, or set it in `~
 
 The `install.sh` installer reports when an install starts and finishes, so failed installs and broken packages show up. Package installs from the AUR or a self-built package send none of this.
 
-When the installer finishes, it sends the report below. Automatic updates and `flux update` send the same report when an update is installed, and follow the same setting.
+When the installer finishes, it sends the report below. Automatic updates and `fluxsh update` send the same report when an update is installed, and follow the same setting.
 
 | Field | Example |
 | --- | --- |
 | Flux version and the version you updated from | `2.5.4`, `2.5.3` |
 | Install type | fresh, update, reinstall, or migration from v1 |
-| How it was updated | installer, automatic update, or `flux update` |
+| How it was updated | installer, automatic update, or `fluxsh update` |
 | Distro | `Arch Linux` |
 | Selected compositors | `hyprland niri` |
 | Previous desktop environment | `KDE` |

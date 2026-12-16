@@ -1645,7 +1645,7 @@
       "app_name": "Ажурирање",
       "update_available_title": "Доступно ажурирање",
       "failed_title": "Ажурирање није успело",
-      "available_body": "Flux {version} је доступан. Покрените flux update да бисте га инсталирали.",
+      "available_body": "Flux {version} је доступан. Покрените fluxsh update да бисте га инсталирали.",
       "ready_body": "Flux {version} је спреман. Поново покрените за ажурирање.",
       "needs_system_body": "Flux {version} захтева вашу лозинку за завршетак инсталације.",
       "action_restart": "Поново покрени сада",
@@ -1660,7 +1660,7 @@
     },
     "about": {
       "available": "Верзија {version} је доступна",
-      "available_cli": "Покрените flux update у терминалу да бисте га инсталирали.",
+      "available_cli": "Покрените fluxsh update у терминалу да бисте га инсталирали.",
       "downloading": "Преузимање ажурирања…",
       "ready": "Верзија {version} је спремна",
       "needs_system_title": "Ажурирање захтева вашу лозинку",
@@ -1689,7 +1689,7 @@
     },
     "terminal": {
       "close_prompt": "Притисните Enter да бисте затворили овај прозор.",
-      "not_found": "Није пронађена апликација терминала. Отворите терминал и покрените flux update."
+      "not_found": "Није пронађена апликација терминала. Отворите терминал и покрените fluxsh update."
     }
   },
   "polkit": {
@@ -2384,7 +2384,7 @@
     }
   },
   "cli": {
-    "usage": "Употреба: flux [команда] [опције...]",
+    "usage": "Употреба: fluxsh [команда] [опције...]",
     "description": "Љуска радне површине за Wayland композиторе.",
     "commands": "Наредбе:",
     "script_commands": "Наредбе скрипте:",
@@ -2402,19 +2402,19 @@
     "daemon_restarted": "Flux сервис је поново покренут.",
     "starting_daemon": "Сервис није покренут. Покреће се fluxd у позадини...",
     "error_missing_qml": "Грешка: недостаје одредиште за покретање.",
-    "launch_usage": "Употреба: flux launch <start> [аргументи...]",
+    "launch_usage": "Употреба: fluxsh launch <start> [аргументи...]",
     "error_qml_not_found": "Грешка: није могуће пронаћи {NAME}.qml у {DIR}",
     "error_shell_qml_not_found": "Грешка: није могуће пронаћи путању до shell.qml у {DIR}",
     "error_unknown_command": "Грешка: непозната наредба '{CMD}'.",
     "error_unknown_target": "Грешка: непознато одредиште '{TARGET}'.",
     "launch_help": {
-      "usage": "Употреба: flux launch <старт> [аргументи...]",
+      "usage": "Употреба: fluxsh launch <старт> [аргументи...]",
       "description": "Покрени самосталне компоненте директно у начину покретача.",
       "available_targets": "Доступна одредишта:",
       "target_start": "Покрени интерфејс за почетно постављање"
     },
     "msg_help": {
-      "usage": "Употреба: flux msg <command|workspace> [аргументи...]",
+      "usage": "Употреба: fluxsh msg <command|workspace> [аргументи...]",
       "description": "Директно шаљи поруке за управљање распоредом, радним просторима и прозорима.",
       "available_commands": "Доступне поруке:",
       "cmd_workspace": "Пређи на радни простор <нум> (додај 'мове' за премештање активног прозора)",
@@ -2423,7 +2423,7 @@
       "cmd_close": "Затвори све активне слојеве љуске"
     },
     "ipc_help": {
-      "usage": "Употреба: flux ipc call <target> <method> [аргументи...]",
+      "usage": "Употреба: fluxsh ipc call <target> <method> [аргументи...]",
       "description": "Директно пошаљи IPC позив покренутој инстанци Quickshell-а."
     },
     "scripts": {
@@ -2463,7 +2463,7 @@
     "error_unknown_app": "Грешка: непозната апликација '{ID}'.",
     "update_desc": "Провери, преузми, примени или врати ажурирања Fluxa",
     "update": {
-      "help_usage": "Употреба: flux update [check|status|rollback] [опције]",
+      "help_usage": "Употреба: fluxsh update [check|status|rollback] [опције]",
       "help_desc": "Провери, преузми, примени или врати ажурирања Fluxa.",
       "help_cmd_update": "Провери, преузми, примени системске кораке ако треба и поново покрени",
       "help_cmd_check": "Провери доступна ажурирања без преузимања",
@@ -2500,7 +2500,7 @@
       "repairing_links": "Поправљање веза до команди Flux-а. Можда ће бити потребна администраторска дозвола.",
       "links_repaired": "Везе до команди су поправљене.",
       "repair_failed": "Није могуће поправити везе до команди.",
-      "requirements_missing": "Flux {version} i dalje zahteva sistemske komponente koje nisu instalirane. Proverite upozorenja iznad, pa ponovo pokrenite flux update."
+      "requirements_missing": "Flux {version} i dalje zahteva sistemske komponente koje nisu instalirane. Proverite upozorenja iznad, pa ponovo pokrenite fluxsh update."
     },
     "timer_desc": "Покрени, паузирај или ресетуј одбројавање",
     "stopwatch_desc": "Покрени, паузирај, забележи круг или ресетуј штоперицу",
@@ -2680,7 +2680,7 @@
       "pkg_count_short": "{count} пак.",
       "hint_fast_forward": "Убрзај",
       "preview_mode_switched": "Режим прегледа: {mode}",
-      "self_update_hint": "Следећи пут покрените flux update или једноставно поново покрените када љуска јави да је ажурирање спремно."
+      "self_update_hint": "Следећи пут покрените fluxsh update или једноставно поново покрените када љуска јави да је ажурирање спремно."
     },
     "deps": {
       "syncing": "Синхронизација и ажурирање системских пакета (pacman -Syu)...",
@@ -2725,7 +2725,7 @@
       "sddm_no_backend": "Ни Xorg ни подржани Wayland композитор за екран добродошлице (kwin_wayland/weston) нису пронађени у директоријумима /usr/local/bin, /usr/bin или /bin.",
       "sddm_skipped": "Прескаче се подешавање SDDM-а: није пронађен употребљив сервер приказа нити подржани композитор за екран добродошлице. Тренутни менаџер приказа остаје непромењен.",
       "waiting_lock": "Чекање да се заврши позадинско ажурирање...",
-      "links_failed": "Није могуће направити везе до команди у {dir}. Покрените flux update да бисте их поправили."
+      "links_failed": "Није могуће направити везе до команди у {dir}. Покрените fluxsh update да бисте их поправили."
     },
     "gamma": {
       "installing": "Инсталација Flux филтера плаве светлости...",

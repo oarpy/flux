@@ -1636,7 +1636,7 @@
       "app_name": "Cập nhật",
       "update_available_title": "Có bản cập nhật",
       "failed_title": "Cập nhật thất bại",
-      "available_body": "Flux {version} đã sẵn sàng. Hãy chạy flux update để cài đặt.",
+      "available_body": "Flux {version} đã sẵn sàng. Hãy chạy fluxsh update để cài đặt.",
       "ready_body": "Flux {version} đã sẵn sàng. Khởi động lại để cập nhật.",
       "needs_system_body": "Flux {version} cần mật khẩu của bạn để hoàn tất cài đặt.",
       "action_restart": "Khởi động lại ngay",
@@ -1651,7 +1651,7 @@
     },
     "about": {
       "available": "Phiên bản {version} đã có",
-      "available_cli": "Hãy chạy flux update trong terminal để cài đặt.",
+      "available_cli": "Hãy chạy fluxsh update trong terminal để cài đặt.",
       "downloading": "Đang tải bản cập nhật…",
       "ready": "Phiên bản {version} đã sẵn sàng",
       "needs_system_title": "Cập nhật cần mật khẩu của bạn",
@@ -1680,7 +1680,7 @@
     },
     "terminal": {
       "close_prompt": "Nhấn Enter để đóng cửa sổ này.",
-      "not_found": "Không tìm thấy ứng dụng terminal. Hãy mở terminal và chạy flux update."
+      "not_found": "Không tìm thấy ứng dụng terminal. Hãy mở terminal và chạy fluxsh update."
     }
   },
   "polkit": {
@@ -2375,7 +2375,7 @@
     }
   },
   "cli": {
-    "usage": "Cách dùng: flux [lệnh] [tùy chọn...]",
+    "usage": "Cách dùng: fluxsh [lệnh] [tùy chọn...]",
     "description": "Một desktop shell dành cho các Wayland compositor.",
     "commands": "Các lệnh:",
     "script_commands": "Các lệnh tập lệnh:",
@@ -2393,19 +2393,19 @@
     "daemon_restarted": "Đã khởi động lại daemon Flux.",
     "starting_daemon": "Daemon không chạy. Đang khởi động fluxd ở nền...",
     "error_missing_qml": "Lỗi: thiếu mục tiêu để khởi chạy.",
-    "launch_usage": "Cách dùng: flux launch <start> [đối số...]",
+    "launch_usage": "Cách dùng: fluxsh launch <start> [đối số...]",
     "error_qml_not_found": "Lỗi: không tìm thấy {NAME}.qml trong {DIR}",
     "error_shell_qml_not_found": "Lỗi: không tìm thấy đường dẫn đến shell.qml trong {DIR}",
     "error_unknown_command": "Lỗi: lệnh không xác định '{CMD}'.",
     "error_unknown_target": "Lỗi: mục tiêu không xác định '{TARGET}'.",
     "launch_help": {
-      "usage": "Cách dùng: flux launch <start> [đối số...]",
+      "usage": "Cách dùng: fluxsh launch <start> [đối số...]",
       "description": "Khởi chạy trực tiếp các thành phần độc lập ở chế độ chạy.",
       "available_targets": "Các mục tiêu khả dụng:",
       "target_start": "Khởi chạy giao diện thiết lập ban đầu"
     },
     "msg_help": {
-      "usage": "Cách dùng: flux msg <lệnh|không_gian_làm_việc> [đối số...]",
+      "usage": "Cách dùng: fluxsh msg <lệnh|không_gian_làm_việc> [đối số...]",
       "description": "Gửi trực tiếp thông điệp quản lý bố cục, không gian làm việc và cửa sổ.",
       "available_commands": "Các thông điệp khả dụng:",
       "cmd_workspace": "Chuyển đến không gian làm việc <số> (thêm 'move' để chuyển cửa sổ đang hoạt động)",
@@ -2414,7 +2414,7 @@
       "cmd_close": "Đóng mọi lớp phủ shell đang hoạt động"
     },
     "ipc_help": {
-      "usage": "Cách dùng: flux ipc call <mục_tiêu> <phương_thức> [đối số...]",
+      "usage": "Cách dùng: fluxsh ipc call <mục_tiêu> <phương_thức> [đối số...]",
       "description": "Gửi lệnh gọi IPC trực tiếp đến phiên bản quickshell đang chạy."
     },
     "scripts": {
@@ -2454,7 +2454,7 @@
     "error_unknown_app": "Lỗi: ứng dụng không xác định '{ID}'.",
     "update_desc": "Kiểm tra, tải xuống, áp dụng hoặc hoàn tác cập nhật Flux",
     "update": {
-      "help_usage": "Cách dùng: flux update [check|status|rollback] [tùy chọn]",
+      "help_usage": "Cách dùng: fluxsh update [check|status|rollback] [tùy chọn]",
       "help_desc": "Kiểm tra, tải xuống, áp dụng hoặc hoàn tác cập nhật Flux.",
       "help_cmd_update": "Kiểm tra, tải xuống, chạy bước hệ thống nếu cần và khởi động lại",
       "help_cmd_check": "Kiểm tra bản cập nhật khả dụng mà không tải xuống",
@@ -2491,7 +2491,7 @@
       "repairing_links": "Đang sửa liên kết lệnh của Flux. Có thể cần quyền quản trị viên.",
       "links_repaired": "Đã sửa liên kết lệnh.",
       "repair_failed": "Không thể sửa liên kết lệnh.",
-      "requirements_missing": "Flux {version} vẫn cần các thành phần hệ thống chưa được cài đặt. Hãy xem các cảnh báo ở trên, sau đó chạy lại flux update."
+      "requirements_missing": "Flux {version} vẫn cần các thành phần hệ thống chưa được cài đặt. Hãy xem các cảnh báo ở trên, sau đó chạy lại fluxsh update."
     },
     "timer_desc": "Bắt đầu, tạm dừng hoặc đặt lại bộ hẹn giờ đếm ngược",
     "stopwatch_desc": "Bắt đầu, tạm dừng, ghi vòng hoặc đặt lại đồng hồ bấm giờ",
@@ -2671,7 +2671,7 @@
       "pkg_count_short": "{count} gói",
       "hint_fast_forward": "Tua nhanh",
       "preview_mode_switched": "Chế độ xem trước: {mode}",
-      "self_update_hint": "Lần tới, hãy chạy flux update hoặc chỉ cần khởi động lại khi shell báo bản cập nhật đã sẵn sàng."
+      "self_update_hint": "Lần tới, hãy chạy fluxsh update hoặc chỉ cần khởi động lại khi shell báo bản cập nhật đã sẵn sàng."
     },
     "deps": {
       "syncing": "Đang đồng bộ hóa và cập nhật các gói hệ thống (pacman -syyu)...",
@@ -2698,7 +2698,7 @@
       "sddm_no_backend": "Không tìm thấy Xorg hay compositor Wayland được hỗ trợ cho màn hình đăng nhập (kwin_wayland/weston) trong /usr/local/bin, /usr/bin hoặc /bin.",
       "sddm_skipped": "Bỏ qua thiết lập SDDM: không tìm thấy máy chủ hiển thị hoặc compositor đăng nhập khả dụng. Trình quản lý đăng nhập hiện tại được giữ nguyên.",
       "waiting_lock": "Đang chờ bản cập nhật nền hoàn tất...",
-      "links_failed": "Không thể tạo liên kết lệnh trong {dir}. Hãy chạy flux update để sửa chúng."
+      "links_failed": "Không thể tạo liên kết lệnh trong {dir}. Hãy chạy fluxsh update để sửa chúng."
     },
     "audio": {
       "building": "Không có công cụ âm thanh dựng sẵn cho hệ thống này, đang biên dịch từ mã nguồn...",

@@ -1636,7 +1636,7 @@
       "app_name": "更新",
       "update_available_title": "有可用更新",
       "failed_title": "更新失敗",
-      "available_body": "Flux {version} 已發布。執行 flux update 進行安裝。",
+      "available_body": "Flux {version} 已發布。執行 fluxsh update 進行安裝。",
       "ready_body": "Flux {version} 已就緒，重新啟動以完成更新。",
       "needs_system_body": "Flux {version} 需要您的密碼以完成安裝。",
       "action_restart": "立即重啟",
@@ -1651,7 +1651,7 @@
     },
     "about": {
       "available": "版本 {version} 可用",
-      "available_cli": "在終端機中執行 flux update 進行安裝。",
+      "available_cli": "在終端機中執行 fluxsh update 進行安裝。",
       "downloading": "正在下載更新…",
       "ready": "版本 {version} 已就緒",
       "needs_system_title": "更新需要您的密碼",
@@ -1680,7 +1680,7 @@
     },
     "terminal": {
       "close_prompt": "按 Enter 鍵關閉此視窗。",
-      "not_found": "找不到終端機應用程式。請開啟終端機並執行 flux update。"
+      "not_found": "找不到終端機應用程式。請開啟終端機並執行 fluxsh update。"
     }
   },
   "polkit": {
@@ -2375,7 +2375,7 @@
     }
   },
   "cli": {
-    "usage": "用法：flux <指令> [引數...]",
+    "usage": "用法：fluxsh <指令> [引數...]",
     "description": "flux 桌面 Shell 的指令列介面。",
     "commands": "指令：",
     "script_commands": "指令稿指令：",
@@ -2393,19 +2393,19 @@
     "daemon_restarted": "Flux 常駐程式已重新啟動。",
     "starting_daemon": "常駐程式未執行。正在背景啟動 fluxd...",
     "error_missing_qml": "錯誤：缺少啟動目標。",
-    "launch_usage": "用法：flux launch <start> [引數...]",
+    "launch_usage": "用法：fluxsh launch <start> [引數...]",
     "error_qml_not_found": "錯誤：無法在 {DIR} 中解析 {NAME}.qml",
     "error_shell_qml_not_found": "錯誤：無法在 {DIR} 中解析 shell.qml 的路徑",
     "error_unknown_command": "錯誤：未知的指令「{CMD}」。",
     "error_unknown_target": "錯誤：未知的目標「{TARGET}」。",
     "launch_help": {
-      "usage": "用法：flux launch <start> [引數...]",
+      "usage": "用法：fluxsh launch <start> [引數...]",
       "description": "直接以執行器模式啟動獨立元件。",
       "available_targets": "可用目標：",
       "target_start": "啟動初始設定介面"
     },
     "msg_help": {
-      "usage": "用法：flux msg <command|workspace> [引數...]",
+      "usage": "用法：fluxsh msg <command|workspace> [引數...]",
       "description": "直接傳送版面配置、工作區與視窗管理訊息。",
       "available_commands": "可用訊息：",
       "cmd_workspace": "切換至工作區 <num>（附加「move」可移動目前視窗）",
@@ -2414,7 +2414,7 @@
       "cmd_close": "關閉任何作用中的 shell 覆蓋層"
     },
     "ipc_help": {
-      "usage": "用法：flux ipc call <target> <method> [引數...]",
+      "usage": "用法：fluxsh ipc call <target> <method> [引數...]",
       "description": "直接向執行中的 quickshell 執行個體發送 IPC 呼叫。"
     },
     "scripts": {
@@ -2454,7 +2454,7 @@
     "error_unknown_app": "錯誤：未知的應用程式 '{ID}'。",
     "update_desc": "檢查、下載、套用或回滾 Flux 更新",
     "update": {
-      "help_usage": "用法: flux update [check|status|rollback] [選項]",
+      "help_usage": "用法: fluxsh update [check|status|rollback] [選項]",
       "help_desc": "檢查、下載、套用或回滾 Flux 更新。",
       "help_cmd_update": "檢查、下載、視需要執行系統步驟並重新啟動",
       "help_cmd_check": "僅檢查可用更新而不下載",
@@ -2491,7 +2491,7 @@
       "repairing_links": "正在修復 Flux 指令連結，可能需要管理員權限。",
       "links_repaired": "指令連結已修復。",
       "repair_failed": "無法修復指令連結。",
-      "requirements_missing": "Flux {version} 仍需要未能安裝的系統元件。請查看上方的警告，然後重新執行 flux update。"
+      "requirements_missing": "Flux {version} 仍需要未能安裝的系統元件。請查看上方的警告，然後重新執行 fluxsh update。"
     },
     "timer_desc": "開始、暫停或重設倒數計時器",
     "stopwatch_desc": "開始、暫停、計圈或重設碼錶",
@@ -2671,7 +2671,7 @@
       "pkg_count_short": "{count} 個套件",
       "hint_fast_forward": "快轉",
       "preview_mode_switched": "預覽模式：{mode}",
-      "self_update_hint": "下次只需執行 flux update，或在桌面提示更新就緒時重新啟動即可。"
+      "self_update_hint": "下次只需執行 fluxsh update，或在桌面提示更新就緒時重新啟動即可。"
     },
     "deps": {
       "syncing": "正在同步並更新系統套件 (pacman -syyu)...",
@@ -2698,7 +2698,7 @@
       "sddm_no_backend": "在 /usr/local/bin、/usr/bin 或 /bin 中既找不到 Xorg，也找不到登入畫面支援的 Wayland 合成器（kwin_wayland/weston）。",
       "sddm_skipped": "已略過 SDDM 設定：找不到可用的顯示伺服器或登入合成器。目前的顯示管理器保持不變。",
       "waiting_lock": "正在等待背景更新完成...",
-      "links_failed": "無法在 {dir} 中建立指令連結。請執行 flux update 進行修復。"
+      "links_failed": "無法在 {dir} 中建立指令連結。請執行 fluxsh update 進行修復。"
     },
     "audio": {
       "building": "此系統沒有預先編譯的音訊引擎，正在從原始碼建置...",

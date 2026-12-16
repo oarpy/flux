@@ -86,7 +86,7 @@ uninstall_remove_files() {
     done_msg="$(t "installer.uninstall.done")"
 
     echo -e "\e[36m[ INFO ]\e[0m $(t "installer.uninstall.removing")"
-    for name in flux fluxd serpantinum-core serpantinum-audio serpantinum-gamma; do
+    for name in fluxsh fluxd serpantinum-core serpantinum-audio serpantinum-gamma; do
         uninstall_remove_owned_link "$HOME/.local/bin/$name" "$target_base" 0
         uninstall_remove_owned_link "$sys_prefix/bin/$name" "$target_base" 1
     done

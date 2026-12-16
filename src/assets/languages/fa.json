@@ -1636,7 +1636,7 @@
       "app_name": "به‌روزرسانی",
       "update_available_title": "به‌روزرسانی موجود است",
       "failed_title": "به‌روزرسانی ناموفق بود",
-      "available_body": "Flux {version} در دسترس است. برای نصب، flux update را اجرا کنید.",
+      "available_body": "Flux {version} در دسترس است. برای نصب، fluxsh update را اجرا کنید.",
       "ready_body": "Flux {version} آماده است. برای به‌روزرسانی راه‌اندازی مجدد کنید.",
       "needs_system_body": "Flux {version} برای تکمیل نصب به رمز عبور شما نیاز دارد.",
       "action_restart": "راه‌اندازی مجدد",
@@ -1651,7 +1651,7 @@
     },
     "about": {
       "available": "نسخه {version} در دسترس است",
-      "available_cli": "برای نصب، flux update را در ترمینال اجرا کنید.",
+      "available_cli": "برای نصب، fluxsh update را در ترمینال اجرا کنید.",
       "downloading": "در حال بارگیری به‌روزرسانی…",
       "ready": "نسخه {version} آماده است",
       "needs_system_title": "به‌روزرسانی به رمز عبور نیاز دارد",
@@ -1680,7 +1680,7 @@
     },
     "terminal": {
       "close_prompt": "برای بستن این پنجره Enter را فشار دهید.",
-      "not_found": "هیچ برنامهٔ ترمینالی پیدا نشد. یک ترمینال باز کنید و flux update را اجرا کنید."
+      "not_found": "هیچ برنامهٔ ترمینالی پیدا نشد. یک ترمینال باز کنید و fluxsh update را اجرا کنید."
     }
   },
   "polkit": {
@@ -2375,7 +2375,7 @@
     }
   },
   "cli": {
-    "usage": "کاربرد: flux [دستور] [گزینه‌ها...]",
+    "usage": "کاربرد: fluxsh [دستور] [گزینه‌ها...]",
     "description": "یک پوسته میزکار برای کامپوزیتورهای وی‌لند.",
     "commands": "دستورات:",
     "script_commands": "دستورات اسکریپت:",
@@ -2393,19 +2393,19 @@
     "daemon_restarted": "دیمن flux دوباره راه‌اندازی شد.",
     "starting_daemon": "دیمن در حال اجرا نیست. در حال راه‌اندازی fluxd در پس‌زمینه...",
     "error_missing_qml": "خطا: هدف مورد نظر برای راه‌اندازی مشخص نشده است.",
-    "launch_usage": "کاربرد: flux launch <start> [آرگومان‌ها...]",
+    "launch_usage": "کاربرد: fluxsh launch <start> [آرگومان‌ها...]",
     "error_qml_not_found": "خطا: پرونده {NAME}.qml در {DIR} یافت نشد",
     "error_shell_qml_not_found": "خطا: مسیر پرونده shell.qml در {DIR} پیدا نشد",
     "error_unknown_command": "خطا: دستور ناشناخته '{CMD}'.",
     "error_unknown_target": "خطا: هدف ناشناخته '{TARGET}'.",
     "launch_help": {
-      "usage": "کاربرد: flux launch <start> [آرگومان‌ها...]",
+      "usage": "کاربرد: fluxsh launch <start> [آرگومان‌ها...]",
       "description": "راه‌اندازی مستقیم اجزای مستقل در حالت اجراکننده.",
       "available_targets": "هدف‌های موجود:",
       "target_start": "راه‌اندازی واسط پیکربندی آغازین"
     },
     "msg_help": {
-      "usage": "کاربرد: flux msg <command|workspace> [آرگومان‌ها...]",
+      "usage": "کاربرد: fluxsh msg <command|workspace> [آرگومان‌ها...]",
       "description": "ارسال مستقیم پیام‌های چیدمان، فضای کاری و مدیریت پنجره‌ها.",
       "available_commands": "پیام‌های موجود:",
       "cmd_workspace": "تغییر به فضای کاری <num> (برای انتقال پنجره فعال، 'move' را اضافه کنید)",
@@ -2414,7 +2414,7 @@
       "cmd_close": "بستن تمام لایه‌های فعال پوسته"
     },
     "ipc_help": {
-      "usage": "کاربرد: flux ipc call <target> <method> [آرگومان‌ها...]",
+      "usage": "کاربرد: fluxsh ipc call <target> <method> [آرگومان‌ها...]",
       "description": "ارسال فراخوانی IPC به‌طور مستقیم به نمونه در حال اجرای quickshell."
     },
     "scripts": {
@@ -2454,7 +2454,7 @@
     "error_unknown_app": "خطا: برنامه ناشناخته '{ID}'.",
     "update_desc": "بررسی، بارگیری، اعمال یا بازگردانی به‌روزرسانی‌های Flux",
     "update": {
-      "help_usage": "استفاده: flux update [check|status|rollback] [گزینه‌ها]",
+      "help_usage": "استفاده: fluxsh update [check|status|rollback] [گزینه‌ها]",
       "help_desc": "بررسی، بارگیری، اعمال یا بازگردانی به‌روزرسانی‌های Flux.",
       "help_cmd_update": "بررسی، بارگیری، اجرای مراحل سیستمی در صورت نیاز و راه‌اندازی مجدد",
       "help_cmd_check": "بررسی به‌روزرسانی‌های موجود بدون بارگیری",
@@ -2491,7 +2491,7 @@
       "repairing_links": "در حال ترمیم پیوندهای فرمان Flux. ممکن است مجوز مدیر لازم باشد.",
       "links_repaired": "پیوندهای فرمان ترمیم شدند.",
       "repair_failed": "ترمیم پیوندهای فرمان ممکن نشد.",
-      "requirements_missing": "Flux {version} هنوز به اجزای سیستمی نیاز دارد که نصب نشدند. هشدارهای بالا را بررسی کنید و دوباره flux update را اجرا کنید."
+      "requirements_missing": "Flux {version} هنوز به اجزای سیستمی نیاز دارد که نصب نشدند. هشدارهای بالا را بررسی کنید و دوباره fluxsh update را اجرا کنید."
     },
     "timer_desc": "شروع، توقف موقت یا بازنشانی تایمر شمارش معکوس",
     "stopwatch_desc": "شروع، توقف موقت، ثبت دور یا بازنشانی کرنومتر",
@@ -2671,7 +2671,7 @@
       "pkg_count_short": "{count} بسته",
       "hint_fast_forward": "رد کردن سریع",
       "preview_mode_switched": "حالت پیش‌نمایش: {mode}",
-      "self_update_hint": "دفعه بعد دستور flux update را اجرا کنید یا زمانی که پوسته آماده بودن به‌روزرسانی را اعلام کرد راه‌اندازی مجدد کنید."
+      "self_update_hint": "دفعه بعد دستور fluxsh update را اجرا کنید یا زمانی که پوسته آماده بودن به‌روزرسانی را اعلام کرد راه‌اندازی مجدد کنید."
     },
     "steps": {
       "prepare": "آماده‌سازی داده‌سنجی و محیط",
@@ -2716,7 +2716,7 @@
       "sddm_no_backend": "نه Xorg و نه کامپوزیتور Wayland پشتیبانی‌شده برای صفحه ورود (kwin_wayland/weston) در /usr/local/bin، /usr/bin یا /bin پیدا شد.",
       "sddm_skipped": "راه‌اندازی SDDM رد شد: هیچ سرور نمایش یا کامپوزیتور ورود قابل استفاده‌ای پیدا نشد. مدیر نمایش فعلی بدون تغییر باقی می‌ماند.",
       "waiting_lock": "در انتظار پایان به‌روزرسانی پس‌زمینه...",
-      "links_failed": "ایجاد پیوندهای فرمان در {dir} ممکن نشد. برای ترمیم آن‌ها flux update را اجرا کنید."
+      "links_failed": "ایجاد پیوندهای فرمان در {dir} ممکن نشد. برای ترمیم آن‌ها fluxsh update را اجرا کنید."
     },
     "audio": {
       "building": "موتور صوتی از پیش ساخته‌شده‌ای برای این سیستم وجود ندارد، در حال ساخت از سورس...",

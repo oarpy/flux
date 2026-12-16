@@ -50,7 +50,7 @@ The bar, widget, lock screen and music popup visualizers read their spectrum fro
 
 ### Installing and updating
 
-The install script and self-updater download the pinned release for `x86_64` or `aarch64`, check it against the published checksums, and store it inside the versioned install tree (symlinked from `/usr/local/bin` and `~/.local/bin`). Prebuilt binaries need glibc 2.39 or newer. If the prebuilt binary cannot be used, the installer or `flux update` installs a compiler and the PipeWire development files and builds it from source. Updating Flux updates the bundled binary together with the shell.
+The install script and self-updater download the pinned release for `x86_64` or `aarch64`, check it against the published checksums, and store it inside the versioned install tree (symlinked from `/usr/local/bin` and `~/.local/bin`). Prebuilt binaries need glibc 2.39 or newer. If the prebuilt binary cannot be used, the installer or `fluxsh update` installs a compiler and the PipeWire development files and builds it from source. Updating Flux updates the bundled binary together with the shell.
 
 The AUR packages bundle a release.
 

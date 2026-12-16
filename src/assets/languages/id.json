@@ -1636,7 +1636,7 @@
       "app_name": "Pembaruan",
       "update_available_title": "Pembaruan tersedia",
       "failed_title": "Pembaruan gagal",
-      "available_body": "Flux {version} tersedia. Jalankan flux update untuk memasangnya.",
+      "available_body": "Flux {version} tersedia. Jalankan fluxsh update untuk memasangnya.",
       "ready_body": "Flux {version} siap. Mulai ulang untuk memperbarui.",
       "needs_system_body": "Flux {version} memerlukan kata sandi Anda untuk menyelesaikan pemasangan.",
       "action_restart": "Mulai ulang sekarang",
@@ -1651,7 +1651,7 @@
     },
     "about": {
       "available": "Versi {version} tersedia",
-      "available_cli": "Jalankan flux update di terminal untuk memasangnya.",
+      "available_cli": "Jalankan fluxsh update di terminal untuk memasangnya.",
       "downloading": "Mengunduh pembaruan…",
       "ready": "Versi {version} siap",
       "needs_system_title": "Pembaruan memerlukan kata sandi Anda",
@@ -1680,7 +1680,7 @@
     },
     "terminal": {
       "close_prompt": "Tekan Enter untuk menutup jendela ini.",
-      "not_found": "Tidak ada aplikasi terminal yang ditemukan. Buka terminal dan jalankan flux update."
+      "not_found": "Tidak ada aplikasi terminal yang ditemukan. Buka terminal dan jalankan fluxsh update."
     }
   },
   "polkit": {
@@ -2375,7 +2375,7 @@
     }
   },
   "cli": {
-    "usage": "Penggunaan: flux [perintah] [opsi...]",
+    "usage": "Penggunaan: fluxsh [perintah] [opsi...]",
     "description": "Shell desktop untuk kompositor Wayland.",
     "commands": "Perintah:",
     "script_commands": "Perintah skrip:",
@@ -2393,19 +2393,19 @@
     "daemon_restarted": "Daemon Flux dimulai ulang.",
     "starting_daemon": "Daemon tidak berjalan. Memulai fluxd di latar belakang...",
     "error_missing_qml": "Kesalahan: target untuk diluncurkan tidak ada.",
-    "launch_usage": "Penggunaan: flux launch <start> [arg...]",
+    "launch_usage": "Penggunaan: fluxsh launch <start> [arg...]",
     "error_qml_not_found": "Kesalahan: tidak dapat menemukan {NAME}.qml di {DIR}",
     "error_shell_qml_not_found": "Kesalahan: tidak dapat menemukan jalur ke shell.qml di {DIR}",
     "error_unknown_command": "Kesalahan: perintah tidak dikenal '{CMD}'.",
     "error_unknown_target": "Kesalahan: target tidak dikenal '{TARGET}'.",
     "launch_help": {
-      "usage": "Penggunaan: flux launch <start> [argumen...]",
+      "usage": "Penggunaan: fluxsh launch <start> [argumen...]",
       "description": "Luncurkan komponen mandiri langsung dalam mode eksekusi.",
       "available_targets": "Target yang tersedia:",
       "target_start": "Luncurkan antarmuka pengaturan awal"
     },
     "msg_help": {
-      "usage": "Penggunaan: flux msg <command|workspace> [argumen...]",
+      "usage": "Penggunaan: fluxsh msg <command|workspace> [argumen...]",
       "description": "Kirim pesan tata letak, ruang kerja, dan pengelolaan jendela secara langsung.",
       "available_commands": "Pesan yang tersedia:",
       "cmd_workspace": "Beralih ke ruang kerja <num> (tambahkan 'move' untuk mengirim jendela aktif)",
@@ -2414,7 +2414,7 @@
       "cmd_close": "Tutup semua hamparan shell yang aktif"
     },
     "ipc_help": {
-      "usage": "Penggunaan: flux ipc call <target> <method> [argumen...]",
+      "usage": "Penggunaan: fluxsh ipc call <target> <method> [argumen...]",
       "description": "Kirim panggilan IPC langsung ke instans quickshell yang sedang berjalan."
     },
     "scripts": {
@@ -2454,7 +2454,7 @@
     "error_unknown_app": "Kesalahan: aplikasi tidak dikenal '{ID}'.",
     "update_desc": "Periksa, unduh, terapkan, atau kembalikan pembaruan Flux",
     "update": {
-      "help_usage": "Penggunaan: flux update [check|status|rollback] [opsi]",
+      "help_usage": "Penggunaan: fluxsh update [check|status|rollback] [opsi]",
       "help_desc": "Periksa, unduh, terapkan, atau kembalikan pembaruan Flux.",
       "help_cmd_update": "Periksa, unduh, jalankan langkah sistem jika perlu, dan mulai ulang",
       "help_cmd_check": "Periksa pembaruan yang tersedia tanpa mengunduh",
@@ -2491,7 +2491,7 @@
       "repairing_links": "Memperbaiki tautan perintah Flux. Izin administrator mungkin diperlukan.",
       "links_repaired": "Tautan perintah diperbaiki.",
       "repair_failed": "Tidak dapat memperbaiki tautan perintah.",
-      "requirements_missing": "Flux {version} masih memerlukan komponen sistem yang gagal dipasang. Periksa peringatan di atas, lalu jalankan flux update lagi."
+      "requirements_missing": "Flux {version} masih memerlukan komponen sistem yang gagal dipasang. Periksa peringatan di atas, lalu jalankan fluxsh update lagi."
     },
     "timer_desc": "Mulai, jeda, atau atur ulang penghitung waktu mundur",
     "stopwatch_desc": "Mulai, jeda, catat putaran, atau atur ulang stopwatch",
@@ -2671,7 +2671,7 @@
       "pkg_count_short": "{count} paket",
       "hint_fast_forward": "Percepat",
       "preview_mode_switched": "Mode pratinjau: {mode}",
-      "self_update_hint": "Lain kali, jalankan flux update atau cukup mulai ulang saat shell memberi tahu pembaruan sudah siap."
+      "self_update_hint": "Lain kali, jalankan fluxsh update atau cukup mulai ulang saat shell memberi tahu pembaruan sudah siap."
     },
     "deps": {
       "syncing": "Menyinkronkan dan memperbarui paket sistem (pacman -Syyu)...",
@@ -2698,7 +2698,7 @@
       "sddm_no_backend": "Xorg maupun compositor Wayland yang didukung untuk layar login (kwin_wayland/weston) tidak ditemukan di /usr/local/bin, /usr/bin atau /bin.",
       "sddm_skipped": "Pengaturan SDDM dilewati: tidak ada server tampilan atau compositor login yang dapat digunakan. Display manager saat ini tidak diubah.",
       "waiting_lock": "Menunggu pembaruan latar belakang selesai...",
-      "links_failed": "Tidak dapat membuat tautan perintah di {dir}. Jalankan flux update untuk memperbaikinya."
+      "links_failed": "Tidak dapat membuat tautan perintah di {dir}. Jalankan fluxsh update untuk memperbaikinya."
     },
     "audio": {
       "building": "Tidak ada mesin audio prakompilasi untuk sistem ini, membangun dari sumber...",

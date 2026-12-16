@@ -47,7 +47,7 @@ def make_temp_repo(root: Path, version: str = "2.7.0", system_rev: int = 1) -> P
     (repo / "CHANGELOG.md").write_text("### 2.6.4\n\n- init\n", encoding="utf-8")
 
     (repo / "bin").mkdir()
-    bpath = repo / "bin" / "flux"
+    bpath = repo / "bin" / "fluxsh"
     bpath.write_text("#!/usr/bin/env bash\necho ok\n", encoding="utf-8")
     bpath.chmod(0o755)
 
@@ -153,7 +153,7 @@ class TestReleaseManifest(unittest.TestCase):
                 ],
             )
             self.assertEqual(data["files"]["src/version.txt"], {"symlink": "../version.txt"})
-            self.assertEqual(data["files"]["bin/flux"]["mode"], "755")
+            self.assertEqual(data["files"]["bin/fluxsh"]["mode"], "755")
             self.assertEqual(data["files"]["version.txt"]["mode"], "644")
             expected_sha = hashlib.sha256(b"2.7.0\n").hexdigest()
             self.assertEqual(data["files"]["version.txt"]["sha256"], expected_sha)
@@ -223,7 +223,7 @@ class TestReleaseManifest(unittest.TestCase):
                 base_url="http://127.0.0.1:9999",
             )
             self.assertTrue((out_ok / "latest" / "manifest.json").is_file())
-            self.assertTrue((out_ok / "files" / "v2.90.1" / "bin" / "flux").is_file())
+            self.assertTrue((out_ok / "files" / "v2.90.1" / "bin" / "fluxsh").is_file())
             self.assertTrue((out_ok / "bin" / "serpantinum-core-0.9.0-x86_64-linux.tar.gz").is_file())
             self.assertEqual(m["files_base"], "http://127.0.0.1:9999/files/v2.90.1/")
 

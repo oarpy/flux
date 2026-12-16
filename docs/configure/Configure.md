@@ -53,7 +53,7 @@ The configuration file is located at `~/.config/flux/settings.json` (or `${XDG_C
 | `general.avatarPath` | `string` | `""` | Absolute path to custom profile picture. |
 | `general.quickactions` | `boolean` | `true` | Enables the floating quick-actions overlay. |
 | `general.muteSfx` | `boolean` | `false` | Mutes all sound effects. |
-| `general.autoUpdate` | `boolean` | `true` | Downloads new releases in the background and installs them on shell restart (script installs only). When off, the shell only notifies you, and `flux update` installs the release. |
+| `general.autoUpdate` | `boolean` | `true` | Downloads new releases in the background and installs them on shell restart (script installs only). When off, the shell only notifies you, and `fluxsh update` installs the release. |
 | `general.sfxVolume` | `number` | `100` | UI sound effects volume level (`0` to `100`). |
 | `general.screenshotCaptureOnRelease` | `boolean` | `false` | Immediately captures region when releasing mouse drag without manual shutter confirmation. |
 | `general.weatherInterval` | `number` | `15` | Weather update polling frequency in minutes (`1` to `1440`). |

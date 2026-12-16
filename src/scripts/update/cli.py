@@ -187,10 +187,10 @@ def _print_help(tr: Translator) -> None:
     print("")
     print(tr.t("cli.update.help_desc"))
     print("")
-    print(f"  flux update [--yes] [--no-restart]    {tr.t('cli.update.help_cmd_update')}")
-    print(f"  flux update check [--json]            {tr.t('cli.update.help_cmd_check')}")
-    print(f"  flux update status [--json]           {tr.t('cli.update.help_cmd_status')}")
-    print(f"  flux update rollback [--yes]          {tr.t('cli.update.help_cmd_rollback')}")
+    print(f"  fluxsh update [--yes] [--no-restart]    {tr.t('cli.update.help_cmd_update')}")
+    print(f"  fluxsh update check [--json]            {tr.t('cli.update.help_cmd_check')}")
+    print(f"  fluxsh update status [--json]           {tr.t('cli.update.help_cmd_status')}")
+    print(f"  fluxsh update rollback [--yes]          {tr.t('cli.update.help_cmd_rollback')}")
 
 
 def _current_tree_valid(paths: UpdatePaths) -> bool:

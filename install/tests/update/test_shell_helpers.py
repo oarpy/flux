@@ -54,7 +54,7 @@ class TestOpenTerminal(unittest.TestCase):
         env = {"PATH": f"{fakes}:{tools}", "HOME": str(root)}
         env.update(extra_env or {})
         proc = subprocess.run(
-            [str(tools / "bash"), str(OPEN_TERMINAL), prefix, "Press Enter.", "flux", "update"],
+            [str(tools / "bash"), str(OPEN_TERMINAL), prefix, "Press Enter.", "fluxsh", "update"],
             env=env,
             capture_output=True,
             text=True,
@@ -67,7 +67,7 @@ class TestOpenTerminal(unittest.TestCase):
             rc, out = self.run_script(Path(tmp), ["foot", "kitty"], "foot")
             self.assertEqual(rc, 0)
             self.assertTrue(out.startswith("foot [bash] [-c]"), out)
-            self.assertIn("[Press Enter.] [flux] [update]", out)
+            self.assertIn("[Press Enter.] [fluxsh] [update]", out)
 
     def test_missing_configured_terminal_falls_back_to_installed_one(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -203,7 +203,7 @@ class TestDaemonSingleInstance(unittest.TestCase):
             self.assertEqual(self.run_helpers('lock_holder "$1"', lock), "")
 
     def test_lock_file_is_never_deleted_while_a_daemon_may_hold_it(self):
-        for script in (DAEMON, REPO / "bin" / "flux"):
+        for script in (DAEMON, REPO / "bin" / "fluxsh"):
             self.assertNotRegex(script.read_text(encoding="utf-8"), r'rm -f "[^"]*(fluxd\.lock|DAEMON_LOCK_FILE)', script.name)
 
 

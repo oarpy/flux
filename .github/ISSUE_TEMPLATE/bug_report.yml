@@ -20,7 +20,7 @@ body:
           required: true
         - label: I searched the [existing issues](https://github.com/oarpy/flux/issues?q=is%3Aissue) and this isn't a duplicate.
           required: true
-        - label: I updated to the latest version (`flux update`) and restarted the shell or rebooted, and the bug is still there.
+        - label: I updated to the latest version (`fluxsh update`) and restarted the shell or rebooted, and the bug is still there.
           required: true
 
   - type: textarea
@@ -117,8 +117,8 @@ body:
     attributes:
       label: Logs
       description: |
-        Run `flux kill`, then `fluxd start` in a terminal, reproduce the bug, and paste the full output here.
-        For install or update problems, paste the installer output or `flux update status`.
+        Run `fluxsh kill`, then `fluxd start` in a terminal, reproduce the bug, and paste the full output here.
+        For install or update problems, paste the installer output or `fluxsh update status`.
       render: text
     validations:
       required: true

@@ -33,7 +33,7 @@ The daemon samples a feed only while a client holds a lease on it. A lease ends 
 | `watch idle MARKER` | Idle inhibition and the sleep lock |
 | `screentime track`, `screentime stats [DATE]` | Counting and reading screen time |
 | `launcher rank`, `launcher log NAME`, `launcher files QUERY` | App ranking, launch counts and file search in the launcher |
-| `monitors` | Monitor lists in the wallpaper picker, the bar's workspace settings and `flux info monitors` |
+| `monitors` | Monitor lists in the wallpaper picker, the bar's workspace settings and `fluxsh info monitors` |
 | `system can-hibernate`, `system fingerprint` | Whether the system panel offers hibernate, and whether fingerprint unlock is set up |
 | `watch clipboard`, `clipboard list\|text\|copy\|pin\|delete\|wipe\|export\|decode\|export-db` | The clipboard history |
 

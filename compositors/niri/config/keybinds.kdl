@@ -7,38 +7,38 @@ binds {
     Mod+Alt+F { maximize-window-to-edges; }
     Mod+Shift+F { toggle-window-floating; }
 
-    XF86MonBrightnessDown { spawn "flux" "brightness" "lower"; }
-    XF86MonBrightnessUp { spawn "flux" "brightness" "raise"; }
+    XF86MonBrightnessDown { spawn "fluxsh" "brightness" "lower"; }
+    XF86MonBrightnessUp { spawn "fluxsh" "brightness" "raise"; }
 
-    Print { spawn "flux" "screenshot"; }
-    Shift+Print { spawn "flux" "screenshot" "--edit"; }
-    Super+Print { spawn "flux" "screenshot" "--full"; }
-    Super+Shift+Print { spawn "flux" "screenshot" "--full" "--edit"; }
+    Print { spawn "fluxsh" "screenshot"; }
+    Shift+Print { spawn "fluxsh" "screenshot" "--edit"; }
+    Super+Print { spawn "fluxsh" "screenshot" "--full"; }
+    Super+Shift+Print { spawn "fluxsh" "screenshot" "--full" "--edit"; }
 
-    XF86PowerOff { spawn "flux" "lock"; }
-    Mod+L { spawn "flux" "lock"; }
+    XF86PowerOff { spawn "fluxsh" "lock"; }
+    Mod+L { spawn "fluxsh" "lock"; }
 
     Mod+Space { spawn "playerctl" "play-pause"; }
     XF86AudioPause { spawn "playerctl" "play-pause"; }
     XF86AudioPlay { spawn "playerctl" "play-pause"; }
     XF86AudioPrev { spawn "playerctl" "previous"; }
     XF86AudioNext { spawn "playerctl" "next"; }
-    XF86AudioMicMute { spawn "flux" "volume" "mic-toggle"; }
-    XF86AudioMute { spawn "flux" "volume" "mute-toggle"; }
-    XF86AudioLowerVolume { spawn "flux" "volume" "lower"; }
-    XF86AudioRaiseVolume { spawn "flux" "volume" "raise"; }
+    XF86AudioMicMute { spawn "fluxsh" "volume" "mic-toggle"; }
+    XF86AudioMute { spawn "fluxsh" "volume" "mute-toggle"; }
+    XF86AudioLowerVolume { spawn "fluxsh" "volume" "lower"; }
+    XF86AudioRaiseVolume { spawn "fluxsh" "volume" "raise"; }
 
-    Mod+R { spawn "flux" "reload"; }
-    Mod+C { spawn "flux" "msg" "toggle" "clipboard"; }
-    Mod+D { spawn "flux" "msg" "toggle" "launcher"; }
-    Mod+M { spawn "flux" "msg" "toggle" "music"; }
-    Mod+B { spawn "flux" "msg" "toggle" "system"; }
-    Mod+W { spawn "flux" "msg" "toggle" "wallpaper"; }
-    Mod+S { spawn "flux" "msg" "toggle" "calendar"; }
-    Mod+N { spawn "flux" "msg" "toggle" "network"; }
-    Mod+V { spawn "flux" "msg" "toggle" "volume"; }
-    Mod+H { spawn "flux" "msg" "toggle" "settings"; }
-    Mod+A { spawn "flux" "msg" "bar" "autohide"; }
+    Mod+R { spawn "fluxsh" "reload"; }
+    Mod+C { spawn "fluxsh" "msg" "toggle" "clipboard"; }
+    Mod+D { spawn "fluxsh" "msg" "toggle" "launcher"; }
+    Mod+M { spawn "fluxsh" "msg" "toggle" "music"; }
+    Mod+B { spawn "fluxsh" "msg" "toggle" "system"; }
+    Mod+W { spawn "fluxsh" "msg" "toggle" "wallpaper"; }
+    Mod+S { spawn "fluxsh" "msg" "toggle" "calendar"; }
+    Mod+N { spawn "fluxsh" "msg" "toggle" "network"; }
+    Mod+V { spawn "fluxsh" "msg" "toggle" "volume"; }
+    Mod+H { spawn "fluxsh" "msg" "toggle" "settings"; }
+    Mod+A { spawn "fluxsh" "msg" "bar" "autohide"; }
 
     Mod+Left { focus-column-left; }
     Mod+Right { focus-column-right; }
@@ -55,25 +55,25 @@ binds {
     Mod+Shift+Up { set-window-height "-5%"; }
     Mod+Shift+Down { set-window-height "+5%"; }
 
-    Mod+1 { spawn "flux" "msg" "workspace" "1"; }
-    Mod+2 { spawn "flux" "msg" "workspace" "2"; }
-    Mod+3 { spawn "flux" "msg" "workspace" "3"; }
-    Mod+4 { spawn "flux" "msg" "workspace" "4"; }
-    Mod+5 { spawn "flux" "msg" "workspace" "5"; }
-    Mod+6 { spawn "flux" "msg" "workspace" "6"; }
-    Mod+7 { spawn "flux" "msg" "workspace" "7"; }
-    Mod+8 { spawn "flux" "msg" "workspace" "8"; }
-    Mod+9 { spawn "flux" "msg" "workspace" "9"; }
-    Mod+0 { spawn "flux" "msg" "workspace" "10"; }
+    Mod+1 { spawn "fluxsh" "msg" "workspace" "1"; }
+    Mod+2 { spawn "fluxsh" "msg" "workspace" "2"; }
+    Mod+3 { spawn "fluxsh" "msg" "workspace" "3"; }
+    Mod+4 { spawn "fluxsh" "msg" "workspace" "4"; }
+    Mod+5 { spawn "fluxsh" "msg" "workspace" "5"; }
+    Mod+6 { spawn "fluxsh" "msg" "workspace" "6"; }
+    Mod+7 { spawn "fluxsh" "msg" "workspace" "7"; }
+    Mod+8 { spawn "fluxsh" "msg" "workspace" "8"; }
+    Mod+9 { spawn "fluxsh" "msg" "workspace" "9"; }
+    Mod+0 { spawn "fluxsh" "msg" "workspace" "10"; }
 
-    Mod+Shift+1 { spawn "flux" "msg" "workspace" "1" "move"; }
-    Mod+Shift+2 { spawn "flux" "msg" "workspace" "2" "move"; }
-    Mod+Shift+3 { spawn "flux" "msg" "workspace" "3" "move"; }
-    Mod+Shift+4 { spawn "flux" "msg" "workspace" "4" "move"; }
-    Mod+Shift+5 { spawn "flux" "msg" "workspace" "5" "move"; }
-    Mod+Shift+6 { spawn "flux" "msg" "workspace" "6" "move"; }
-    Mod+Shift+7 { spawn "flux" "msg" "workspace" "7" "move"; }
-    Mod+Shift+8 { spawn "flux" "msg" "workspace" "8" "move"; }
-    Mod+Shift+9 { spawn "flux" "msg" "workspace" "9" "move"; }
-    Mod+Shift+0 { spawn "flux" "msg" "workspace" "10" "move"; }
+    Mod+Shift+1 { spawn "fluxsh" "msg" "workspace" "1" "move"; }
+    Mod+Shift+2 { spawn "fluxsh" "msg" "workspace" "2" "move"; }
+    Mod+Shift+3 { spawn "fluxsh" "msg" "workspace" "3" "move"; }
+    Mod+Shift+4 { spawn "fluxsh" "msg" "workspace" "4" "move"; }
+    Mod+Shift+5 { spawn "fluxsh" "msg" "workspace" "5" "move"; }
+    Mod+Shift+6 { spawn "fluxsh" "msg" "workspace" "6" "move"; }
+    Mod+Shift+7 { spawn "fluxsh" "msg" "workspace" "7" "move"; }
+    Mod+Shift+8 { spawn "fluxsh" "msg" "workspace" "8" "move"; }
+    Mod+Shift+9 { spawn "fluxsh" "msg" "workspace" "9" "move"; }
+    Mod+Shift+0 { spawn "fluxsh" "msg" "workspace" "10" "move"; }
 }

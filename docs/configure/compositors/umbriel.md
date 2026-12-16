@@ -34,12 +34,12 @@ Umbriel runs each entry through `/bin/sh`. `fluxd start` also starts the [audio 
 
 Umbriel's default binds live in its packaged `config.toml`, which it only loads when no user configuration exists, so `config/keybinds.toml` lists every bind. The packaged `Mod` bind that opens the Noctalia launcher is not included. `Mod` is the Super key.
 
-Shell overlays and controls use `spawn flux msg toggle <module>`, with the same keys as the other compositors:
+Shell overlays and controls use `spawn fluxsh msg toggle <module>`, with the same keys as the other compositors:
 
 ```toml
 [keybinds]
-"Mod+D" = { action = "spawn flux msg toggle launcher", repeat = false }
-"Mod+B" = { action = "spawn flux msg toggle system", repeat = false }
+"Mod+D" = { action = "spawn fluxsh msg toggle launcher", repeat = false }
+"Mod+B" = { action = "spawn fluxsh msg toggle system", repeat = false }
 ```
 
 Window and workspace controls use native Umbriel actions:

@@ -36,20 +36,20 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/oarpy/flux/trunk/install
 The script installs dependencies with `pacman` (setting up `yay` for AUR packages if you have no AUR helper), deploys Flux, its configs and the bundled daemons, and sets up services and the SDDM login screen.
 
 :::info[NOTE]
-Once installed, Flux updates automatically in the background and prompts you to restart when a new release is ready. You can also run `flux update` in a terminal, or disable background downloads in **Settings -> General -> Automatic updates**. With automatic updates off, the shell only tells you when a new release is out, and you install it with `flux update`.
+Once installed, Flux updates automatically in the background and prompts you to restart when a new release is ready. You can also run `fluxsh update` in a terminal, or disable background downloads in **Settings -> General -> Automatic updates**. With automatic updates off, the shell only tells you when a new release is out, and you install it with `fluxsh update`.
 :::
 
 ### Updating
 
 Script-installed copies of Flux live in versioned trees under `${XDG_DATA_HOME:-$HOME/.local/share}/flux` (using the same `XDG_DATA_HOME` for the installer and your desktop session).
 
-- **Automatic background updates:** enabled by default (`general.autoUpdate: true`). The shell checks GitHub releases hourly, downloads only changed files with SHA-256 verification, and shows **Restart to update** when ready. Releases that need new system packages, services, SDDM/PAM changes, newer Quickshell/Ski, or system migrations prompt for your password in a terminal running `flux update`.
-- **Manual CLI updates:** run `flux update` to check, download, run any system steps, and restart. Use `flux update check [--json]` to inspect available updates, `flux update status [--json]` to view updater state and log path, and `flux update rollback` to switch back to the previous installed version.
-- **Automatic rollback:** if a freshly activated version exits before confirming startup (within 30 seconds) while your session is still running, `fluxd` rolls back to the previous version and blocks that release from re-staging automatically. Logging out during that window doesn't count as a crash. A shell that hangs instead of exiting can be reverted manually with `flux update rollback`.
-- **Command links:** `flux`, `fluxd` and the bundled daemons are linked from `/usr/local/bin` and `~/.local/bin` once, at install time. If those links are missing or point to an old copy, the About tab shows **Repair**, and `flux update` fixes them, asking for your password.
+- **Automatic background updates:** enabled by default (`general.autoUpdate: true`). The shell checks GitHub releases hourly, downloads only changed files with SHA-256 verification, and shows **Restart to update** when ready. Releases that need new system packages, services, SDDM/PAM changes, newer Quickshell/Ski, or system migrations prompt for your password in a terminal running `fluxsh update`.
+- **Manual CLI updates:** run `fluxsh update` to check, download, run any system steps, and restart. Use `fluxsh update check [--json]` to inspect available updates, `fluxsh update status [--json]` to view updater state and log path, and `fluxsh update rollback` to switch back to the previous installed version.
+- **Automatic rollback:** if a freshly activated version exits before confirming startup (within 30 seconds) while your session is still running, `fluxd` rolls back to the previous version and blocks that release from re-staging automatically. Logging out during that window doesn't count as a crash. A shell that hangs instead of exiting can be reverted manually with `fluxsh update rollback`.
+- **Command links:** `fluxsh`, `fluxd` and the bundled daemons are linked from `/usr/local/bin` and `~/.local/bin` once, at install time. If those links are missing or point to an old copy, the About tab shows **Repair**, and `fluxsh update` fixes them, asking for your password.
 - **Terminal for password prompts:** the **Update** and **Repair** buttons open the terminal set in Settings › Launcher › Terminal command. If that program isn't installed, they use `$TERMINAL`, `xdg-terminal-exec`, or the first of kitty, foot, Alacritty, Ghostty, WezTerm, Konsole, GNOME Terminal, Console, Xfce Terminal or xterm that is installed.
 - **Package installs:** installs from the AUR or a locally built package show a notice to update through your package manager. They never download files or open the installer.
-- **Local code edits:** installed version trees are read-only content-addressed hardlinks shared between versions, so editing a file under `~/.local/share/flux/versions/` fails with "permission denied". Forcing the edit with `chmod` changes every version that shares the file, and `flux update status --verify` reports it. To edit QML or scripts, run Flux from a git checkout instead (detected automatically as a `dev` install).
+- **Local code edits:** installed version trees are read-only content-addressed hardlinks shared between versions, so editing a file under `~/.local/share/flux/versions/` fails with "permission denied". Forcing the edit with `chmod` changes every version that shares the file, and `fluxsh update status --verify` reports it. To edit QML or scripts, run Flux from a git checkout instead (detected automatically as a `dev` install).
 - **Installer compatibility:** re-running the curl installer remains supported for fresh installs, repairs, and migrating installs from v2.6.4 or older onto the self-updating layout.
 
 ## AUR packages
@@ -101,7 +101,7 @@ Do not run the installer script on a system where Flux is installed as a package
 | --- | --- |
 | Install dependencies | Done, including Iosevka Nerd Font |
 | Replace `quickshell-git` with `quickshell` | Done, the package conflicts with `quickshell-git` and installs `quickshell` |
-| Install `flux` and `fluxd` | Done, in `/usr/bin` |
+| Install `fluxsh` and `fluxd` | Done, in `/usr/bin` |
 | Install [serpantinum-audio](/audio) | Done, `serpantinum-audio` in `/usr/bin` |
 | Install [serpantinum-gamma](/gamma) | Done, `serpantinum-gamma` in `/usr/bin` |
 | Install [serpantinum-core](/core) | Done, `serpantinum-core` in `/usr/bin` |

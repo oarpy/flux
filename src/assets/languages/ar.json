@@ -46,7 +46,7 @@
     "ipc_desc": "توجيه نداءات IPC مباشرة إلى واجهة Shell",
     "ipc_help": {
       "description": "إرسال نداء IPC مباشرة إلى مثيل quickshell قيد التشغيل.",
-      "usage": "الاستخدام: flux ipc call <هدف> <دالة> [وسائط...]"
+      "usage": "الاستخدام: fluxsh ipc call <هدف> <دالة> [وسائط...]"
     },
     "kill_desc": "إيقاف خدمة الخلفية قيد التشغيل بشكل نظيف",
     "restart_desc": "إعادة تشغيل خدمة الخلفية",
@@ -55,9 +55,9 @@
       "available_targets": "الأهداف المتاحة:",
       "description": "تشغيل مكونات مستقلة مباشرة في وضع runner.",
       "target_start": "تشغيل واجهة البدء والإعداد الأولي",
-      "usage": "الاستخدام: flux launch <start> [وسائط...]"
+      "usage": "الاستخدام: fluxsh launch <start> [وسائط...]"
     },
-    "launch_usage": "الاستخدام: flux launch <start> [وسائط...]",
+    "launch_usage": "الاستخدام: fluxsh launch <start> [وسائط...]",
     "msg_desc": "إرسال أوامر أو التبديل بين مساحات العمل إلى مدير الواجهة",
     "msg_help": {
       "available_commands": "الرسائل المتاحة:",
@@ -66,7 +66,7 @@
       "cmd_toggle": "تبديل حالة لوحة واجهة مدارة",
       "cmd_workspace": "التبديل إلى مساحة العمل <رقم> (أضف 'move' لنقل النافذة النشطة)",
       "description": "إرسال رسائل إدارة التخطيط، مساحات العمل والنوافذ مباشرة.",
-      "usage": "الاستخدام: flux msg <أمر|مساحة_عمل> [وسائط...]"
+      "usage": "الاستخدام: fluxsh msg <أمر|مساحة_عمل> [وسائط...]"
     },
     "options": "الخيارات:",
     "script_commands": "أوامر السكربتات:",
@@ -91,7 +91,7 @@
       "colorpicker": "التقط لونًا من الشاشة وانسخه إلى الحافظة"
     },
     "starting_daemon": "خدمة الخلفية لا تعمل. جارٍ بدء fluxd في الخلفية...",
-    "usage": "الاستخدام: flux [أمر] [خيارات...]",
+    "usage": "الاستخدام: fluxsh [أمر] [خيارات...]",
     "verbose_desc": "تفعيل المخرجات التفصيلية في السجلات",
     "version_desc": "عرض معلومات الإصدار ثم الخروج",
     "usage_label": "الاستخدام:",
@@ -111,7 +111,7 @@
     "error_unknown_app": "خطأ: تطبيق غير معروف '{ID}'.",
     "update_desc": "التحقق من تحديثات Flux أو تنزيلها أو تطبيقها أو التراجع عنها",
     "update": {
-      "help_usage": "الاستخدام: flux update [check|status|rollback] [خيارات]",
+      "help_usage": "الاستخدام: fluxsh update [check|status|rollback] [خيارات]",
       "help_desc": "التحقق من تحديثات Flux أو تنزيلها أو تطبيقها أو التراجع عنها.",
       "help_cmd_update": "تحقق، نزّل، نفّذ خطوات النظام عند الحاجة وأعد التشغيل",
       "help_cmd_check": "تحقق من التحديثات المتوفرة دون تنزيل",
@@ -148,7 +148,7 @@
       "repairing_links": "جارٍ إصلاح روابط أوامر Flux. قد تكون صلاحية المسؤول مطلوبة.",
       "links_repaired": "تم إصلاح روابط الأوامر.",
       "repair_failed": "تعذّر إصلاح روابط الأوامر.",
-      "requirements_missing": "لا يزال Flux {version} يحتاج إلى مكونات نظام لم يتم تثبيتها. راجع التحذيرات أعلاه، ثم شغّل flux update مرة أخرى."
+      "requirements_missing": "لا يزال Flux {version} يحتاج إلى مكونات نظام لم يتم تثبيتها. راجع التحذيرات أعلاه، ثم شغّل fluxsh update مرة أخرى."
     },
     "timer_desc": "تشغيل المؤقت التنازلي أو إيقافه مؤقتًا أو إعادة تعيينه",
     "stopwatch_desc": "تشغيل ساعة الإيقاف أو إيقافها مؤقتًا أو تسجيل لفة أو إعادة تعيينها",
@@ -1832,7 +1832,7 @@
       "sddm_no_backend": "لم يتم العثور على Xorg ولا على مركّب Wayland مدعوم لشاشة تسجيل الدخول (kwin_wayland/weston) في /usr/local/bin أو /usr/bin أو /bin.",
       "sddm_skipped": "تم تخطي إعداد SDDM: لم يتم العثور على خادم عرض أو مركّب لشاشة تسجيل الدخول صالح للاستخدام. لم يتم تغيير مدير العرض الحالي.",
       "waiting_lock": "بانتظار انتهاء التحديث في الخلفية...",
-      "links_failed": "تعذّر إنشاء روابط الأوامر في {dir}. شغّل flux update لإصلاحها."
+      "links_failed": "تعذّر إنشاء روابط الأوامر في {dir}. شغّل fluxsh update لإصلاحها."
     },
     "deps": {
       "all_installed": "-> جميع الحزم مثبتة بالفعل! تخطي مرحلة تنزيل الحزم.",
@@ -1991,7 +1991,7 @@
       "pkg_count_short": "{count} حزمة",
       "hint_fast_forward": "تقديم سريع",
       "preview_mode_switched": "نمط المعاينة: {mode}",
-      "self_update_hint": "في المرة القادمة، شغّل flux update أو أعد التشغيل عندما تخبرك الواجهة بأن التحديث جاهز."
+      "self_update_hint": "في المرة القادمة، شغّل fluxsh update أو أعد التشغيل عندما تخبرك الواجهة بأن التحديث جاهز."
     },
     "steps": {
       "prepare": "تهيئة القياس عن بُعد والبيئة",
@@ -2475,7 +2475,7 @@
       "app_name": "التحديث",
       "update_available_title": "يتوفر تحديث",
       "failed_title": "فشل التحديث",
-      "available_body": "Flux {version} متوفر الآن. شغّل flux update لتثبيته.",
+      "available_body": "Flux {version} متوفر الآن. شغّل fluxsh update لتثبيته.",
       "ready_body": "Flux {version} جاهز. أعد التشغيل للتحديث.",
       "needs_system_body": "يحتاج Flux {version} إلى كلمة المرور لإكمال التثبيت.",
       "action_restart": "إعادة التشغيل الآن",
@@ -2490,7 +2490,7 @@
     },
     "about": {
       "available": "الإصدار {version} متوفر",
-      "available_cli": "شغّل flux update في طرفية لتثبيته.",
+      "available_cli": "شغّل fluxsh update في طرفية لتثبيته.",
       "downloading": "جارٍ تنزيل التحديث…",
       "ready": "الإصدار {version} جاهز",
       "needs_system_title": "التحديث يحتاج إلى كلمة المرور",
@@ -2519,7 +2519,7 @@
     },
     "terminal": {
       "close_prompt": "اضغط Enter لإغلاق هذه النافذة.",
-      "not_found": "لم يُعثر على تطبيق طرفية. افتح طرفية وشغّل flux update."
+      "not_found": "لم يُعثر على تطبيق طرفية. افتح طرفية وشغّل fluxsh update."
     }
   },
   "volumepopup": {

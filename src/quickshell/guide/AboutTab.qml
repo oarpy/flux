@@ -175,7 +175,7 @@ GuideTab {
                                 wrapMode: Text.WordWrap
                                 text: {
                                     if (Updater.state === "available") {
-                                        return I18n.t("updater.about.available_cli") || "Run flux update in a terminal to install it.";
+                                        return I18n.t("updater.about.available_cli") || "Run fluxsh update in a terminal to install it.";
                                     }
                                     if (Updater.state === "needs_system") {
                                         let reasonText = Updater.reasons.map(Updater.formatReason).join(", ");
@@ -293,7 +293,7 @@ GuideTab {
                                 visible: Updater.terminalMissing && (Updater.state === "needs_system" || Updater.state === "error")
                                 Layout.fillWidth: true
                                 wrapMode: Text.WordWrap
-                                text: I18n.t("updater.terminal.not_found") || "No terminal app was found. Open a terminal and run flux update."
+                                text: I18n.t("updater.terminal.not_found") || "No terminal app was found. Open a terminal and run fluxsh update."
                                 font.family: ThemeBackend.fontFamily
                                 font.pixelSize: rootObj.s(12)
                                 color: ThemeBackend.red

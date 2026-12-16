@@ -21,7 +21,7 @@
       "app_name": "Aktualizacja",
       "update_available_title": "Dostępna aktualizacja",
       "failed_title": "Aktualizacja nie powiodła się",
-      "available_body": "Dostępny jest Flux {version}. Uruchom flux update, aby go zainstalować.",
+      "available_body": "Dostępny jest Flux {version}. Uruchom fluxsh update, aby go zainstalować.",
       "ready_body": "Flux {version} jest gotowy. Uruchom ponownie, aby zaktualizować.",
       "needs_system_body": "Flux {version} wymaga hasła, aby zakończyć instalację.",
       "action_restart": "Uruchom ponownie",
@@ -36,7 +36,7 @@
     },
     "about": {
       "available": "Wersja {version} jest dostępna",
-      "available_cli": "Uruchom flux update w terminalu, aby go zainstalować.",
+      "available_cli": "Uruchom fluxsh update w terminalu, aby go zainstalować.",
       "downloading": "Pobieranie aktualizacji…",
       "ready": "Wersja {version} jest gotowa",
       "needs_system_title": "Aktualizacja wymaga hasła",
@@ -65,7 +65,7 @@
     },
     "terminal": {
       "close_prompt": "Naciśnij Enter, aby zamknąć to okno.",
-      "not_found": "Nie znaleziono aplikacji terminala. Otwórz terminal i uruchom flux update."
+      "not_found": "Nie znaleziono aplikacji terminala. Otwórz terminal i uruchom fluxsh update."
     }
   },
   "polkit": {
@@ -760,7 +760,7 @@
     }
   },
   "cli": {
-    "usage": "Użycie: flux [polecenie] [opcje...]",
+    "usage": "Użycie: fluxsh [polecenie] [opcje...]",
     "description": "Powłoka pulpitu dla kompozytorów Wayland.",
     "commands": "Polecenia:",
     "script_commands": "Polecenia skryptów:",
@@ -778,19 +778,19 @@
     "daemon_restarted": "Demon Flux został uruchomiony ponownie.",
     "starting_daemon": "Demon nie jest uruchomiony. Uruchamianie fluxd w tle...",
     "error_missing_qml": "Błąd: brak celu do uruchomienia.",
-    "launch_usage": "Użycie: flux launch <start> [argumenty...]",
+    "launch_usage": "Użycie: fluxsh launch <start> [argumenty...]",
     "error_qml_not_found": "Błąd: nie można odnaleźć {NAME}.qml w {DIR}",
     "error_shell_qml_not_found": "Błąd: nie można odnaleźć ścieżki do shell.qml w {DIR}",
     "error_unknown_command": "Błąd: nieznane polecenie '{CMD}'.",
     "error_unknown_target": "Błąd: nieznany cel '{TARGET}'.",
     "launch_help": {
-      "usage": "Użycie: flux launch <start> [argumenty...]",
+      "usage": "Użycie: fluxsh launch <start> [argumenty...]",
       "description": "Uruchom komponenty bezpośrednio w trybie wykonawczym.",
       "available_targets": "Dostępne cele:",
       "target_start": "Uruchom interfejs konfiguracji startowej"
     },
     "msg_help": {
-      "usage": "Użycie: flux msg <polecenie|workspace> [argumenty...]",
+      "usage": "Użycie: fluxsh msg <polecenie|workspace> [argumenty...]",
       "description": "Wysyłaj polecenia układu, obszarów roboczych i zarządzania oknami bezpośrednio.",
       "available_commands": "Dostępne komunikaty:",
       "cmd_workspace": "Przełącz na obszar roboczy <num> (dodaj 'move', aby przenieść aktywne okno)",
@@ -799,7 +799,7 @@
       "cmd_close": "Zamknij każdą aktywną nakładkę powłoki"
     },
     "ipc_help": {
-      "usage": "Użycie: flux ipc call <cel> <metoda> [argumenty...]",
+      "usage": "Użycie: fluxsh ipc call <cel> <metoda> [argumenty...]",
       "description": "Wyślij wywołanie IPC bezpośrednio do uruchomionej instancji quickshell."
     },
     "scripts": {
@@ -839,7 +839,7 @@
     "error_unknown_app": "Błąd: nieznana aplikacja '{ID}'.",
     "update_desc": "Sprawdzanie, pobieranie, instalowanie lub cofanie aktualizacji Flux",
     "update": {
-      "help_usage": "Użycie: flux update [check|status|rollback] [opcje]",
+      "help_usage": "Użycie: fluxsh update [check|status|rollback] [opcje]",
       "help_desc": "Sprawdzanie, pobieranie, instalowanie lub cofanie aktualizacji Flux.",
       "help_cmd_update": "Sprawdź, pobierz, wykonaj kroki systemowe jeśli trzeba i uruchom ponownie",
       "help_cmd_check": "Sprawdź dostępne aktualizacje bez pobierania",
@@ -876,7 +876,7 @@
       "repairing_links": "Naprawianie dowiązań poleceń Flux. Mogą być wymagane uprawnienia administratora.",
       "links_repaired": "Dowiązania poleceń zostały naprawione.",
       "repair_failed": "Nie udało się naprawić dowiązań poleceń.",
-      "requirements_missing": "Flux {version} nadal wymaga komponentów systemowych, których nie udało się zainstalować. Sprawdź ostrzeżenia powyżej i ponownie uruchom flux update."
+      "requirements_missing": "Flux {version} nadal wymaga komponentów systemowych, których nie udało się zainstalować. Sprawdź ostrzeżenia powyżej i ponownie uruchom fluxsh update."
     },
     "timer_desc": "Uruchom, wstrzymaj lub zresetuj minutnik",
     "stopwatch_desc": "Uruchom, wstrzymaj, zapisz okrążenie lub zresetuj stoper",
@@ -1056,7 +1056,7 @@
       "pkg_count_short": "{count} pak.",
       "hint_fast_forward": "Przewiń do przodu",
       "preview_mode_switched": "Tryb podglądu: {mode}",
-      "self_update_hint": "Następnym razem uruchom flux update lub po prostu uruchom ponownie powłokę, gdy poinformuje o gotowej aktualizacji."
+      "self_update_hint": "Następnym razem uruchom fluxsh update lub po prostu uruchom ponownie powłokę, gdy poinformuje o gotowej aktualizacji."
     },
     "steps": {
       "prepare": "Przygotuj telemetrię i środowisko",
@@ -1101,7 +1101,7 @@
       "sddm_no_backend": "Nie znaleziono ani Xorg, ani obsługiwanego kompozytora Wayland dla ekranu logowania (kwin_wayland/weston) w /usr/local/bin, /usr/bin ani /bin.",
       "sddm_skipped": "Pominięto konfigurację SDDM: nie znaleziono użytecznego serwera wyświetlania ani kompozytora ekranu logowania. Obecny menedżer logowania pozostaje bez zmian.",
       "waiting_lock": "Oczekiwanie na zakończenie aktualizacji w tle...",
-      "links_failed": "Nie udało się utworzyć dowiązań poleceń w {dir}. Uruchom flux update, aby je naprawić."
+      "links_failed": "Nie udało się utworzyć dowiązań poleceń w {dir}. Uruchom fluxsh update, aby je naprawić."
     },
     "audio": {
       "building": "Brak gotowego silnika audio dla tego systemu, budowanie ze źródeł...",

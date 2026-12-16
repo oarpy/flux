@@ -147,7 +147,7 @@
 
 - feat(whatsnew): add 2.7.0 release notes
 - Merge pull request #662 from oarpy/feat/self-update
-- feat(updater): leave updates to flux update when automatic updates are off and restyle the rollback banner
+- feat(updater): leave updates to fluxsh update when automatic updates are off and restyle the rollback banner
 - fix(whatsnew): skip the popup after rolling back to an older release
 - fix(config): turn do not disturb off by default
 - fix(update): report up to date when the latest release has no manifest
@@ -176,9 +176,9 @@
 - fix(install): remove plain-file daemons on uninstall and report failed command links
 - fix(update): preserve rollback versions in check output and notification
 - fix(update): detect external install kind from running tree before user base
-- docs: describe automatic updates and flux update
+- docs: describe automatic updates and fluxsh update
 - feat(updater): show background update progress and restart to update in the shell
-- feat(cli): add flux update with check, status and rollback
+- feat(cli): add fluxsh update with check, status and rollback
 - feat(install): deploy into versioned trees shared with the self-updater
 - feat(update): activate updates at shell start with migrations, rollback and telemetry
 - feat(update): stage releases in the background with per-file downloads and tier detection
@@ -798,7 +798,7 @@
 - refactor(cli): group info, set and trigger commands under logical parents
 - refactor(cli): fold info dock-autohide into info dock
 - refactor(cli): fold info caffeine into info idle
-- feat(cli): add flux info idle to print idle system status
+- feat(cli): add fluxsh info idle to print idle system status
 - feat(idle): add idle status IPC call reporting gate and action state
 - feat(workspaces): track the active workspace per monitor on Hyprland and Sway
 - perf(sway): share one IPC event stream through a SwayState singleton
@@ -970,7 +970,7 @@
 - fix(settings): animate the sidebar collapse smoothly instead of snapping
 - fix(settings): make the settings window freely resizable with a compact sidebar and stacked rows on narrow widths
 - feat(settings): run settings as a standalone window and rename guide to settings with a deprecated alias
-- feat(packaging): add flux settings desktop entry and icon to aur and installer
+- feat(packaging): add fluxsh settings desktop entry and icon to aur and installer
 - feat(i18n): add OCR language warning translations
 - feat(screenshot): warn when OCR text may be in an uninstalled language
 - perf(guide): virtualize OCR language list and keep its order stable

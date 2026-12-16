@@ -1636,7 +1636,7 @@
       "app_name": "Güncelleme",
       "update_available_title": "Güncelleme mevcut",
       "failed_title": "Güncelleme başarısız",
-      "available_body": "Flux {version} mevcut. Yüklemek için flux update komutunu çalıştırın.",
+      "available_body": "Flux {version} mevcut. Yüklemek için fluxsh update komutunu çalıştırın.",
       "ready_body": "Flux {version} hazır. Güncellemek için yeniden başlatın.",
       "needs_system_body": "Flux {version} kurulumunu tamamlamak için parolanız gerekiyor.",
       "action_restart": "Şimdi yeniden başlat",
@@ -1651,7 +1651,7 @@
     },
     "about": {
       "available": "Sürüm {version} mevcut",
-      "available_cli": "Yüklemek için bir terminalde flux update komutunu çalıştırın.",
+      "available_cli": "Yüklemek için bir terminalde fluxsh update komutunu çalıştırın.",
       "downloading": "Güncelleme indiriliyor…",
       "ready": "Sürüm {version} hazır",
       "needs_system_title": "Güncelleme parolanızı gerektiriyor",
@@ -1680,7 +1680,7 @@
     },
     "terminal": {
       "close_prompt": "Bu pencereyi kapatmak için Enter'a basın.",
-      "not_found": "Terminal uygulaması bulunamadı. Bir terminal açın ve flux update komutunu çalıştırın."
+      "not_found": "Terminal uygulaması bulunamadı. Bir terminal açın ve fluxsh update komutunu çalıştırın."
     }
   },
   "polkit": {
@@ -2375,7 +2375,7 @@
     }
   },
   "cli": {
-    "usage": "Kullanım: flux [komut] [seçenekler...]",
+    "usage": "Kullanım: fluxsh [komut] [seçenekler...]",
     "description": "Wayland birleştiricileri için masaüstü kabuğu.",
     "commands": "Komutlar:",
     "script_commands": "Betik komutları:",
@@ -2393,19 +2393,19 @@
     "daemon_restarted": "Flux arka plan programı yeniden başlatıldı.",
     "starting_daemon": "Arka plan programı çalışmıyor. fluxd arka planda başlatılıyor...",
     "error_missing_qml": "Hata: başlatılacak hedef eksik.",
-    "launch_usage": "Kullanım: flux launch <start> [argümanlar...]",
+    "launch_usage": "Kullanım: fluxsh launch <start> [argümanlar...]",
     "error_qml_not_found": "Hata: {DIR} içinde {NAME}.qml çözümlenemedi",
     "error_shell_qml_not_found": "Hata: {DIR} içinde shell.qml yolu çözümlenemedi",
     "error_unknown_command": "Hata: bilinmeyen komut '{CMD}'.",
     "error_unknown_target": "Hata: bilinmeyen hedef '{TARGET}'.",
     "launch_help": {
-      "usage": "Kullanım: flux launch <start> [argümanlar...]",
+      "usage": "Kullanım: fluxsh launch <start> [argümanlar...]",
       "description": "Bağımsız bileşenleri doğrudan çalıştırıcı modunda başlatın.",
       "available_targets": "Kullanılabilir hedefler:",
       "target_start": "Başlangıç kurulum arayüzünü başlat"
     },
     "msg_help": {
-      "usage": "Kullanım: flux msg <komut|çalışma_alanı> [argümanlar...]",
+      "usage": "Kullanım: fluxsh msg <komut|çalışma_alanı> [argümanlar...]",
       "description": "Yerleşim, çalışma alanı ve pencere yönetimi mesajlarını doğrudan gönderin.",
       "available_commands": "Kullanılabilir mesajlar:",
       "cmd_workspace": "<num> numaralı çalışma alanına geç (etkin pencereyi göndermek için 'move' ekleyin)",
@@ -2414,7 +2414,7 @@
       "cmd_close": "Etkin herhangi bir kabuk katmanını kapat"
     },
     "ipc_help": {
-      "usage": "Kullanım: flux ipc call <hedef> <yöntem> [argümanlar...]",
+      "usage": "Kullanım: fluxsh ipc call <hedef> <yöntem> [argümanlar...]",
       "description": "Çalışan quickshell örneğine doğrudan bir IPC çağrısı gönderin."
     },
     "scripts": {
@@ -2454,7 +2454,7 @@
     "error_unknown_app": "Hata: bilinmeyen uygulama '{ID}'.",
     "update_desc": "Flux güncellemelerini denetle, indir, uygula veya geri al",
     "update": {
-      "help_usage": "Kullanım: flux update [check|status|rollback] [seçenekler]",
+      "help_usage": "Kullanım: fluxsh update [check|status|rollback] [seçenekler]",
       "help_desc": "Flux güncellemelerini denetle, indir, uygula veya geri al.",
       "help_cmd_update": "Denetle, indir, gerekirse sistem adımlarını uygula ve yeniden başlat",
       "help_cmd_check": "İndirmeden kullanılabilir güncellemeleri denetle",
@@ -2491,7 +2491,7 @@
       "repairing_links": "Flux komut bağlantıları onarılıyor. Yönetici izni gerekebilir.",
       "links_repaired": "Komut bağlantıları onarıldı.",
       "repair_failed": "Komut bağlantıları onarılamadı.",
-      "requirements_missing": "Flux {version} hâlâ yüklenemeyen sistem bileşenlerine ihtiyaç duyuyor. Yukarıdaki uyarıları kontrol edin ve flux update komutunu yeniden çalıştırın."
+      "requirements_missing": "Flux {version} hâlâ yüklenemeyen sistem bileşenlerine ihtiyaç duyuyor. Yukarıdaki uyarıları kontrol edin ve fluxsh update komutunu yeniden çalıştırın."
     },
     "timer_desc": "Geri sayım zamanlayıcısını başlat, duraklat veya sıfırla",
     "stopwatch_desc": "Kronometreyi başlat, duraklat, tur kaydet veya sıfırla",
@@ -2671,7 +2671,7 @@
       "pkg_count_short": "{count} paket",
       "hint_fast_forward": "Hızlı ileri sar",
       "preview_mode_switched": "Önizleme modu: {mode}",
-      "self_update_hint": "Bir dahaki sefere flux update komutunu çalıştırın veya kabuk bir güncellemenin hazır olduğunu söylediğinde yeniden başlatın."
+      "self_update_hint": "Bir dahaki sefere fluxsh update komutunu çalıştırın veya kabuk bir güncellemenin hazır olduğunu söylediğinde yeniden başlatın."
     },
     "deps": {
       "syncing": "Sistem paketleri senkronize ediliyor ve güncelleniyor (pacman -syyu)...",
@@ -2698,7 +2698,7 @@
       "sddm_no_backend": "/usr/local/bin, /usr/bin veya /bin içinde ne Xorg ne de giriş ekranı için desteklenen bir Wayland kompozitörü (kwin_wayland/weston) bulundu.",
       "sddm_skipped": "SDDM kurulumu atlandı: kullanılabilir bir ekran sunucusu veya giriş kompozitörü bulunamadı. Mevcut ekran yöneticisi değiştirilmedi.",
       "waiting_lock": "Arka plandaki güncellemenin bitmesi bekleniyor...",
-      "links_failed": "{dir} içinde komut bağlantıları oluşturulamadı. Onarmak için flux update komutunu çalıştırın."
+      "links_failed": "{dir} içinde komut bağlantıları oluşturulamadı. Onarmak için fluxsh update komutunu çalıştırın."
     },
     "audio": {
       "building": "Bu sistem için hazır ses motoru yok, kaynaktan derleniyor...",

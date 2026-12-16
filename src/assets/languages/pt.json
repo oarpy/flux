@@ -1636,7 +1636,7 @@
       "app_name": "Atualização",
       "update_available_title": "Atualização disponível",
       "failed_title": "Falha na atualização",
-      "available_body": "Flux {version} está disponível. Execute flux update para instalá-lo.",
+      "available_body": "Flux {version} está disponível. Execute fluxsh update para instalá-lo.",
       "ready_body": "Flux {version} está pronto. Reinicie para atualizar.",
       "needs_system_body": "Flux {version} precisa da sua senha para concluir a instalação.",
       "action_restart": "Reiniciar agora",
@@ -1651,7 +1651,7 @@
     },
     "about": {
       "available": "A versão {version} está disponível",
-      "available_cli": "Execute flux update em um terminal para instalá-lo.",
+      "available_cli": "Execute fluxsh update em um terminal para instalá-lo.",
       "downloading": "Baixando atualização…",
       "ready": "A versão {version} está pronta",
       "needs_system_title": "A atualização precisa da sua senha",
@@ -1680,7 +1680,7 @@
     },
     "terminal": {
       "close_prompt": "Pressione Enter para fechar esta janela.",
-      "not_found": "Nenhum aplicativo de terminal foi encontrado. Abra um terminal e execute flux update."
+      "not_found": "Nenhum aplicativo de terminal foi encontrado. Abra um terminal e execute fluxsh update."
     }
   },
   "polkit": {
@@ -2375,7 +2375,7 @@
     }
   },
   "cli": {
-    "usage": "Uso: flux [comando] [opções...]",
+    "usage": "Uso: fluxsh [comando] [opções...]",
     "description": "Um shell de desktop para compositores wayland.",
     "commands": "Comandos:",
     "script_commands": "Comandos de script:",
@@ -2393,19 +2393,19 @@
     "daemon_restarted": "Daemon do flux reiniciado.",
     "starting_daemon": "Daemon fora do ar. Iniciando fluxd em segundo plano...",
     "error_missing_qml": "Erro: alvo a iniciar não informado.",
-    "launch_usage": "Uso: flux launch <start> [args...]",
+    "launch_usage": "Uso: fluxsh launch <start> [args...]",
     "error_qml_not_found": "Erro: não foi possível resolver {NAME}.qml em {DIR}",
     "error_shell_qml_not_found": "Erro: não foi possível resolver o caminho de shell.qml em {DIR}",
     "error_unknown_command": "Erro: comando desconhecido '{CMD}'.",
     "error_unknown_target": "Erro: alvo desconhecido '{TARGET}'.",
     "launch_help": {
-      "usage": "Uso: flux launch <start> [argumentos...]",
+      "usage": "Uso: fluxsh launch <start> [argumentos...]",
       "description": "Inicia componentes avulsos direto em modo runner.",
       "available_targets": "Alvos disponíveis:",
       "target_start": "Inicia a interface de configuração inicial"
     },
     "msg_help": {
-      "usage": "Uso: flux msg <comando|workspace> [argumentos...]",
+      "usage": "Uso: fluxsh msg <comando|workspace> [argumentos...]",
       "description": "Envia mensagens de layout, workspace e gerenciamento de janelas diretamente.",
       "available_commands": "Mensagens disponíveis:",
       "cmd_workspace": "Vai para o workspace <num> (adicione 'move' para levar a janela ativa)",
@@ -2414,7 +2414,7 @@
       "cmd_close": "Fecha qualquer overlay ativo do shell"
     },
     "ipc_help": {
-      "usage": "Uso: flux ipc call <alvo> <método> [argumentos...]",
+      "usage": "Uso: fluxsh ipc call <alvo> <método> [argumentos...]",
       "description": "Envia uma chamada IPC direto para a instância quickshell em execução."
     },
     "scripts": {
@@ -2454,7 +2454,7 @@
     "error_unknown_app": "Erro: aplicativo desconhecido '{ID}'.",
     "update_desc": "Verificar, baixar, aplicar ou reverter atualizações do Flux",
     "update": {
-      "help_usage": "Uso: flux update [check|status|rollback] [opções]",
+      "help_usage": "Uso: fluxsh update [check|status|rollback] [opções]",
       "help_desc": "Verificar, baixar, aplicar ou reverter atualizações do Flux.",
       "help_cmd_update": "Verificar, baixar, aplicar etapas de sistema se necessário e reiniciar",
       "help_cmd_check": "Verificar atualizações disponíveis sem baixar",
@@ -2491,7 +2491,7 @@
       "repairing_links": "Reparando os links de comandos do Flux. Pode ser necessária permissão de administrador.",
       "links_repaired": "Links de comandos reparados.",
       "repair_failed": "Não foi possível reparar os links de comandos.",
-      "requirements_missing": "O Flux {version} ainda precisa de componentes do sistema que não foram instalados. Verifique os avisos acima e execute flux update novamente."
+      "requirements_missing": "O Flux {version} ainda precisa de componentes do sistema que não foram instalados. Verifique os avisos acima e execute fluxsh update novamente."
     },
     "timer_desc": "Iniciar, pausar ou redefinir o temporizador",
     "stopwatch_desc": "Iniciar, pausar, marcar volta ou redefinir o cronômetro",
@@ -2671,7 +2671,7 @@
       "pkg_count_short": "{count} pcts",
       "hint_fast_forward": "Avançar rápido",
       "preview_mode_switched": "Modo de pré-visualização: {mode}",
-      "self_update_hint": "Da próxima vez, execute flux update ou apenas reinicie quando o shell avisar que uma atualização está pronta."
+      "self_update_hint": "Da próxima vez, execute fluxsh update ou apenas reinicie quando o shell avisar que uma atualização está pronta."
     },
     "steps": {
       "prepare": "Preparar telemetria e ambiente",
@@ -2716,7 +2716,7 @@
       "sddm_no_backend": "Nem o Xorg nem um compositor Wayland compatível para a tela de login (kwin_wayland/weston) foram encontrados em /usr/local/bin, /usr/bin ou /bin.",
       "sddm_skipped": "Configuração do SDDM ignorada: nenhum servidor gráfico ou compositor de login utilizável encontrado. O gerenciador de login atual permanece inalterado.",
       "waiting_lock": "Aguardando a conclusão de uma atualização em segundo plano...",
-      "links_failed": "Não foi possível criar os links de comandos em {dir}. Execute flux update para repará-los."
+      "links_failed": "Não foi possível criar os links de comandos em {dir}. Execute fluxsh update para repará-los."
     },
     "audio": {
       "building": "Não há mecanismo de áudio pré-compilado para este sistema, compilando a partir do código-fonte...",

@@ -1636,7 +1636,7 @@
       "app_name": "Update",
       "update_available_title": "Update available",
       "failed_title": "Update failed",
-      "available_body": "Flux {version} is available. Run flux update to install it.",
+      "available_body": "Flux {version} is available. Run fluxsh update to install it.",
       "ready_body": "Flux {version} is ready. Restart to update.",
       "needs_system_body": "Flux {version} needs your password to finish installing.",
       "action_restart": "Restart now",
@@ -1651,7 +1651,7 @@
     },
     "about": {
       "available": "Version {version} is available",
-      "available_cli": "Run flux update in a terminal to install it.",
+      "available_cli": "Run fluxsh update in a terminal to install it.",
       "downloading": "Downloading update…",
       "ready": "Version {version} is ready",
       "needs_system_title": "Update needs your password",
@@ -1680,7 +1680,7 @@
     },
     "terminal": {
       "close_prompt": "Press Enter to close this window.",
-      "not_found": "No terminal app was found. Open a terminal and run flux update."
+      "not_found": "No terminal app was found. Open a terminal and run fluxsh update."
     }
   },
   "polkit": {
@@ -2375,7 +2375,7 @@
     }
   },
   "cli": {
-    "usage": "Usage: flux [command] [options...]",
+    "usage": "Usage: fluxsh [command] [options...]",
     "description": "A desktop shell for wayland compositors.",
     "commands": "Commands:",
     "script_commands": "Script commands:",
@@ -2393,19 +2393,19 @@
     "daemon_restarted": "Flux daemon restarted.",
     "starting_daemon": "Daemon not running. Starting fluxd in the background...",
     "error_missing_qml": "Error: missing target to launch.",
-    "launch_usage": "Usage: flux launch <start> [args...]",
+    "launch_usage": "Usage: fluxsh launch <start> [args...]",
     "error_qml_not_found": "Error: could not resolve {NAME}.qml in {DIR}",
     "error_shell_qml_not_found": "Error: could not resolve path to shell.qml in {DIR}",
     "error_unknown_command": "Error: unknown command '{CMD}'.",
     "error_unknown_target": "Error: unknown target '{TARGET}'.",
     "launch_help": {
-      "usage": "Usage: flux launch <start> [arguments...]",
+      "usage": "Usage: fluxsh launch <start> [arguments...]",
       "description": "Launch standalone components directly in runner mode.",
       "available_targets": "Available targets:",
       "target_start": "Launch the start setup interface"
     },
     "msg_help": {
-      "usage": "Usage: flux msg <command|workspace> [arguments...]",
+      "usage": "Usage: fluxsh msg <command|workspace> [arguments...]",
       "description": "Send layout, workspace, and window management messages directly.",
       "available_commands": "Available messages:",
       "cmd_workspace": "Switch to workspace <num> (append 'move' to send active window)",
@@ -2414,7 +2414,7 @@
       "cmd_close": "Close any active shell overlay"
     },
     "ipc_help": {
-      "usage": "Usage: flux ipc call <target> <method> [arguments...]",
+      "usage": "Usage: fluxsh ipc call <target> <method> [arguments...]",
       "description": "Send an IPC call directly to the running quickshell instance."
     },
     "scripts": {
@@ -2454,7 +2454,7 @@
     "error_unknown_app": "Error: unknown app '{ID}'.",
     "update_desc": "Check, download, apply, or roll back Flux updates",
     "update": {
-      "help_usage": "Usage: flux update [check|status|rollback] [options]",
+      "help_usage": "Usage: fluxsh update [check|status|rollback] [options]",
       "help_desc": "Check for, download, apply, or roll back Flux updates.",
       "help_cmd_update": "Check, download, apply system steps if needed, and restart",
       "help_cmd_check": "Check for available updates without downloading",
@@ -2491,7 +2491,7 @@
       "repairing_links": "Repairing Flux command links. Administrator permission may be required.",
       "links_repaired": "Command links repaired.",
       "repair_failed": "Could not repair the command links.",
-      "requirements_missing": "Flux {version} still needs system components that didn't install. Check the warnings above, then run flux update again."
+      "requirements_missing": "Flux {version} still needs system components that didn't install. Check the warnings above, then run fluxsh update again."
     },
     "timer_desc": "Start, pause or reset the countdown timer",
     "stopwatch_desc": "Start, pause, lap or reset the stopwatch",
@@ -2671,7 +2671,7 @@
       "pkg_count_short": "{count} pkgs",
       "hint_fast_forward": "Fast-forward",
       "preview_mode_switched": "Preview mode: {mode}",
-      "self_update_hint": "Next time, run flux update or just restart when the shell tells you an update is ready."
+      "self_update_hint": "Next time, run fluxsh update or just restart when the shell tells you an update is ready."
     },
     "steps": {
       "prepare": "Prepare telemetry and environment",
@@ -2734,7 +2734,7 @@
       "sddm_no_backend": "Neither Xorg nor a supported Wayland greeter compositor (kwin_wayland/weston) was found in /usr/local/bin, /usr/bin or /bin.",
       "sddm_skipped": "Skipping SDDM setup: no usable display server or greeter compositor found. The current display manager is left unchanged.",
       "waiting_lock": "Waiting for a background update to finish...",
-      "links_failed": "Could not create the command links in {dir}. Run flux update to repair them."
+      "links_failed": "Could not create the command links in {dir}. Run fluxsh update to repair them."
     },
     "gamma": {
       "installing": "Installing the Flux blue light filter...",

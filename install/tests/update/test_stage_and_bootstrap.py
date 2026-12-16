@@ -101,7 +101,7 @@ def make_fixture_repo(root: Path, version: str = "2.7.0", system_rev: int = 1) -
     (repo / "version.txt").write_text(f"{version}\n", encoding="utf-8")
     (repo / "LICENSE.md").write_text("MIT\n", encoding="utf-8")
     (repo / "bin").mkdir()
-    for bname in ("flux", "fluxd"):
+    for bname in ("fluxsh", "fluxd"):
         bp = repo / "bin" / bname
         bp.write_text(f"#!/usr/bin/env bash\necho {bname}\n", encoding="utf-8")
         bp.chmod(0o755)

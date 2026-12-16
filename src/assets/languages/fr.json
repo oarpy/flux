@@ -1636,7 +1636,7 @@
       "app_name": "Mise à jour",
       "update_available_title": "Mise à jour disponible",
       "failed_title": "Échec de la mise à jour",
-      "available_body": "Flux {version} est disponible. Exécutez flux update pour l'installer.",
+      "available_body": "Flux {version} est disponible. Exécutez fluxsh update pour l'installer.",
       "ready_body": "Flux {version} est prêt. Redémarrez pour mettre à jour.",
       "needs_system_body": "Flux {version} nécessite votre mot de passe pour terminer l'installation.",
       "action_restart": "Redémarrer maintenant",
@@ -1651,7 +1651,7 @@
     },
     "about": {
       "available": "La version {version} est disponible",
-      "available_cli": "Exécutez flux update dans un terminal pour l'installer.",
+      "available_cli": "Exécutez fluxsh update dans un terminal pour l'installer.",
       "downloading": "Téléchargement de la mise à jour…",
       "ready": "La version {version} est prête",
       "needs_system_title": "La mise à jour nécessite votre mot de passe",
@@ -1680,7 +1680,7 @@
     },
     "terminal": {
       "close_prompt": "Appuyez sur Entrée pour fermer cette fenêtre.",
-      "not_found": "Aucune application de terminal n'a été trouvée. Ouvrez un terminal et exécutez flux update."
+      "not_found": "Aucune application de terminal n'a été trouvée. Ouvrez un terminal et exécutez fluxsh update."
     }
   },
   "polkit": {
@@ -2375,7 +2375,7 @@
     }
   },
   "cli": {
-    "usage": "Utilisation : flux [commande] [options...]",
+    "usage": "Utilisation : fluxsh [commande] [options...]",
     "description": "Un shell de bureau pour les gestionnaires de fenêtres Wayland.",
     "commands": "Commandes :",
     "script_commands": "Commandes de scripts :",
@@ -2393,19 +2393,19 @@
     "daemon_restarted": "Le démon Flux est redémarré.",
     "starting_daemon": "Le démon n'est pas en cours d'exécution. Démarrage de fluxd en arrière-plan...",
     "error_missing_qml": "Erreur : cible de lancement manquante.",
-    "launch_usage": "Utilisation : flux launch <start> [arguments...]",
+    "launch_usage": "Utilisation : fluxsh launch <start> [arguments...]",
     "error_qml_not_found": "Erreur : impossible de résoudre {NAME}.qml dans {DIR}",
     "error_shell_qml_not_found": "Erreur : impossible de résoudre le chemin vers shell.qml dans {DIR}",
     "error_unknown_command": "Erreur : commande inconnue '{CMD}'.",
     "error_unknown_target": "Erreur : cible inconnue '{TARGET}'.",
     "launch_help": {
-      "usage": "Utilisation : flux launch <start> [arguments...]",
+      "usage": "Utilisation : fluxsh launch <start> [arguments...]",
       "description": "Lancer des composants autonomes directement en mode exécutable.",
       "available_targets": "Cibles disponibles :",
       "target_start": "Lancer l'interface de configuration initiale"
     },
     "msg_help": {
-      "usage": "Utilisation : flux msg <commande|espace_de_travail> [arguments...]",
+      "usage": "Utilisation : fluxsh msg <commande|espace_de_travail> [arguments...]",
       "description": "Envoyer directement des messages de disposition, d'espace de travail et de gestion des fenêtres.",
       "available_commands": "Messages disponibles :",
       "cmd_workspace": "Basculer vers l'espace de travail <num> (ajoutez 'move' pour déplacer la fenêtre active)",
@@ -2414,7 +2414,7 @@
       "cmd_close": "Fermer toute surimpression active du shell"
     },
     "ipc_help": {
-      "usage": "Utilisation : flux ipc call <cible> <méthode> [arguments...]",
+      "usage": "Utilisation : fluxsh ipc call <cible> <méthode> [arguments...]",
       "description": "Envoyer un appel IPC directement à l'instance quickshell en cours d'exécution."
     },
     "scripts": {
@@ -2454,7 +2454,7 @@
     "error_unknown_app": "Erreur : application inconnue '{ID}'.",
     "update_desc": "Vérifier, télécharger, appliquer ou annuler les mises à jour de Flux",
     "update": {
-      "help_usage": "Utilisation : flux update [check|status|rollback] [options]",
+      "help_usage": "Utilisation : fluxsh update [check|status|rollback] [options]",
       "help_desc": "Vérifier, télécharger, appliquer ou annuler les mises à jour de Flux.",
       "help_cmd_update": "Vérifier, télécharger, appliquer les étapes système si besoin et redémarrer",
       "help_cmd_check": "Vérifier les mises à jour disponibles sans télécharger",
@@ -2491,7 +2491,7 @@
       "repairing_links": "Réparation des liens de commandes de Flux. Une autorisation administrateur peut être nécessaire.",
       "links_repaired": "Liens de commandes réparés.",
       "repair_failed": "Impossible de réparer les liens de commandes.",
-      "requirements_missing": "Flux {version} a encore besoin de composants système qui n'ont pas pu être installés. Vérifiez les avertissements ci-dessus, puis relancez flux update."
+      "requirements_missing": "Flux {version} a encore besoin de composants système qui n'ont pas pu être installés. Vérifiez les avertissements ci-dessus, puis relancez fluxsh update."
     },
     "timer_desc": "Démarrer, mettre en pause ou réinitialiser le minuteur",
     "stopwatch_desc": "Démarrer, mettre en pause, enregistrer un tour ou réinitialiser le chronomètre",
@@ -2671,7 +2671,7 @@
       "pkg_count_short": "{count} paquets",
       "hint_fast_forward": "Avance rapide",
       "preview_mode_switched": "Mode aperçu : {mode}",
-      "self_update_hint": "La prochaine fois, lancez flux update ou redémarrez simplement lorsque le shell indique qu'une mise à jour est prête."
+      "self_update_hint": "La prochaine fois, lancez fluxsh update ou redémarrez simplement lorsque le shell indique qu'une mise à jour est prête."
     },
     "deps": {
       "syncing": "Synchronisation et mise à jour des paquets système (pacman -Syyu)...",
@@ -2698,7 +2698,7 @@
       "sddm_no_backend": "Ni Xorg ni un compositeur Wayland compatible pour l'écran de connexion (kwin_wayland/weston) n'ont été trouvés dans /usr/local/bin, /usr/bin ou /bin.",
       "sddm_skipped": "Configuration de SDDM ignorée : aucun serveur d'affichage ni compositeur d'écran de connexion utilisable trouvé. Le gestionnaire de connexion actuel reste inchangé.",
       "waiting_lock": "En attente de la fin d'une mise à jour en arrière-plan...",
-      "links_failed": "Impossible de créer les liens de commandes dans {dir}. Exécutez flux update pour les réparer."
+      "links_failed": "Impossible de créer les liens de commandes dans {dir}. Exécutez fluxsh update pour les réparer."
     },
     "audio": {
       "building": "Aucun moteur audio précompilé pour ce système, compilation depuis les sources...",

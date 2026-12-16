@@ -1637,7 +1637,7 @@
       "app_name": "Update",
       "update_available_title": "Update verfügbar",
       "failed_title": "Update fehlgeschlagen",
-      "available_body": "Flux {version} ist verfügbar. Führen Sie flux update aus, um es zu installieren.",
+      "available_body": "Flux {version} ist verfügbar. Führen Sie fluxsh update aus, um es zu installieren.",
       "ready_body": "Flux {version} ist bereit. Zum Aktualisieren neu starten.",
       "needs_system_body": "Flux {version} benötigt Ihr Passwort zum Abschließen der Installation.",
       "action_restart": "Jetzt neu starten",
@@ -1652,7 +1652,7 @@
     },
     "about": {
       "available": "Version {version} ist verfügbar",
-      "available_cli": "Führen Sie flux update in einem Terminal aus, um es zu installieren.",
+      "available_cli": "Führen Sie fluxsh update in einem Terminal aus, um es zu installieren.",
       "downloading": "Update wird heruntergeladen…",
       "ready": "Version {version} ist bereit",
       "needs_system_title": "Update benötigt Ihr Passwort",
@@ -1681,7 +1681,7 @@
     },
     "terminal": {
       "close_prompt": "Drücken Sie Enter, um dieses Fenster zu schließen.",
-      "not_found": "Es wurde keine Terminal-App gefunden. Öffnen Sie ein Terminal und führen Sie flux update aus."
+      "not_found": "Es wurde keine Terminal-App gefunden. Öffnen Sie ein Terminal und führen Sie fluxsh update aus."
     }
   },
   "polkit": {
@@ -2376,7 +2376,7 @@
     }
   },
   "cli": {
-    "usage": "Verwendung: flux [befehl] [optionen...]",
+    "usage": "Verwendung: fluxsh [befehl] [optionen...]",
     "description": "Eine Desktop-Shell für Wayland-Compositoren.",
     "commands": "Befehle:",
     "script_commands": "Skript-Befehle:",
@@ -2394,19 +2394,19 @@
     "daemon_restarted": "Flux-Daemon neu gestartet.",
     "starting_daemon": "Daemon läuft nicht. fluxd wird im Hintergrund gestartet...",
     "error_missing_qml": "Fehler: Fehlendes Startziel.",
-    "launch_usage": "Verwendung: flux launch <start> [argumente...]",
+    "launch_usage": "Verwendung: fluxsh launch <start> [argumente...]",
     "error_qml_not_found": "Fehler: {NAME}.qml in {DIR} konnte nicht aufgelöst werden",
     "error_shell_qml_not_found": "Fehler: Pfad zu shell.qml in {DIR} konnte nicht aufgelöst werden",
     "error_unknown_command": "Fehler: Unbekannter Befehl '{CMD}'.",
     "error_unknown_target": "Fehler: Unbekanntes Ziel '{TARGET}'.",
     "launch_help": {
-      "usage": "Verwendung: flux launch <start> [argumente...]",
+      "usage": "Verwendung: fluxsh launch <start> [argumente...]",
       "description": "Eigenständige Komponenten direkt im Runner-Modus ausführen.",
       "available_targets": "Verfügbare Ziele:",
       "target_start": "Start-Einrichtungsoberfläche öffnen"
     },
     "msg_help": {
-      "usage": "Verwendung: flux msg <befehl|arbeitsfläche> [argumente...]",
+      "usage": "Verwendung: fluxsh msg <befehl|arbeitsfläche> [argumente...]",
       "description": "Layout-, Arbeitsflächen- und Fenstermanagement-Nachrichten direkt senden.",
       "available_commands": "Verfügbare Befehle:",
       "cmd_workspace": "Zu Arbeitsfläche <num> wechseln ('move' anhängen, um aktives Fenster zu verschieben)",
@@ -2415,7 +2415,7 @@
       "cmd_close": "Aktives Shell-Overlay schließen"
     },
     "ipc_help": {
-      "usage": "Verwendung: flux ipc call <ziel> <methode> [argumente...]",
+      "usage": "Verwendung: fluxsh ipc call <ziel> <methode> [argumente...]",
       "description": "IPC-Aufruf direkt an die laufende Quickshell-Instanz senden."
     },
     "scripts": {
@@ -2455,7 +2455,7 @@
     "error_unknown_app": "Fehler: Unbekannte App '{ID}'.",
     "update_desc": "Flux-Updates prüfen, herunterladen, anwenden oder zurücksetzen",
     "update": {
-      "help_usage": "Verwendung: flux update [check|status|rollback] [Optionen]",
+      "help_usage": "Verwendung: fluxsh update [check|status|rollback] [Optionen]",
       "help_desc": "Flux-Updates prüfen, herunterladen, anwenden oder zurücksetzen.",
       "help_cmd_update": "Prüfen, herunterladen, bei Bedarf Systemschritte ausführen und neu starten",
       "help_cmd_check": "Nach verfügbaren Updates suchen, ohne herunterzuladen",
@@ -2492,7 +2492,7 @@
       "repairing_links": "Befehlslinks von Flux werden repariert. Möglicherweise sind Administratorrechte erforderlich.",
       "links_repaired": "Befehlslinks repariert.",
       "repair_failed": "Die Befehlslinks konnten nicht repariert werden.",
-      "requirements_missing": "Flux {version} benötigt noch Systemkomponenten, die nicht installiert werden konnten. Prüfe die Warnungen oben und führe flux update erneut aus."
+      "requirements_missing": "Flux {version} benötigt noch Systemkomponenten, die nicht installiert werden konnten. Prüfe die Warnungen oben und führe fluxsh update erneut aus."
     },
     "timer_desc": "Countdown-Timer starten, pausieren oder zurücksetzen",
     "stopwatch_desc": "Stoppuhr starten, pausieren, Runde nehmen oder zurücksetzen",
@@ -2672,7 +2672,7 @@
       "pkg_count_short": "{count} Pakete",
       "hint_fast_forward": "Vorspulen",
       "preview_mode_switched": "Vorschaumodus: {mode}",
-      "self_update_hint": "Führen Sie beim nächsten Mal flux update aus oder starten Sie einfach neu, wenn die Shell meldet, dass ein Update bereit ist."
+      "self_update_hint": "Führen Sie beim nächsten Mal fluxsh update aus oder starten Sie einfach neu, wenn die Shell meldet, dass ein Update bereit ist."
     },
     "steps": {
       "prepare": "Telemetrie und Umgebung vorbereiten",
@@ -2717,7 +2717,7 @@
       "sddm_no_backend": "Weder Xorg noch ein unterstützter Wayland-Compositor für den Anmeldebildschirm (kwin_wayland/weston) wurde in /usr/local/bin, /usr/bin oder /bin gefunden.",
       "sddm_skipped": "SDDM-Einrichtung übersprungen: Kein nutzbarer Displayserver oder Anmelde-Compositor gefunden. Der aktuelle Display-Manager bleibt unverändert.",
       "waiting_lock": "Warten auf den Abschluss eines Hintergrund-Updates...",
-      "links_failed": "Die Befehlslinks in {dir} konnten nicht erstellt werden. Führen Sie flux update aus, um sie zu reparieren."
+      "links_failed": "Die Befehlslinks in {dir} konnten nicht erstellt werden. Führen Sie fluxsh update aus, um sie zu reparieren."
     },
     "audio": {
       "building": "Keine vorkompilierte Audio-Engine für dieses System, wird aus dem Quellcode gebaut...",

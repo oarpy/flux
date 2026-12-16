@@ -29,7 +29,7 @@ exec fluxd start
 
 ## Keybindings
 
-Shell overlays and controls are bound in `configDir/keybinds` using `exec flux msg toggle <module>`:
+Shell overlays and controls are bound in `configDir/keybinds` using `exec fluxsh msg toggle <module>`:
 
 - `launcher` - application launcher (`$mod+D`)
 - `system` - system control panel (`$mod+B`)
@@ -44,15 +44,15 @@ Shell overlays and controls are bound in `configDir/keybinds` using `exec flux m
 Workspace switching is routed through the shell to update bar indicators:
 
 ```ini
-bindsym $mod+1 exec flux msg workspace 1
-bindsym $mod+Shift+1 exec flux msg workspace 1 move
+bindsym $mod+1 exec fluxsh msg workspace 1
+bindsym $mod+Shift+1 exec fluxsh msg workspace 1 move
 # ... up to workspace 10 ($mod+0)
 ```
 
 Quick utility actions:
-- Lock screen: `$mod+L exec flux lock`
-- Reload shell: `$mod+R exec flux reload`
-- Bar autohide: `$mod+A exec flux msg bar autohide`
-- Screenshots: `Print exec flux screenshot` (add `--edit` or `--full`)
+- Lock screen: `$mod+L exec fluxsh lock`
+- Reload shell: `$mod+R exec fluxsh reload`
+- Bar autohide: `$mod+A exec fluxsh msg bar autohide`
+- Screenshots: `Print exec fluxsh screenshot` (add `--edit` or `--full`)
 - Brightness: `XF86MonBrightnessDown` and `XF86MonBrightnessUp`
 - Volume: `XF86AudioLowerVolume`, `XF86AudioRaiseVolume`, and `XF86AudioMute`

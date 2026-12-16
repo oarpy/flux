@@ -15,7 +15,7 @@
       "app_name": "アップデート",
       "update_available_title": "更新があります",
       "failed_title": "更新に失敗しました",
-      "available_body": "Flux {version} が利用可能です。インストールするには flux update を実行してください。",
+      "available_body": "Flux {version} が利用可能です。インストールするには fluxsh update を実行してください。",
       "ready_body": "Flux {version} の準備ができました。再起動して更新します。",
       "needs_system_body": "Flux {version} のインストールを完了するにはパスワードが必要です。",
       "action_restart": "今すぐ再起動",
@@ -30,7 +30,7 @@
     },
     "about": {
       "available": "バージョン {version} が利用可能です",
-      "available_cli": "インストールするには、ターミナルで flux update を実行してください。",
+      "available_cli": "インストールするには、ターミナルで fluxsh update を実行してください。",
       "downloading": "更新をダウンロードしています…",
       "ready": "バージョン {version} の準備ができました",
       "needs_system_title": "更新にはパスワードが必要です",
@@ -59,7 +59,7 @@
     },
     "terminal": {
       "close_prompt": "Enter キーを押してこのウィンドウを閉じます。",
-      "not_found": "ターミナルアプリが見つかりません。ターミナルを開いて flux update を実行してください。"
+      "not_found": "ターミナルアプリが見つかりません。ターミナルを開いて fluxsh update を実行してください。"
     }
   },
   "polkit": {
@@ -754,7 +754,7 @@
     }
   },
   "cli": {
-    "usage": "使用法: flux [コマンド] [オプション...]",
+    "usage": "使用法: fluxsh [コマンド] [オプション...]",
     "description": "Wayland コンポジター向けデスクトップシェル。",
     "commands": "コマンド:",
     "script_commands": "スクリプトコマンド:",
@@ -772,19 +772,19 @@
     "daemon_restarted": "Flux デーモンを再起動しました。",
     "starting_daemon": "デーモンが実行されていません。バックグラウンドで fluxd を起動中...",
     "error_missing_qml": "エラー: 起動対象が指定されていません。",
-    "launch_usage": "使用法: flux launch <start> [引数...]",
+    "launch_usage": "使用法: fluxsh launch <start> [引数...]",
     "error_qml_not_found": "エラー: {DIR} 内で {NAME}.qml を解決できませんでした",
     "error_shell_qml_not_found": "エラー: {DIR} 内で shell.qml へのパスを解決できませんでした",
     "error_unknown_command": "エラー: 不明なコマンド '{CMD}' です。",
     "error_unknown_target": "エラー: 不明な対象 '{TARGET}' です。",
     "launch_help": {
-      "usage": "使用法: flux launch <start> [引数...]",
+      "usage": "使用法: fluxsh launch <start> [引数...]",
       "description": "ランナーモードでスタンドアロンコンポーネントを直接起動します。",
       "available_targets": "利用可能な対象:",
       "target_start": "初期設定インターフェースを起動"
     },
     "msg_help": {
-      "usage": "使用法: flux msg <command|workspace> [引数...]",
+      "usage": "使用法: fluxsh msg <command|workspace> [引数...]",
       "description": "レイアウト、ワークスペース、ウィンドウ管理メッセージを直接送信します。",
       "available_commands": "利用可能なメッセージ:",
       "cmd_workspace": "ワークスペース <num> に切り替え ('move' を付加するとアクティブウィンドウを移動)",
@@ -793,7 +793,7 @@
       "cmd_close": "アクティブなシェルオーバーレイを閉じる"
     },
     "ipc_help": {
-      "usage": "使用法: flux ipc call <target> <method> [引数...]",
+      "usage": "使用法: fluxsh ipc call <target> <method> [引数...]",
       "description": "実行中の quickshell インスタンスに直接 IPC 呼び出しを送信します。"
     },
     "scripts": {
@@ -833,7 +833,7 @@
     "error_unknown_app": "エラー: 不明なアプリ '{ID}'。",
     "update_desc": "Flux の更新を確認、ダウンロード、適用、またはロールバックする",
     "update": {
-      "help_usage": "使い方: flux update [check|status|rollback] [オプション]",
+      "help_usage": "使い方: fluxsh update [check|status|rollback] [オプション]",
       "help_desc": "Flux の更新を確認、ダウンロード、適用、またはロールバックします。",
       "help_cmd_update": "確認・ダウンロードし、必要ならシステム手順を実行して再起動する",
       "help_cmd_check": "ダウンロードせずに利用可能な更新を確認する",
@@ -870,7 +870,7 @@
       "repairing_links": "Flux のコマンドリンクを修復しています。管理者権限が必要な場合があります。",
       "links_repaired": "コマンドリンクを修復しました。",
       "repair_failed": "コマンドリンクを修復できませんでした。",
-      "requirements_missing": "Flux {version} には、インストールできなかったシステムコンポーネントがまだ必要です。上の警告を確認してから、flux update をもう一度実行してください。"
+      "requirements_missing": "Flux {version} には、インストールできなかったシステムコンポーネントがまだ必要です。上の警告を確認してから、fluxsh update をもう一度実行してください。"
     },
     "timer_desc": "カウントダウンタイマーを開始、一時停止、リセット",
     "stopwatch_desc": "ストップウォッチを開始、一時停止、ラップ記録、リセット",
@@ -1050,7 +1050,7 @@
       "pkg_count_short": "{count} パッケージ",
       "hint_fast_forward": "早送り",
       "preview_mode_switched": "プレビューモード: {mode}",
-      "self_update_hint": "次回からは flux update を実行するか、シェルの更新準備完了通知に従って再起動するだけで更新できます。"
+      "self_update_hint": "次回からは fluxsh update を実行するか、シェルの更新準備完了通知に従って再起動するだけで更新できます。"
     },
     "steps": {
       "prepare": "テレメトリと環境を準備",
@@ -1095,7 +1095,7 @@
       "sddm_no_backend": "/usr/local/bin、/usr/bin、/bin のいずれにも Xorg と、ログイン画面用に対応する Wayland コンポジター（kwin_wayland/weston）が見つかりませんでした。",
       "sddm_skipped": "SDDM のセットアップをスキップしました。使用可能なディスプレイサーバーまたはログイン用コンポジターが見つかりません。現在のディスプレイマネージャーは変更されません。",
       "waiting_lock": "バックグラウンド更新の完了を待っています...",
-      "links_failed": "{dir} にコマンドリンクを作成できませんでした。flux update を実行して修復してください。"
+      "links_failed": "{dir} にコマンドリンクを作成できませんでした。fluxsh update を実行して修復してください。"
     },
     "audio": {
       "building": "このシステム用のビルド済みオーディオエンジンがないため、ソースからビルドしています...",

@@ -28,18 +28,18 @@ exec_once=fluxd start
 
 ## Keybindings
 
-Shell overlays and controls are bound in `config/keybinds.conf` using `spawn,flux msg toggle <module>`, with the same keys as the other compositors:
+Shell overlays and controls are bound in `config/keybinds.conf` using `spawn,fluxsh msg toggle <module>`, with the same keys as the other compositors:
 
 ```ini
-bind=SUPER,D,spawn,flux msg toggle launcher
-bind=SUPER,B,spawn,flux msg toggle system
+bind=SUPER,D,spawn,fluxsh msg toggle launcher
+bind=SUPER,B,spawn,fluxsh msg toggle system
 ```
 
 Tag switching is routed through the shell to update bar indicators. Mango has nine tags by default (`tag_num`):
 
 ```ini
-bind=SUPER,1,spawn,flux msg workspace 1
-bind=SUPER+SHIFT,1,spawn,flux msg workspace 1 move
+bind=SUPER,1,spawn,fluxsh msg workspace 1
+bind=SUPER+SHIFT,1,spawn,fluxsh msg workspace 1 move
 ```
 
 ## Tags
