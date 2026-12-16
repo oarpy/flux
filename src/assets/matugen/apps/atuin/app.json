@@ -1,0 +1,26 @@
+{
+  "name": "Atuin",
+  "category": "tools",
+  "icon": "󰋚",
+  "detect": {
+    "bin": [
+      "atuin"
+    ]
+  },
+  "templates": [
+    {
+      "input": "flux.toml",
+      "output": "$XDG_CONFIG_HOME/atuin/themes/flux.toml"
+    }
+  ],
+  "integrate": [
+    {
+      "type": "line",
+      "file": "$XDG_CONFIG_HOME/atuin/config.toml",
+      "section": "theme",
+      "line": "name = \"flux\"",
+      "disable": "^\\s*name\\s*=",
+      "create": true
+    }
+  ]
+}

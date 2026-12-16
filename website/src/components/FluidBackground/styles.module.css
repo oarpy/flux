@@ -1,0 +1,169 @@
+.waveContainer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  contain: layout paint style;
+}
+
+.waveContainer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--ifm-background-color);
+  opacity: 0.32;
+  pointer-events: none;
+  z-index: 1;
+}
+
+html[data-theme-ready='true'] .waveContainer::after {
+  transition: background-color 550ms ease;
+}
+
+.waveLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.snakeCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: block;
+  pointer-events: none;
+  will-change: transform;
+  opacity: 0.64;
+  transition: opacity 550ms ease;
+}
+
+[data-theme='dark'] .snakeCanvas {
+  opacity: 0.72;
+}
+
+.waveSvg {
+  position: absolute;
+  left: 0;
+  width: 200%;
+  display: block;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+}
+
+.waveBand1 {
+  top: 7.5%;
+  height: 12.5%;
+}
+
+.waveBand2 {
+  top: 28%;
+  height: 14%;
+}
+
+.waveBand3 {
+  top: 51%;
+  height: 14%;
+}
+
+.waveBand4 {
+  top: 73%;
+  height: 14%;
+}
+
+.waveFill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  transition: background-color 550ms ease;
+}
+
+.waveFill1 {
+  top: 20%;
+  background-color: var(--homepage-wave-1);
+}
+
+.waveFill2 {
+  top: 42%;
+  background-color: var(--homepage-wave-2);
+}
+
+.waveFill3 {
+  top: 65%;
+  background-color: var(--homepage-wave-3);
+}
+
+.waveFill4 {
+  top: 87%;
+  background-color: var(--homepage-wave-4);
+}
+
+.waveSvg path {
+  transition: fill 550ms ease;
+}
+
+.waveAnim1 {
+  animation: driftRight 40s linear infinite;
+}
+
+.waveAnim2 {
+  animation: driftLeft 30s linear infinite;
+}
+
+.waveAnim3 {
+  animation: driftRight 48s linear infinite;
+}
+
+.waveAnim4 {
+  animation: driftLeft 36s linear infinite;
+}
+
+@keyframes driftRight {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes driftLeft {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waveSvg {
+    animation: none !important;
+  }
+
+  .snakeCanvas {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .waveLayerSecondary {
+    display: none;
+  }
+
+  .waveAnim1 {
+    animation-duration: 70s;
+  }
+
+  .waveAnim2 {
+    animation-duration: 55s;
+  }
+}

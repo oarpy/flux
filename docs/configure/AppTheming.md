@@ -1,0 +1,104 @@
+---
+sidebar_position: 2
+title: App theming
+sidebar_label: App theming
+slug: /configure/app-theming
+---
+
+# App theming
+
+Flux can recolor other apps with the same palette as the shell, whether it comes from the wallpaper (Matugen) or from a preset. Open **Settings → Theme → App theming**. The page lists the apps that are currently themed. Add another one from **Add app**, or remove one with the delete button on its tile.
+
+**Add app** only offers apps that are installed. Nothing is installed for you, and an app that is switched on but not installed is skipped.
+
+On by default: **Kitty**, **Cava**, **GTK** and **Qt**. Everything else is opt-in.
+
+## How it works
+
+Every time the colors change, Flux renders each enabled app's template with [matugen](https://github.com/InioX/matugen) into a separate theme file, such as `~/.config/kitty/themes/flux.conf`. It then adds a single include line to the app's own config so the app loads that file.
+
+Your config files are never overwritten. The lines Flux adds are wrapped in markers:
+
+```
+# >>> flux theme >>>
+include themes/flux.conf
+# <<< flux theme <<<
+```
+
+If one of your existing lines would override the theme (for example another `theme =` line), it is commented out as `# flux-disabled: ...`.
+
+When you switch an app off, Flux removes its block, restores the lines it commented out, deletes the generated theme file and puts back any setting values it changed. A config file it had to create is removed again if nothing else was added to it.
+
+When a config can't be edited safely, for example because it is a read-only file managed by Home Manager or its structure is unusual, nothing is changed. A warning button appears on the app's tile. Click it to see what went wrong and the exact line to add yourself, with buttons to copy it and to open the folder.
+
+Apps are only reloaded when their colors actually changed. A broken template only affects its own app, never the shell or other apps.
+
+## Built-in apps
+
+| App | Theme file | Config change |
+| :--- | :--- | :--- |
+| GTK 3 / 4 | `~/.config/gtk-{3,4}.0/flux.css` | `@import` at the top of `gtk.css`; sets `color-scheme` and, if [adw-gtk3](https://github.com/lassekongo83/adw-gtk3) is installed, `gtk-theme` |
+| Qt | `~/.config/qt{5,6}ct/colors/flux.conf` | `color_scheme_path` and `custom_palette` in `qt5ct.conf` / `qt6ct.conf`. Needs qt6ct (or qt5ct) and `QT_QPA_PLATFORMTHEME=qt6ct` |
+| KDE apps | `~/.local/share/color-schemes/Flux.colors` | Color groups and `ColorScheme` in `kdeglobals` |
+| Kitty | `~/.config/kitty/themes/flux.conf` | `include` in `kitty.conf` |
+| Alacritty | `~/.config/alacritty/themes/flux.toml` | `import` under `[general]` |
+| Foot | `~/.config/foot/themes/flux` | `include=` in `foot.ini` |
+| Ghostty | `~/.config/ghostty/themes/flux` | `theme = flux` |
+| WezTerm | `~/.config/wezterm/colors/flux.toml` | `config.color_scheme` before `return config` |
+| Konsole | `~/.local/share/konsole/Flux.colorscheme` | None, pick it in your profile |
+| Rio | `~/.config/rio/themes/flux.toml` | `theme = "flux"` |
+| Helix | `~/.config/helix/themes/flux.toml` | `theme = "flux"` |
+| VS Code (also VSCodium, Code - OSS, Cursor) | `~/.cache/flux/apps/vscode.json` | Colors, token colors and the matching default theme in `User/settings.json`. Only plain JSON is edited: a file with comments gets a warning instead |
+| Emacs | `flux-theme.el` in `~/.config/emacs`, `~/.emacs.d` or `~/.config/doom/themes` | None, run `M-x load-theme flux` |
+| Obsidian | `.obsidian/snippets/flux.css` in every vault | Adds the snippet to `enabledCssSnippets` in the vault's `appearance.json` |
+| Neovim | `~/.config/nvim/colors/flux.lua` | None, run `:colorscheme flux` |
+| Vim | `~/.vim/colors/flux.vim` | None, run `:colorscheme flux` |
+| Kakoune | `~/.config/kak/colors/flux.kak` | `colorscheme flux` in `kakrc` |
+| Micro | `~/.config/micro/colorschemes/flux.micro` | None, run `> set colorscheme flux` |
+| Sublime Text | `~/.config/sublime-text/Packages/User/Flux.sublime-color-scheme` | None, pick it in the color scheme selector |
+| Btop | `~/.config/btop/themes/flux.theme` | `color_theme` in `btop.conf` |
+| Cava | `~/.config/cava/themes/flux` | `theme` under `[color]` |
+| Fastfetch | `~/.config/fastfetch/flux.jsonc` | None, run `fastfetch -c flux` |
+| Fish | `~/.config/fish/conf.d/flux.fish` | None, loaded by new shells |
+| Bat | `~/.config/bat/themes/flux.tmTheme` | `--theme="flux"` in `bat/config`; runs `bat cache --build` |
+| Yazi | `~/.config/yazi/flavors/flux.yazi/` | `dark` and `light` under `[flavor]` in `theme.toml` |
+| Lazygit | `~/.cache/flux/apps/lazygit.yml` | A `gui.theme` block in `config.yml`. If it already has a `gui:` section, a warning shows the block to add |
+| Starship | `~/.cache/flux/apps/starship.toml` | `palette = "flux"` and a `[palettes.flux]` table in `starship.toml` |
+| fzf | `~/.config/fzf/flux.sh` (and a Fish `conf.d` snippet) | Sources the snippet from `~/.bashrc` and `~/.zshrc` if they exist |
+| lsd | `~/.config/lsd/flux.yaml` | `color.theme` in `config.yaml` |
+| Superfile | `~/.config/superfile/theme/flux.toml` | `theme` in `config.toml` |
+| Glow | `~/.config/glow/flux.json` | `style` in `glow.yml` |
+| Atuin | `~/.config/atuin/themes/flux.toml` | `name` under `[theme]` in `config.toml` |
+| k9s | `~/.config/k9s/skins/flux.yaml` | None, set `skin: flux` in your k9s config |
+| Claude Code | `~/.claude/themes/flux.json` | None, pick it with `/theme` |
+| tmux | `~/.config/tmux/flux.conf` | `source-file` in `tmux.conf` |
+| Zellij | `~/.config/zellij/themes/flux.kdl` | `theme "flux"` |
+| Zathura | `~/.config/zathura/flux` | `include flux` |
+| Fuzzel | `~/.config/fuzzel/flux.ini` | `include=` in `fuzzel.ini` |
+| Rofi | `~/.local/share/rofi/themes/flux.rasi` | `@theme "flux"` |
+| Wofi | `~/.config/wofi/flux.css` | `@import` at the top of `style.css` |
+| Vicinae | `~/.local/share/vicinae/themes/flux.toml` | None, pick it in the settings |
+| Firefox (userChrome; also LibreWolf, Floorp) | `chrome/flux.css` in every profile | `@import` in `chrome/userChrome.css` and the `toolkit.legacyUserProfileCustomizations.stylesheets` pref in `user.js` |
+| Zen Browser | `chrome/flux.css` in every profile | Same as Firefox |
+| Halloy | `~/.config/halloy/themes/flux.toml` | `theme` in `config.toml` |
+| aerc | `~/.config/aerc/stylesets/flux` | `styleset-name` under `[ui]` in `aerc.conf` |
+| spotify-player | A `[[themes]]` entry in `theme.toml` | `theme` in `app.toml` |
+
+Compositor borders are never themed. They stay in your compositor config.
+
+## Customizing a built-in app
+
+Press the edit button on an app's tile. Its files are copied to `${XDG_CONFIG_HOME:-~/.config}/flux/matugen/apps/<app>/` and the folder opens. The folder button at the top of the page opens the parent folder.
+
+- The template files use matugen syntax, such as `{{colors.primary.default.hex}}`, `{{colors.surface.default.hex_stripped}}` or `{{mode}}`. They are rendered again on every color change.
+- `app.json` describes where the theme file goes and which line is added to the app's config. It usually doesn't need changes.
+- The reset button restores the built-in version. Your copy is kept in `~/.local/state/flux/matugen/backup/`.
+
+Only built-in apps can be customized this way. Folders with other names are ignored.
+
+## Command line
+
+```sh
+flux info theme apps
+flux set theme app <id> [on|off|toggle]
+```

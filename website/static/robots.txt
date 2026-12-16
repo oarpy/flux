@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oarpy.github.io/flux/sitemap.xml

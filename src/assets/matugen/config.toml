@@ -1,0 +1,6 @@
+[config]
+reload_apps = false
+
+[templates.quickshell]
+input_path = "templates/flux_matugen_colors.json.template"
+output_path = "~/.local/state/flux/qs_colors.json"

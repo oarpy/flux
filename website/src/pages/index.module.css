@@ -1,0 +1,281 @@
+.pageWrapper {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.heroBanner {
+  padding: 1.75rem 0 2.25rem;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+@media screen and (max-width: 996px) {
+  .heroBanner {
+    padding: 1.5rem 1.25rem 1.75rem;
+  }
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+}
+
+.festive .installBox,
+.festive .actionButton {
+  position: relative;
+}
+
+.festive .installBox::before,
+.festive .actionButton::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 1px;
+  right: 1px;
+  height: 11px;
+  border-radius: 10px 10px 0 0;
+  background: var(--festive-snow-fill);
+  -webkit-mask: var(--festive-snow-mask) repeat-x 0 0 / 60px 11px;
+  mask: var(--festive-snow-mask) repeat-x 0 0 / 60px 11px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+[data-theme='light'] .festive .installBox::before {
+  background: var(--festive-snow-fill-light);
+}
+
+.festive .actionButton::before {
+  -webkit-mask-position: 23px 0;
+  mask-position: 23px 0;
+}
+
+.waveTitle {
+  display: inline-flex;
+  justify-content: center;
+  color: var(--ifm-heading-color);
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-size: clamp(2.1rem, 8.5vw, 3rem);
+}
+
+.heroSubtitle {
+  color: var(--ifm-font-color-base);
+  opacity: 0.82;
+  max-width: 580px;
+  margin: 0.75rem auto 1.75rem;
+  transition: color 550ms ease;
+}
+
+.heroActions {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.heroNote {
+  margin: 1rem auto 0;
+  font-size: 0.9rem;
+  color: var(--ifm-font-color-base);
+  opacity: 0.7;
+}
+
+.installBox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  height: 50px;
+  min-height: 50px;
+  max-width: 100%;
+  padding: 0 6px 0 1.1rem;
+  border-radius: 10px;
+  background-color: var(--homepage-input-bar-hover);
+  border: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+  transition:
+    background-color 550ms ease,
+    box-shadow 180ms ease;
+}
+
+[data-theme='dark'] .installBox {
+  background-color: var(--homepage-footer-bg);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+
+.installPrompt {
+  color: var(--ifm-color-primary);
+  font-family: var(--ifm-font-family-monospace);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1;
+  user-select: none;
+  flex-shrink: 0;
+  transition: color 550ms ease;
+}
+
+.installCode {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ifm-font-color-base);
+  background: transparent;
+  border: none;
+  padding: 0;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  transition: color 550ms ease;
+}
+
+.installCode::-webkit-scrollbar {
+  display: none;
+}
+
+.copyButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  margin-left: 0.45rem;
+  border-radius: 8px;
+  border: none;
+  background-color: var(--homepage-action-btn-bg);
+  color: var(--homepage-action-btn-icon);
+  cursor: pointer;
+  padding: 0;
+  transition:
+    background-color 550ms ease,
+    color 550ms ease,
+    transform 150ms ease;
+}
+
+.copyButton:hover {
+  background-color: var(--homepage-action-btn-hover);
+}
+
+.copyButton:active {
+  transform: scale(0.94);
+  background-color: var(--homepage-action-btn-active);
+}
+
+.copyButtonCopied {
+  background-color: var(--homepage-action-btn-hover);
+  color: var(--homepage-action-btn-icon);
+}
+
+.actionButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  min-height: 50px;
+  box-sizing: border-box;
+  background-color: var(--homepage-hero-btn-bg);
+  color: var(--homepage-hero-btn-text) !important;
+  border: none;
+  border-radius: 10px;
+  padding: 0 1.75rem;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1;
+  text-decoration: none !important;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition:
+    background-color 550ms ease,
+    color 550ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.actionButton:hover {
+  background-color: var(--homepage-hero-btn-hover);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+
+.actionButton:active {
+  transform: scale(0.98);
+  background-color: var(--homepage-hero-btn-active);
+  box-shadow: none;
+}
+
+.waveChar {
+  display: inline-block;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+  animation: waveFloat 4.8s infinite cubic-bezier(0.445, 0.05, 0.55, 0.95);
+  animation-delay: calc(var(--char-index) * -0.26s);
+}
+
+.heroOffscreen .waveChar {
+  animation-play-state: paused;
+}
+
+@keyframes waveFloat {
+  0% {
+    transform: translate3d(0, 6px, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+  100% {
+    transform: translate3d(0, 6px, 0);
+  }
+}
+
+.mainContent {
+  position: relative;
+  z-index: 1;
+}
+
+@media screen and (max-width: 480px) {
+  .heroSubtitle {
+    font-size: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .installBox {
+    width: 100%;
+    max-width: 320px;
+    padding: 0 0.45rem 0 0.75rem;
+  }
+
+  .installCode {
+    font-size: 0.76rem;
+  }
+
+  .actionButton {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .heroBanner {
+    padding: 0.75rem 1rem 1rem;
+  }
+
+  .heroSubtitle {
+    margin-bottom: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waveChar {
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
+}

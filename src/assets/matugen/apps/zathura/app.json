@@ -1,0 +1,25 @@
+{
+  "name": "Zathura",
+  "category": "tools",
+  "icon": "",
+  "hint": "restart",
+  "detect": {
+    "bin": [
+      "zathura"
+    ]
+  },
+  "templates": [
+    {
+      "input": "flux",
+      "output": "$XDG_CONFIG_HOME/zathura/flux"
+    }
+  ],
+  "integrate": [
+    {
+      "type": "line",
+      "file": "$XDG_CONFIG_HOME/zathura/zathurarc",
+      "line": "include flux",
+      "create": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Rio",
+  "category": "terminals",
+  "icon": "",
+  "detect": {
+    "bin": [
+      "rio"
+    ]
+  },
+  "templates": [
+    {
+      "input": "flux.toml",
+      "output": "$XDG_CONFIG_HOME/rio/themes/flux.toml"
+    }
+  ],
+  "integrate": [
+    {
+      "type": "line",
+      "file": "$XDG_CONFIG_HOME/rio/config.toml",
+      "section": "",
+      "line": "theme = \"flux\"",
+      "disable": "^\\s*theme\\s*=",
+      "create": true
+    }
+  ]
+}

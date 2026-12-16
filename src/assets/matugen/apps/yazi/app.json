@@ -1,0 +1,34 @@
+{
+  "name": "Yazi",
+  "category": "tools",
+  "icon": "󰇥",
+  "hint": "restart",
+  "detect": {
+    "bin": [
+      "yazi"
+    ]
+  },
+  "templates": [
+    {
+      "input": "flavor.toml",
+      "output": "$XDG_CONFIG_HOME/yazi/flavors/flux.yazi/flavor.toml"
+    },
+    {
+      "input": "tmtheme.xml",
+      "output": "$XDG_CONFIG_HOME/yazi/flavors/flux.yazi/tmtheme.xml"
+    }
+  ],
+  "integrate": [
+    {
+      "type": "line",
+      "file": "$XDG_CONFIG_HOME/yazi/theme.toml",
+      "section": "flavor",
+      "line": [
+        "dark = \"flux\"",
+        "light = \"flux\""
+      ],
+      "disable": "^\\s*(dark|light)\\s*=",
+      "create": true
+    }
+  ]
+}

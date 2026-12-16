@@ -1,0 +1,17 @@
+{
+  "name": "Claude Code",
+  "category": "tools",
+  "icon": "󰚩",
+  "hint": "select_in_app",
+  "detect": {
+    "bin": [
+      "claude"
+    ]
+  },
+  "templates": [
+    {
+      "input": "flux.json",
+      "output": "$HOME/.claude/themes/flux.json"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+layout {
+    gaps 4
+    border {
+        off
+    }
+    focus-ring {
+        off
+    }
+}
+
+layer-rule {
+    match namespace="^wallpaper-overview$"
+    place-within-backdrop true
+}

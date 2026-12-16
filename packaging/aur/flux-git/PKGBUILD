@@ -1,0 +1,101 @@
+pkgname=flux-git
+pkgver=2.2.10.r7.gd781f72
+pkgrel=1
+pkgdesc='A shell for Wayland compositors built on Quickshell'
+arch=('x86_64')
+url='https://github.com/oarpy/flux'
+license=('AGPL-3.0-only')
+makedepends=('git')
+depends=(
+    'kitty' 'zbar' 'tesseract' 'tesseract-data-eng'
+    'wl-clipboard' 'qt6-multimedia'
+    'jq' 'ddcutil'
+    'bluez' 'networkmanager' 'matugen'
+    'pipewire' 'wireplumber' 'pipewire-pulse' 'pipewire-alsa' 'libpulse' 'python'
+    'imagemagick' 'file'
+    'ffmpeg' 'fastfetch' 'quickshell'
+    'grim' 'playerctl' 'satty' 'xdg-desktop-portal-gtk' 'power-profiles-daemon'
+    'qt6-wayland' 'qt6ct' 'adwaita-icon-theme' 'gpu-screen-recorder'
+    'wf-recorder' 'adw-gtk-theme'
+    'ttf-iosevka-nerd' 'pambase' 'curl' 'pciutils'
+)
+optdepends=(
+    'hyprland: Hyprland compositor'
+    'niri: Niri compositor'
+    'sway: Sway compositor'
+    'mangowm: Mango compositor'
+    'umbriel: Umbriel compositor'
+    'sddm: Login screen theme'
+    'qt6-declarative: Login screen theme'
+    'qt6-svg: Login screen theme'
+)
+provides=('flux')
+conflicts=('flux' 'quickshell-git')
+backup=('etc/pam.d/flux')
+install=flux-git.install
+_skiver=0.7.12
+_audiover=0.4.2
+_gammaver=0.7.1
+_corever=0.11.1
+source=("$pkgname::git+$url.git"
+        "ski-$_skiver-x86_64-linux.tar.gz::https://github.com/oarpy/Ski/releases/download/v$_skiver/ski-$_skiver-x86_64-linux.tar.gz"
+        "serpantinum-audio-$_audiover-x86_64-linux.tar.gz::https://github.com/oarpy/serpantinum-audio/releases/download/v$_audiover/serpantinum-audio-$_audiover-x86_64-linux.tar.gz"
+        "serpantinum-gamma-$_gammaver-x86_64-linux.tar.gz::https://github.com/oarpy/serpantinum-gamma/releases/download/v$_gammaver/serpantinum-gamma-$_gammaver-x86_64-linux.tar.gz"
+        "serpantinum-core-$_corever-x86_64-linux.tar.gz::https://github.com/oarpy/serpantinum-core/releases/download/v$_corever/serpantinum-core-$_corever-x86_64-linux.tar.gz")
+sha256sums=('SKIP'
+            'a205d860b7996e75efeb2dd2a8760af5c263468001e802081ab71488c89b86f1'
+            'f7088df94572338631697394c255360ac0e2b3254e984011c0627334ccc9bbd1'
+            '55e52fcb891f26c33795d7c84a8f8cb3a609f78a2682fc0ccbc0c1d6ca6baf7f'
+            'a09967176bd0ccc3394823c494ad64b94c619193099e9d825a7047a4a8ecba06')
+
+pkgver() {
+    cd "$pkgname"
+    git describe --long --tags --abbrev=7 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+}
+
+package() {
+    cd "$pkgname"
+
+    local share="$pkgdir/usr/share/flux"
+
+    install -d "$share"
+    cp -a bin src config compositors "$share/"
+    install -Dm644 version.txt "$share/version.txt"
+    printf 'pacman\n' | install -Dm644 /dev/stdin "$share/package-managed"
+
+    chmod 755 "$share"/bin/*
+    find "$share/src" -type f \( -name '*.sh' -o -name '*.py' \) -exec chmod 755 {} +
+
+    install -d "$pkgdir/usr/bin"
+    ln -s ../share/flux/bin/flux "$pkgdir/usr/bin/flux"
+    ln -s ../share/flux/bin/fluxd "$pkgdir/usr/bin/fluxd"
+
+    install -d "$pkgdir/usr/share/sddm/themes"
+    mv "$share/config/sddm/themes/material-you" "$pkgdir/usr/share/sddm/themes/material-you"
+    rmdir -p --ignore-fail-on-non-empty "$share/config/sddm/themes"
+    chmod -R u=rwX,go=rX "$pkgdir/usr/share/sddm/themes/material-you"
+
+    install -Dm644 /dev/stdin "$pkgdir/etc/pam.d/flux" <<'EOF'
+-auth       sufficient   pam_fprintd.so
+auth        include      system-auth
+account     include      system-auth
+EOF
+
+    cp -a "$srcdir/usr/." "$pkgdir/usr/"
+
+    install -Dm644 /dev/stdin "$pkgdir/etc/xdg/xdg-desktop-portal/portals.conf" <<'EOF'
+[preferred]
+org.freedesktop.impl.portal.FileChooser=ski
+EOF
+
+    install -Dm644 /dev/stdin "$pkgdir/etc/xdg/mimeapps.list" <<'EOF'
+[Default Applications]
+inode/directory=ski.desktop
+EOF
+
+    install -Dm644 /dev/stdin "$pkgdir/usr/lib/environment.d/50-flux-portal.conf" <<'EOF'
+GTK_USE_PORTAL=1
+EOF
+
+    install -Dm644 LICENSE.md "$pkgdir/usr/share/licenses/$pkgname/LICENSE.md"
+}

@@ -1,0 +1,498 @@
+#!/usr/bin/env bash
+
+VERBOSE=false
+USE_VULKAN=false
+DAEMON_ARGS=("$@")
+DAEMON_RUN_DIR="${XDG_RUNTIME_DIR:-/tmp}"
+[ -d "$DAEMON_RUN_DIR" ] || DAEMON_RUN_DIR="/tmp"
+DAEMON_PID_FILE="$DAEMON_RUN_DIR/fluxd.pid"
+DAEMON_LOCK_FILE="$DAEMON_RUN_DIR/fluxd.lock"
+LEGACY_PID_FILE="/tmp/fluxd.pid"
+
+BIN_DIR="$(dirname "$(realpath "${BASH_SOURCE[0]}")")"
+TREE_ROOT="$(dirname "$BIN_DIR")"
+BASE_DIR=""
+if [ "$(basename "$(dirname "$TREE_ROOT")")" = "versions" ]; then
+    BASE_DIR="$(dirname "$(dirname "$TREE_ROOT")")"
+    case "$FLUX_DIR" in
+        "$BASE_DIR"/*) unset FLUX_DIR ;;
+    esac
+fi
+if [ -z "$FLUX_DIR" ] || [ ! -f "$FLUX_DIR/scripts/caching.sh" ]; then
+    export FLUX_DIR="$TREE_ROOT/src"
+fi
+
+source "$FLUX_DIR/scripts/caching.sh"
+source "$FLUX_DIR/scripts/config.sh"
+source "$FLUX_DIR/scripts/i18n.sh"
+
+if [ -z "$MAIN_QML" ]; then
+    export MAIN_QML="$(find "$FLUX_DIR/quickshell" -type f \( -name "Shell.qml" -o -name "Bar.qml" \) 2>/dev/null | head -n 1)"
+fi
+
+is_alive() {
+    local pid="$1"
+    [ -n "$pid" ] || return 1
+    kill -0 "$pid" 2>/dev/null || return 1
+    local stat
+    stat=$(<"/proc/$pid/stat") 2>/dev/null || return 1
+    [[ "$stat" =~ \)\ Z ]] && return 1
+    return 0
+}
+
+is_daemon() {
+    is_alive "$1" || return 1
+    local cmdline
+    cmdline="$(tr '\0' ' ' < "/proc/$1/cmdline" 2>/dev/null)"
+    [[ "$cmdline" == *fluxd* ]]
+}
+
+legacy_daemon_pid() {
+    [ "$LEGACY_PID_FILE" != "$DAEMON_PID_FILE" ] || return 0
+    local pid
+    pid="$(cat "$LEGACY_PID_FILE" 2>/dev/null)"
+    is_daemon "$pid" && echo "$pid"
+}
+
+legacy_daemon_pids() {
+    [ "$LEGACY_PID_FILE" != "$DAEMON_PID_FILE" ] || return 0
+    local fd pid target
+    for fd in /proc/[0-9]*/fd/9; do
+        target="$(readlink "$fd" 2>/dev/null)"
+        [ "$target" = "/tmp/fluxd.lock" ] || [ "$target" = "/tmp/fluxd.lock (deleted)" ] || continue
+        pid="${fd#/proc/}"
+        pid="${pid%%/*}"
+        [ "$pid" != "$$" ] && is_daemon "$pid" && echo "$pid"
+    done
+}
+
+lock_holder() {
+    local fd pid
+    for fd in /proc/[0-9]*/fd/9; do
+        [ "$(readlink "$fd" 2>/dev/null)" = "$1" ] || continue
+        pid="${fd#/proc/}"
+        pid="${pid%%/*}"
+        if grep -q '^lock:.*FLOCK' "/proc/$pid/fdinfo/9" 2>/dev/null; then
+            echo "$pid"
+            return
+        fi
+    done
+}
+
+terminate_and_wait() {
+    local pid="$1"
+    local timeout="${2:-2}"
+    local count=0
+    local max_count=$(( timeout * 20 ))
+
+    if [ -z "$pid" ] || ! is_alive "$pid"; then
+        return 0
+    fi
+
+    kill -TERM "$pid" 2>/dev/null
+
+    while is_alive "$pid"; do
+        if [ "$count" -ge "$max_count" ]; then
+            kill -KILL "$pid" 2>/dev/null
+            break
+        fi
+        sleep 0.05
+        ((count++))
+    done
+}
+
+get_all_children() {
+    local target="$1"
+    local child
+    for child in $(pgrep -P "$target" 2>/dev/null); do
+        get_all_children "$child"
+        echo "$child"
+    done
+}
+
+get_installed_version() {
+    local version_file="${XDG_STATE_HOME:-$HOME/.local/state}/flux/version"
+    local ver=""
+    if [ -f "$version_file" ]; then
+        ver=$(awk -F= '/^FLUX_VERSION=/{gsub(/["'\'' ]/, "", $2); print $2}' "$version_file")
+    fi
+    if [ -z "$ver" ] && [ -n "$FLUX_VERSION" ]; then
+        ver="$FLUX_VERSION"
+    fi
+    if [ -z "$ver" ]; then
+        if [ -n "$FLUX_DIR" ] && [ -f "$FLUX_DIR/version.txt" ]; then
+            ver=$(cat "$FLUX_DIR/version.txt" 2>/dev/null | xargs)
+        elif [ -f "$(dirname "$BIN_DIR")/version.txt" ]; then
+            ver=$(cat "$(dirname "$BIN_DIR")/version.txt" 2>/dev/null | xargs)
+        elif [ -n "$FLUX_DIR" ] && [ -f "$(dirname "$FLUX_DIR")/version.txt" ]; then
+            ver=$(cat "$(dirname "$FLUX_DIR")/version.txt" 2>/dev/null | xargs)
+        fi
+    fi
+    if [ -z "$ver" ]; then
+        ver="2.0.0"
+    fi
+    echo "$ver"
+}
+
+show_help() {
+    echo "$(t "daemon.cli.usage")"
+    echo ""
+    echo "$(t "daemon.cli.description")"
+    echo ""
+    echo "$(t "daemon.cli.commands")"
+    echo "  start                       $(t "daemon.cli.cmd_start")"
+    echo "  stop                        $(t "daemon.cli.cmd_stop")"
+    echo "  status                      $(t "daemon.cli.cmd_status")"
+    echo ""
+    echo "$(t "daemon.cli.options")"
+    echo "  -v, --verbose               $(t "daemon.cli.opt_verbose")"
+    echo "  --vulkan                    $(t "daemon.cli.opt_vulkan")"
+    echo "  -V, --version               $(t "daemon.cli.opt_version")"
+    echo "  -h, --help                  $(t "daemon.cli.opt_help")"
+    echo ""
+}
+
+COMMAND=""
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -v|--verbose)
+            VERBOSE=true
+            export FLUX_VERBOSE=true
+            shift
+            ;;
+        --vulkan)
+            USE_VULKAN=true
+            shift
+            ;;
+        -V|--version)
+            echo "fluxd v$(get_installed_version)"
+            exit 0
+            ;;
+        -h|--help)
+            show_help
+            exit 0
+            ;;
+        start|stop|status)
+            if [ -z "$COMMAND" ]; then
+                COMMAND="$1"
+            fi
+            shift
+            ;;
+        *)
+            echo "$(t "daemon.cli.unknown_arg" ARG="$1")"
+            show_help
+            exit 1
+            ;;
+    esac
+done
+
+if [ -z "$COMMAND" ]; then
+    COMMAND="start"
+fi
+
+if [ "$COMMAND" == "stop" ]; then
+    terminate_and_wait "$(legacy_daemon_pid)" 3
+    pid=""
+    if [ -f "$DAEMON_PID_FILE" ]; then
+        pid="$(cat "$DAEMON_PID_FILE" 2>/dev/null)"
+    fi
+
+    if [ -n "$pid" ] && is_alive "$pid"; then
+        terminate_and_wait "$pid" 3
+    else
+        pkill -TERM -f "serpantinum-core screentime track" 2>/dev/null
+        if [ -n "$MAIN_QML" ]; then
+            pkill -TERM -f "quickshell.*$MAIN_QML" 2>/dev/null
+        fi
+        sleep 0.2
+    fi
+
+    pkill -KILL -f "serpantinum-core screentime track" 2>/dev/null
+    if [ -n "$MAIN_QML" ]; then
+        pkill -KILL -f "quickshell.*$MAIN_QML" 2>/dev/null
+    fi
+    pkill -TERM -f "wl-paste --watch echo 1" 2>/dev/null
+    bash "$FLUX_DIR/scripts/gamma.sh" stop >/dev/null 2>&1
+    command -v serpantinum-core >/dev/null 2>&1 && serpantinum-core quit >/dev/null 2>&1
+    command -v serpantinum-audio >/dev/null 2>&1 && serpantinum-audio ctl quit >/dev/null 2>&1
+
+    rm -f "$DAEMON_PID_FILE" 2>/dev/null
+    echo "$(t "daemon.cli.stopped")"
+    exit 0
+fi
+
+if [ "$COMMAND" == "status" ]; then
+    pid=""
+    if [ -f "$DAEMON_PID_FILE" ]; then
+        pid="$(cat "$DAEMON_PID_FILE" 2>/dev/null)"
+    fi
+    is_alive "$pid" || pid="$(legacy_daemon_pid)"
+    if [ -n "$pid" ] && is_alive "$pid"; then
+        echo "$(t "daemon.cli.status_running" PID="$pid")"
+        exit 0
+    else
+        echo "$(t "daemon.cli.status_stopped")"
+        exit 1
+    fi
+fi
+
+# Hardware decoder for video wallpapers when the NVIDIA driver is loaded.
+# FFmpeg's VAAPI (as used by Qt) opens the FIRST render node, so VAAPI is only
+# chosen when that node belongs to another GPU (hybrid laptops: decode on the
+# iGPU and let the NVIDIA GPU sleep). Otherwise decode on the CPU.
+wallpaper_decoder() {
+    local drm="${1:-/sys/class/drm}" node
+    for node in "$drm"/renderD*; do
+        [ -r "$node/device/vendor" ] || continue
+        if [ "$(cat "$node/device/vendor")" != "0x10de" ]; then
+            echo vaapi
+        else
+            echo none
+        fi
+        return
+    done
+    echo none
+}
+
+configure_vulkan() {
+    export QSG_RHI_BACKEND="vulkan"
+    export FLUX_SET_RHI_BACKEND="1"
+    [ -z "${VK_LOADER_DRIVERS_DISABLE+x}" ] || return 0
+    local vendors
+    vendors="$(cat /sys/class/drm/renderD*/device/vendor 2>/dev/null)"
+    if grep -qx "0x10de" <<< "$vendors" && grep -qvx "0x10de" <<< "$vendors"; then
+        export VK_LOADER_DRIVERS_DISABLE="*nvidia*,*nouveau*"
+        export FLUX_SET_VK_DISABLE="1"
+    fi
+}
+
+if [ "$COMMAND" == "start" ]; then
+    exec 9>"$DAEMON_LOCK_FILE"
+
+    if ! flock -n 9; then
+        existing_pid=""
+        [ -f "$DAEMON_PID_FILE" ] && existing_pid="$(cat "$DAEMON_PID_FILE" 2>/dev/null)"
+
+        if [ -n "$existing_pid" ] && is_alive "$existing_pid"; then
+            echo "$(t "daemon.already_running")"
+            exit 1
+        fi
+
+        holder_pid="$(lock_holder "$DAEMON_LOCK_FILE")"
+        if is_daemon "$holder_pid"; then
+            echo "$holder_pid" > "$DAEMON_PID_FILE"
+            echo "$(t "daemon.already_running")"
+            exit 1
+        fi
+
+        pkill -KILL -f "serpantinum-core screentime track" 2>/dev/null
+        if [ -n "$MAIN_QML" ]; then
+            pkill -KILL -f "quickshell.*$MAIN_QML" 2>/dev/null
+        fi
+        sleep 0.2
+
+        if ! flock -n 9; then
+            echo "$(t "daemon.already_running")"
+            exit 1
+        fi
+    fi
+
+    existing_pid=""
+    [ -f "$DAEMON_PID_FILE" ] && existing_pid="$(cat "$DAEMON_PID_FILE" 2>/dev/null)"
+    if [ -n "$existing_pid" ] && [ "$existing_pid" != "$$" ] && is_daemon "$existing_pid"; then
+        echo "$(t "daemon.already_running")"
+        exit 1
+    fi
+
+    if [ "$LEGACY_PID_FILE" != "$DAEMON_PID_FILE" ]; then
+        for legacy_pid in $(legacy_daemon_pids); do
+            terminate_and_wait "$legacy_pid" 3
+        done
+        { exec 8>>"/tmp/fluxd.lock"; } 2>/dev/null && flock -w 2 8 2>/dev/null
+        echo $$ > "$LEGACY_PID_FILE" 2>/dev/null
+    fi
+
+    echo $$ > "$DAEMON_PID_FILE"
+
+    CLEANUP_DONE=false
+    STOP_REQUESTED=false
+    LAUNCH_PID=""
+    QS_PID=""
+    QS_START_TIME=""
+    START_COUNTED=false
+    CRASH_WINDOW="${FLUX_UPDATE_CRASH_WINDOW:-30}"
+
+    stop_children() {
+        local group
+        for group in "$QS_PID" "$LAUNCH_PID"; do
+            [ -n "$group" ] && kill -TERM -- "-$group" 2>/dev/null
+        done
+        pkill -TERM -f "serpantinum-core screentime track" 2>/dev/null
+
+        local count=0
+        while [ "$count" -lt 20 ]; do
+            if ! is_alive "$QS_PID" && ! is_alive "$LAUNCH_PID"; then
+                break
+            fi
+            sleep 0.05
+            ((count++))
+        done
+
+        for group in "$QS_PID" "$LAUNCH_PID"; do
+            [ -n "$group" ] && kill -KILL -- "-$group" 2>/dev/null
+        done
+        pkill -KILL -f "serpantinum-core screentime track" 2>/dev/null
+        bash "$FLUX_DIR/scripts/gamma.sh" stop 8>&- 9>&- >/dev/null 2>&1
+        command -v serpantinum-core >/dev/null 2>&1 && serpantinum-core quit 8>&- 9>&- >/dev/null 2>&1
+        command -v serpantinum-audio >/dev/null 2>&1 && serpantinum-audio ctl quit 8>&- 9>&- >/dev/null 2>&1
+    }
+
+    exec_current_daemon() {
+        CLEANUP_DONE=true
+        trap - SIGINT SIGTERM SIGHUP EXIT
+        exec 8>&- 9>&- 2>/dev/null
+        rm -f "$DAEMON_PID_FILE" 2>/dev/null
+        [ "$(cat "$LEGACY_PID_FILE" 2>/dev/null)" = "$$" ] && rm -f "$LEGACY_PID_FILE" 2>/dev/null
+        unset FLUX_DIR MAIN_QML
+        exec "$BASE_DIR/current/bin/fluxd" "${DAEMON_ARGS[@]}"
+    }
+
+    cleanup() {
+        if [ "$CLEANUP_DONE" = true ]; then
+            return
+        fi
+        CLEANUP_DONE=true
+        trap '' SIGINT SIGTERM SIGHUP
+
+        [ "$VERBOSE" = true ] && echo "$(t "daemon.shutting_down")"
+
+        stop_children
+
+        exec 8>&- 9>&- 2>/dev/null
+        [ "$(cat "$DAEMON_PID_FILE" 2>/dev/null)" = "$$" ] && rm -f "$DAEMON_PID_FILE" 2>/dev/null
+        [ "$(cat "$LEGACY_PID_FILE" 2>/dev/null)" = "$$" ] && rm -f "$LEGACY_PID_FILE" 2>/dev/null
+        exit 0
+    }
+
+    session_is_alive() {
+        local sock="${WAYLAND_DISPLAY:-}"
+        [ -n "$sock" ] || return 0
+        if [[ "$sock" != /* ]]; then
+            sock="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/$sock"
+        fi
+        [ -S "$sock" ]
+    }
+
+    within_crash_window() {
+        [ -z "$QS_START_TIME" ] || [ $(( $(date +%s) - QS_START_TIME )) -lt "$CRASH_WINDOW" ]
+    }
+
+    mark_clean_stop() {
+        [ "$START_COUNTED" = true ] && [ -f "$UPDATE_STATE_DIR/activation.json" ] || return 0
+        within_crash_window || return 0
+        : > "$UPDATE_STATE_DIR/clean_stop"
+    }
+
+    stopped_by_signal() {
+        case "$1" in
+            129|130|143) return 0 ;;
+        esac
+        return 1
+    }
+
+    on_signal() {
+        STOP_REQUESTED=true
+        mark_clean_stop
+        cleanup
+    }
+
+    trap on_signal SIGINT SIGTERM SIGHUP
+    trap cleanup EXIT
+
+    STATE_DIR_ROOT="${QS_STATE_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/flux}"
+    UPDATE_STATE_DIR="$STATE_DIR_ROOT/update"
+    ENGINE_PY="$FLUX_DIR/scripts/update/engine.py"
+
+    if [ -n "$BASE_DIR" ] && [ -f "$ENGINE_PY" ] && { [ -L "$BASE_DIR/pending" ] || [ -f "$UPDATE_STATE_DIR/activation.json" ]; }; then
+        mkdir -p "$UPDATE_STATE_DIR"
+        preflight_action="$(python3 -I "$ENGINE_PY" preflight --base "$BASE_DIR" --state "$STATE_DIR_ROOT" 2>>"$UPDATE_STATE_DIR/update.log" || echo "run")"
+        if [ "$preflight_action" = "activate" ] || [ "$preflight_action" = "rollback" ]; then
+            exec_current_daemon
+        fi
+        if [ -f "$UPDATE_STATE_DIR/activation.json" ]; then
+            START_COUNTED=true
+            post_action="$(python3 -I "$ENGINE_PY" post-activate --base "$BASE_DIR" --state "$STATE_DIR_ROOT" 2>>"$UPDATE_STATE_DIR/update.log" || echo "ok")"
+            if [ "$post_action" = "rollback" ]; then
+                exec_current_daemon
+            fi
+        fi
+    fi
+
+    if [ -n "$BASE_DIR" ] && [ -x "$BASE_DIR/current/bin/fluxd" ] && [ "$(realpath "$BASE_DIR/current" 2>/dev/null)" != "$TREE_ROOT" ]; then
+        exec_current_daemon
+    fi
+
+    [ "$VERBOSE" = true ] && echo "$(t "daemon.launching")"
+
+    [ -f "$STATE_DIR_ROOT/first-launch-checked" ] || bash "$FLUX_DIR/scripts/first_launch.sh" --skip-if-already-used 8>&- 9>&- >/dev/null 2>&1
+
+    (
+        [ -f "$STATE_DIR_ROOT/niri-overview-migrated" ] || bash "$FLUX_DIR/scripts/migrate_niri_overview.sh"
+        [ -f "$STATE_DIR_ROOT/cliphist-migrated" ] || bash "$FLUX_DIR/scripts/migrate_cliphist.sh"
+        command -v serpantinum-audio >/dev/null 2>&1 && serpantinum-audio start
+    ) 8>&- 9>&- >/dev/null 2>&1 &
+
+    setsid bash "$FLUX_DIR/quickshell/guide/wellbeing/launch_daemon.sh" 8>&- 9>&- &
+    LAUNCH_PID=$!
+
+    # On NVIDIA, keep wallpaper video decoding off the NVIDIA GPU: NVDEC keeps it at
+    # full clocks (~+8 W measured on a 1080p loop). Users can still override the variable.
+    if [ -d /proc/driver/nvidia ]; then
+        export QT_FFMPEG_DECODING_HW_DEVICE_TYPES="${QT_FFMPEG_DECODING_HW_DEVICE_TYPES-$(wallpaper_decoder)}"
+    fi
+    [ "$USE_VULKAN" = true ] && configure_vulkan
+    QS_LOG_RULES="quickshell.dbus.properties.warning=false;quickshell.service.sni.watcher.warning=false"
+    [ -n "${QT_LOGGING_RULES:-}" ] && QS_LOG_RULES="${QS_LOG_RULES};${QT_LOGGING_RULES}"
+    QS_START_TIME="$(date +%s)"
+    setsid quickshell --log-rules "$QS_LOG_RULES" -p "$MAIN_QML" 8>&- 9>&- &
+    QS_PID=$!
+
+    SWEEP_PID=""
+    if [ "$LEGACY_PID_FILE" != "$DAEMON_PID_FILE" ]; then
+        sleep 5 8>&- 9>&- &
+        SWEEP_PID=$!
+    fi
+
+    while kill -0 "$QS_PID" 2>/dev/null; do
+        if [ -z "$SWEEP_PID" ]; then
+            wait "$QS_PID" 2>/dev/null
+            continue
+        fi
+        wait -n "$QS_PID" "$SWEEP_PID" 2>/dev/null
+        kill -0 "$SWEEP_PID" 2>/dev/null && continue
+        SWEEP_PID=""
+        for legacy_pid in $(legacy_daemon_pids); do
+            for child in $(pgrep -P "$legacy_pid"); do
+                kill -TERM -- "-$child" 2>/dev/null
+            done
+            kill -KILL "$legacy_pid" 2>/dev/null
+        done
+        echo $$ > "$LEGACY_PID_FILE" 2>/dev/null
+    done
+
+    wait "$QS_PID" 2>/dev/null
+    QS_EXIT=$?
+
+    if [ "$STOP_REQUESTED" = false ] && [ "$START_COUNTED" = true ] && [ -f "$UPDATE_STATE_DIR/activation.json" ] && within_crash_window; then
+        sleep "${FLUX_UPDATE_SESSION_GRACE:-2}" &
+        wait $!
+        if stopped_by_signal "$QS_EXIT" || ! session_is_alive; then
+            mark_clean_stop
+        elif [ "$STOP_REQUESTED" = false ]; then
+            if python3 -I "$ENGINE_PY" rollback --reason start_failed --exit-code "$QS_EXIT" --base "$BASE_DIR" --state "$STATE_DIR_ROOT" 2>>"$UPDATE_STATE_DIR/update.log"; then
+                stop_children
+                exec_current_daemon
+            fi
+        fi
+    fi
+fi

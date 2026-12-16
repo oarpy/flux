@@ -1,0 +1,17 @@
+{
+  "name": "Micro",
+  "category": "editors",
+  "icon": "",
+  "hint": "select_in_app",
+  "detect": {
+    "bin": [
+      "micro"
+    ]
+  },
+  "templates": [
+    {
+      "input": "flux.micro",
+      "output": "$XDG_CONFIG_HOME/micro/colorschemes/flux.micro"
+    }
+  ]
+}

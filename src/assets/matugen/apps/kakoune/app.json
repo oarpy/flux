@@ -1,0 +1,26 @@
+{
+  "name": "Kakoune",
+  "category": "editors",
+  "icon": "󰘧",
+  "hint": "restart",
+  "detect": {
+    "bin": [
+      "kak"
+    ]
+  },
+  "templates": [
+    {
+      "input": "flux.kak",
+      "output": "$XDG_CONFIG_HOME/kak/colors/flux.kak"
+    }
+  ],
+  "integrate": [
+    {
+      "type": "line",
+      "file": "$XDG_CONFIG_HOME/kak/kakrc",
+      "line": "colorscheme flux",
+      "disable": "^\\s*colorscheme\\s",
+      "create": true
+    }
+  ]
+}
