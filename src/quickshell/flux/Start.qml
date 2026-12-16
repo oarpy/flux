@@ -295,13 +295,16 @@ PanelWindow {
             reverse: true
         }
 
-        Snake {
+        FluxField {
             anchors.fill: parent
             z: 1
             opacity: window.introPhase * 0.6
             running: window.introPhase > 0
             unit: window.s(100) / 100
+            lines: 7
+            speed: 0.6
             color: window.blue
+            accentColor: window.mauve
             shadowStrength: (0.299 * window.base.r + 0.587 * window.base.g + 0.114 * window.base.b) < 0.5 ? 0.56 : 0.36
         }
 

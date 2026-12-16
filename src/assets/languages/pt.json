@@ -2246,7 +2246,7 @@
       "no_results": "Nada encontrado"
     },
     "types": {
-      "snake": "Cobra",
+      "flow": "Flow",
       "clock": "Relógio",
       "music": "Música",
       "weather": "Clima",
@@ -2318,8 +2318,8 @@
       "no_contributions": "Nenhuma contribuição encontrada"
     },
     "settings": {
-      "snakeLength": "Comprimento",
-      "snakeSpeed": "Velocidade",
+      "flowLines": "Linhas",
+      "flowSpeed": "Velocidade",
       "lyricsLines": "Linhas",
       "lyricsAlignment": "Alinhamento",
       "lyricsFontSize": "Tamanho da fonte",

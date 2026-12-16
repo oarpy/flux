@@ -2246,7 +2246,7 @@
       "no_results": "Hiçbir şey bulunamadı"
     },
     "types": {
-      "snake": "Yılan",
+      "flow": "Flow",
       "clock": "Saat",
       "music": "Müzik",
       "weather": "Hava Durumu",
@@ -2318,8 +2318,8 @@
       "no_contributions": "Katkı bulunamadı"
     },
     "settings": {
-      "snakeLength": "Uzunluk",
-      "snakeSpeed": "Hız",
+      "flowLines": "Satırlar",
+      "flowSpeed": "Hız",
       "lyricsLines": "Satırlar",
       "lyricsAlignment": "Hizalama",
       "lyricsFontSize": "Yazı tipi boyutu",

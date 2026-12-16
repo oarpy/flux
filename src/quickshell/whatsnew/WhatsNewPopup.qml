@@ -128,12 +128,13 @@ ShellOverlayWindow {
                     color: Qt.alpha(ThemeBackend.mauve, 0.16)
                 }
 
-                Snake {
+                FluxField {
                     anchors.fill: parent
                     running: true
                     unit: popup.s(55) / 100
                     speed: 0.25
-                    segments: 32
+                    lines: 4
+                    edgeFade: 0.08
                     color: ThemeBackend.mauve
                     opacity: 0.22 * popup.reveal
                 }

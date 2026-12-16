@@ -2246,7 +2246,7 @@
       "no_results": "Nothing found"
     },
     "types": {
-      "snake": "Snake",
+      "flow": "Flow",
       "clock": "Clock",
       "music": "Music",
       "weather": "Weather",
@@ -2318,8 +2318,8 @@
       "no_contributions": "No contributions found"
     },
     "settings": {
-      "snakeLength": "Length",
-      "snakeSpeed": "Speed",
+      "flowLines": "Lines",
+      "flowSpeed": "Speed",
       "lyricsLines": "Lines",
       "lyricsAlignment": "Alignment",
       "lyricsFontSize": "Font size",

@@ -2246,7 +2246,7 @@
       "no_results": "Нищо не е намерено"
     },
     "types": {
-      "snake": "Змия",
+      "flow": "Flow",
       "clock": "Часовник",
       "music": "Музика",
       "weather": "Времето",
@@ -2318,8 +2318,8 @@
       "no_contributions": "Няма намерени приноси"
     },
     "settings": {
-      "snakeLength": "Дължина",
-      "snakeSpeed": "Скорост",
+      "flowLines": "Редове",
+      "flowSpeed": "Скорост",
       "lyricsLines": "Редове",
       "lyricsAlignment": "Подравняване",
       "lyricsFontSize": "Размер на шрифта",

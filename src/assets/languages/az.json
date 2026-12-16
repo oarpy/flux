@@ -2246,7 +2246,7 @@
       "no_results": "Heç nə tapılmadı"
     },
     "types": {
-      "snake": "İlan",
+      "flow": "Flow",
       "clock": "Saat",
       "music": "Musiqi",
       "weather": "Hava",
@@ -2318,8 +2318,8 @@
       "no_contributions": "Heç bir töhfə tapılmadı"
     },
     "settings": {
-      "snakeLength": "Uzunluq",
-      "snakeSpeed": "Sürət",
+      "flowLines": "Sətirlər",
+      "flowSpeed": "Sürət",
       "lyricsLines": "Sətirlər",
       "lyricsAlignment": "Hizalama",
       "lyricsFontSize": "Şrift ölçüsü",

@@ -2247,7 +2247,7 @@
       "no_results": "Ничего не найдено"
     },
     "types": {
-      "snake": "Змейка",
+      "flow": "Flow",
       "clock": "Часы",
       "music": "Музыка",
       "weather": "Погода",
@@ -2319,8 +2319,8 @@
       "no_contributions": "Контрибуции не найдены"
     },
     "settings": {
-      "snakeLength": "Длина",
-      "snakeSpeed": "Скорость",
+      "flowLines": "Строки",
+      "flowSpeed": "Скорость",
       "lyricsLines": "Строки",
       "lyricsAlignment": "Выравнивание",
       "lyricsFontSize": "Размер шрифта",

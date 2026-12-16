@@ -2246,7 +2246,7 @@
       "no_results": "چیزی پیدا نشد"
     },
     "types": {
-      "snake": "مار",
+      "flow": "Flow",
       "clock": "ساعت",
       "music": "موسیقی",
       "weather": "آب‌وهوا",
@@ -2318,8 +2318,8 @@
       "no_contributions": "هیچ مشارکتی پیدا نشد"
     },
     "settings": {
-      "snakeLength": "طول",
-      "snakeSpeed": "سرعت",
+      "flowLines": "سطرها",
+      "flowSpeed": "سرعت",
       "lyricsLines": "سطرها",
       "lyricsAlignment": "تراز",
       "lyricsFontSize": "اندازه قلم",

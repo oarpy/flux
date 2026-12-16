@@ -2246,7 +2246,7 @@
       "no_results": "Tidak ada yang ditemukan"
     },
     "types": {
-      "snake": "Ular",
+      "flow": "Flow",
       "clock": "Jam",
       "music": "Musik",
       "weather": "Cuaca",
@@ -2318,8 +2318,8 @@
       "no_contributions": "Tidak ada kontribusi yang ditemukan"
     },
     "settings": {
-      "snakeLength": "Panjang",
-      "snakeSpeed": "Kecepatan",
+      "flowLines": "Baris",
+      "flowSpeed": "Kecepatan",
       "lyricsLines": "Baris",
       "lyricsAlignment": "Perataan",
       "lyricsFontSize": "Ukuran font",

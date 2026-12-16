@@ -631,7 +631,7 @@
       "no_results": "Nic nie znaleziono"
     },
     "types": {
-      "snake": "Wąż",
+      "flow": "Flow",
       "clock": "Zegar",
       "music": "Muzyka",
       "weather": "Pogoda",
@@ -703,8 +703,8 @@
       "no_contributions": "Nie znaleziono aktywności"
     },
     "settings": {
-      "snakeLength": "Długość",
-      "snakeSpeed": "Prędkość",
+      "flowLines": "Linie",
+      "flowSpeed": "Prędkość",
       "lyricsLines": "Linie",
       "lyricsAlignment": "Wyrównanie",
       "lyricsFontSize": "Rozmiar czcionki",

@@ -625,7 +625,7 @@
       "no_results": "見つかりませんでした"
     },
     "types": {
-      "snake": "ヘビ",
+      "flow": "Flow",
       "clock": "時計",
       "music": "音楽",
       "weather": "天気",
@@ -697,8 +697,8 @@
       "no_contributions": "コントリビューションが見つかりません"
     },
     "settings": {
-      "snakeLength": "長さ",
-      "snakeSpeed": "速度",
+      "flowLines": "行数",
+      "flowSpeed": "速度",
       "lyricsLines": "行数",
       "lyricsAlignment": "配置",
       "lyricsFontSize": "フォントサイズ",

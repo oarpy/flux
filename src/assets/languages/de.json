@@ -2247,7 +2247,7 @@
       "no_results": "Nichts gefunden"
     },
     "types": {
-      "snake": "Schlange",
+      "flow": "Flow",
       "clock": "Uhr",
       "music": "Musik",
       "weather": "Wetter",
@@ -2319,8 +2319,8 @@
       "no_contributions": "Keine Beiträge gefunden"
     },
     "settings": {
-      "snakeLength": "Länge",
-      "snakeSpeed": "Geschwindigkeit",
+      "flowLines": "Zeilen",
+      "flowSpeed": "Geschwindigkeit",
       "lyricsLines": "Zeilen",
       "lyricsAlignment": "Ausrichtung",
       "lyricsFontSize": "Schriftgröße",

@@ -2246,7 +2246,7 @@
       "no_results": "Ոչինչ չի գտնվել"
     },
     "types": {
-      "snake": "Օձ",
+      "flow": "Flow",
       "clock": "Ժամացույց",
       "music": "Երաժշտություն",
       "weather": "Եղանակ",
@@ -2318,8 +2318,8 @@
       "no_contributions": "Ներդրումներ չեն գտնվել"
     },
     "settings": {
-      "snakeLength": "Երկարություն",
-      "snakeSpeed": "Արագություն",
+      "flowLines": "Տողեր",
+      "flowSpeed": "Արագություն",
       "lyricsLines": "Տողեր",
       "lyricsAlignment": "Հավասարեցում",
       "lyricsFontSize": "Տառաչափ",

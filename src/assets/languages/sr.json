@@ -2255,7 +2255,7 @@
       "no_results": "Ништа није пронађено"
     },
     "types": {
-      "snake": "Змија",
+      "flow": "Flow",
       "clock": "Сат",
       "music": "Глазба",
       "weather": "Време",
@@ -2327,8 +2327,8 @@
       "no_contributions": "Нису пронађени доприноси"
     },
     "settings": {
-      "snakeLength": "Дужина",
-      "snakeSpeed": "Брзина",
+      "flowLines": "Ретци",
+      "flowSpeed": "Брзина",
       "lyricsLines": "Ретци",
       "lyricsAlignment": "Поравнање",
       "lyricsFontSize": "Величина фонта",

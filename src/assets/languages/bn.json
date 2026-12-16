@@ -2246,7 +2246,7 @@
       "no_results": "কিছু পাওয়া যায়নি"
     },
     "types": {
-      "snake": "সাপ",
+      "flow": "Flow",
       "clock": "ঘড়ি",
       "music": "মিউজিক",
       "weather": "আবহাওয়া",
@@ -2318,8 +2318,8 @@
       "no_contributions": "কোনো কন্ট্রিবিউশন পাওয়া যায়নি"
     },
     "settings": {
-      "snakeLength": "দৈর্ঘ্য",
-      "snakeSpeed": "স্পিড",
+      "flowLines": "লাইন",
+      "flowSpeed": "স্পিড",
       "lyricsLines": "লাইন",
       "lyricsAlignment": "অ্যালাইনমেন্ট",
       "lyricsFontSize": "ফন্ট সাইজ",

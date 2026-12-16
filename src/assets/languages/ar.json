@@ -2678,8 +2678,8 @@
       "no_results": "لم يتم العثور على شيء"
     },
     "settings": {
-      "snakeLength": "الطول",
-      "snakeSpeed": "السرعة",
+      "flowLines": "عدد الأسطر",
+      "flowSpeed": "السرعة",
       "lyricsAlignment": "محاذاة الكلمات",
       "lyricsFontSize": "حجم الخط",
       "lyricsLines": "عدد الأسطر",
@@ -2698,7 +2698,7 @@
       "name": "التحكم بالنظام"
     },
     "types": {
-      "snake": "ثعبان",
+      "flow": "Flow",
       "battery": "البطارية",
       "clock": "الساعة",
       "github": "GitHub",

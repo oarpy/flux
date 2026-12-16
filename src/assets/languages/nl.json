@@ -2246,7 +2246,7 @@
       "no_results": "Niets gevonden"
     },
     "types": {
-      "snake": "Slang",
+      "flow": "Flow",
       "clock": "Klok",
       "music": "Muziek",
       "weather": "Weer",
@@ -2318,8 +2318,8 @@
       "no_contributions": "Geen bijdragen gevonden"
     },
     "settings": {
-      "snakeLength": "Lengte",
-      "snakeSpeed": "Snelheid",
+      "flowLines": "Regels",
+      "flowSpeed": "Snelheid",
       "lyricsLines": "Regels",
       "lyricsAlignment": "Uitlijning",
       "lyricsFontSize": "Lettergrootte",

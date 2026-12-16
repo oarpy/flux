@@ -2246,7 +2246,7 @@
       "no_results": "कुछ नहीं मिला"
     },
     "types": {
-      "snake": "साँप",
+      "flow": "Flow",
       "clock": "घड़ी",
       "music": "संगीत",
       "weather": "मौसम",
@@ -2318,8 +2318,8 @@
       "no_contributions": "कोई योगदान नहीं मिला"
     },
     "settings": {
-      "snakeLength": "लंबाई",
-      "snakeSpeed": "गति",
+      "flowLines": "पंक्तियां",
+      "flowSpeed": "गति",
       "lyricsLines": "पंक्तियां",
       "lyricsAlignment": "संरेखण",
       "lyricsFontSize": "फ़ॉन्ट आकार",

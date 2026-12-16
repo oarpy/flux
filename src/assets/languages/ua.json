@@ -2247,7 +2247,7 @@
       "no_results": "Нічого не знайдено"
     },
     "types": {
-      "snake": "Змійка",
+      "flow": "Flow",
       "clock": "Годинник",
       "music": "Музика",
       "weather": "Погода",
@@ -2319,8 +2319,8 @@
       "no_contributions": "Контрибуцій не знайдено"
     },
     "settings": {
-      "snakeLength": "Довжина",
-      "snakeSpeed": "Швидкість",
+      "flowLines": "Рядки",
+      "flowSpeed": "Швидкість",
       "lyricsLines": "Рядки",
       "lyricsAlignment": "Вирівнювання",
       "lyricsFontSize": "Розмір шрифту",

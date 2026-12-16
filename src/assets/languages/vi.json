@@ -2246,7 +2246,7 @@
       "no_results": "Không tìm thấy gì"
     },
     "types": {
-      "snake": "Rắn",
+      "flow": "Flow",
       "clock": "Đồng hồ",
       "music": "Nhạc",
       "weather": "Thời tiết",
@@ -2318,8 +2318,8 @@
       "no_contributions": "Không tìm thấy đóng góp nào"
     },
     "settings": {
-      "snakeLength": "Độ dài",
-      "snakeSpeed": "Tốc độ",
+      "flowLines": "Dòng",
+      "flowSpeed": "Tốc độ",
       "lyricsLines": "Dòng",
       "lyricsAlignment": "Căn chỉnh",
       "lyricsFontSize": "Cỡ chữ",

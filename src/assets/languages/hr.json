@@ -2246,7 +2246,7 @@
       "no_results": "Ništa nije pronađeno"
     },
     "types": {
-      "snake": "Zmija",
+      "flow": "Flow",
       "clock": "Sat",
       "music": "Glazba",
       "weather": "Vrijeme",
@@ -2318,8 +2318,8 @@
       "no_contributions": "Nisu pronađeni doprinosi"
     },
     "settings": {
-      "snakeLength": "Duljina",
-      "snakeSpeed": "Brzina",
+      "flowLines": "Retci",
+      "flowSpeed": "Brzina",
       "lyricsLines": "Retci",
       "lyricsAlignment": "Poravnanje",
       "lyricsFontSize": "Veličina fonta",

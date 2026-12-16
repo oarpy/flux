@@ -116,9 +116,9 @@ QtObject {
                 }
             ]
         },
-        "snake": {
-            name: I18n.t("widgets.types.snake", "Snake"),
-            icon: String.fromCodePoint(0xF150E),
+        "flow": {
+            name: I18n.t("widgets.types.flow", "Flow"),
+            icon: String.fromCodePoint(0xF078D),
             category: "media",
             defaultWidth: 960,
             defaultWidthRatio: 0.5,
@@ -126,7 +126,7 @@ QtObject {
             defaultHeightRatio: 0.5,
             defaultVariant: "default",
             variants: {
-                "default": { file: "faces/snake/SnakeFace.qml", icon: "1", label: I18n.t("widgets.variants.default", "Default") }
+                "default": { file: "faces/flow/FlowFace.qml", icon: "1", label: I18n.t("widgets.variants.default", "Default") }
             },
             additionalSettings: [
                 {
@@ -139,20 +139,20 @@ QtObject {
                     textColor: "mauve"
                 },
                 {
-                    id: "snakeLength",
+                    id: "flowLines",
                     type: "number",
-                    property: "snakeLength",
+                    property: "flowLines",
                     row: "bottom",
-                    defaultValue: 48,
-                    min: 16,
-                    max: 96,
-                    step: 4,
+                    defaultValue: 5,
+                    min: 1,
+                    max: 9,
+                    step: 1,
                     decimals: 0
                 },
                 {
-                    id: "snakeSpeed",
+                    id: "flowSpeed",
                     type: "number",
-                    property: "snakeSpeed",
+                    property: "flowSpeed",
                     row: "bottom",
                     defaultValue: 1,
                     min: 0.25,
