@@ -39,7 +39,7 @@ run_deps() {
         pm_full_upgrade() { :; }
         pm_sync_repos() { :; }
         pm_bootstrap_helper() { :; }
-        pm_missing_pkgs() { printf "%s\n" "$@" > "$PROJECT_ROOT/requested"; }
+        pm_missing_pkgs() { printf "%s\n" "$@" > "$PROJECT_ROOT/requested"; printf "%s\n" "$@"; }
         pm_install_batch() { PM_BATCH_LEFT=(); }
         ensure_quickshell_version() { :; }
         install_fonts() { :; }
@@ -88,6 +88,21 @@ if [[ " $requested " == *" glab "* ]]; then
 else
     PASS=$((PASS + 1))
 fi
+
+# An optional app is skipped when what it provides is already installed
+# (e.g. CachyOS ships pdfcraft, which conflicts with artcraft-pdfcraft-bin).
+checks="$(run_deps "$REPO_ROOT" 'optional_catalog_checks | tr "\n" " "')"
+assert_contains "catalog checks the provided name" " pdfcraft " " $checks"
+run_deps "$TMP_ROOT/run" 'pm_missing_pkgs() { local p; for p in "$@"; do [ "$p" = pdfcraft ] || echo "$p"; done; printf "%s\n" "$@" > "$PROJECT_ROOT/requested"; }
+    set_optional_pkgs artcraft-pdfcraft-bin glab; install_dependencies current true hyprland >/dev/null'
+requested="$(tr '\n' ' ' < "$TMP_ROOT/run/requested")"
+if [[ " $requested " == *" artcraft-pdfcraft-bin "* ]]; then
+    echo "FAIL: optional app is not reinstalled when its provided name is present ($requested)"
+    FAIL=$((FAIL + 1))
+else
+    PASS=$((PASS + 1))
+fi
+assert_contains "other optionals are still requested" " glab " " $requested"
 
 # step_runner turns OPTIONAL_PKGS_STR into the validated list.
 grep -q 'set_optional_pkgs' "$REPO_ROOT/install/modules/step_runner.sh" \

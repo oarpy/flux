@@ -706,6 +706,18 @@ class OptionalPackagesTests(unittest.TestCase):
                 for ln in app.term.frames[-1]:
                     self.assertLessEqual(tui.display_width(ln), cols)
 
+    def test_provided_name_counts_as_installed(self):
+        app = self.make_app()
+        app.state.package_installed["pdfcraft"] = True
+        app.state.package_installed.pop("artcraft-pdfcraft-bin", None)
+        row = next(r for r in app.optional_rows() if r["kind"] == "pkg" and r["name"] == "artcraft-pdfcraft-bin")
+        self.assertTrue(row["installed"])
+        cats = tui.load_optional_catalog(str(REPO))
+        entry = next(p for c in cats for p in c["packages"] if p["name"] == "artcraft-pdfcraft-bin")
+        self.assertEqual(entry["check"], "pdfcraft")
+        plain = next(p for c in cats for p in c["packages"] if p["name"] == "glab")
+        self.assertEqual(plain["check"], "glab")
+
     def test_real_context_loads_catalog(self):
         with tempfile.TemporaryDirectory() as tmp:
             ctx = Path(tmp) / "ctx.json"

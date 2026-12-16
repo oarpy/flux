@@ -207,9 +207,10 @@ optional_catalog_file() {
     printf '%s/install/optional-packages.json' "${PROJECT_ROOT:-$(dirname "$(dirname "$(realpath "${BASH_SOURCE[0]}")")")}"
 }
 
-# Package names offered as optional, one per line. A missing or broken
-# catalog offers nothing.
-optional_catalog_names() {
+# One "name<TAB>check" line per optional app: the package to install and the
+# name whose presence means it is already installed (its "provides", or the
+# name itself). A missing or broken catalog offers nothing.
+optional_catalog_entries() {
     local catalog
     catalog="$(optional_catalog_file)"
     [ -f "$catalog" ] || return 0
@@ -223,8 +224,38 @@ except (OSError, ValueError):
 for cat in data.get("categories", []) if isinstance(data, dict) else []:
     for pkg in cat.get("packages", []):
         if isinstance(pkg, dict) and pkg.get("name"):
-            print(pkg["name"])
+            print(f"{pkg['name']}\t{pkg.get('provides') or pkg['name']}")
 PY
+}
+
+optional_catalog_names() {
+    optional_catalog_entries | cut -f1
+}
+
+optional_catalog_checks() {
+    optional_catalog_entries | cut -f2
+}
+
+# Selected optional apps that are not installed yet. One whose provided name
+# is already present (e.g. CachyOS's pdfcraft for artcraft-pdfcraft-bin) is
+# left alone instead of clashing with it.
+optional_pkgs_to_install() {
+    [ ${#OPTIONAL_PKGS[@]} -gt 0 ] || return 0
+    local -A check_of=() missing=()
+    local name check checks=()
+    while IFS=$'\t' read -r name check; do
+        [ -n "$name" ] && check_of["$name"]="$check"
+    done < <(optional_catalog_entries)
+    for name in "${OPTIONAL_PKGS[@]}"; do
+        checks+=("${check_of[$name]:-$name}")
+    done
+    while IFS= read -r check; do
+        [ -n "$check" ] && missing["$check"]=1
+    done < <(pm_missing_pkgs "${checks[@]}")
+    for name in "${OPTIONAL_PKGS[@]}"; do
+        [ -n "${missing[${check_of[$name]:-$name}]:-}" ] && printf '%s\n' "$name"
+    done
+    return 0
 }
 
 # Sets OPTIONAL_PKGS to the given names that are in the catalog, without
@@ -267,7 +298,9 @@ install_dependencies() {
         target_list+=("${sddm_pkgs[@]}")
     fi
     target_list+=("${PM_EXTRA_PKGS[@]}")
-    target_list+=("${OPTIONAL_PKGS[@]}")
+    local optional_todo=()
+    mapfile -t optional_todo < <(optional_pkgs_to_install)
+    target_list+=("${optional_todo[@]}")
 
     if [[ ("$install_state" == "fresh" || "$install_state" == "legacy") && "$is_reinstall" != "true" ]]; then
         pm_full_upgrade

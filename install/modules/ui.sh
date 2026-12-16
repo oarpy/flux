@@ -408,7 +408,7 @@ run_installer_ui() {
         all_candidates+=("$(compositor_package_name "$comp")")
     done
     local optional_names=()
-    mapfile -t optional_names < <(optional_catalog_names)
+    mapfile -t optional_names < <(optional_catalog_checks)
     all_candidates+=("${optional_names[@]}")
 
     local missing_raw

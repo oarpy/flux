@@ -139,7 +139,9 @@ def load_optional_catalog(project_root):
     """Optional apps offered by the installer, grouped by category.
 
     A missing or malformed catalog yields no optional packages rather than
-    breaking the installer.
+    breaking the installer. "check" is the name whose presence means the app
+    is already installed: the package's own name, or what it provides (so
+    artcraft-pdfcraft-bin counts as installed when any pdfcraft is).
     """
     path = os.path.join(project_root, OPTIONAL_CATALOG_FILE)
     try:
@@ -150,7 +152,12 @@ def load_optional_catalog(project_root):
     cats = []
     for cat in data.get("categories", []) if isinstance(data, dict) else []:
         pkgs = [
-            {"name": str(p["name"]), "label": str(p.get("label") or p["name"]), "aur": bool(p.get("aur", False))}
+            {
+                "name": str(p["name"]),
+                "label": str(p.get("label") or p["name"]),
+                "aur": bool(p.get("aur", False)),
+                "check": str(p.get("provides") or p["name"]),
+            }
             for p in cat.get("packages", [])
             if isinstance(p, dict) and p.get("name")
         ]
@@ -954,7 +961,7 @@ def build_preview_state(project_root, state_mode, auth_demo):
     simulated_optional_installed = {"firefox", "neovim", "mpv", "btop"}
     for cat in optional_catalog:
         for pkg in cat["packages"]:
-            pkg_status[pkg["name"]] = pkg["name"] in simulated_optional_installed
+            pkg_status[pkg["check"]] = pkg["check"] in simulated_optional_installed
     user_name = os.environ.get("USER") or "flux"
     return InstallerState(
         preview=True,
@@ -1268,7 +1275,7 @@ class InstallerTUI:
                     "name": p["name"],
                     "label": p["label"],
                     "aur": p["aur"],
-                    "installed": bool(self.state.package_installed.get(p["name"], False)),
+                    "installed": bool(self.state.package_installed.get(p["check"], False)),
                     "selected": p["name"] in self.state.optional_selected,
                 })
         return rows

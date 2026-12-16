@@ -56,9 +56,9 @@
       "label": "Productivity",
       "packages": [
         {"name": "obsidian", "label": "Obsidian"},
-        {"name": "wordcraft", "label": "Wordcraft", "aur": true},
-        {"name": "gridcraft", "label": "Gridcraft", "aur": true},
-        {"name": "pdfcraft", "label": "Pdfcraft", "aur": true},
+        {"name": "artcraft-wordcraft-bin", "label": "Wordcraft", "aur": true, "provides": "wordcraft"},
+        {"name": "artcraft-gridcraft-bin", "label": "Gridcraft", "aur": true, "provides": "gridcraft"},
+        {"name": "artcraft-pdfcraft-bin", "label": "Pdfcraft", "aur": true, "provides": "pdfcraft"},
         {"name": "bitwarden", "label": "Bitwarden"},
         {"name": "keepassxc", "label": "KeePassXC"},
         {"name": "btop", "label": "btop"}
