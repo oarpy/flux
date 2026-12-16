@@ -8,6 +8,8 @@ export interface Env {
   GITHUB_BRANCH?: string;
   ADMIN_LOGINS: string;
   ALLOWED_ORIGINS: string;
+  // Public site root including any base path; origins above never carry one.
+  SITE_URL?: string;
   GITHUB_CLIENT_ID?: string;
   GITHUB_CLIENT_SECRET?: string;
   GITHUB_TOKEN?: string;

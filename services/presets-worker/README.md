@@ -94,9 +94,9 @@ Nothing below has been run. Do it in this order.
    - `SESSION_SECRET`: `openssl rand -hex 32`
    - `IP_SALT`: `openssl rand -hex 32`
    - optional `TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID` for new-upload notifications
-7. **Vars** in `wrangler.jsonc` are already set: `GITHUB_REPO=oarpy/flux-presets`, `GITHUB_BRANCH=main`, `ADMIN_LOGINS=oarpy`, `ALLOWED_ORIGINS=https://oarpy.github.io/flux` (dev adds `http://localhost:3000`), `ENVIRONMENT=production`. Do not set `ENVIRONMENT=dev` in production: it enables dev-login.
+7. **Vars** in `wrangler.jsonc` are already set: `GITHUB_REPO=oarpy/flux-presets`, `GITHUB_BRANCH=main`, `ADMIN_LOGINS=oarpy`, `ALLOWED_ORIGINS=https://oarpy.github.io` (an origin, never a path; dev adds `http://localhost:3000`), `SITE_URL=https://oarpy.github.io/flux` (used for links back to the site), `ENVIRONMENT=production`. Do not set `ENVIRONMENT=dev` in production: it enables dev-login.
 8. **Deploy**: `npx wrangler deploy`.
-9. **Domain**: `routes` in `wrangler.jsonc` attaches the custom domain `flux-presets.oarpy-work.workers.dev` (the `oarpy.github.io/flux` zone is on Cloudflare) and `workers_dev` keeps `flux-presets.oarpy-work.workers.dev` up, because older shells still point `apiBase` in `CommunityPresets.qml` there. The edge cache only works on the custom domain. The zone's Browser Cache TTL is set to Respect Existing Headers, so browsers keep the worker's `max-age`.
+9. **Domain**: the worker is served from `flux-presets.oarpy-work.workers.dev` (`workers_dev: true`), which is what `apiBase` in `CommunityPresets.qml` points at. To use a custom domain later, add a `routes` entry with `custom_domain: true` and update `apiBase` and the site config.
 10. **Smoke test**: `curl https://flux-presets.oarpy-work.workers.dev/v1/presets` returns `{"presets":[],"next":null}`; `https://flux-presets.oarpy-work.workers.dev/v1/auth/dev-login?login=x` returns 404; sign in through the site, upload a preset, check the release `p-<id>` and `presets/<id>/` in the data repo.
 
 GitHub release asset digests (`sha256:...`) are compared with `wallpaperSha256` and `videoSha256` when GitHub returns them; the upload is rolled back on mismatch.

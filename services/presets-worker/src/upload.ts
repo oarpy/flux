@@ -483,7 +483,7 @@ export async function uploadPreset(ctx: Ctx): Promise<Response> {
 function notifyTelegram(ctx: Ctx, id: string, name: string, login: string): void {
   const { TELEGRAM_TOKEN, TELEGRAM_CHAT_ID } = ctx.env;
   if (!TELEGRAM_TOKEN || !TELEGRAM_CHAT_ID) return;
-  const site = allowedOrigins(ctx.env)[0] ?? "";
+  const site = (ctx.env.SITE_URL ?? allowedOrigins(ctx.env)[0] ?? "").replace(/\/$/, "");
   ctx.ec.waitUntil(
     fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`, {
       method: "POST",

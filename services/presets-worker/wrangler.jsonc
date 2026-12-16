@@ -4,9 +4,8 @@
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
-  "routes": [{ "pattern": "flux-presets.oarpy-work.workers.dev", "custom_domain": true }],
   "d1_databases": [
-    { "binding": "DB", "database_name": "presets_db", "database_id": "2c1c6ba1-2f3f-4e50-b486-fd3db88380e4", "migrations_dir": "migrations" }
+    { "binding": "DB", "database_name": "presets_db", "database_id": "REPLACE_WITH_ID_FROM_wrangler_d1_create", "migrations_dir": "migrations" }
   ],
   "ratelimits": [
     { "name": "COMMENT_LIMITER", "namespace_id": "1001", "simple": { "limit": 1, "period": 60 } },
@@ -18,7 +17,8 @@
     "GITHUB_REPO": "oarpy/flux-presets",
     "GITHUB_BRANCH": "main",
     "ADMIN_LOGINS": "oarpy",
-    "ALLOWED_ORIGINS": "https://oarpy.github.io/flux"
+    "ALLOWED_ORIGINS": "https://oarpy.github.io",
+    "SITE_URL": "https://oarpy.github.io/flux"
   },
   "env": {
     "dev": {
@@ -28,7 +28,8 @@
         "GITHUB_REPO": "oarpy/flux-presets",
         "GITHUB_BRANCH": "main",
         "ADMIN_LOGINS": "admin",
-        "ALLOWED_ORIGINS": "https://oarpy.github.io/flux,http://localhost:3000"
+        "ALLOWED_ORIGINS": "https://oarpy.github.io,http://localhost:3000",
+        "SITE_URL": "http://localhost:3000"
       },
       "d1_databases": [
         { "binding": "DB", "database_name": "presets_db", "database_id": "local-dev", "migrations_dir": "migrations" }
