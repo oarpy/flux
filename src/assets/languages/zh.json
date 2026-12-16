@@ -2691,17 +2691,17 @@
     "audio": {
       "building": "此系统没有预编译的音频引擎，正在从源代码构建...",
       "checksum_failed": "音频引擎下载未通过校验和检查，已跳过。",
-      "download_failed": "无法下载 Flux 音频引擎，已跳过。您可以稍后从 github.com/oarpy/serpantinum-audio 安装。",
+      "download_failed": "无法下载 Flux 音频引擎，已跳过。您可以稍后从 github.com/ilyamiro/serpantinum-audio 安装。",
       "installed": "已安装 Flux 音频引擎 {version}",
-      "install_failed": "安装 Flux 音频引擎失败。在从 github.com/oarpy/serpantinum-audio 安装之前，均衡器将无法使用。",
+      "install_failed": "安装 Flux 音频引擎失败。在从 github.com/ilyamiro/serpantinum-audio 安装之前，均衡器将无法使用。",
       "installing": "正在安装 Flux 音频引擎...",
       "up_to_date": "-> Flux 音频引擎 {version} 已安装。"
     },
     "core": {
       "checksum_failed": "核心服务下载未通过校验和检查，已跳过。",
-      "download_failed": "无法下载 Flux 核心服务，已跳过。您可以稍后从 github.com/oarpy/serpantinum-core 安装。",
+      "download_failed": "无法下载 Flux 核心服务，已跳过。您可以稍后从 github.com/ilyamiro/serpantinum-core 安装。",
       "installed": "已安装 Flux 核心服务 {version}",
-      "install_failed": "安装 Flux 核心服务失败。在从 github.com/oarpy/serpantinum-core 安装之前，系统使用情况、键盘锁定指示器和剪贴板将无法使用。",
+      "install_failed": "安装 Flux 核心服务失败。在从 github.com/ilyamiro/serpantinum-core 安装之前，系统使用情况、键盘锁定指示器和剪贴板将无法使用。",
       "installing": "正在安装 Flux 核心服务...",
       "unsupported_arch": "预编译的核心服务包仅提供 x86_64 版本，已跳过。",
       "up_to_date": "-> Flux 核心服务 {version} 已安装。"
@@ -2710,22 +2710,22 @@
       "downloading": "正在下载壁纸包...",
       "installing": "正在安装壁纸",
       "up_to_date": "-> 壁纸包 {version} 已安装。",
-      "download_failed": "无法下载壁纸包，已跳过。您可以稍后从 github.com/oarpy/shell-wallpapers 下载。",
+      "download_failed": "无法下载壁纸包，已跳过。您可以稍后从 github.com/ilyamiro/shell-wallpapers 下载。",
       "extract_failed": "无法解压壁纸压缩包，已跳过。",
       "checksum_failed": "壁纸包下载未通过校验和检查，已跳过。"
     },
     "gamma": {
       "checksum_failed": "蓝光过滤器下载未通过校验和检查，已跳过。",
-      "download_failed": "无法下载 Flux 蓝光过滤器，已跳过。您可以稍后从 github.com/oarpy/serpantinum-gamma 安装。",
+      "download_failed": "无法下载 Flux 蓝光过滤器，已跳过。您可以稍后从 github.com/ilyamiro/serpantinum-gamma 安装。",
       "installed": "已安装 Flux 蓝光过滤器 {version}",
-      "install_failed": "安装 Flux 蓝光过滤器失败。在从 github.com/oarpy/serpantinum-gamma 安装之前，它将无法使用。",
+      "install_failed": "安装 Flux 蓝光过滤器失败。在从 github.com/ilyamiro/serpantinum-gamma 安装之前，它将无法使用。",
       "installing": "正在安装 Flux 蓝光过滤器...",
       "unsupported_arch": "预编译的蓝光过滤器包仅提供 x86_64 版本，已跳过。",
       "up_to_date": "-> Flux 蓝光过滤器 {version} 已安装。"
     },
     "ski": {
       "checksum_failed": "Ski 下载未通过校验和检查，已跳过。",
-      "download_failed": "无法下载 Ski，已跳过。您可以稍后从 github.com/oarpy/Ski 安装。",
+      "download_failed": "无法下载 Ski，已跳过。您可以稍后从 github.com/ilyamiro/Ski 安装。",
       "installed": "已安装 Ski {version}",
       "install_failed": "安装 Ski 失败",
       "installing": "正在安装文件管理器 Ski...",

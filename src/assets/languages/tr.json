@@ -2691,17 +2691,17 @@
     "audio": {
       "building": "Bu sistem için hazır ses motoru yok, kaynaktan derleniyor...",
       "checksum_failed": "Ses motoru indirmesi sağlama toplamı denetimini geçemedi, atlanıyor.",
-      "download_failed": "Flux ses motoru indirilemedi, atlanıyor. Daha sonra github.com/oarpy/serpantinum-audio adresinden kurabilirsiniz.",
+      "download_failed": "Flux ses motoru indirilemedi, atlanıyor. Daha sonra github.com/ilyamiro/serpantinum-audio adresinden kurabilirsiniz.",
       "installed": "Flux ses motoru {version} kuruldu",
-      "install_failed": "Flux ses motoru kurulamadı. Ekolayzer, github.com/oarpy/serpantinum-audio adresinden kurulana kadar çalışmayacak.",
+      "install_failed": "Flux ses motoru kurulamadı. Ekolayzer, github.com/ilyamiro/serpantinum-audio adresinden kurulana kadar çalışmayacak.",
       "installing": "Flux ses motoru kuruluyor...",
       "up_to_date": "-> Flux ses motoru {version} zaten kurulu."
     },
     "core": {
       "checksum_failed": "Çekirdek hizmetler indirmesi sağlama toplamı denetimini geçemedi, atlanıyor.",
-      "download_failed": "Flux çekirdek hizmetleri indirilemedi, atlanıyor. Daha sonra github.com/oarpy/serpantinum-core adresinden kurabilirsiniz.",
+      "download_failed": "Flux çekirdek hizmetleri indirilemedi, atlanıyor. Daha sonra github.com/ilyamiro/serpantinum-core adresinden kurabilirsiniz.",
       "installed": "Flux çekirdek hizmetleri {version} kuruldu",
-      "install_failed": "Flux çekirdek hizmetleri kurulamadı. Sistem kullanımı, klavye kilidi göstergeleri ve pano, github.com/oarpy/serpantinum-core adresinden kurulana kadar çalışmayacak.",
+      "install_failed": "Flux çekirdek hizmetleri kurulamadı. Sistem kullanımı, klavye kilidi göstergeleri ve pano, github.com/ilyamiro/serpantinum-core adresinden kurulana kadar çalışmayacak.",
       "installing": "Flux çekirdek hizmetleri kuruluyor...",
       "unsupported_arch": "Hazır çekirdek hizmet paketleri yalnızca x86_64 için mevcut, atlanıyor.",
       "up_to_date": "-> Flux çekirdek hizmetleri {version} zaten kurulu."
@@ -2710,22 +2710,22 @@
       "downloading": "Duvar kâğıdı paketi indiriliyor...",
       "installing": "Duvar kâğıtları kuruluyor",
       "up_to_date": "-> Duvar kâğıdı paketi {version} zaten kurulu.",
-      "download_failed": "Duvar kâğıdı paketi indirilemedi, atlanıyor. Daha sonra github.com/oarpy/shell-wallpapers adresinden indirebilirsiniz.",
+      "download_failed": "Duvar kâğıdı paketi indirilemedi, atlanıyor. Daha sonra github.com/ilyamiro/shell-wallpapers adresinden indirebilirsiniz.",
       "extract_failed": "Duvar kâğıdı arşivi açılamadı, atlanıyor.",
       "checksum_failed": "Duvar kâğıdı paketi indirmesi sağlama toplamı denetimini geçemedi, atlanıyor."
     },
     "gamma": {
       "checksum_failed": "Mavi ışık filtresi indirmesi sağlama toplamı denetimini geçemedi, atlanıyor.",
-      "download_failed": "Flux mavi ışık filtresi indirilemedi, atlanıyor. Daha sonra github.com/oarpy/serpantinum-gamma adresinden kurabilirsiniz.",
+      "download_failed": "Flux mavi ışık filtresi indirilemedi, atlanıyor. Daha sonra github.com/ilyamiro/serpantinum-gamma adresinden kurabilirsiniz.",
       "installed": "Flux mavi ışık filtresi {version} kuruldu",
-      "install_failed": "Flux mavi ışık filtresi kurulamadı. github.com/oarpy/serpantinum-gamma adresinden kurulana kadar çalışmayacak.",
+      "install_failed": "Flux mavi ışık filtresi kurulamadı. github.com/ilyamiro/serpantinum-gamma adresinden kurulana kadar çalışmayacak.",
       "installing": "Flux mavi ışık filtresi kuruluyor...",
       "unsupported_arch": "Hazır mavi ışık filtresi paketleri yalnızca x86_64 için mevcut, atlanıyor.",
       "up_to_date": "-> Flux mavi ışık filtresi {version} zaten kurulu."
     },
     "ski": {
       "checksum_failed": "Ski indirmesi sağlama toplamı denetimini geçemedi, atlanıyor.",
-      "download_failed": "Ski indirilemedi, atlanıyor. Daha sonra github.com/oarpy/Ski adresinden kurabilirsiniz.",
+      "download_failed": "Ski indirilemedi, atlanıyor. Daha sonra github.com/ilyamiro/Ski adresinden kurabilirsiniz.",
       "installed": "Ski {version} kuruldu",
       "install_failed": "Ski kurulamadı",
       "installing": "Ski dosya yöneticisi kuruluyor...",

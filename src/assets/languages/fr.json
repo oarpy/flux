@@ -2691,17 +2691,17 @@
     "audio": {
       "building": "Aucun moteur audio précompilé pour ce système, compilation depuis les sources...",
       "checksum_failed": "Le téléchargement du moteur audio a échoué à la vérification de la somme de contrôle, ignoré.",
-      "download_failed": "Impossible de télécharger le moteur audio Flux, ignoré. Vous pourrez l'installer plus tard depuis github.com/oarpy/serpantinum-audio.",
+      "download_failed": "Impossible de télécharger le moteur audio Flux, ignoré. Vous pourrez l'installer plus tard depuis github.com/ilyamiro/serpantinum-audio.",
       "installed": "Moteur audio Flux {version} installé",
-      "install_failed": "Échec de l'installation du moteur audio Flux. L'égaliseur ne fonctionnera pas tant qu'il ne sera pas installé depuis github.com/oarpy/serpantinum-audio.",
+      "install_failed": "Échec de l'installation du moteur audio Flux. L'égaliseur ne fonctionnera pas tant qu'il ne sera pas installé depuis github.com/ilyamiro/serpantinum-audio.",
       "installing": "Installation du moteur audio Flux...",
       "up_to_date": "-> Le moteur audio Flux {version} est déjà installé."
     },
     "core": {
       "checksum_failed": "Le téléchargement des services principaux a échoué à la vérification de la somme de contrôle, ignoré.",
-      "download_failed": "Impossible de télécharger les services principaux Flux, ignoré. Vous pourrez les installer plus tard depuis github.com/oarpy/serpantinum-core.",
+      "download_failed": "Impossible de télécharger les services principaux Flux, ignoré. Vous pourrez les installer plus tard depuis github.com/ilyamiro/serpantinum-core.",
       "installed": "Services principaux Flux {version} installés",
-      "install_failed": "Échec de l'installation des services principaux Flux. L'utilisation du système, les indicateurs de verrouillage du clavier et le presse-papiers ne fonctionneront pas tant qu'ils ne seront pas installés depuis github.com/oarpy/serpantinum-core.",
+      "install_failed": "Échec de l'installation des services principaux Flux. L'utilisation du système, les indicateurs de verrouillage du clavier et le presse-papiers ne fonctionneront pas tant qu'ils ne seront pas installés depuis github.com/ilyamiro/serpantinum-core.",
       "installing": "Installation des services principaux Flux...",
       "unsupported_arch": "Les paquets précompilés des services principaux n'existent que pour x86_64, ignoré.",
       "up_to_date": "-> Les services principaux Flux {version} sont déjà installés."
@@ -2710,22 +2710,22 @@
       "downloading": "Téléchargement du pack de fonds d'écran...",
       "installing": "Installation des fonds d'écran",
       "up_to_date": "-> Le pack de fonds d'écran {version} est déjà installé.",
-      "download_failed": "Impossible de télécharger le pack de fonds d'écran, ignoré. Vous pourrez le télécharger plus tard depuis github.com/oarpy/shell-wallpapers.",
+      "download_failed": "Impossible de télécharger le pack de fonds d'écran, ignoré. Vous pourrez le télécharger plus tard depuis github.com/ilyamiro/shell-wallpapers.",
       "extract_failed": "Impossible de décompresser l'archive des fonds d'écran, ignoré.",
       "checksum_failed": "Le téléchargement du pack de fonds d'écran a échoué à la vérification de la somme de contrôle, ignoré."
     },
     "gamma": {
       "checksum_failed": "Le téléchargement du filtre de lumière bleue a échoué à la vérification de la somme de contrôle, ignoré.",
-      "download_failed": "Impossible de télécharger le filtre de lumière bleue Flux, ignoré. Vous pourrez l'installer plus tard depuis github.com/oarpy/serpantinum-gamma.",
+      "download_failed": "Impossible de télécharger le filtre de lumière bleue Flux, ignoré. Vous pourrez l'installer plus tard depuis github.com/ilyamiro/serpantinum-gamma.",
       "installed": "Filtre de lumière bleue Flux {version} installé",
-      "install_failed": "Échec de l'installation du filtre de lumière bleue Flux. Il ne fonctionnera pas tant qu'il ne sera pas installé depuis github.com/oarpy/serpantinum-gamma.",
+      "install_failed": "Échec de l'installation du filtre de lumière bleue Flux. Il ne fonctionnera pas tant qu'il ne sera pas installé depuis github.com/ilyamiro/serpantinum-gamma.",
       "installing": "Installation du filtre de lumière bleue Flux...",
       "unsupported_arch": "Les paquets précompilés du filtre de lumière bleue n'existent que pour x86_64, ignoré.",
       "up_to_date": "-> Le filtre de lumière bleue Flux {version} est déjà installé."
     },
     "ski": {
       "checksum_failed": "Le téléchargement de Ski a échoué à la vérification de la somme de contrôle, ignoré.",
-      "download_failed": "Impossible de télécharger Ski, ignoré. Vous pourrez l'installer plus tard depuis github.com/oarpy/Ski.",
+      "download_failed": "Impossible de télécharger Ski, ignoré. Vous pourrez l'installer plus tard depuis github.com/ilyamiro/Ski.",
       "installed": "Ski {version} installé",
       "install_failed": "Échec de l'installation de Ski",
       "installing": "Installation du gestionnaire de fichiers Ski...",

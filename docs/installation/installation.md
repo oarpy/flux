@@ -187,7 +187,7 @@ fi
 wallpapers="$pictures/Wallpapers"
 
 mkdir -p "$wallpapers"
-curl -fL https://github.com/oarpy/shell-wallpapers/releases/latest/download/wallpapers.tar.gz \
+curl -fL https://github.com/ilyamiro/shell-wallpapers/releases/latest/download/wallpapers.tar.gz \
     | tar -xz -C "$wallpapers"
 ```
 

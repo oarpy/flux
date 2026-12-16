@@ -7,7 +7,7 @@ slug: /gamma
 
 # serpantinum-gamma
 
-Flux ships its own blue light filter, [serpantinum-gamma](https://github.com/oarpy/serpantinum-gamma). It sets the color temperature, brightness, gamma and inversion of your displays on Wayland, with a day and night schedule that follows the sun.
+Flux ships its own blue light filter, [serpantinum-gamma](https://github.com/ilyamiro/serpantinum-gamma). It sets the color temperature, brightness, gamma and inversion of your displays on Wayland, with a day and night schedule that follows the sun.
 
 It is a small daemon, and the same binary is its command line client. They talk over the D-Bus session bus, so it needs no systemd. The binary links only glibc.
 
@@ -95,7 +95,7 @@ busctl --user tree org.serpantinum.Gamma
 
 The schedule lives on the `org.serpantinum.Gamma.Schedule` interface, with `Auto`, `DayTemperature`, `NightTemperature`, `SetLocation`, `ClearLocation`, the fallback times and read-only values for the sun. Reading `/` gives the average of all outputs, and writing to `/` changes every output, including outputs connected later.
 
-All properties emit `PropertiesChanged`. The full list of members is in the [serpantinum-gamma README](https://github.com/oarpy/serpantinum-gamma#d-bus).
+All properties emit `PropertiesChanged`. The full list of members is in the [serpantinum-gamma README](https://github.com/ilyamiro/serpantinum-gamma#d-bus).
 
 ## Installation
 

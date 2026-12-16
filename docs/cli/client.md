@@ -287,7 +287,7 @@ Sets geographic coordinates manually:
 
 ### `gamma`
 
-Controls color temperature and the day/night schedule through [serpantinum-gamma](https://github.com/oarpy/serpantinum-gamma), which it starts when needed. Flux stops it on exit, and the compositor then restores normal colors.
+Controls color temperature and the day/night schedule through [serpantinum-gamma](https://github.com/ilyamiro/serpantinum-gamma), which it starts when needed. Flux stops it on exit, and the compositor then restores normal colors.
 
 - `fluxsh gamma set <temperature> [output] [mode] [latitude] [longitude]`: Set temperature (1000-10000K) manually (`mode=manual`), or use it as the night temperature of the solar schedule (`mode=auto`). Without coordinates, or with `0 0`, the schedule fades to night at 19:00 and to day at 06:30. Without an output, every output is changed.
 - `fluxsh gamma reset [output]`: Reset color temperature to 6500K daylight neutral and turn the schedule off.

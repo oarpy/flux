@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-AUDIO_REPO="oarpy/serpantinum-audio"
+AUDIO_REPO="ilyamiro/serpantinum-audio"
 AUDIO_PREFIX="${FLUX_SYSTEM_PREFIX:-/usr/local}"
 
 audio_release_json() {

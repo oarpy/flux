@@ -2739,7 +2739,7 @@
       "up_to_date": "-> Ski {version} is already installed.",
       "installed": "Installed Ski {version}",
       "install_failed": "Failed to install Ski",
-      "download_failed": "Could not download Ski, skipping. You can install it later from github.com/oarpy/Ski.",
+      "download_failed": "Could not download Ski, skipping. You can install it later from github.com/ilyamiro/Ski.",
       "checksum_failed": "Ski download failed its checksum check, skipping.",
       "unsupported_arch": "Prebuilt Ski packages exist only for x86_64, skipping."
     },
@@ -2748,8 +2748,8 @@
       "up_to_date": "-> Flux audio engine {version} is already installed.",
       "installed": "Installed the Flux audio engine {version}",
       "building": "No prebuilt audio engine for this system, building it from source...",
-      "install_failed": "Failed to install the Flux audio engine. The equalizer will not work until it is installed from github.com/oarpy/serpantinum-audio.",
-      "download_failed": "Could not download the Flux audio engine, skipping. You can install it later from github.com/oarpy/serpantinum-audio.",
+      "install_failed": "Failed to install the Flux audio engine. The equalizer will not work until it is installed from github.com/ilyamiro/serpantinum-audio.",
+      "download_failed": "Could not download the Flux audio engine, skipping. You can install it later from github.com/ilyamiro/serpantinum-audio.",
       "checksum_failed": "The audio engine download failed its checksum check, skipping."
     },
     "deploy": {
@@ -2770,8 +2770,8 @@
       "installing": "Installing the Flux blue light filter...",
       "up_to_date": "-> Flux blue light filter {version} is already installed.",
       "installed": "Installed the Flux blue light filter {version}",
-      "install_failed": "Failed to install the Flux blue light filter. It will not work until it is installed from github.com/oarpy/serpantinum-gamma.",
-      "download_failed": "Could not download the Flux blue light filter, skipping. You can install it later from github.com/oarpy/serpantinum-gamma.",
+      "install_failed": "Failed to install the Flux blue light filter. It will not work until it is installed from github.com/ilyamiro/serpantinum-gamma.",
+      "download_failed": "Could not download the Flux blue light filter, skipping. You can install it later from github.com/ilyamiro/serpantinum-gamma.",
       "checksum_failed": "The blue light filter download failed its checksum check, skipping.",
       "unsupported_arch": "Prebuilt blue light filter packages exist only for x86_64, skipping."
     },
@@ -2779,8 +2779,8 @@
       "installing": "Installing the Flux core services...",
       "up_to_date": "-> Flux core services {version} are already installed.",
       "installed": "Installed the Flux core services {version}",
-      "install_failed": "Failed to install the Flux core services. System usage, keyboard lock indicators and the clipboard will not work until they are installed from github.com/oarpy/serpantinum-core.",
-      "download_failed": "Could not download the Flux core services, skipping. You can install them later from github.com/oarpy/serpantinum-core.",
+      "install_failed": "Failed to install the Flux core services. System usage, keyboard lock indicators and the clipboard will not work until they are installed from github.com/ilyamiro/serpantinum-core.",
+      "download_failed": "Could not download the Flux core services, skipping. You can install them later from github.com/ilyamiro/serpantinum-core.",
       "checksum_failed": "The core services download failed its checksum check, skipping.",
       "unsupported_arch": "Prebuilt core services packages exist only for x86_64, skipping."
     },
@@ -2788,7 +2788,7 @@
       "downloading": "Downloading wallpaper pack...",
       "installing": "Installing wallpapers",
       "up_to_date": "-> Wallpaper pack {version} is already installed.",
-      "download_failed": "Could not download the wallpaper pack, skipping. You can download it later from github.com/oarpy/shell-wallpapers.",
+      "download_failed": "Could not download the wallpaper pack, skipping. You can download it later from github.com/ilyamiro/shell-wallpapers.",
       "extract_failed": "Could not unpack the wallpaper archive, skipping.",
       "checksum_failed": "Wallpaper pack download failed its checksum check, skipping."
     },

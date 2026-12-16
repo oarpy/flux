@@ -2691,17 +2691,17 @@
     "audio": {
       "building": "Tidak ada mesin audio prakompilasi untuk sistem ini, membangun dari sumber...",
       "checksum_failed": "Unduhan mesin audio gagal pemeriksaan checksum, dilewati.",
-      "download_failed": "Tidak dapat mengunduh mesin audio Flux, dilewati. Anda dapat memasangnya nanti dari github.com/oarpy/serpantinum-audio.",
+      "download_failed": "Tidak dapat mengunduh mesin audio Flux, dilewati. Anda dapat memasangnya nanti dari github.com/ilyamiro/serpantinum-audio.",
       "installed": "Mesin audio Flux {version} terpasang",
-      "install_failed": "Gagal memasang mesin audio Flux. Equalizer tidak akan berfungsi sampai dipasang dari github.com/oarpy/serpantinum-audio.",
+      "install_failed": "Gagal memasang mesin audio Flux. Equalizer tidak akan berfungsi sampai dipasang dari github.com/ilyamiro/serpantinum-audio.",
       "installing": "Memasang mesin audio Flux...",
       "up_to_date": "-> Mesin audio Flux {version} sudah terpasang."
     },
     "core": {
       "checksum_failed": "Unduhan layanan inti gagal pemeriksaan checksum, dilewati.",
-      "download_failed": "Tidak dapat mengunduh layanan inti Flux, dilewati. Anda dapat memasangnya nanti dari github.com/oarpy/serpantinum-core.",
+      "download_failed": "Tidak dapat mengunduh layanan inti Flux, dilewati. Anda dapat memasangnya nanti dari github.com/ilyamiro/serpantinum-core.",
       "installed": "Layanan inti Flux {version} terpasang",
-      "install_failed": "Gagal memasang layanan inti Flux. Penggunaan sistem, indikator kunci keyboard, dan papan klip tidak akan berfungsi sampai dipasang dari github.com/oarpy/serpantinum-core.",
+      "install_failed": "Gagal memasang layanan inti Flux. Penggunaan sistem, indikator kunci keyboard, dan papan klip tidak akan berfungsi sampai dipasang dari github.com/ilyamiro/serpantinum-core.",
       "installing": "Memasang layanan inti Flux...",
       "unsupported_arch": "Paket prakompilasi layanan inti hanya tersedia untuk x86_64, dilewati.",
       "up_to_date": "-> Layanan inti Flux {version} sudah terpasang."
@@ -2710,22 +2710,22 @@
       "downloading": "Mengunduh paket gambar latar...",
       "installing": "Memasang gambar latar",
       "up_to_date": "-> Paket gambar latar {version} sudah terpasang.",
-      "download_failed": "Tidak dapat mengunduh paket gambar latar, dilewati. Anda dapat mengunduhnya nanti dari github.com/oarpy/shell-wallpapers.",
+      "download_failed": "Tidak dapat mengunduh paket gambar latar, dilewati. Anda dapat mengunduhnya nanti dari github.com/ilyamiro/shell-wallpapers.",
       "extract_failed": "Tidak dapat membongkar arsip gambar latar, dilewati.",
       "checksum_failed": "Unduhan paket gambar latar gagal pemeriksaan checksum, dilewati."
     },
     "gamma": {
       "checksum_failed": "Unduhan filter cahaya biru gagal pemeriksaan checksum, dilewati.",
-      "download_failed": "Tidak dapat mengunduh filter cahaya biru Flux, dilewati. Anda dapat memasangnya nanti dari github.com/oarpy/serpantinum-gamma.",
+      "download_failed": "Tidak dapat mengunduh filter cahaya biru Flux, dilewati. Anda dapat memasangnya nanti dari github.com/ilyamiro/serpantinum-gamma.",
       "installed": "Filter cahaya biru Flux {version} terpasang",
-      "install_failed": "Gagal memasang filter cahaya biru Flux. Filter tidak akan berfungsi sampai dipasang dari github.com/oarpy/serpantinum-gamma.",
+      "install_failed": "Gagal memasang filter cahaya biru Flux. Filter tidak akan berfungsi sampai dipasang dari github.com/ilyamiro/serpantinum-gamma.",
       "installing": "Memasang filter cahaya biru Flux...",
       "unsupported_arch": "Paket prakompilasi filter cahaya biru hanya tersedia untuk x86_64, dilewati.",
       "up_to_date": "-> Filter cahaya biru Flux {version} sudah terpasang."
     },
     "ski": {
       "checksum_failed": "Unduhan Ski gagal pemeriksaan checksum, dilewati.",
-      "download_failed": "Tidak dapat mengunduh Ski, dilewati. Anda dapat memasangnya nanti dari github.com/oarpy/Ski.",
+      "download_failed": "Tidak dapat mengunduh Ski, dilewati. Anda dapat memasangnya nanti dari github.com/ilyamiro/Ski.",
       "installed": "Ski {version} terpasang",
       "install_failed": "Gagal memasang Ski",
       "installing": "Memasang pengelola file Ski...",

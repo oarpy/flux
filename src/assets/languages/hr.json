@@ -2682,7 +2682,7 @@
       "up_to_date": "-> Ski {version} već je instaliran.",
       "installed": "Instaliran je Ski {version}",
       "install_failed": "Instalacija Ski-ja nije uspjela",
-      "download_failed": "Nije moguće preuzeti Ski; preskače se. Možete ga naknadno instalirati s github.com/oarpy/Ski.",
+      "download_failed": "Nije moguće preuzeti Ski; preskače se. Možete ga naknadno instalirati s github.com/ilyamiro/Ski.",
       "checksum_failed": "Provjera kontrolnog zbroja preuzete datoteke Ski nije uspjela; preskače se.",
       "unsupported_arch": "Unaprijed izgrađeni paketi Ski dostupni su samo za x86_64; preskače se."
     },
@@ -2691,8 +2691,8 @@
       "up_to_date": "-> Audiopogon Flux {version} već je instaliran.",
       "installed": "Instaliran je audiopogon Flux {version}",
       "building": "Za ovaj sustav nema unaprijed izgrađenog audiopogona; izgradnja iz izvornog koda...",
-      "install_failed": "Instalacija audiopogona Flux nije uspjela. Ekvilizator neće raditi dok ga ne instalirate s github.com/oarpy/serpantinum-audio.",
-      "download_failed": "Nije moguće preuzeti audiopogon Flux; preskače se. Možete ga naknadno instalirati s github.com/oarpy/serpantinum-audio.",
+      "install_failed": "Instalacija audiopogona Flux nije uspjela. Ekvilizator neće raditi dok ga ne instalirate s github.com/ilyamiro/serpantinum-audio.",
+      "download_failed": "Nije moguće preuzeti audiopogon Flux; preskače se. Možete ga naknadno instalirati s github.com/ilyamiro/serpantinum-audio.",
       "checksum_failed": "Provjera kontrolnog zbroja preuzimanja audiopogona nije uspjela."
     },
     "deploy": {
@@ -2710,8 +2710,8 @@
       "installing": "Instaliranje filtra plavog svjetla Flux...",
       "up_to_date": "-> Filtar plavog svjetla Flux {version} već je instaliran.",
       "installed": "Instaliran je filtar plavog svjetla Flux {version}",
-      "install_failed": "Instalacija filtra plavog svjetla Flux nije uspjela. Neće raditi dok ga ne instalirate s github.com/oarpy/serpantinum-gamma.",
-      "download_failed": "Nije moguće preuzeti filtar plavog svjetla Flux; preskače se. Možete ga naknadno instalirati s github.com/oarpy/serpantinum-gamma.",
+      "install_failed": "Instalacija filtra plavog svjetla Flux nije uspjela. Neće raditi dok ga ne instalirate s github.com/ilyamiro/serpantinum-gamma.",
+      "download_failed": "Nije moguće preuzeti filtar plavog svjetla Flux; preskače se. Možete ga naknadno instalirati s github.com/ilyamiro/serpantinum-gamma.",
       "checksum_failed": "Provjera kontrolnog zbroja preuzimanja filtra plavog svjetla nije uspjela.",
       "unsupported_arch": "Unaprijed izgrađeni filtri plavog svjetla dostupni su samo za x86_64; preskače se."
     },
@@ -2719,8 +2719,8 @@
       "installing": "Instaliranje osnovnih servisa Flux...",
       "up_to_date": "-> Osnovni servisi Flux {version} već su instalirani.",
       "installed": "Instalirani su osnovni servisi Flux {version}",
-      "install_failed": "Instalacija osnovnih servisa Flux nije uspjela. Korištenje sustava, pokazatelji zaključavanja tipkovnice i međuspremnik neće raditi dok ih ne instalirate s github.com/oarpy/serpantinum-core.",
-      "download_failed": "Nije moguće preuzeti osnovne servise Flux; preskače se. Možete ih naknadno instalirati s github.com/oarpy/serpantinum-core.",
+      "install_failed": "Instalacija osnovnih servisa Flux nije uspjela. Korištenje sustava, pokazatelji zaključavanja tipkovnice i međuspremnik neće raditi dok ih ne instalirate s github.com/ilyamiro/serpantinum-core.",
+      "download_failed": "Nije moguće preuzeti osnovne servise Flux; preskače se. Možete ih naknadno instalirati s github.com/ilyamiro/serpantinum-core.",
       "checksum_failed": "Provjera kontrolnog zbroja preuzimanja osnovnih servisa nije uspjela.",
       "unsupported_arch": "Unaprijed izgrađeni osnovni servisi dostupni su samo za x86_64; preskače se."
     },
@@ -2728,7 +2728,7 @@
       "downloading": "Preuzimanje paketa pozadina...",
       "installing": "Instaliranje pozadina",
       "up_to_date": "-> Paket pozadina {version} već je instaliran.",
-      "download_failed": "Nije moguće preuzeti paket pozadina; preskače se. Možete ga naknadno preuzeti s github.com/oarpy/shell-wallpapers.",
+      "download_failed": "Nije moguće preuzeti paket pozadina; preskače se. Možete ga naknadno preuzeti s github.com/ilyamiro/shell-wallpapers.",
       "extract_failed": "Nije moguće raspakirati arhivu pozadina; preskače se.",
       "checksum_failed": "Provjera kontrolnog zbroja preuzetog paketa pozadina nije uspjela; preskače se."
     },

@@ -2709,17 +2709,17 @@
     "audio": {
       "building": "Bu sistem üçün hazır səs mühərriki yoxdur, mənbədən qurulur...",
       "checksum_failed": "Səs mühərriki yükləməsi yoxlama cəmi yoxlamasından keçmədi, keçilir.",
-      "download_failed": "Flux səs mühərriki yüklənə bilmədi, keçilir. Sonra github.com/oarpy/serpantinum-audio ünvanından quraşdıra bilərsiniz.",
+      "download_failed": "Flux səs mühərriki yüklənə bilmədi, keçilir. Sonra github.com/ilyamiro/serpantinum-audio ünvanından quraşdıra bilərsiniz.",
       "installed": "Flux səs mühərriki {version} quraşdırıldı",
-      "install_failed": "Flux səs mühərriki quraşdırıla bilmədi. Ekvalayzer github.com/oarpy/serpantinum-audio ünvanından quraşdırılana qədər işləməyəcək.",
+      "install_failed": "Flux səs mühərriki quraşdırıla bilmədi. Ekvalayzer github.com/ilyamiro/serpantinum-audio ünvanından quraşdırılana qədər işləməyəcək.",
       "installing": "Flux səs mühərriki quraşdırılır...",
       "up_to_date": "-> Flux səs mühərriki {version} artıq quraşdırılıb."
     },
     "core": {
       "checksum_failed": "Əsas xidmətlərin yüklənməsi yoxlama cəmi yoxlamasından keçmədi, keçilir.",
-      "download_failed": "Flux əsas xidmətləri yüklənə bilmədi, keçilir. Sonra github.com/oarpy/serpantinum-core ünvanından quraşdıra bilərsiniz.",
+      "download_failed": "Flux əsas xidmətləri yüklənə bilmədi, keçilir. Sonra github.com/ilyamiro/serpantinum-core ünvanından quraşdıra bilərsiniz.",
       "installed": "Flux əsas xidmətləri {version} quraşdırıldı",
-      "install_failed": "Flux əsas xidmətləri quraşdırıla bilmədi. Sistem istifadəsi, klaviatura kilidi göstəriciləri və mübadilə buferi github.com/oarpy/serpantinum-core ünvanından quraşdırılana qədər işləməyəcək.",
+      "install_failed": "Flux əsas xidmətləri quraşdırıla bilmədi. Sistem istifadəsi, klaviatura kilidi göstəriciləri və mübadilə buferi github.com/ilyamiro/serpantinum-core ünvanından quraşdırılana qədər işləməyəcək.",
       "installing": "Flux əsas xidmətləri quraşdırılır...",
       "unsupported_arch": "Əsas xidmətlərin hazır paketləri yalnız x86_64 üçün mövcuddur, keçilir.",
       "up_to_date": "-> Flux əsas xidmətləri {version} artıq quraşdırılıb."
@@ -2728,22 +2728,22 @@
       "downloading": "Fon şəkilləri paketi endirilir...",
       "installing": "Fon şəkilləri quraşdırılır",
       "up_to_date": "-> Fon şəkilləri paketi {version} artıq quraşdırılıb.",
-      "download_failed": "Fon şəkilləri paketi endirilə bilmədi, keçilir. Sonra github.com/oarpy/shell-wallpapers ünvanından endirə bilərsiniz.",
+      "download_failed": "Fon şəkilləri paketi endirilə bilmədi, keçilir. Sonra github.com/ilyamiro/shell-wallpapers ünvanından endirə bilərsiniz.",
       "extract_failed": "Fon şəkilləri arxivi açıla bilmədi, keçilir.",
       "checksum_failed": "Fon şəkilləri paketinin endirilməsi yoxlama cəmi yoxlamasından keçmədi, keçilir."
     },
     "gamma": {
       "checksum_failed": "Mavi işıq filtrinin yüklənməsi yoxlama cəmi yoxlamasından keçmədi, keçilir.",
-      "download_failed": "Flux mavi işıq filtri yüklənə bilmədi, keçilir. Sonra github.com/oarpy/serpantinum-gamma ünvanından quraşdıra bilərsiniz.",
+      "download_failed": "Flux mavi işıq filtri yüklənə bilmədi, keçilir. Sonra github.com/ilyamiro/serpantinum-gamma ünvanından quraşdıra bilərsiniz.",
       "installed": "Flux mavi işıq filtri {version} quraşdırıldı",
-      "install_failed": "Flux mavi işıq filtri quraşdırıla bilmədi. github.com/oarpy/serpantinum-gamma ünvanından quraşdırılana qədər işləməyəcək.",
+      "install_failed": "Flux mavi işıq filtri quraşdırıla bilmədi. github.com/ilyamiro/serpantinum-gamma ünvanından quraşdırılana qədər işləməyəcək.",
       "installing": "Flux mavi işıq filtri quraşdırılır...",
       "unsupported_arch": "Mavi işıq filtrinin hazır paketləri yalnız x86_64 üçün mövcuddur, keçilir.",
       "up_to_date": "-> Flux mavi işıq filtri {version} artıq quraşdırılıb."
     },
     "ski": {
       "checksum_failed": "Ski yüklənməsi yoxlama cəmi yoxlamasından keçmədi, keçilir.",
-      "download_failed": "Ski yüklənə bilmədi, keçilir. Sonra github.com/oarpy/Ski ünvanından quraşdıra bilərsiniz.",
+      "download_failed": "Ski yüklənə bilmədi, keçilir. Sonra github.com/ilyamiro/Ski ünvanından quraşdıra bilərsiniz.",
       "installed": "Ski {version} quraşdırıldı",
       "install_failed": "Ski quraşdırıla bilmədi",
       "installing": "Ski fayl meneceri quraşdırılır...",

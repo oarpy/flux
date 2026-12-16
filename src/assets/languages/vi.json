@@ -2691,17 +2691,17 @@
     "audio": {
       "building": "Không có công cụ âm thanh dựng sẵn cho hệ thống này, đang biên dịch từ mã nguồn...",
       "checksum_failed": "Bản tải xuống công cụ âm thanh không qua được bước kiểm tra checksum, bỏ qua.",
-      "download_failed": "Không thể tải xuống công cụ âm thanh Flux, bỏ qua. Bạn có thể cài đặt sau từ github.com/oarpy/serpantinum-audio.",
+      "download_failed": "Không thể tải xuống công cụ âm thanh Flux, bỏ qua. Bạn có thể cài đặt sau từ github.com/ilyamiro/serpantinum-audio.",
       "installed": "Đã cài đặt công cụ âm thanh Flux {version}",
-      "install_failed": "Cài đặt công cụ âm thanh Flux thất bại. Bộ cân bằng âm sẽ không hoạt động cho đến khi được cài đặt từ github.com/oarpy/serpantinum-audio.",
+      "install_failed": "Cài đặt công cụ âm thanh Flux thất bại. Bộ cân bằng âm sẽ không hoạt động cho đến khi được cài đặt từ github.com/ilyamiro/serpantinum-audio.",
       "installing": "Đang cài đặt công cụ âm thanh Flux...",
       "up_to_date": "-> Công cụ âm thanh Flux {version} đã được cài đặt."
     },
     "core": {
       "checksum_failed": "Bản tải xuống các dịch vụ lõi không qua được bước kiểm tra checksum, bỏ qua.",
-      "download_failed": "Không thể tải xuống các dịch vụ lõi Flux, bỏ qua. Bạn có thể cài đặt sau từ github.com/oarpy/serpantinum-core.",
+      "download_failed": "Không thể tải xuống các dịch vụ lõi Flux, bỏ qua. Bạn có thể cài đặt sau từ github.com/ilyamiro/serpantinum-core.",
       "installed": "Đã cài đặt các dịch vụ lõi Flux {version}",
-      "install_failed": "Cài đặt các dịch vụ lõi Flux thất bại. Mức sử dụng hệ thống, chỉ báo khóa bàn phím và bộ nhớ tạm sẽ không hoạt động cho đến khi được cài đặt từ github.com/oarpy/serpantinum-core.",
+      "install_failed": "Cài đặt các dịch vụ lõi Flux thất bại. Mức sử dụng hệ thống, chỉ báo khóa bàn phím và bộ nhớ tạm sẽ không hoạt động cho đến khi được cài đặt từ github.com/ilyamiro/serpantinum-core.",
       "installing": "Đang cài đặt các dịch vụ lõi Flux...",
       "unsupported_arch": "Gói dựng sẵn của các dịch vụ lõi chỉ có cho x86_64, bỏ qua.",
       "up_to_date": "-> Các dịch vụ lõi Flux {version} đã được cài đặt."
@@ -2710,22 +2710,22 @@
       "downloading": "Đang tải xuống gói hình nền...",
       "installing": "Đang cài đặt hình nền",
       "up_to_date": "-> Gói hình nền {version} đã được cài đặt.",
-      "download_failed": "Không thể tải xuống gói hình nền, bỏ qua. Bạn có thể tải xuống sau từ github.com/oarpy/shell-wallpapers.",
+      "download_failed": "Không thể tải xuống gói hình nền, bỏ qua. Bạn có thể tải xuống sau từ github.com/ilyamiro/shell-wallpapers.",
       "extract_failed": "Không thể giải nén tệp lưu trữ hình nền, bỏ qua.",
       "checksum_failed": "Bản tải xuống gói hình nền không qua được bước kiểm tra checksum, bỏ qua."
     },
     "gamma": {
       "checksum_failed": "Bản tải xuống bộ lọc ánh sáng xanh không qua được bước kiểm tra checksum, bỏ qua.",
-      "download_failed": "Không thể tải xuống bộ lọc ánh sáng xanh Flux, bỏ qua. Bạn có thể cài đặt sau từ github.com/oarpy/serpantinum-gamma.",
+      "download_failed": "Không thể tải xuống bộ lọc ánh sáng xanh Flux, bỏ qua. Bạn có thể cài đặt sau từ github.com/ilyamiro/serpantinum-gamma.",
       "installed": "Đã cài đặt bộ lọc ánh sáng xanh Flux {version}",
-      "install_failed": "Cài đặt bộ lọc ánh sáng xanh Flux thất bại. Bộ lọc sẽ không hoạt động cho đến khi được cài đặt từ github.com/oarpy/serpantinum-gamma.",
+      "install_failed": "Cài đặt bộ lọc ánh sáng xanh Flux thất bại. Bộ lọc sẽ không hoạt động cho đến khi được cài đặt từ github.com/ilyamiro/serpantinum-gamma.",
       "installing": "Đang cài đặt bộ lọc ánh sáng xanh Flux...",
       "unsupported_arch": "Gói dựng sẵn của bộ lọc ánh sáng xanh chỉ có cho x86_64, bỏ qua.",
       "up_to_date": "-> Bộ lọc ánh sáng xanh Flux {version} đã được cài đặt."
     },
     "ski": {
       "checksum_failed": "Bản tải xuống Ski không qua được bước kiểm tra checksum, bỏ qua.",
-      "download_failed": "Không thể tải xuống Ski, bỏ qua. Bạn có thể cài đặt sau từ github.com/oarpy/Ski.",
+      "download_failed": "Không thể tải xuống Ski, bỏ qua. Bạn có thể cài đặt sau từ github.com/ilyamiro/Ski.",
       "installed": "Đã cài đặt Ski {version}",
       "install_failed": "Cài đặt Ski thất bại",
       "installing": "Đang cài đặt trình quản lý tệp Ski...",

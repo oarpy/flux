@@ -2752,17 +2752,17 @@
     "audio": {
       "building": "No hay un motor de audio precompilado para este sistema, compilándolo desde el código fuente...",
       "checksum_failed": "La descarga del motor de audio no superó la comprobación de suma de verificación, se omite.",
-      "download_failed": "No se pudo descargar el motor de audio de Flux, se omite. Puedes instalarlo más tarde desde github.com/oarpy/serpantinum-audio.",
+      "download_failed": "No se pudo descargar el motor de audio de Flux, se omite. Puedes instalarlo más tarde desde github.com/ilyamiro/serpantinum-audio.",
       "installed": "Motor de audio de Flux {version} instalado",
-      "install_failed": "No se pudo instalar el motor de audio de Flux. El ecualizador no funcionará hasta que se instale desde github.com/oarpy/serpantinum-audio.",
+      "install_failed": "No se pudo instalar el motor de audio de Flux. El ecualizador no funcionará hasta que se instale desde github.com/ilyamiro/serpantinum-audio.",
       "installing": "Instalando el motor de audio de Flux...",
       "up_to_date": "-> El motor de audio de Flux {version} ya está instalado."
     },
     "core": {
       "checksum_failed": "La descarga de los servicios principales no superó la comprobación de suma de verificación, se omite.",
-      "download_failed": "No se pudieron descargar los servicios principales de Flux, se omite. Puedes instalarlos más tarde desde github.com/oarpy/serpantinum-core.",
+      "download_failed": "No se pudieron descargar los servicios principales de Flux, se omite. Puedes instalarlos más tarde desde github.com/ilyamiro/serpantinum-core.",
       "installed": "Servicios principales de Flux {version} instalados",
-      "install_failed": "No se pudieron instalar los servicios principales de Flux. El uso del sistema, los indicadores de bloqueo del teclado y el portapapeles no funcionarán hasta que se instalen desde github.com/oarpy/serpantinum-core.",
+      "install_failed": "No se pudieron instalar los servicios principales de Flux. El uso del sistema, los indicadores de bloqueo del teclado y el portapapeles no funcionarán hasta que se instalen desde github.com/ilyamiro/serpantinum-core.",
       "installing": "Instalando los servicios principales de Flux...",
       "unsupported_arch": "Los paquetes precompilados de los servicios principales solo existen para x86_64, se omite.",
       "up_to_date": "-> Los servicios principales de Flux {version} ya están instalados."
@@ -2771,22 +2771,22 @@
       "downloading": "Descargando el paquete de fondos de pantalla...",
       "installing": "Instalando fondos de pantalla",
       "up_to_date": "-> El paquete de fondos de pantalla {version} ya está instalado.",
-      "download_failed": "No se pudo descargar el paquete de fondos de pantalla, se omite. Puedes descargarlo más tarde desde github.com/oarpy/shell-wallpapers.",
+      "download_failed": "No se pudo descargar el paquete de fondos de pantalla, se omite. Puedes descargarlo más tarde desde github.com/ilyamiro/shell-wallpapers.",
       "extract_failed": "No se pudo descomprimir el archivo de fondos de pantalla, se omite.",
       "checksum_failed": "La descarga del paquete de fondos de pantalla no superó la comprobación de suma de verificación, se omite."
     },
     "gamma": {
       "checksum_failed": "La descarga del filtro de luz azul no superó la comprobación de suma de verificación, se omite.",
-      "download_failed": "No se pudo descargar el filtro de luz azul de Flux, se omite. Puedes instalarlo más tarde desde github.com/oarpy/serpantinum-gamma.",
+      "download_failed": "No se pudo descargar el filtro de luz azul de Flux, se omite. Puedes instalarlo más tarde desde github.com/ilyamiro/serpantinum-gamma.",
       "installed": "Filtro de luz azul de Flux {version} instalado",
-      "install_failed": "No se pudo instalar el filtro de luz azul de Flux. No funcionará hasta que se instale desde github.com/oarpy/serpantinum-gamma.",
+      "install_failed": "No se pudo instalar el filtro de luz azul de Flux. No funcionará hasta que se instale desde github.com/ilyamiro/serpantinum-gamma.",
       "installing": "Instalando el filtro de luz azul de Flux...",
       "unsupported_arch": "Los paquetes precompilados del filtro de luz azul solo existen para x86_64, se omite.",
       "up_to_date": "-> El filtro de luz azul de Flux {version} ya está instalado."
     },
     "ski": {
       "checksum_failed": "La descarga de Ski no superó la comprobación de suma de verificación, se omite.",
-      "download_failed": "No se pudo descargar Ski, se omite. Puedes instalarlo más tarde desde github.com/oarpy/Ski.",
+      "download_failed": "No se pudo descargar Ski, se omite. Puedes instalarlo más tarde desde github.com/ilyamiro/Ski.",
       "installed": "Ski {version} instalado",
       "install_failed": "No se pudo instalar Ski",
       "installing": "Instalando el gestor de archivos Ski...",

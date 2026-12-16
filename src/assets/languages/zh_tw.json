@@ -2691,17 +2691,17 @@
     "audio": {
       "building": "此系統沒有預先編譯的音訊引擎，正在從原始碼建置...",
       "checksum_failed": "音訊引擎下載未通過檢查碼驗證，已略過。",
-      "download_failed": "無法下載 Flux 音訊引擎，已略過。您可以稍後從 github.com/oarpy/serpantinum-audio 安裝。",
+      "download_failed": "無法下載 Flux 音訊引擎，已略過。您可以稍後從 github.com/ilyamiro/serpantinum-audio 安裝。",
       "installed": "已安裝 Flux 音訊引擎 {version}",
-      "install_failed": "安裝 Flux 音訊引擎失敗。在從 github.com/oarpy/serpantinum-audio 安裝之前，等化器將無法運作。",
+      "install_failed": "安裝 Flux 音訊引擎失敗。在從 github.com/ilyamiro/serpantinum-audio 安裝之前，等化器將無法運作。",
       "installing": "正在安裝 Flux 音訊引擎...",
       "up_to_date": "-> Flux 音訊引擎 {version} 已安裝。"
     },
     "core": {
       "checksum_failed": "核心服務下載未通過檢查碼驗證，已略過。",
-      "download_failed": "無法下載 Flux 核心服務，已略過。您可以稍後從 github.com/oarpy/serpantinum-core 安裝。",
+      "download_failed": "無法下載 Flux 核心服務，已略過。您可以稍後從 github.com/ilyamiro/serpantinum-core 安裝。",
       "installed": "已安裝 Flux 核心服務 {version}",
-      "install_failed": "安裝 Flux 核心服務失敗。在從 github.com/oarpy/serpantinum-core 安裝之前，系統使用情況、鍵盤鎖定指示器和剪貼簿將無法運作。",
+      "install_failed": "安裝 Flux 核心服務失敗。在從 github.com/ilyamiro/serpantinum-core 安裝之前，系統使用情況、鍵盤鎖定指示器和剪貼簿將無法運作。",
       "installing": "正在安裝 Flux 核心服務...",
       "unsupported_arch": "預先編譯的核心服務套件僅提供 x86_64 版本，已略過。",
       "up_to_date": "-> Flux 核心服務 {version} 已安裝。"
@@ -2710,22 +2710,22 @@
       "downloading": "正在下載桌布套件...",
       "installing": "正在安裝桌布",
       "up_to_date": "-> 桌布套件 {version} 已安裝。",
-      "download_failed": "無法下載桌布套件，已略過。您可以稍後從 github.com/oarpy/shell-wallpapers 下載。",
+      "download_failed": "無法下載桌布套件，已略過。您可以稍後從 github.com/ilyamiro/shell-wallpapers 下載。",
       "extract_failed": "無法解壓縮桌布封存檔，已略過。",
       "checksum_failed": "桌布套件下載未通過檢查碼驗證，已略過。"
     },
     "gamma": {
       "checksum_failed": "藍光濾鏡下載未通過檢查碼驗證，已略過。",
-      "download_failed": "無法下載 Flux 藍光濾鏡，已略過。您可以稍後從 github.com/oarpy/serpantinum-gamma 安裝。",
+      "download_failed": "無法下載 Flux 藍光濾鏡，已略過。您可以稍後從 github.com/ilyamiro/serpantinum-gamma 安裝。",
       "installed": "已安裝 Flux 藍光濾鏡 {version}",
-      "install_failed": "安裝 Flux 藍光濾鏡失敗。在從 github.com/oarpy/serpantinum-gamma 安裝之前，它將無法運作。",
+      "install_failed": "安裝 Flux 藍光濾鏡失敗。在從 github.com/ilyamiro/serpantinum-gamma 安裝之前，它將無法運作。",
       "installing": "正在安裝 Flux 藍光濾鏡...",
       "unsupported_arch": "預先編譯的藍光濾鏡套件僅提供 x86_64 版本，已略過。",
       "up_to_date": "-> Flux 藍光濾鏡 {version} 已安裝。"
     },
     "ski": {
       "checksum_failed": "Ski 下載未通過檢查碼驗證，已略過。",
-      "download_failed": "無法下載 Ski，已略過。您可以稍後從 github.com/oarpy/Ski 安裝。",
+      "download_failed": "無法下載 Ski，已略過。您可以稍後從 github.com/ilyamiro/Ski 安裝。",
       "installed": "已安裝 Ski {version}",
       "install_failed": "安裝 Ski 失敗",
       "installing": "正在安裝檔案管理員 Ski...",

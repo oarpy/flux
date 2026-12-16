@@ -1094,17 +1094,17 @@
     "audio": {
       "building": "Brak gotowego silnika audio dla tego systemu, budowanie ze źródeł...",
       "checksum_failed": "Pobrany silnik audio nie przeszedł weryfikacji sumy kontrolnej, pomijanie.",
-      "download_failed": "Nie można pobrać silnika audio Flux, pomijanie. Możesz zainstalować go później z github.com/oarpy/serpantinum-audio.",
+      "download_failed": "Nie można pobrać silnika audio Flux, pomijanie. Możesz zainstalować go później z github.com/ilyamiro/serpantinum-audio.",
       "installed": "Zainstalowano silnik audio Flux {version}",
-      "install_failed": "Nie udało się zainstalować silnika audio Flux. Equalizer nie będzie działać, dopóki nie zostanie zainstalowany z github.com/oarpy/serpantinum-audio.",
+      "install_failed": "Nie udało się zainstalować silnika audio Flux. Equalizer nie będzie działać, dopóki nie zostanie zainstalowany z github.com/ilyamiro/serpantinum-audio.",
       "installing": "Instalowanie silnika audio Flux...",
       "up_to_date": "-> Silnik audio Flux {version} jest już zainstalowany."
     },
     "core": {
       "checksum_failed": "Pobrane usługi podstawowe nie przeszły weryfikacji sumy kontrolnej, pomijanie.",
-      "download_failed": "Nie można pobrać usług podstawowych Flux, pomijanie. Możesz zainstalować je później z github.com/oarpy/serpantinum-core.",
+      "download_failed": "Nie można pobrać usług podstawowych Flux, pomijanie. Możesz zainstalować je później z github.com/ilyamiro/serpantinum-core.",
       "installed": "Zainstalowano usługi podstawowe Flux {version}",
-      "install_failed": "Nie udało się zainstalować usług podstawowych Flux. Użycie systemu, wskaźniki blokady klawiatury i schowek nie będą działać, dopóki nie zostaną zainstalowane z github.com/oarpy/serpantinum-core.",
+      "install_failed": "Nie udało się zainstalować usług podstawowych Flux. Użycie systemu, wskaźniki blokady klawiatury i schowek nie będą działać, dopóki nie zostaną zainstalowane z github.com/ilyamiro/serpantinum-core.",
       "installing": "Instalowanie usług podstawowych Flux...",
       "unsupported_arch": "Gotowe pakiety usług podstawowych istnieją tylko dla x86_64, pomijanie.",
       "up_to_date": "-> Usługi podstawowe Flux {version} są już zainstalowane."
@@ -1113,22 +1113,22 @@
       "downloading": "Pobieranie pakietu tapet...",
       "installing": "Instalowanie tapet",
       "up_to_date": "-> Pakiet tapet {version} jest już zainstalowany.",
-      "download_failed": "Nie można pobrać pakietu tapet, pomijanie. Możesz pobrać go później z github.com/oarpy/shell-wallpapers.",
+      "download_failed": "Nie można pobrać pakietu tapet, pomijanie. Możesz pobrać go później z github.com/ilyamiro/shell-wallpapers.",
       "extract_failed": "Nie można rozpakować archiwum tapet, pomijanie.",
       "checksum_failed": "Pobrany pakiet tapet nie przeszedł weryfikacji sumy kontrolnej, pomijanie."
     },
     "gamma": {
       "checksum_failed": "Pobrany filtr światła niebieskiego nie przeszedł weryfikacji sumy kontrolnej, pomijanie.",
-      "download_failed": "Nie można pobrać filtra światła niebieskiego Flux, pomijanie. Możesz zainstalować go później z github.com/oarpy/serpantinum-gamma.",
+      "download_failed": "Nie można pobrać filtra światła niebieskiego Flux, pomijanie. Możesz zainstalować go później z github.com/ilyamiro/serpantinum-gamma.",
       "installed": "Zainstalowano filtr światła niebieskiego Flux {version}",
-      "install_failed": "Nie udało się zainstalować filtra światła niebieskiego Flux. Nie będzie działać, dopóki nie zostanie zainstalowany z github.com/oarpy/serpantinum-gamma.",
+      "install_failed": "Nie udało się zainstalować filtra światła niebieskiego Flux. Nie będzie działać, dopóki nie zostanie zainstalowany z github.com/ilyamiro/serpantinum-gamma.",
       "installing": "Instalowanie filtra światła niebieskiego Flux...",
       "unsupported_arch": "Gotowe pakiety filtra światła niebieskiego istnieją tylko dla x86_64, pomijanie.",
       "up_to_date": "-> Filtr światła niebieskiego Flux {version} jest już zainstalowany."
     },
     "ski": {
       "checksum_failed": "Pobrany Ski nie przeszedł weryfikacji sumy kontrolnej, pomijanie.",
-      "download_failed": "Nie można pobrać Ski, pomijanie. Możesz zainstalować go później z github.com/oarpy/Ski.",
+      "download_failed": "Nie można pobrać Ski, pomijanie. Możesz zainstalować go później z github.com/ilyamiro/Ski.",
       "installed": "Zainstalowano Ski {version}",
       "install_failed": "Nie udało się zainstalować Ski",
       "installing": "Instalowanie menedżera plików Ski...",

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-CORE_REPO="oarpy/serpantinum-core"
+CORE_REPO="ilyamiro/serpantinum-core"
 CORE_PREFIX="${FLUX_SYSTEM_PREFIX:-/usr/local}"
 
 core_release_json() {

@@ -2710,17 +2710,17 @@
     "audio": {
       "building": "Keine vorkompilierte Audio-Engine für dieses System, wird aus dem Quellcode gebaut...",
       "checksum_failed": "Der Download der Audio-Engine hat die Prüfsummenprüfung nicht bestanden, wird übersprungen.",
-      "download_failed": "Die Flux-Audio-Engine konnte nicht heruntergeladen werden, wird übersprungen. Du kannst sie später über github.com/oarpy/serpantinum-audio installieren.",
+      "download_failed": "Die Flux-Audio-Engine konnte nicht heruntergeladen werden, wird übersprungen. Du kannst sie später über github.com/ilyamiro/serpantinum-audio installieren.",
       "installed": "Flux-Audio-Engine {version} installiert",
-      "install_failed": "Die Flux-Audio-Engine konnte nicht installiert werden. Der Equalizer funktioniert erst, wenn sie über github.com/oarpy/serpantinum-audio installiert wird.",
+      "install_failed": "Die Flux-Audio-Engine konnte nicht installiert werden. Der Equalizer funktioniert erst, wenn sie über github.com/ilyamiro/serpantinum-audio installiert wird.",
       "installing": "Flux-Audio-Engine wird installiert...",
       "up_to_date": "-> Flux-Audio-Engine {version} ist bereits installiert."
     },
     "core": {
       "checksum_failed": "Der Download der Kerndienste hat die Prüfsummenprüfung nicht bestanden, wird übersprungen.",
-      "download_failed": "Die Flux-Kerndienste konnten nicht heruntergeladen werden, wird übersprungen. Du kannst sie später über github.com/oarpy/serpantinum-core installieren.",
+      "download_failed": "Die Flux-Kerndienste konnten nicht heruntergeladen werden, wird übersprungen. Du kannst sie später über github.com/ilyamiro/serpantinum-core installieren.",
       "installed": "Flux-Kerndienste {version} installiert",
-      "install_failed": "Die Flux-Kerndienste konnten nicht installiert werden. Systemauslastung, Tastatursperranzeigen und die Zwischenablage funktionieren erst, wenn sie über github.com/oarpy/serpantinum-core installiert werden.",
+      "install_failed": "Die Flux-Kerndienste konnten nicht installiert werden. Systemauslastung, Tastatursperranzeigen und die Zwischenablage funktionieren erst, wenn sie über github.com/ilyamiro/serpantinum-core installiert werden.",
       "installing": "Flux-Kerndienste werden installiert...",
       "unsupported_arch": "Vorkompilierte Pakete der Kerndienste gibt es nur für x86_64, wird übersprungen.",
       "up_to_date": "-> Flux-Kerndienste {version} sind bereits installiert."
@@ -2729,22 +2729,22 @@
       "downloading": "Hintergrundbild-Paket wird heruntergeladen...",
       "installing": "Hintergrundbilder werden installiert",
       "up_to_date": "-> Hintergrundbild-Paket {version} ist bereits installiert.",
-      "download_failed": "Das Hintergrundbild-Paket konnte nicht heruntergeladen werden, wird übersprungen. Du kannst es später über github.com/oarpy/shell-wallpapers herunterladen.",
+      "download_failed": "Das Hintergrundbild-Paket konnte nicht heruntergeladen werden, wird übersprungen. Du kannst es später über github.com/ilyamiro/shell-wallpapers herunterladen.",
       "extract_failed": "Das Hintergrundbild-Archiv konnte nicht entpackt werden, wird übersprungen.",
       "checksum_failed": "Der Download des Hintergrundbild-Pakets hat die Prüfsummenprüfung nicht bestanden, wird übersprungen."
     },
     "gamma": {
       "checksum_failed": "Der Download des Blaulichtfilters hat die Prüfsummenprüfung nicht bestanden, wird übersprungen.",
-      "download_failed": "Der Flux-Blaulichtfilter konnte nicht heruntergeladen werden, wird übersprungen. Du kannst ihn später über github.com/oarpy/serpantinum-gamma installieren.",
+      "download_failed": "Der Flux-Blaulichtfilter konnte nicht heruntergeladen werden, wird übersprungen. Du kannst ihn später über github.com/ilyamiro/serpantinum-gamma installieren.",
       "installed": "Flux-Blaulichtfilter {version} installiert",
-      "install_failed": "Der Flux-Blaulichtfilter konnte nicht installiert werden. Er funktioniert erst, wenn er über github.com/oarpy/serpantinum-gamma installiert wird.",
+      "install_failed": "Der Flux-Blaulichtfilter konnte nicht installiert werden. Er funktioniert erst, wenn er über github.com/ilyamiro/serpantinum-gamma installiert wird.",
       "installing": "Flux-Blaulichtfilter wird installiert...",
       "unsupported_arch": "Vorkompilierte Pakete des Blaulichtfilters gibt es nur für x86_64, wird übersprungen.",
       "up_to_date": "-> Flux-Blaulichtfilter {version} ist bereits installiert."
     },
     "ski": {
       "checksum_failed": "Der Download von Ski hat die Prüfsummenprüfung nicht bestanden, wird übersprungen.",
-      "download_failed": "Ski konnte nicht heruntergeladen werden, wird übersprungen. Du kannst es später über github.com/oarpy/Ski installieren.",
+      "download_failed": "Ski konnte nicht heruntergeladen werden, wird übersprungen. Du kannst es später über github.com/ilyamiro/Ski installieren.",
       "installed": "Ski {version} installiert",
       "install_failed": "Ski konnte nicht installiert werden",
       "installing": "Dateimanager Ski wird installiert...",

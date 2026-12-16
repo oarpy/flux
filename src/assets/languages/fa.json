@@ -2709,17 +2709,17 @@
     "audio": {
       "building": "موتور صوتی از پیش ساخته‌شده‌ای برای این سیستم وجود ندارد، در حال ساخت از سورس...",
       "checksum_failed": "دانلود موتور صوتی در بررسی چک‌سام رد شد، نادیده گرفته می‌شود.",
-      "download_failed": "دانلود موتور صوتی Flux ممکن نشد، نادیده گرفته می‌شود. می‌توانید بعداً آن را از github.com/oarpy/serpantinum-audio نصب کنید.",
+      "download_failed": "دانلود موتور صوتی Flux ممکن نشد، نادیده گرفته می‌شود. می‌توانید بعداً آن را از github.com/ilyamiro/serpantinum-audio نصب کنید.",
       "installed": "موتور صوتی Flux {version} نصب شد",
-      "install_failed": "نصب موتور صوتی Flux ناموفق بود. اکولایزر تا زمانی که از github.com/oarpy/serpantinum-audio نصب نشود کار نمی‌کند.",
+      "install_failed": "نصب موتور صوتی Flux ناموفق بود. اکولایزر تا زمانی که از github.com/ilyamiro/serpantinum-audio نصب نشود کار نمی‌کند.",
       "installing": "در حال نصب موتور صوتی Flux...",
       "up_to_date": "-> موتور صوتی Flux {version} از قبل نصب شده است."
     },
     "core": {
       "checksum_failed": "دانلود سرویس‌های اصلی در بررسی چک‌سام رد شد، نادیده گرفته می‌شود.",
-      "download_failed": "دانلود سرویس‌های اصلی Flux ممکن نشد، نادیده گرفته می‌شود. می‌توانید بعداً آن‌ها را از github.com/oarpy/serpantinum-core نصب کنید.",
+      "download_failed": "دانلود سرویس‌های اصلی Flux ممکن نشد، نادیده گرفته می‌شود. می‌توانید بعداً آن‌ها را از github.com/ilyamiro/serpantinum-core نصب کنید.",
       "installed": "سرویس‌های اصلی Flux {version} نصب شدند",
-      "install_failed": "نصب سرویس‌های اصلی Flux ناموفق بود. میزان استفاده از سیستم، نشانگرهای قفل صفحه‌کلید و کلیپ‌بورد تا زمانی که از github.com/oarpy/serpantinum-core نصب نشوند کار نمی‌کنند.",
+      "install_failed": "نصب سرویس‌های اصلی Flux ناموفق بود. میزان استفاده از سیستم، نشانگرهای قفل صفحه‌کلید و کلیپ‌بورد تا زمانی که از github.com/ilyamiro/serpantinum-core نصب نشوند کار نمی‌کنند.",
       "installing": "در حال نصب سرویس‌های اصلی Flux...",
       "unsupported_arch": "بسته‌های از پیش ساخته‌شده سرویس‌های اصلی فقط برای x86_64 وجود دارند، نادیده گرفته می‌شود.",
       "up_to_date": "-> سرویس‌های اصلی Flux {version} از قبل نصب شده‌اند."
@@ -2728,22 +2728,22 @@
       "downloading": "در حال بارگیری بسته پس‌زمینه‌ها...",
       "installing": "در حال نصب پس‌زمینه‌ها",
       "up_to_date": "-> بسته پس‌زمینه‌ها {version} از قبل نصب شده است.",
-      "download_failed": "دانلود بسته پس‌زمینه‌ها ممکن نشد، نادیده گرفته می‌شود. می‌توانید بعداً آن را از github.com/oarpy/shell-wallpapers دانلود کنید.",
+      "download_failed": "دانلود بسته پس‌زمینه‌ها ممکن نشد، نادیده گرفته می‌شود. می‌توانید بعداً آن را از github.com/ilyamiro/shell-wallpapers دانلود کنید.",
       "extract_failed": "باز کردن آرشیو پس‌زمینه‌ها ممکن نشد، نادیده گرفته می‌شود.",
       "checksum_failed": "دانلود بسته پس‌زمینه‌ها در بررسی چک‌سام رد شد، نادیده گرفته می‌شود."
     },
     "gamma": {
       "checksum_failed": "دانلود فیلتر نور آبی در بررسی چک‌سام رد شد، نادیده گرفته می‌شود.",
-      "download_failed": "دانلود فیلتر نور آبی Flux ممکن نشد، نادیده گرفته می‌شود. می‌توانید بعداً آن را از github.com/oarpy/serpantinum-gamma نصب کنید.",
+      "download_failed": "دانلود فیلتر نور آبی Flux ممکن نشد، نادیده گرفته می‌شود. می‌توانید بعداً آن را از github.com/ilyamiro/serpantinum-gamma نصب کنید.",
       "installed": "فیلتر نور آبی Flux {version} نصب شد",
-      "install_failed": "نصب فیلتر نور آبی Flux ناموفق بود. تا زمانی که از github.com/oarpy/serpantinum-gamma نصب نشود کار نمی‌کند.",
+      "install_failed": "نصب فیلتر نور آبی Flux ناموفق بود. تا زمانی که از github.com/ilyamiro/serpantinum-gamma نصب نشود کار نمی‌کند.",
       "installing": "در حال نصب فیلتر نور آبی Flux...",
       "unsupported_arch": "بسته‌های از پیش ساخته‌شده فیلتر نور آبی فقط برای x86_64 وجود دارند، نادیده گرفته می‌شود.",
       "up_to_date": "-> فیلتر نور آبی Flux {version} از قبل نصب شده است."
     },
     "ski": {
       "checksum_failed": "دانلود Ski در بررسی چک‌سام رد شد، نادیده گرفته می‌شود.",
-      "download_failed": "دانلود Ski ممکن نشد، نادیده گرفته می‌شود. می‌توانید بعداً آن را از github.com/oarpy/Ski نصب کنید.",
+      "download_failed": "دانلود Ski ممکن نشد، نادیده گرفته می‌شود. می‌توانید بعداً آن را از github.com/ilyamiro/Ski نصب کنید.",
       "installed": "Ski {version} نصب شد",
       "install_failed": "نصب Ski ناموفق بود",
       "installing": "در حال نصب مدیر فایل Ski...",

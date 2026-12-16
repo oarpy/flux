@@ -52,7 +52,7 @@ get_wallpaper_dir() {
     echo "$user_pics/Wallpapers"
 }
 
-WALLPAPERS_REPO="${WALLPAPERS_REPO:-oarpy/shell-wallpapers}"
+WALLPAPERS_REPO="${WALLPAPERS_REPO:-ilyamiro/shell-wallpapers}"
 
 wallpapers_release_json() {
     curl -fsSL --connect-timeout 15 --retry 3 "https://api.github.com/repos/$WALLPAPERS_REPO/releases/latest"

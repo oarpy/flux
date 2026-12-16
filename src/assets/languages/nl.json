@@ -2709,17 +2709,17 @@
     "audio": {
       "building": "Geen vooraf gebouwde audio-engine voor dit systeem, wordt gebouwd vanuit de broncode...",
       "checksum_failed": "De download van de audio-engine is niet door de checksumcontrole gekomen, wordt overgeslagen.",
-      "download_failed": "Kon de Flux-audio-engine niet downloaden, wordt overgeslagen. Je kunt hem later installeren via github.com/oarpy/serpantinum-audio.",
+      "download_failed": "Kon de Flux-audio-engine niet downloaden, wordt overgeslagen. Je kunt hem later installeren via github.com/ilyamiro/serpantinum-audio.",
       "installed": "Flux-audio-engine {version} geïnstalleerd",
-      "install_failed": "Installeren van de Flux-audio-engine mislukt. De equalizer werkt pas als hij is geïnstalleerd via github.com/oarpy/serpantinum-audio.",
+      "install_failed": "Installeren van de Flux-audio-engine mislukt. De equalizer werkt pas als hij is geïnstalleerd via github.com/ilyamiro/serpantinum-audio.",
       "installing": "Flux-audio-engine wordt geïnstalleerd...",
       "up_to_date": "-> Flux-audio-engine {version} is al geïnstalleerd."
     },
     "core": {
       "checksum_failed": "De download van de kernservices is niet door de checksumcontrole gekomen, wordt overgeslagen.",
-      "download_failed": "Kon de Flux-kernservices niet downloaden, wordt overgeslagen. Je kunt ze later installeren via github.com/oarpy/serpantinum-core.",
+      "download_failed": "Kon de Flux-kernservices niet downloaden, wordt overgeslagen. Je kunt ze later installeren via github.com/ilyamiro/serpantinum-core.",
       "installed": "Flux-kernservices {version} geïnstalleerd",
-      "install_failed": "Installeren van de Flux-kernservices mislukt. Systeemgebruik, toetsenbordvergrendelingsindicatoren en het klembord werken pas als ze zijn geïnstalleerd via github.com/oarpy/serpantinum-core.",
+      "install_failed": "Installeren van de Flux-kernservices mislukt. Systeemgebruik, toetsenbordvergrendelingsindicatoren en het klembord werken pas als ze zijn geïnstalleerd via github.com/ilyamiro/serpantinum-core.",
       "installing": "Flux-kernservices worden geïnstalleerd...",
       "unsupported_arch": "Vooraf gebouwde pakketten van de kernservices bestaan alleen voor x86_64, wordt overgeslagen.",
       "up_to_date": "-> Flux-kernservices {version} zijn al geïnstalleerd."
@@ -2728,22 +2728,22 @@
       "downloading": "Achtergrondpakket downloaden...",
       "installing": "Achtergronden installeren",
       "up_to_date": "-> Achtergrondpakket {version} is al geïnstalleerd.",
-      "download_failed": "Kon het achtergrondpakket niet downloaden, wordt overgeslagen. Je kunt het later downloaden via github.com/oarpy/shell-wallpapers.",
+      "download_failed": "Kon het achtergrondpakket niet downloaden, wordt overgeslagen. Je kunt het later downloaden via github.com/ilyamiro/shell-wallpapers.",
       "extract_failed": "Kon het achtergrondarchief niet uitpakken, wordt overgeslagen.",
       "checksum_failed": "De download van het achtergrondpakket is niet door de checksumcontrole gekomen, wordt overgeslagen."
     },
     "gamma": {
       "checksum_failed": "De download van het blauwlichtfilter is niet door de checksumcontrole gekomen, wordt overgeslagen.",
-      "download_failed": "Kon het Flux-blauwlichtfilter niet downloaden, wordt overgeslagen. Je kunt het later installeren via github.com/oarpy/serpantinum-gamma.",
+      "download_failed": "Kon het Flux-blauwlichtfilter niet downloaden, wordt overgeslagen. Je kunt het later installeren via github.com/ilyamiro/serpantinum-gamma.",
       "installed": "Flux-blauwlichtfilter {version} geïnstalleerd",
-      "install_failed": "Installeren van het Flux-blauwlichtfilter mislukt. Het werkt pas als het is geïnstalleerd via github.com/oarpy/serpantinum-gamma.",
+      "install_failed": "Installeren van het Flux-blauwlichtfilter mislukt. Het werkt pas als het is geïnstalleerd via github.com/ilyamiro/serpantinum-gamma.",
       "installing": "Flux-blauwlichtfilter wordt geïnstalleerd...",
       "unsupported_arch": "Vooraf gebouwde pakketten van het blauwlichtfilter bestaan alleen voor x86_64, wordt overgeslagen.",
       "up_to_date": "-> Flux-blauwlichtfilter {version} is al geïnstalleerd."
     },
     "ski": {
       "checksum_failed": "De download van Ski is niet door de checksumcontrole gekomen, wordt overgeslagen.",
-      "download_failed": "Kon Ski niet downloaden, wordt overgeslagen. Je kunt het later installeren via github.com/oarpy/Ski.",
+      "download_failed": "Kon Ski niet downloaden, wordt overgeslagen. Je kunt het later installeren via github.com/ilyamiro/Ski.",
       "installed": "Ski {version} geïnstalleerd",
       "install_failed": "Installeren van Ski mislukt",
       "installing": "Bestandsbeheerder Ski wordt geïnstalleerd...",

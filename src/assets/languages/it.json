@@ -2691,17 +2691,17 @@
     "audio": {
       "building": "Nessun motore audio precompilato per questo sistema, compilazione dai sorgenti...",
       "checksum_failed": "Il download del motore audio non ha superato il controllo del checksum, saltato.",
-      "download_failed": "Impossibile scaricare il motore audio di Flux, saltato. Puoi installarlo più tardi da github.com/oarpy/serpantinum-audio.",
+      "download_failed": "Impossibile scaricare il motore audio di Flux, saltato. Puoi installarlo più tardi da github.com/ilyamiro/serpantinum-audio.",
       "installed": "Motore audio di Flux {version} installato",
-      "install_failed": "Installazione del motore audio di Flux non riuscita. L'equalizzatore non funzionerà finché non verrà installato da github.com/oarpy/serpantinum-audio.",
+      "install_failed": "Installazione del motore audio di Flux non riuscita. L'equalizzatore non funzionerà finché non verrà installato da github.com/ilyamiro/serpantinum-audio.",
       "installing": "Installazione del motore audio di Flux...",
       "up_to_date": "-> Il motore audio di Flux {version} è già installato."
     },
     "core": {
       "checksum_failed": "Il download dei servizi principali non ha superato il controllo del checksum, saltato.",
-      "download_failed": "Impossibile scaricare i servizi principali di Flux, saltato. Puoi installarli più tardi da github.com/oarpy/serpantinum-core.",
+      "download_failed": "Impossibile scaricare i servizi principali di Flux, saltato. Puoi installarli più tardi da github.com/ilyamiro/serpantinum-core.",
       "installed": "Servizi principali di Flux {version} installati",
-      "install_failed": "Installazione dei servizi principali di Flux non riuscita. L'utilizzo del sistema, gli indicatori di blocco della tastiera e gli appunti non funzioneranno finché non verranno installati da github.com/oarpy/serpantinum-core.",
+      "install_failed": "Installazione dei servizi principali di Flux non riuscita. L'utilizzo del sistema, gli indicatori di blocco della tastiera e gli appunti non funzioneranno finché non verranno installati da github.com/ilyamiro/serpantinum-core.",
       "installing": "Installazione dei servizi principali di Flux...",
       "unsupported_arch": "I pacchetti precompilati dei servizi principali esistono solo per x86_64, saltato.",
       "up_to_date": "-> I servizi principali di Flux {version} sono già installati."
@@ -2710,22 +2710,22 @@
       "downloading": "Scaricamento del pacchetto di sfondi...",
       "installing": "Installazione degli sfondi",
       "up_to_date": "-> Il pacchetto di sfondi {version} è già installato.",
-      "download_failed": "Impossibile scaricare il pacchetto di sfondi, saltato. Puoi scaricarlo più tardi da github.com/oarpy/shell-wallpapers.",
+      "download_failed": "Impossibile scaricare il pacchetto di sfondi, saltato. Puoi scaricarlo più tardi da github.com/ilyamiro/shell-wallpapers.",
       "extract_failed": "Impossibile estrarre l'archivio degli sfondi, saltato.",
       "checksum_failed": "Il download del pacchetto di sfondi non ha superato il controllo del checksum, saltato."
     },
     "gamma": {
       "checksum_failed": "Il download del filtro luce blu non ha superato il controllo del checksum, saltato.",
-      "download_failed": "Impossibile scaricare il filtro luce blu di Flux, saltato. Puoi installarlo più tardi da github.com/oarpy/serpantinum-gamma.",
+      "download_failed": "Impossibile scaricare il filtro luce blu di Flux, saltato. Puoi installarlo più tardi da github.com/ilyamiro/serpantinum-gamma.",
       "installed": "Filtro luce blu di Flux {version} installato",
-      "install_failed": "Installazione del filtro luce blu di Flux non riuscita. Non funzionerà finché non verrà installato da github.com/oarpy/serpantinum-gamma.",
+      "install_failed": "Installazione del filtro luce blu di Flux non riuscita. Non funzionerà finché non verrà installato da github.com/ilyamiro/serpantinum-gamma.",
       "installing": "Installazione del filtro luce blu di Flux...",
       "unsupported_arch": "I pacchetti precompilati del filtro luce blu esistono solo per x86_64, saltato.",
       "up_to_date": "-> Il filtro luce blu di Flux {version} è già installato."
     },
     "ski": {
       "checksum_failed": "Il download di Ski non ha superato il controllo del checksum, saltato.",
-      "download_failed": "Impossibile scaricare Ski, saltato. Puoi installarlo più tardi da github.com/oarpy/Ski.",
+      "download_failed": "Impossibile scaricare Ski, saltato. Puoi installarlo più tardi da github.com/ilyamiro/Ski.",
       "installed": "Ski {version} installato",
       "install_failed": "Installazione di Ski non riuscita",
       "installing": "Installazione del file manager Ski...",

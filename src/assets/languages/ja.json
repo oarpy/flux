@@ -1088,17 +1088,17 @@
     "audio": {
       "building": "このシステム用のビルド済みオーディオエンジンがないため、ソースからビルドしています...",
       "checksum_failed": "オーディオエンジンのダウンロードがチェックサム検証に失敗したため、スキップします。",
-      "download_failed": "Flux オーディオエンジンをダウンロードできなかったため、スキップします。後で github.com/oarpy/serpantinum-audio からインストールできます。",
+      "download_failed": "Flux オーディオエンジンをダウンロードできなかったため、スキップします。後で github.com/ilyamiro/serpantinum-audio からインストールできます。",
       "installed": "Flux オーディオエンジン {version} をインストールしました",
-      "install_failed": "Flux オーディオエンジンのインストールに失敗しました。github.com/oarpy/serpantinum-audio からインストールするまでイコライザーは動作しません。",
+      "install_failed": "Flux オーディオエンジンのインストールに失敗しました。github.com/ilyamiro/serpantinum-audio からインストールするまでイコライザーは動作しません。",
       "installing": "Flux オーディオエンジンをインストールしています...",
       "up_to_date": "-> Flux オーディオエンジン {version} は既にインストールされています。"
     },
     "core": {
       "checksum_failed": "コアサービスのダウンロードがチェックサム検証に失敗したため、スキップします。",
-      "download_failed": "Flux コアサービスをダウンロードできなかったため、スキップします。後で github.com/oarpy/serpantinum-core からインストールできます。",
+      "download_failed": "Flux コアサービスをダウンロードできなかったため、スキップします。後で github.com/ilyamiro/serpantinum-core からインストールできます。",
       "installed": "Flux コアサービス {version} をインストールしました",
-      "install_failed": "Flux コアサービスのインストールに失敗しました。github.com/oarpy/serpantinum-core からインストールするまで、システム使用状況、キーボードロック表示、クリップボードは動作しません。",
+      "install_failed": "Flux コアサービスのインストールに失敗しました。github.com/ilyamiro/serpantinum-core からインストールするまで、システム使用状況、キーボードロック表示、クリップボードは動作しません。",
       "installing": "Flux コアサービスをインストールしています...",
       "unsupported_arch": "ビルド済みのコアサービスパッケージは x86_64 のみ提供されているため、スキップします。",
       "up_to_date": "-> Flux コアサービス {version} は既にインストールされています。"
@@ -1107,22 +1107,22 @@
       "downloading": "壁紙パックをダウンロード中...",
       "installing": "壁紙をインストール中",
       "up_to_date": "-> 壁紙パック {version} は既にインストールされています。",
-      "download_failed": "壁紙パックをダウンロードできなかったため、スキップします。後で github.com/oarpy/shell-wallpapers からダウンロードできます。",
+      "download_failed": "壁紙パックをダウンロードできなかったため、スキップします。後で github.com/ilyamiro/shell-wallpapers からダウンロードできます。",
       "extract_failed": "壁紙アーカイブを展開できなかったため、スキップします。",
       "checksum_failed": "壁紙パックのダウンロードがチェックサム検証に失敗したため、スキップします。"
     },
     "gamma": {
       "checksum_failed": "ブルーライトフィルターのダウンロードがチェックサム検証に失敗したため、スキップします。",
-      "download_failed": "Flux ブルーライトフィルターをダウンロードできなかったため、スキップします。後で github.com/oarpy/serpantinum-gamma からインストールできます。",
+      "download_failed": "Flux ブルーライトフィルターをダウンロードできなかったため、スキップします。後で github.com/ilyamiro/serpantinum-gamma からインストールできます。",
       "installed": "Flux ブルーライトフィルター {version} をインストールしました",
-      "install_failed": "Flux ブルーライトフィルターのインストールに失敗しました。github.com/oarpy/serpantinum-gamma からインストールするまで動作しません。",
+      "install_failed": "Flux ブルーライトフィルターのインストールに失敗しました。github.com/ilyamiro/serpantinum-gamma からインストールするまで動作しません。",
       "installing": "Flux ブルーライトフィルターをインストールしています...",
       "unsupported_arch": "ビルド済みのブルーライトフィルターパッケージは x86_64 のみ提供されているため、スキップします。",
       "up_to_date": "-> Flux ブルーライトフィルター {version} は既にインストールされています。"
     },
     "ski": {
       "checksum_failed": "Ski のダウンロードがチェックサム検証に失敗したため、スキップします。",
-      "download_failed": "Ski をダウンロードできなかったため、スキップします。後で github.com/oarpy/Ski からインストールできます。",
+      "download_failed": "Ski をダウンロードできなかったため、スキップします。後で github.com/ilyamiro/Ski からインストールできます。",
       "installed": "Ski {version} をインストールしました",
       "install_failed": "Ski のインストールに失敗しました",
       "installing": "ファイルマネージャー Ski をインストールしています...",

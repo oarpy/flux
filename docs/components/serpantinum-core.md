@@ -7,7 +7,7 @@ slug: /core
 
 # serpantinum-core
 
-Flux ships a small background service written in Rust, [serpantinum-core](https://github.com/oarpy/serpantinum-core). It serves system usage, compositor state, brightness, idle inhibition, screen time, launcher ranking and clipboard history to the shell. These used to be scripts and Python helpers that the shell ran on a timer or on every event. Now one long-running process answers them, so the shell no longer starts a process for each poll and no longer needs `brightnessctl` or `python-jeepney`.
+Flux ships a small background service written in Rust, [serpantinum-core](https://github.com/ilyamiro/serpantinum-core). It serves system usage, compositor state, brightness, idle inhibition, screen time, launcher ranking and clipboard history to the shell. These used to be scripts and Python helpers that the shell ran on a timer or on every event. Now one long-running process answers them, so the shell no longer starts a process for each poll and no longer needs `brightnessctl` or `python-jeepney`.
 
 It talks to the shell over the D-Bus session bus, works on any compositor and links only glibc. The same binary is its command line client, and every command prints JSON, one object or array per line.
 
@@ -134,7 +134,7 @@ busctl --user call org.serpantinum.Core /sysinfo org.serpantinum.Core.SysInfo Su
 busctl --user get-property org.serpantinum.Core /sysinfo org.serpantinum.Core.SysInfo Cpu
 ```
 
-The full list of members is in the [serpantinum-core README](https://github.com/oarpy/serpantinum-core#d-bus).
+The full list of members is in the [serpantinum-core README](https://github.com/ilyamiro/serpantinum-core#d-bus).
 
 ## Installation
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-GAMMA_REPO="oarpy/serpantinum-gamma"
+GAMMA_REPO="ilyamiro/serpantinum-gamma"
 GAMMA_PREFIX="${FLUX_SYSTEM_PREFIX:-/usr/local}"
 
 gamma_release_json() {

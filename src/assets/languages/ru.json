@@ -2710,17 +2710,17 @@
     "audio": {
       "building": "Для этой системы нет готового аудиодвижка, сборка из исходников...",
       "checksum_failed": "Загруженный аудиодвижок не прошёл проверку контрольной суммы, пропуск.",
-      "download_failed": "Не удалось загрузить аудиодвижок Flux, пропуск. Вы можете установить его позже с github.com/oarpy/serpantinum-audio.",
+      "download_failed": "Не удалось загрузить аудиодвижок Flux, пропуск. Вы можете установить его позже с github.com/ilyamiro/serpantinum-audio.",
       "installed": "Аудиодвижок Flux {version} установлен",
-      "install_failed": "Не удалось установить аудиодвижок Flux. Эквалайзер не будет работать, пока его не установят с github.com/oarpy/serpantinum-audio.",
+      "install_failed": "Не удалось установить аудиодвижок Flux. Эквалайзер не будет работать, пока его не установят с github.com/ilyamiro/serpantinum-audio.",
       "installing": "Установка аудиодвижка Flux...",
       "up_to_date": "-> Аудиодвижок Flux {version} уже установлен."
     },
     "core": {
       "checksum_failed": "Загруженные основные службы не прошли проверку контрольной суммы, пропуск.",
-      "download_failed": "Не удалось загрузить основные службы Flux, пропуск. Вы можете установить их позже с github.com/oarpy/serpantinum-core.",
+      "download_failed": "Не удалось загрузить основные службы Flux, пропуск. Вы можете установить их позже с github.com/ilyamiro/serpantinum-core.",
       "installed": "Основные службы Flux {version} установлены",
-      "install_failed": "Не удалось установить основные службы Flux. Использование системы, индикаторы блокировки клавиатуры и буфер обмена не будут работать, пока их не установят с github.com/oarpy/serpantinum-core.",
+      "install_failed": "Не удалось установить основные службы Flux. Использование системы, индикаторы блокировки клавиатуры и буфер обмена не будут работать, пока их не установят с github.com/ilyamiro/serpantinum-core.",
       "installing": "Установка основных служб Flux...",
       "unsupported_arch": "Готовые пакеты основных служб существуют только для x86_64, пропуск.",
       "up_to_date": "-> Основные службы Flux {version} уже установлены."
@@ -2729,22 +2729,22 @@
       "downloading": "Загрузка набора обоев...",
       "installing": "Установка обоев",
       "up_to_date": "-> Набор обоев {version} уже установлен.",
-      "download_failed": "Не удалось загрузить набор обоев, пропуск. Вы можете загрузить его позже с github.com/oarpy/shell-wallpapers.",
+      "download_failed": "Не удалось загрузить набор обоев, пропуск. Вы можете загрузить его позже с github.com/ilyamiro/shell-wallpapers.",
       "extract_failed": "Не удалось распаковать архив с обоями, пропуск.",
       "checksum_failed": "Загруженный набор обоев не прошёл проверку контрольной суммы, пропуск."
     },
     "gamma": {
       "checksum_failed": "Загруженный фильтр синего света не прошёл проверку контрольной суммы, пропуск.",
-      "download_failed": "Не удалось загрузить фильтр синего света Flux, пропуск. Вы можете установить его позже с github.com/oarpy/serpantinum-gamma.",
+      "download_failed": "Не удалось загрузить фильтр синего света Flux, пропуск. Вы можете установить его позже с github.com/ilyamiro/serpantinum-gamma.",
       "installed": "Фильтр синего света Flux {version} установлен",
-      "install_failed": "Не удалось установить фильтр синего света Flux. Он не будет работать, пока его не установят с github.com/oarpy/serpantinum-gamma.",
+      "install_failed": "Не удалось установить фильтр синего света Flux. Он не будет работать, пока его не установят с github.com/ilyamiro/serpantinum-gamma.",
       "installing": "Установка фильтра синего света Flux...",
       "unsupported_arch": "Готовые пакеты фильтра синего света существуют только для x86_64, пропуск.",
       "up_to_date": "-> Фильтр синего света Flux {version} уже установлен."
     },
     "ski": {
       "checksum_failed": "Загруженный Ski не прошёл проверку контрольной суммы, пропуск.",
-      "download_failed": "Не удалось загрузить Ski, пропуск. Вы можете установить его позже с github.com/oarpy/Ski.",
+      "download_failed": "Не удалось загрузить Ski, пропуск. Вы можете установить его позже с github.com/ilyamiro/Ski.",
       "installed": "Ski {version} установлен",
       "install_failed": "Не удалось установить Ski",
       "installing": "Установка файлового менеджера Ski...",
