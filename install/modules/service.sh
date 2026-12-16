@@ -659,11 +659,44 @@ bluetooth_service_enabled() {
 # disk, and the kernel can no longer load uhid, which BlueZ needs for
 # Bluetooth LE keyboards and mice: they pair and show as connected, but no
 # key or click reaches the system until a reboot.
+# The package manager puts those modules back when it can (see
+# pm_restore_running_kernel_modules); this only says whether they are missing.
+kernel_modules_dir() {
+    printf '%s' "${FLUX_MODULES_DIR:-${FLUX_SERVICE_ROOT:-}/usr/lib/modules}"
+}
+
 kernel_update_pending() {
-    local mods="${FLUX_SERVICE_ROOT:-}/usr/lib/modules" release
+    local mods release
+    mods="$(kernel_modules_dir)"
     release="${FLUX_KERNEL_RELEASE:-$(uname -r 2>/dev/null)}"
     [ -n "$release" ] && [ -d "$mods" ] || return 1
     [ ! -d "$mods/$release" ]
+}
+
+# Modules restored for a kernel that no longer runs belong to no package:
+# drop them once the computer has restarted into the new kernel.
+cleanup_restored_kernel_modules() {
+    local mods release dir
+    mods="$(kernel_modules_dir)"
+    release="${FLUX_KERNEL_RELEASE:-$(uname -r 2>/dev/null)}"
+    [ -n "$release" ] && [ -d "$mods" ] || return 0
+    for dir in "$mods"/*/; do
+        dir="${dir%/}"
+        [ -e "$dir/.flux-restored" ] || continue
+        [ "${dir##*/}" = "$release" ] && continue
+        sudo rm -rf -- "$dir" 2>/dev/null || true
+    done
+}
+
+# Restarts a service only if it is running.
+restart_running_service() {
+    local svc="$1" init_sys="$2"
+    case "$init_sys" in
+        systemd) sudo systemctl try-restart "$svc.service" 2>/dev/null || true ;;
+        openrc) sudo rc-service --ifstarted "$svc" restart 2>/dev/null || true ;;
+        dinit) dinitctl is-started "$svc" &>/dev/null && { sudo dinitctl restart "$svc" 2>/dev/null || true; } ;;
+        *) true ;;
+    esac
 }
 
 setup_bluetooth() {
@@ -678,6 +711,9 @@ setup_bluetooth() {
     fi
     local first=1
     bluetooth_service_enabled "$svc" "$init_sys" && first=0
+    # A bluetoothd started while the modules were missing could not open
+    # its RFCOMM servers (headsets): restart it now that they are back.
+    [ "${KERNEL_MODULES_RESTORED:-false}" = true ] && restart_running_service "$svc" "$init_sys"
     enable_system_service "$svc" "$init_sys"
     # A soft block (an earlier rfkill, a laptop's radio switch) keeps the
     # adapter off. Lift it only the first time: once Bluetooth was set up,
@@ -696,6 +732,7 @@ setup_services() {
         systemctl --user start pipewire.socket pipewire-pulse.socket wireplumber.service 2>/dev/null || true
     fi
 
+    cleanup_restored_kernel_modules
     setup_network_manager "$init_sys"
     setup_bluetooth "$init_sys"
     enable_system_service "power-profiles-daemon" "$init_sys"

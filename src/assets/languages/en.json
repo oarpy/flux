@@ -2723,6 +2723,7 @@
     },
     "deps": {
       "syncing": "Synchronizing and updating system packages (pacman -Syu)...",
+      "kernel_modules_restored": "The upgrade replaced the running kernel. Its modules were restored, so Bluetooth keyboards and mice work until the next reboot.",
       "enabling_terra": "Enabling the Terra repository...",
       "enabling_repo": "Enabling repository {repo}...",
       "all_installed": "-> All packages are already installed! Skipping package download phase.",

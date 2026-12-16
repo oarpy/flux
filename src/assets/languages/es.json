@@ -2724,6 +2724,7 @@
     },
     "deps": {
       "syncing": "Sincronizando y actualizando paquetes del sistema (pacman -Syu)...",
+      "kernel_modules_restored": "La actualización reemplazó el kernel en uso. Se restauraron sus módulos, así que los teclados y ratones Bluetooth funcionan hasta el próximo reinicio.",
       "all_installed": "-> ¡Todos los paquetes ya están instalados! Omitiendo descarga de paquetes.",
       "missing_count": "-> Se encontraron {count} paquetes faltantes para instalar.",
       "installing_title": "Instalando paquetes del sistema y dependencias...",

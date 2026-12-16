@@ -87,10 +87,78 @@ pm_bootstrap_helper() {
     fi
 }
 
+# --- Running kernel ---------------------------------------------------------
+# A full upgrade can replace the running kernel, and pacman then deletes its
+# modules. Until a reboot the kernel cannot load any module it has not loaded
+# yet: uhid among them, which BlueZ needs for Bluetooth LE keyboards and mice.
+# They pair and show as connected, but nothing they send arrives. So the
+# installer notes which package owns the running kernel before upgrading and,
+# when the upgrade took its modules, puts them back from the package cache.
+
+pm_modules_dir() {
+    printf '%s' "${FLUX_MODULES_DIR:-/usr/lib/modules}"
+}
+
+# Prints "release package version" for the running kernel.
+pm_running_kernel() {
+    local release dir owner ver
+    release="$(uname -r 2>/dev/null)"
+    dir="$(pm_modules_dir)/$release"
+    [ -n "$release" ] && [ -d "$dir" ] || return 1
+    owner="$(pacman -Qqo "$dir" 2>/dev/null | head -n 1)"
+    [ -n "$owner" ] || return 1
+    ver="$(pacman -Q "$owner" 2>/dev/null | awk '{print $2}')"
+    [ -n "$ver" ] || return 1
+    printf '%s %s %s\n' "$release" "$owner" "$ver"
+}
+
+pm_cache_dirs() {
+    if [ -n "${FLUX_PACMAN_CACHE_DIRS:-}" ]; then
+        printf '%s\n' $FLUX_PACMAN_CACHE_DIRS
+    else
+        pacman-conf CacheDir 2>/dev/null || printf '/var/cache/pacman/pkg/\n'
+    fi
+}
+
+pm_cached_package() {
+    local name="$1" ver="$2" dir file
+    while IFS= read -r dir; do
+        [ -n "$dir" ] || continue
+        for file in "${dir%/}/$name-$ver"-*.pkg.tar.*; do
+            [[ "$file" == *.sig ]] && continue
+            [ -f "$file" ] && { printf '%s' "$file"; return 0; }
+        done
+    done < <(pm_cache_dirs)
+    return 1
+}
+
+# Takes what pm_running_kernel printed before the upgrade.
+pm_restore_running_kernel_modules() {
+    local release name ver modules pkg
+    read -r release name ver <<< "${1:-}"
+    [ -n "$ver" ] || return 0
+    modules="$(pm_modules_dir)"
+    [ -d "$modules/$release" ] && return 0
+    if ! pkg="$(pm_cached_package "$name" "$ver")"; then
+        return 0
+    fi
+    sudo bsdtar -xf "$pkg" -C "$modules" --strip-components 3 "usr/lib/modules/$release" 2>/dev/null || true
+    [ -d "$modules/$release" ] || return 0
+    # Marks the folder as the installer's, for the cleanup after the reboot.
+    sudo touch "$modules/$release/.flux-restored" 2>/dev/null || true
+    sudo depmod "$release" 2>/dev/null || true
+    sudo modprobe uhid 2>/dev/null || true
+    KERNEL_MODULES_RESTORED=true
+    echo -e "\e[36m[ INFO ]\e[0m $(t_or "installer.deps.kernel_modules_restored" "The upgrade replaced the running kernel. Its modules were restored, so Bluetooth keyboards and mice work until the next reboot.")"
+}
+
 pm_full_upgrade() {
+    local kernel
+    kernel="$(pm_running_kernel || true)"
     echo -e "\n\e[36m[ INFO ]\e[0m $(t "installer.deps.syncing")"
     sudo pacman -Syu --noconfirm
     PM_PACMAN_NEEDS_SYNC=false
+    pm_restore_running_kernel_modules "$kernel"
 }
 
 pm_missing_pkgs() {
@@ -158,7 +226,11 @@ pm_install_pkg() {
 }
 
 pm_upgrade_quickshell() {
-    if sudo pacman -Syu --noconfirm --needed --ask=4 quickshell && quickshell_is_current; then
+    local kernel ok=false
+    kernel="$(pm_running_kernel || true)"
+    sudo pacman -Syu --noconfirm --needed --ask=4 quickshell && ok=true
+    pm_restore_running_kernel_modules "$kernel"
+    if [ "$ok" = true ] && quickshell_is_current; then
         return 0
     fi
 

@@ -309,6 +309,14 @@ mkdir -p "$SB/root/usr/lib/modules/7.3.8-1"
 OUT="$(FLUX_KERNEL_RELEASE=7.3.8-1 run_setup_services "$SB" systemd)"
 assert_not_contains "the running kernel on disk needs no reboot" "Restart the computer" "$OUT"
 
+SB="$(setup_sandbox bt_modules_restored)"
+KERNEL_MODULES_RESTORED=true run_setup_services "$SB" systemd >/dev/null
+assert_contains "restored modules restart a running bluetoothd" "systemctl try-restart bluetooth.service" "$(cat "$SB/calls.log")"
+
+SB="$(setup_sandbox bt_modules_untouched)"
+run_setup_services "$SB" systemd >/dev/null
+assert_not_contains "bluetoothd is not restarted without a restore" "try-restart" "$(cat "$SB/calls.log")"
+
 SB="$(setup_sandbox bt_systemd_again)"
 echo "bluetooth.service" > "$SB/systemd_enabled"
 run_setup_services "$SB" systemd >/dev/null
