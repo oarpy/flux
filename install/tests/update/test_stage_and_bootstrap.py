@@ -297,7 +297,7 @@ class TestStageAndBootstrap(unittest.TestCase):
                 )
                 self.assertEqual(rc, 0)
                 bin_reqs = [r for r in srv.requests if r.startswith("/bin/")]
-                self.assertEqual(bin_reqs, ["/bin/serpantinum-core-0.9.1-x86_64-linux.tar.gz"])
+                self.assertEqual(bin_reqs, ["/bin/flux-core-0.9.1-x86_64-linux.tar.gz"])
                 st = status.read_status(upaths.status_file)
                 self.assertEqual(st["tier"], "simple")
 
@@ -430,7 +430,7 @@ class TestStageAndBootstrap(unittest.TestCase):
             self.assertIn("quickshell", cls["reasons"])
             self.assertIn("fily", cls["reasons"])
             self.assertIn("migration:0001-sys", cls["reasons"])
-            self.assertIn("build:serpantinum-core", cls["reasons"])
+            self.assertIn("build:flux-core", cls["reasons"])
 
             upaths.blocked_file.parent.mkdir(parents=True, exist_ok=True)
             upaths.blocked_file.write_text("2.8.0\n", encoding="utf-8")

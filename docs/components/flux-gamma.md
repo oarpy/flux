@@ -1,13 +1,13 @@
 ---
 sidebar_position: 3
-title: serpantinum-gamma
-sidebar_label: serpantinum-gamma
+title: flux-gamma
+sidebar_label: flux-gamma
 slug: /gamma
 ---
 
-# serpantinum-gamma
+# flux-gamma
 
-Flux ships its own blue light filter, [serpantinum-gamma](https://github.com/ilyamiro/serpantinum-gamma). It sets the color temperature, brightness, gamma and inversion of your displays on Wayland, with a day and night schedule that follows the sun.
+Flux ships its own blue light filter, [flux-gamma](https://github.com/oarpy/flux-gamma). It sets the color temperature, brightness, gamma and inversion of your displays on Wayland, with a day and night schedule that follows the sun.
 
 It is a small daemon, and the same binary is its command line client. They talk over the D-Bus session bus, so it needs no systemd. The binary links only glibc.
 
@@ -31,18 +31,18 @@ The colors last only while the daemon runs, since the compositor restores normal
 ## Commands
 
 ```sh
-serpantinum-gamma start                         # the daemon, in the background
-serpantinum-gamma set --temperature 4000        # every output
-serpantinum-gamma set -o eDP-1 --brightness 0.8 # one output
-serpantinum-gamma auto on --night 3500          # follow the schedule
-serpantinum-gamma location 55.75 37.62          # by the sun at this place
-serpantinum-gamma fallback 06:30 19:00          # or, without a location, by the clock
-serpantinum-gamma status -o eDP-1
-serpantinum-gamma reset
-serpantinum-gamma quit                          # the compositor restores normal colors
+flux-gamma start                         # the daemon, in the background
+flux-gamma set --temperature 4000        # every output
+flux-gamma set -o eDP-1 --brightness 0.8 # one output
+flux-gamma auto on --night 3500          # follow the schedule
+flux-gamma location 55.75 37.62          # by the sun at this place
+flux-gamma fallback 06:30 19:00          # or, without a location, by the clock
+flux-gamma status -o eDP-1
+flux-gamma reset
+flux-gamma quit                          # the compositor restores normal colors
 ```
 
-`serpantinum-gamma --help` lists every command.
+`flux-gamma --help` lists every command.
 
 - `set` takes `--temperature K`, `--brightness 0-1`, `--gamma G` and `--inverted on|off`. Setting a temperature turns the schedule off.
 - `reset` returns to a neutral temperature, full brightness, gamma 1 and not inverted.
@@ -74,13 +74,13 @@ The sun's position comes from NOAA's equations and agrees with PyEphem to about 
 
 ## D-Bus
 
-The daemon owns `org.serpantinum.Gamma` on the session bus. Object `/` controls every output, and `/outputs/<name>` controls one. Output names become path elements with every character other than a letter or digit replaced by `_`, so `eDP-1` is `/outputs/eDP_1`.
+The daemon owns `org.flux.Gamma` on the session bus. Object `/` controls every output, and `/outputs/<name>` controls one. Output names become path elements with every character other than a letter or digit replaced by `_`, so `eDP-1` is `/outputs/eDP_1`.
 
 ```sh
-busctl --user set-property org.serpantinum.Gamma / org.serpantinum.Gamma Temperature q 4000
-busctl --user set-property org.serpantinum.Gamma /outputs/eDP_1 org.serpantinum.Gamma Brightness d 0.8
-busctl --user call org.serpantinum.Gamma / org.serpantinum.Gamma ToggleInverted
-busctl --user tree org.serpantinum.Gamma
+busctl --user set-property org.flux.Gamma / org.flux.Gamma Temperature q 4000
+busctl --user set-property org.flux.Gamma /outputs/eDP_1 org.flux.Gamma Brightness d 0.8
+busctl --user call org.flux.Gamma / org.flux.Gamma ToggleInverted
+busctl --user tree org.flux.Gamma
 ```
 
 | Member | Type | Range |
@@ -93,9 +93,9 @@ busctl --user tree org.serpantinum.Gamma
 | `UpdateBrightness`, `UpdateGamma` | method `d` | adds a delta |
 | `ToggleInverted` | method | |
 
-The schedule lives on the `org.serpantinum.Gamma.Schedule` interface, with `Auto`, `DayTemperature`, `NightTemperature`, `SetLocation`, `ClearLocation`, the fallback times and read-only values for the sun. Reading `/` gives the average of all outputs, and writing to `/` changes every output, including outputs connected later.
+The schedule lives on the `org.flux.Gamma.Schedule` interface, with `Auto`, `DayTemperature`, `NightTemperature`, `SetLocation`, `ClearLocation`, the fallback times and read-only values for the sun. Reading `/` gives the average of all outputs, and writing to `/` changes every output, including outputs connected later.
 
-All properties emit `PropertiesChanged`. The full list of members is in the [serpantinum-gamma README](https://github.com/ilyamiro/serpantinum-gamma#d-bus).
+All properties emit `PropertiesChanged`. The full list of members is in the [flux-gamma README](https://github.com/oarpy/flux-gamma#d-bus).
 
 ## Installation
 
@@ -108,17 +108,17 @@ The AUR packages bundle a release.
 ### Checking the installation
 
 ```sh
-serpantinum-gamma --version
-serpantinum-gamma start
-serpantinum-gamma set --temperature 4000
-serpantinum-gamma reset
+flux-gamma --version
+flux-gamma start
+flux-gamma set --temperature 4000
+flux-gamma reset
 ```
 
 The screen should turn warmer and then return to normal. If it doesn't, see below.
 
 ### Starting it through D-Bus
 
-The package installs `share/dbus-1/services/org.serpantinum.Gamma.service`, so the first call to `org.serpantinum.Gamma` starts the daemon. A process D-Bus starts gets D-Bus's own environment, so `WAYLAND_DISPLAY` must be in it. Most compositor setups already run `dbus-update-activation-environment --systemd WAYLAND_DISPLAY`. If yours doesn't, start the daemon from the compositor's autostart instead. The shell does this for you with `fluxsh gamma start`.
+The package installs `share/dbus-1/services/org.flux.Gamma.service`, so the first call to `org.flux.Gamma` starts the daemon. A process D-Bus starts gets D-Bus's own environment, so `WAYLAND_DISPLAY` must be in it. Most compositor setups already run `dbus-update-activation-environment --systemd WAYLAND_DISPLAY`. If yours doesn't, start the daemon from the compositor's autostart instead. The shell does this for you with `fluxsh gamma start`.
 
 ### If nothing changes
 

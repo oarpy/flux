@@ -30,21 +30,23 @@ uninstall_stop_daemons() {
     elif [ -x "$HOME/.local/share/flux/bin/fluxd" ]; then
         "$HOME/.local/share/flux/bin/fluxd" stop >/dev/null 2>&1 || true
     fi
-    if [ -x "$target_base/current/libexec/serpantinum-core" ]; then
-        "$target_base/current/libexec/serpantinum-core" quit >/dev/null 2>&1 || true
-    elif [ -x "$sys_prefix/bin/serpantinum-core" ]; then
-        "$sys_prefix/bin/serpantinum-core" quit >/dev/null 2>&1 || true
+    if [ -x "$target_base/current/libexec/flux-core" ]; then
+        "$target_base/current/libexec/flux-core" quit >/dev/null 2>&1 || true
+    elif [ -x "$sys_prefix/bin/flux-core" ]; then
+        "$sys_prefix/bin/flux-core" quit >/dev/null 2>&1 || true
     fi
-    if [ -x "$target_base/current/libexec/serpantinum-audio" ]; then
-        "$target_base/current/libexec/serpantinum-audio" ctl quit >/dev/null 2>&1 || true
-    elif [ -x "$sys_prefix/bin/serpantinum-audio" ]; then
-        "$sys_prefix/bin/serpantinum-audio" ctl quit >/dev/null 2>&1 || true
+    if [ -x "$target_base/current/libexec/flux-audio" ]; then
+        "$target_base/current/libexec/flux-audio" ctl quit >/dev/null 2>&1 || true
+    elif [ -x "$sys_prefix/bin/flux-audio" ]; then
+        "$sys_prefix/bin/flux-audio" ctl quit >/dev/null 2>&1 || true
     fi
-    if [ -x "$target_base/current/libexec/serpantinum-gamma" ]; then
-        "$target_base/current/libexec/serpantinum-gamma" quit >/dev/null 2>&1 || true
-    elif [ -x "$sys_prefix/bin/serpantinum-gamma" ]; then
-        "$sys_prefix/bin/serpantinum-gamma" quit >/dev/null 2>&1 || true
+    if [ -x "$target_base/current/libexec/flux-gamma" ]; then
+        "$target_base/current/libexec/flux-gamma" quit >/dev/null 2>&1 || true
+    elif [ -x "$sys_prefix/bin/flux-gamma" ]; then
+        "$sys_prefix/bin/flux-gamma" quit >/dev/null 2>&1 || true
     fi
+    # Daemons from before flux used its own forks (serpantinum-*): stop whatever is left of them
+    pkill -TERM -u "$(id -u)" -f '(^|/)serpantinum-(core|audio|gamma)( |$)' 2>/dev/null || true
     if [ -x "$target_base/current/libexec/flux-todo" ]; then
         "$target_base/current/libexec/flux-todo" quit >/dev/null 2>&1 || true
     elif [ -x "$sys_prefix/bin/flux-todo" ]; then
@@ -91,17 +93,18 @@ uninstall_remove_files() {
     done_msg="$(t "installer.uninstall.done")"
 
     echo -e "\e[36m[ INFO ]\e[0m $(t "installer.uninstall.removing")"
-    for name in fluxsh fluxd serpantinum-core serpantinum-audio serpantinum-gamma flux-todo; do
+    for name in fluxsh fluxd flux-core flux-audio flux-gamma flux-todo serpantinum-core serpantinum-audio serpantinum-gamma; do
         uninstall_remove_owned_link "$HOME/.local/bin/$name" "$target_base" 0
         uninstall_remove_owned_link "$sys_prefix/bin/$name" "$target_base" 1
     done
-    for name in serpantinum-core serpantinum-audio serpantinum-gamma flux-todo; do
+    for name in flux-core flux-audio flux-gamma flux-todo serpantinum-core serpantinum-audio serpantinum-gamma; do
         if [ -f "$sys_prefix/bin/$name" ] && [ ! -L "$sys_prefix/bin/$name" ]; then
             sudo rm -f "$sys_prefix/bin/$name" || true
         fi
     done
 
-    sudo rm -rf "$sys_prefix/share/licenses/serpantinum-core" "$sys_prefix/share/licenses/serpantinum-audio" "$sys_prefix/share/licenses/serpantinum-gamma" "$sys_prefix/share/licenses/flux-todo" || true
+    sudo rm -rf "$sys_prefix/share/licenses/flux-core" "$sys_prefix/share/licenses/flux-audio" "$sys_prefix/share/licenses/flux-gamma" "$sys_prefix/share/licenses/flux-todo" \
+        "$sys_prefix/share/licenses/serpantinum-core" "$sys_prefix/share/licenses/serpantinum-audio" "$sys_prefix/share/licenses/serpantinum-gamma" || true
 
     if [ -z "${FLUX_SYSTEM_PREFIX:-}" ]; then
         sudo rm -f /etc/pam.d/flux || true
@@ -130,8 +133,10 @@ uninstall_remove_files() {
         "$HOME/.local/state/flux" "$state_home/flux/update" "$state_home/flux" \
         "$cache_home/flux/update" "$cache_home/flux" "$cache_home/flux-wallpapers" \
         "$cache_home/flux-fonts" "$cache_home/flux-yay-bin" \
-        "$cache_home"/serpantinum-core.* "$cache_home"/serpantinum-audio.* \
-        "$cache_home"/serpantinum-gamma.* "$cache_home"/flux-todo.* "$cache_home"/flux-ski.* "$cache_home"/flux-fily.* \
+        "$cache_home"/flux-core.* "$cache_home"/flux-audio.* \
+        "$cache_home"/serpantinum-core.* "$cache_home"/serpantinum-audio.* "$cache_home"/serpantinum-gamma.* \
+        "$state_home/serpantinum" "$cache_home/serpantinum" \
+        "$cache_home"/flux-gamma.* "$cache_home"/flux-todo.* "$cache_home"/flux-ski.* "$cache_home"/flux-fily.* \
         "$cache_home"/flux-wallpapers.* \
         "$runtime_dir/flux" "$runtime_dir/flux.sock"
 

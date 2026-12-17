@@ -25,7 +25,7 @@ log_widget_launch() {
     [[ -z "$target" ]] && return
 
     local app_name="$target"
-    if command -v serpantinum-core &>/dev/null; then
+    if command -v flux-core &>/dev/null; then
         case "$target" in
             wallpaper|network|volume|settings|calendar|music|notifications|system)
                 if ! command -v t &>/dev/null; then
@@ -46,9 +46,9 @@ log_widget_launch() {
                 fi
                 ;;
         esac
-        serpantinum-core launcher log "$target" >/dev/null 2>&1 &
+        flux-core launcher log "$target" >/dev/null 2>&1 &
         if [[ -n "$app_name" && "$app_name" != "$target" && "$app_name" != "widgets."* ]]; then
-            serpantinum-core launcher log "$app_name" >/dev/null 2>&1 &
+            flux-core launcher log "$app_name" >/dev/null 2>&1 &
         fi
     fi
 }

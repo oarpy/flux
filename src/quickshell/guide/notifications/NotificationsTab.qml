@@ -379,7 +379,7 @@ GuideTab {
                 cornerRadius: ThemeBackend.borderRadius
                 onClicked: {
                     Quickshell.execDetached([
-                        "serpantinum-core", "notify",
+                        "flux-core", "notify",
                         "--urgency",
                         "critical",
                         "--",

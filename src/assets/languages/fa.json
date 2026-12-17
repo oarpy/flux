@@ -228,7 +228,7 @@
       "warning_command": {
         "title": "دستور هشدار",
         "desc": "فاصله زمانی و دستوری که قبل از کنش اجرا می‌شود",
-        "placeholder": "مانند: serpantinum-core notify 'warning'"
+        "placeholder": "مانند: flux-core notify 'warning'"
       },
       "before_command": {
         "title": "دستور پیش از کنش",
@@ -238,7 +238,7 @@
       "resume_command": {
         "title": "دستور ازسرگیری",
         "desc": "هنگام ازسرگیری فعالیت کاربر اجرا می‌شود",
-        "placeholder": "مانند: serpantinum-core notify 'resumed'"
+        "placeholder": "مانند: flux-core notify 'resumed'"
       },
       "dim": {
         "title": "تاریک کردن صفحه",
@@ -2571,7 +2571,7 @@
       "menu_exit": "خروج",
       "menu_uninstall": "حذف نصب",
       "uninstall_title": "آیا مطمئن هستید که می‌خواهید Flux را حذف کنید؟",
-      "uninstall_removes": "این کار پوسته، serpantinum-core, serpantinum-audio, serpantinum-gamma، پوستهٔ SDDM و تنظیمات، وضعیت و حافظهٔ نهان Flux را حذف می‌کند و ظاهر برنامه‌ها، Qt و SDDM را به پیش‌فرض سیستم بازمی‌گرداند.",
+      "uninstall_removes": "این کار پوسته، flux-core, flux-audio, flux-gamma، پوستهٔ SDDM و تنظیمات، وضعیت و حافظهٔ نهان Flux را حذف می‌کند و ظاهر برنامه‌ها، Qt و SDDM را به پیش‌فرض سیستم بازمی‌گرداند.",
       "uninstall_keeps": "Fily، کامپوزیتورها، پیکربندی‌های آن‌ها، تصاویر پس‌زمینه و بسته‌های سیستمی دست‌نخورده باقی می‌مانند.",
       "uninstall_cancel": "نه، بازگشت",
       "uninstall_confirm": "بله، Flux را حذف کن",
@@ -2704,26 +2704,26 @@
     "audio": {
       "building": "موتور صوتی از پیش ساخته‌شده‌ای برای این سیستم وجود ندارد، در حال ساخت از سورس...",
       "checksum_failed": "دانلود موتور صوتی در بررسی چک‌سام رد شد، نادیده گرفته می‌شود.",
-      "download_failed": "دانلود موتور صوتی Flux ممکن نشد، نادیده گرفته می‌شود. می‌توانید بعداً آن را از github.com/ilyamiro/serpantinum-audio نصب کنید.",
+      "download_failed": "دانلود موتور صوتی Flux ممکن نشد، نادیده گرفته می‌شود. می‌توانید بعداً آن را از github.com/oarpy/flux-audio نصب کنید.",
       "installed": "موتور صوتی Flux {version} نصب شد",
-      "install_failed": "نصب موتور صوتی Flux ناموفق بود. اکولایزر تا زمانی که از github.com/ilyamiro/serpantinum-audio نصب نشود کار نمی‌کند.",
+      "install_failed": "نصب موتور صوتی Flux ناموفق بود. اکولایزر تا زمانی که از github.com/oarpy/flux-audio نصب نشود کار نمی‌کند.",
       "installing": "در حال نصب موتور صوتی Flux...",
       "up_to_date": "-> موتور صوتی Flux {version} از قبل نصب شده است."
     },
     "core": {
       "checksum_failed": "دانلود سرویس‌های اصلی در بررسی چک‌سام رد شد، نادیده گرفته می‌شود.",
-      "download_failed": "دانلود سرویس‌های اصلی Flux ممکن نشد، نادیده گرفته می‌شود. می‌توانید بعداً آن‌ها را از github.com/ilyamiro/serpantinum-core نصب کنید.",
+      "download_failed": "دانلود سرویس‌های اصلی Flux ممکن نشد، نادیده گرفته می‌شود. می‌توانید بعداً آن‌ها را از github.com/oarpy/flux-core نصب کنید.",
       "installed": "سرویس‌های اصلی Flux {version} نصب شدند",
-      "install_failed": "نصب سرویس‌های اصلی Flux ناموفق بود. میزان استفاده از سیستم، نشانگرهای قفل صفحه‌کلید و کلیپ‌بورد تا زمانی که از github.com/ilyamiro/serpantinum-core نصب نشوند کار نمی‌کنند.",
+      "install_failed": "نصب سرویس‌های اصلی Flux ناموفق بود. میزان استفاده از سیستم، نشانگرهای قفل صفحه‌کلید و کلیپ‌بورد تا زمانی که از github.com/oarpy/flux-core نصب نشوند کار نمی‌کنند.",
       "installing": "در حال نصب سرویس‌های اصلی Flux...",
       "unsupported_arch": "بسته‌های از پیش ساخته‌شده سرویس‌های اصلی فقط برای x86_64 وجود دارند، نادیده گرفته می‌شود.",
       "up_to_date": "-> سرویس‌های اصلی Flux {version} از قبل نصب شده‌اند."
     },
     "gamma": {
       "checksum_failed": "دانلود فیلتر نور آبی در بررسی چک‌سام رد شد، نادیده گرفته می‌شود.",
-      "download_failed": "دانلود فیلتر نور آبی Flux ممکن نشد، نادیده گرفته می‌شود. می‌توانید بعداً آن را از github.com/ilyamiro/serpantinum-gamma نصب کنید.",
+      "download_failed": "دانلود فیلتر نور آبی Flux ممکن نشد، نادیده گرفته می‌شود. می‌توانید بعداً آن را از github.com/oarpy/flux-gamma نصب کنید.",
       "installed": "فیلتر نور آبی Flux {version} نصب شد",
-      "install_failed": "نصب فیلتر نور آبی Flux ناموفق بود. تا زمانی که از github.com/ilyamiro/serpantinum-gamma نصب نشود کار نمی‌کند.",
+      "install_failed": "نصب فیلتر نور آبی Flux ناموفق بود. تا زمانی که از github.com/oarpy/flux-gamma نصب نشود کار نمی‌کند.",
       "installing": "در حال نصب فیلتر نور آبی Flux...",
       "unsupported_arch": "بسته‌های از پیش ساخته‌شده فیلتر نور آبی فقط برای x86_64 وجود دارند، نادیده گرفته می‌شود.",
       "up_to_date": "-> فیلتر نور آبی Flux {version} از قبل نصب شده است."

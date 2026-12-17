@@ -1,21 +1,21 @@
 ---
 sidebar_position: 2
-title: serpantinum-core
-sidebar_label: serpantinum-core
+title: flux-core
+sidebar_label: flux-core
 slug: /core
 ---
 
-# serpantinum-core
+# flux-core
 
-Flux ships a small background service written in Rust, [serpantinum-core](https://github.com/ilyamiro/serpantinum-core). It serves system usage, compositor state, brightness, idle inhibition, screen time, launcher ranking and clipboard history to the shell. These used to be scripts and Python helpers that the shell ran on a timer or on every event. Now one long-running process answers them, so the shell no longer starts a process for each poll and no longer needs `brightnessctl` or `python-jeepney`.
+Flux ships a small background service written in Rust, [flux-core](https://github.com/oarpy/flux-core). It serves system usage, compositor state, brightness, idle inhibition, screen time, launcher ranking and clipboard history to the shell. These used to be scripts and Python helpers that the shell ran on a timer or on every event. Now one long-running process answers them, so the shell no longer starts a process for each poll and no longer needs `brightnessctl` or `python-jeepney`.
 
 It talks to the shell over the D-Bus session bus, works on any compositor and links only glibc. The same binary is its command line client, and every command prints JSON, one object or array per line.
 
 ## In the shell
 
 - The daemon starts the first time anything asks for it, and every command except `quit` starts it when it is not running. `watch` starts it again if it goes away.
-- `fluxd start` runs `serpantinum-core screentime track` for the digital wellbeing tab, and `fluxd stop` ends it.
-- The daemon can outlive a login. `serpantinum-core quit` stops it.
+- `fluxd start` runs `flux-core screentime track` for the digital wellbeing tab, and `fluxd stop` ends it.
+- The daemon can outlive a login. `flux-core quit` stops it.
 
 ## Feeds cost nothing when unused
 
@@ -37,7 +37,7 @@ The daemon samples a feed only while a client holds a lease on it. A lease ends 
 | `system can-hibernate`, `system fingerprint` | Whether the system panel offers hibernate, and whether fingerprint unlock is set up |
 | `watch clipboard`, `clipboard list\|text\|copy\|pin\|delete\|wipe\|export\|decode\|export-db` | The clipboard history |
 
-`serpantinum-core --help` lists every command.
+`flux-core --help` lists every command.
 
 ### System usage
 
@@ -91,50 +91,50 @@ The daemon keeps the clipboard history itself while `watch clipboard` runs, whic
 - Copies a password manager marks as secret (`x-kde-passwordManagerHint`) are never read, and neither is the primary selection.
 - The history is `$XDG_STATE_HOME/flux/clipboard/history.sqlite`, readable by you only. Deleted entries are overwritten in the file. It keeps the newest 750 entries and at most 512 MiB besides pinned ones, and a single copy over 64 MiB is skipped.
 - A copy that reappears moves to the top instead of repeating, and copying an entry back keeps its pin.
-- Entries copied from the history stay pasteable while the shell restarts, since the daemon serves them. When the daemon itself stops, as on `fluxd stop` or an update, it hands the entry to a small `serpantinum-core clipboard hold` process that serves it until you copy something else.
+- Entries copied from the history stay pasteable while the shell restarts, since the daemon serves them. When the daemon itself stops, as on `fluxd stop` or an update, it hands the entry to a small `flux-core clipboard hold` process that serves it until you copy something else.
 - The first `clipboard list` imports cliphist's history once, newest 750 entries with their pins, reading its database directly, so cliphist does not need to stay installed.
 
 Images are written into the directory passed with `--cache-dir`, by default `$XDG_CACHE_HOME/flux/clipboard`, for the shell to show.
 
 #### Without the shell, and with cliphist tools
 
-serpantinum-core is a clipboard manager on its own. Start `serpantinum-core watch clipboard` with your compositor and it records the history without the shell. `clipboard export`, `decode` and `export-db` read the history file directly, so they need neither the shell nor the daemon:
+flux-core is a clipboard manager on its own. Start `flux-core watch clipboard` with your compositor and it records the history without the shell. `clipboard export`, `decode` and `export-db` read the history file directly, so they need neither the shell nor the daemon:
 
-- `serpantinum-core clipboard export` prints the history as `cliphist list` does, an id, a tab and a preview per line, so pickers made for cliphist work with it.
-- `serpantinum-core clipboard decode` prints an entry's data as `cliphist decode` does, taking the id from its argument or from a line on standard input.
-- `serpantinum-core clipboard copy` also takes such a line, and puts the entry back with all of its types, for example files as files.
-- `serpantinum-core clipboard export-db PATH` writes the history as a new cliphist database, which cliphist can read and go on adding to. It never overwrites an existing file.
+- `flux-core clipboard export` prints the history as `cliphist list` does, an id, a tab and a preview per line, so pickers made for cliphist work with it.
+- `flux-core clipboard decode` prints an entry's data as `cliphist decode` does, taking the id from its argument or from a line on standard input.
+- `flux-core clipboard copy` also takes such a line, and puts the entry back with all of its types, for example files as files.
+- `flux-core clipboard export-db PATH` writes the history as a new cliphist database, which cliphist can read and go on adding to. It never overwrites an existing file.
 
 ```sh
-serpantinum-core clipboard copy "$(serpantinum-core clipboard export | fuzzel --dmenu)"
-serpantinum-core clipboard export | fuzzel --dmenu | serpantinum-core clipboard decode | wl-copy
-serpantinum-core clipboard export-db ~/cliphist-db
+flux-core clipboard copy "$(flux-core clipboard export | fuzzel --dmenu)"
+flux-core clipboard export | fuzzel --dmenu | flux-core clipboard decode | wl-copy
+flux-core clipboard export-db ~/cliphist-db
 ```
 
 ## D-Bus
 
-The daemon owns `org.serpantinum.Core` on the session bus, with one object per feed:
+The daemon owns `org.flux.Core` on the session bus, with one object per feed:
 
 | Object | Interface |
 | --- | --- |
-| `/` | `org.serpantinum.Core` |
-| `/sysinfo` | `org.serpantinum.Core.SysInfo` |
-| `/locks` | `org.serpantinum.Core.Locks` |
-| `/compositor` | `org.serpantinum.Core.Compositor` |
-| `/brightness` | `org.serpantinum.Core.Brightness` |
-| `/bluetooth` | `org.serpantinum.Core.Bluetooth` |
-| `/idle` | `org.serpantinum.Core.Idle` |
-| `/screentime` | `org.serpantinum.Core.ScreenTime` |
-| `/clipboard` | `org.serpantinum.Core.Clipboard` |
+| `/` | `org.flux.Core` |
+| `/sysinfo` | `org.flux.Core.SysInfo` |
+| `/locks` | `org.flux.Core.Locks` |
+| `/compositor` | `org.flux.Core.Compositor` |
+| `/brightness` | `org.flux.Core.Brightness` |
+| `/bluetooth` | `org.flux.Core.Bluetooth` |
+| `/idle` | `org.flux.Core.Idle` |
+| `/screentime` | `org.flux.Core.ScreenTime` |
+| `/clipboard` | `org.flux.Core.Clipboard` |
 
 Properties signal `PropertiesChanged`. You can query it by hand:
 
 ```sh
-busctl --user call org.serpantinum.Core /sysinfo org.serpantinum.Core.SysInfo Subscribe u 1000
-busctl --user get-property org.serpantinum.Core /sysinfo org.serpantinum.Core.SysInfo Cpu
+busctl --user call org.flux.Core /sysinfo org.flux.Core.SysInfo Subscribe u 1000
+busctl --user get-property org.flux.Core /sysinfo org.flux.Core.SysInfo Cpu
 ```
 
-The full list of members is in the [serpantinum-core README](https://github.com/ilyamiro/serpantinum-core#d-bus).
+The full list of members is in the [flux-core README](https://github.com/oarpy/flux-core#d-bus).
 
 ## Installation
 
@@ -147,8 +147,8 @@ The AUR packages bundle a release.
 ### Checking the installation
 
 ```sh
-serpantinum-core --version
-serpantinum-core sysinfo
+flux-core --version
+flux-core sysinfo
 ```
 
 The second command should print one JSON object with your CPU, memory, temperature, network and disk usage. It starts the daemon if it is not running.
@@ -172,6 +172,6 @@ Any Rust toolchain with edition 2024 works. `stage.sh` lays out `usr/bin`, the D
 Stop the daemon and run any command again to start a fresh one:
 
 ```sh
-serpantinum-core quit
-serpantinum-core sysinfo
+flux-core quit
+flux-core sysinfo
 ```

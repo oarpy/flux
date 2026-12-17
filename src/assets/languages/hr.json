@@ -228,7 +228,7 @@
       "warning_command": {
         "title": "Naredba upozorenja",
         "desc": "Vremenski odmak i naredba koju treba izvršiti prije radnje",
-        "placeholder": "npr. serpantinum-core notify 'warning'"
+        "placeholder": "npr. flux-core notify 'warning'"
       },
       "before_command": {
         "title": "Naredba prije radnje",
@@ -238,7 +238,7 @@
       "resume_command": {
         "title": "Naredba za nastavak",
         "desc": "Izvršava se kada se aktivnost korisnika nastavi",
-        "placeholder": "npr. serpantinum-core notify 'resumed'"
+        "placeholder": "npr. flux-core notify 'resumed'"
       },
       "dim": {
         "title": "Zatamni zaslon",
@@ -2571,7 +2571,7 @@
       "menu_exit": "Izlaz",
       "menu_uninstall": "Deinstaliraj",
       "uninstall_title": "Jeste li sigurni da želite deinstalirati Flux?",
-      "uninstall_removes": "Bit će uklonjeni ljuska, serpantinum-core, serpantinum-audio, serpantinum-gamma, SDDM tema te postavke, stanje i predmemorija Fluxa, a izgled aplikacija, Qt-a i SDDM-a bit će vraćen na zadane postavke sustava.",
+      "uninstall_removes": "Bit će uklonjeni ljuska, flux-core, flux-audio, flux-gamma, SDDM tema te postavke, stanje i predmemorija Fluxa, a izgled aplikacija, Qt-a i SDDM-a bit će vraćen na zadane postavke sustava.",
       "uninstall_keeps": "Fily, kompozitori, njihove konfiguracije, pozadine i sistemski paketi ostaju netaknuti.",
       "uninstall_cancel": "Ne, natrag",
       "uninstall_confirm": "Da, deinstaliraj Flux",
@@ -2687,8 +2687,8 @@
       "up_to_date": "-> Audiopogon Flux {version} već je instaliran.",
       "installed": "Instaliran je audiopogon Flux {version}",
       "building": "Za ovaj sustav nema unaprijed izgrađenog audiopogona; izgradnja iz izvornog koda...",
-      "install_failed": "Instalacija audiopogona Flux nije uspjela. Ekvilizator neće raditi dok ga ne instalirate s github.com/ilyamiro/serpantinum-audio.",
-      "download_failed": "Nije moguće preuzeti audiopogon Flux; preskače se. Možete ga naknadno instalirati s github.com/ilyamiro/serpantinum-audio.",
+      "install_failed": "Instalacija audiopogona Flux nije uspjela. Ekvilizator neće raditi dok ga ne instalirate s github.com/oarpy/flux-audio.",
+      "download_failed": "Nije moguće preuzeti audiopogon Flux; preskače se. Možete ga naknadno instalirati s github.com/oarpy/flux-audio.",
       "checksum_failed": "Provjera kontrolnog zbroja preuzimanja audiopogona nije uspjela."
     },
     "deploy": {
@@ -2706,8 +2706,8 @@
       "installing": "Instaliranje filtra plavog svjetla Flux...",
       "up_to_date": "-> Filtar plavog svjetla Flux {version} već je instaliran.",
       "installed": "Instaliran je filtar plavog svjetla Flux {version}",
-      "install_failed": "Instalacija filtra plavog svjetla Flux nije uspjela. Neće raditi dok ga ne instalirate s github.com/ilyamiro/serpantinum-gamma.",
-      "download_failed": "Nije moguće preuzeti filtar plavog svjetla Flux; preskače se. Možete ga naknadno instalirati s github.com/ilyamiro/serpantinum-gamma.",
+      "install_failed": "Instalacija filtra plavog svjetla Flux nije uspjela. Neće raditi dok ga ne instalirate s github.com/oarpy/flux-gamma.",
+      "download_failed": "Nije moguće preuzeti filtar plavog svjetla Flux; preskače se. Možete ga naknadno instalirati s github.com/oarpy/flux-gamma.",
       "checksum_failed": "Provjera kontrolnog zbroja preuzimanja filtra plavog svjetla nije uspjela.",
       "unsupported_arch": "Unaprijed izgrađeni filtri plavog svjetla dostupni su samo za x86_64; preskače se."
     },
@@ -2715,8 +2715,8 @@
       "installing": "Instaliranje osnovnih servisa Flux...",
       "up_to_date": "-> Osnovni servisi Flux {version} već su instalirani.",
       "installed": "Instalirani su osnovni servisi Flux {version}",
-      "install_failed": "Instalacija osnovnih servisa Flux nije uspjela. Korištenje sustava, pokazatelji zaključavanja tipkovnice i međuspremnik neće raditi dok ih ne instalirate s github.com/ilyamiro/serpantinum-core.",
-      "download_failed": "Nije moguće preuzeti osnovne servise Flux; preskače se. Možete ih naknadno instalirati s github.com/ilyamiro/serpantinum-core.",
+      "install_failed": "Instalacija osnovnih servisa Flux nije uspjela. Korištenje sustava, pokazatelji zaključavanja tipkovnice i međuspremnik neće raditi dok ih ne instalirate s github.com/oarpy/flux-core.",
+      "download_failed": "Nije moguće preuzeti osnovne servise Flux; preskače se. Možete ih naknadno instalirati s github.com/oarpy/flux-core.",
       "checksum_failed": "Provjera kontrolnog zbroja preuzimanja osnovnih servisa nije uspjela.",
       "unsupported_arch": "Unaprijed izgrađeni osnovni servisi dostupni su samo za x86_64; preskače se."
     },

@@ -1143,7 +1143,7 @@
       },
       "resume_command": {
         "desc": "يُنفذ فور استئناف المستخدم لنشاطه",
-        "placeholder": "مثال: serpantinum-core notify 'تم استئناف النشاط'",
+        "placeholder": "مثال: flux-core notify 'تم استئناف النشاط'",
         "title": "أمر الاستئناف"
       },
       "suspend": {
@@ -1152,7 +1152,7 @@
       },
       "warning_command": {
         "desc": "المهلة الزمنية والأمر التحذيري قبل تنفيذ الإجراء",
-        "placeholder": "مثال: serpantinum-core notify 'تحذير خمول'",
+        "placeholder": "مثال: flux-core notify 'تحذير خمول'",
         "title": "أمر التحذير"
       },
       "lock_on_sleep": {
@@ -1868,7 +1868,7 @@
       "menu_exit": "خروج",
       "menu_uninstall": "إلغاء التثبيت",
       "uninstall_title": "هل أنت متأكد من أنك تريد إلغاء تثبيت Flux؟",
-      "uninstall_removes": "سيؤدي هذا إلى إزالة الواجهة وserpantinum-core, serpantinum-audio, serpantinum-gamma وسمة SDDM وإعدادات Flux وحالته وذاكرته المؤقتة، وإعادة التطبيقات المنسّقة وQt وSDDM إلى الإعدادات الافتراضية للنظام.",
+      "uninstall_removes": "سيؤدي هذا إلى إزالة الواجهة وflux-core, flux-audio, flux-gamma وسمة SDDM وإعدادات Flux وحالته وذاكرته المؤقتة، وإعادة التطبيقات المنسّقة وQt وSDDM إلى الإعدادات الافتراضية للنظام.",
       "uninstall_keeps": "لن يتم المساس بـ Fily والمؤلفات وإعداداتها والخلفيات وحزم النظام.",
       "uninstall_cancel": "لا، رجوع",
       "uninstall_confirm": "نعم، ألغِ تثبيت Flux",
@@ -1998,26 +1998,26 @@
     "audio": {
       "building": "لا يوجد محرك صوت مُجمَّع مسبقًا لهذا النظام، جارٍ البناء من المصدر...",
       "checksum_failed": "فشل تنزيل محرك الصوت في فحص المجموع الاختباري، سيتم التخطي.",
-      "download_failed": "تعذّر تنزيل محرك الصوت من Flux، سيتم التخطي. يمكنك تثبيته لاحقًا من github.com/ilyamiro/serpantinum-audio.",
+      "download_failed": "تعذّر تنزيل محرك الصوت من Flux، سيتم التخطي. يمكنك تثبيته لاحقًا من github.com/oarpy/flux-audio.",
       "installed": "تم تثبيت محرك الصوت من Flux {version}",
-      "install_failed": "فشل تثبيت محرك الصوت من Flux. لن يعمل المعادل حتى يتم تثبيته من github.com/ilyamiro/serpantinum-audio.",
+      "install_failed": "فشل تثبيت محرك الصوت من Flux. لن يعمل المعادل حتى يتم تثبيته من github.com/oarpy/flux-audio.",
       "installing": "جارٍ تثبيت محرك الصوت من Flux...",
       "up_to_date": "-> محرك الصوت من Flux {version} مثبّت بالفعل."
     },
     "core": {
       "checksum_failed": "فشل تنزيل الخدمات الأساسية في فحص المجموع الاختباري، سيتم التخطي.",
-      "download_failed": "تعذّر تنزيل الخدمات الأساسية من Flux، سيتم التخطي. يمكنك تثبيتها لاحقًا من github.com/ilyamiro/serpantinum-core.",
+      "download_failed": "تعذّر تنزيل الخدمات الأساسية من Flux، سيتم التخطي. يمكنك تثبيتها لاحقًا من github.com/oarpy/flux-core.",
       "installed": "تم تثبيت الخدمات الأساسية من Flux {version}",
-      "install_failed": "فشل تثبيت الخدمات الأساسية من Flux. لن يعمل استخدام النظام ومؤشرات قفل لوحة المفاتيح والحافظة حتى يتم تثبيتها من github.com/ilyamiro/serpantinum-core.",
+      "install_failed": "فشل تثبيت الخدمات الأساسية من Flux. لن يعمل استخدام النظام ومؤشرات قفل لوحة المفاتيح والحافظة حتى يتم تثبيتها من github.com/oarpy/flux-core.",
       "installing": "جارٍ تثبيت الخدمات الأساسية من Flux...",
       "unsupported_arch": "الحزم المُجمَّعة مسبقًا للخدمات الأساسية متوفرة فقط لمعمارية x86_64، سيتم التخطي.",
       "up_to_date": "-> الخدمات الأساسية من Flux {version} مثبّتة بالفعل."
     },
     "gamma": {
       "checksum_failed": "فشل تنزيل مرشح الضوء الأزرق في فحص المجموع الاختباري، سيتم التخطي.",
-      "download_failed": "تعذّر تنزيل مرشح الضوء الأزرق من Flux، سيتم التخطي. يمكنك تثبيته لاحقًا من github.com/ilyamiro/serpantinum-gamma.",
+      "download_failed": "تعذّر تنزيل مرشح الضوء الأزرق من Flux، سيتم التخطي. يمكنك تثبيته لاحقًا من github.com/oarpy/flux-gamma.",
       "installed": "تم تثبيت مرشح الضوء الأزرق من Flux {version}",
-      "install_failed": "فشل تثبيت مرشح الضوء الأزرق من Flux. لن يعمل حتى يتم تثبيته من github.com/ilyamiro/serpantinum-gamma.",
+      "install_failed": "فشل تثبيت مرشح الضوء الأزرق من Flux. لن يعمل حتى يتم تثبيته من github.com/oarpy/flux-gamma.",
       "installing": "جارٍ تثبيت مرشح الضوء الأزرق من Flux...",
       "unsupported_arch": "الحزم المُجمَّعة مسبقًا لمرشح الضوء الأزرق متوفرة فقط لمعمارية x86_64، سيتم التخطي.",
       "up_to_date": "-> مرشح الضوء الأزرق من Flux {version} مثبّت بالفعل."

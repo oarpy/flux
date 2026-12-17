@@ -6,8 +6,8 @@ QS_CACHE_FAST=1 source "$_eq_dir/../../scripts/caching.sh"
 qs_ensure_cache "music"
 
 STATE_FILE="$QS_RUN_MUSIC/eq_state.json"
-SINK_NAME="serpantinum_sink"
-DAEMON_STATE="$FLUX_LIB_STATE_DIR/audio.state"
+SINK_NAME="flux_sink"
+DAEMON_STATE="$QS_STATE_DIR/audio.state"
 TEST_FILE="$QS_RUN_MUSIC/channel_test.wav"
 TEST_PID_FILE="$QS_RUN_MUSIC/channel_test.pid"
 
@@ -67,10 +67,10 @@ if [ ! -s "$STATE_FILE" ] && ! seed_from_daemon; then
 fi
 
 audio_ctl() {
-    command -v serpantinum-audio >/dev/null 2>&1 || return 1
-    serpantinum-audio ctl "$@" >/dev/null 2>&1 && return 0
-    serpantinum-audio start >/dev/null 2>&1 || return 1
-    serpantinum-audio ctl "$@" >/dev/null 2>&1
+    command -v flux-audio >/dev/null 2>&1 || return 1
+    flux-audio ctl "$@" >/dev/null 2>&1 && return 0
+    flux-audio start >/dev/null 2>&1 || return 1
+    flux-audio ctl "$@" >/dev/null 2>&1
 }
 
 JQ_DEFAULTS='.balance //= 0 | .mono //= false | .swap //= false | .dynamics //= "off" | .dyneq //= false'
@@ -147,7 +147,7 @@ with wave.open(path, 'wb') as out:
 PY
     fi
 
-    command -v serpantinum-audio >/dev/null 2>&1 && serpantinum-audio start >/dev/null 2>&1
+    command -v flux-audio >/dev/null 2>&1 && flux-audio start >/dev/null 2>&1
     local target=()
     if command -v pw-dump >/dev/null 2>&1 &&
        pw-dump Node 2>/dev/null | grep -Fq "\"node.name\": \"$SINK_NAME\""; then
@@ -166,7 +166,7 @@ PY
         }
         trap cleanup_test EXIT TERM INT
         pw-play "${target[@]}" \
-            -P '{"application.id":"serpantinum-audio-test","application.name":"Flux audio test","media.role":"music"}' \
+            -P '{"application.id":"flux-audio-test","application.name":"Flux audio test","media.role":"music"}' \
             "$TEST_FILE" >/dev/null 2>&1 &
         player_pid=$!
         wait "$player_pid"

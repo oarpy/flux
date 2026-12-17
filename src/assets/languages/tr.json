@@ -228,7 +228,7 @@
       "warning_command": {
         "title": "Uyarı komutu",
         "desc": "Eylemden önce çalıştırılacak uzaklık ve komut",
-        "placeholder": "örn. serpantinum-core notify 'uyarı'"
+        "placeholder": "örn. flux-core notify 'uyarı'"
       },
       "before_command": {
         "title": "Önceki komut",
@@ -238,7 +238,7 @@
       "resume_command": {
         "title": "Devam etme komutu",
         "desc": "Kullanıcı etkinliği devam ettiğinde çalıştırılır",
-        "placeholder": "örn. serpantinum-core notify 'devam edildi'"
+        "placeholder": "örn. flux-core notify 'devam edildi'"
       },
       "dim": {
         "title": "Ekranı karart",
@@ -2571,7 +2571,7 @@
       "menu_exit": "Çıkış",
       "menu_uninstall": "Kaldır",
       "uninstall_title": "Flux'u kaldırmak istediğinizden emin misiniz?",
-      "uninstall_removes": "Bu işlem kabuğu, serpantinum-core, serpantinum-audio, serpantinum-gamma, SDDM temasını ve Flux ayarlarını, durumunu ve önbelleğini kaldırır; temalı uygulamalar, Qt ve SDDM sistem varsayılanlarına döndürülür.",
+      "uninstall_removes": "Bu işlem kabuğu, flux-core, flux-audio, flux-gamma, SDDM temasını ve Flux ayarlarını, durumunu ve önbelleğini kaldırır; temalı uygulamalar, Qt ve SDDM sistem varsayılanlarına döndürülür.",
       "uninstall_keeps": "Fily, bileşikleyiciler, yapılandırmaları, duvar kâğıtları ve sistem paketlerine dokunulmaz.",
       "uninstall_cancel": "Hayır, geri dön",
       "uninstall_confirm": "Evet, Flux'u kaldır",
@@ -2687,26 +2687,26 @@
     "audio": {
       "building": "Bu sistem için hazır ses motoru yok, kaynaktan derleniyor...",
       "checksum_failed": "Ses motoru indirmesi sağlama toplamı denetimini geçemedi, atlanıyor.",
-      "download_failed": "Flux ses motoru indirilemedi, atlanıyor. Daha sonra github.com/ilyamiro/serpantinum-audio adresinden kurabilirsiniz.",
+      "download_failed": "Flux ses motoru indirilemedi, atlanıyor. Daha sonra github.com/oarpy/flux-audio adresinden kurabilirsiniz.",
       "installed": "Flux ses motoru {version} kuruldu",
-      "install_failed": "Flux ses motoru kurulamadı. Ekolayzer, github.com/ilyamiro/serpantinum-audio adresinden kurulana kadar çalışmayacak.",
+      "install_failed": "Flux ses motoru kurulamadı. Ekolayzer, github.com/oarpy/flux-audio adresinden kurulana kadar çalışmayacak.",
       "installing": "Flux ses motoru kuruluyor...",
       "up_to_date": "-> Flux ses motoru {version} zaten kurulu."
     },
     "core": {
       "checksum_failed": "Çekirdek hizmetler indirmesi sağlama toplamı denetimini geçemedi, atlanıyor.",
-      "download_failed": "Flux çekirdek hizmetleri indirilemedi, atlanıyor. Daha sonra github.com/ilyamiro/serpantinum-core adresinden kurabilirsiniz.",
+      "download_failed": "Flux çekirdek hizmetleri indirilemedi, atlanıyor. Daha sonra github.com/oarpy/flux-core adresinden kurabilirsiniz.",
       "installed": "Flux çekirdek hizmetleri {version} kuruldu",
-      "install_failed": "Flux çekirdek hizmetleri kurulamadı. Sistem kullanımı, klavye kilidi göstergeleri ve pano, github.com/ilyamiro/serpantinum-core adresinden kurulana kadar çalışmayacak.",
+      "install_failed": "Flux çekirdek hizmetleri kurulamadı. Sistem kullanımı, klavye kilidi göstergeleri ve pano, github.com/oarpy/flux-core adresinden kurulana kadar çalışmayacak.",
       "installing": "Flux çekirdek hizmetleri kuruluyor...",
       "unsupported_arch": "Hazır çekirdek hizmet paketleri yalnızca x86_64 için mevcut, atlanıyor.",
       "up_to_date": "-> Flux çekirdek hizmetleri {version} zaten kurulu."
     },
     "gamma": {
       "checksum_failed": "Mavi ışık filtresi indirmesi sağlama toplamı denetimini geçemedi, atlanıyor.",
-      "download_failed": "Flux mavi ışık filtresi indirilemedi, atlanıyor. Daha sonra github.com/ilyamiro/serpantinum-gamma adresinden kurabilirsiniz.",
+      "download_failed": "Flux mavi ışık filtresi indirilemedi, atlanıyor. Daha sonra github.com/oarpy/flux-gamma adresinden kurabilirsiniz.",
       "installed": "Flux mavi ışık filtresi {version} kuruldu",
-      "install_failed": "Flux mavi ışık filtresi kurulamadı. github.com/ilyamiro/serpantinum-gamma adresinden kurulana kadar çalışmayacak.",
+      "install_failed": "Flux mavi ışık filtresi kurulamadı. github.com/oarpy/flux-gamma adresinden kurulana kadar çalışmayacak.",
       "installing": "Flux mavi ışık filtresi kuruluyor...",
       "unsupported_arch": "Hazır mavi ışık filtresi paketleri yalnızca x86_64 için mevcut, atlanıyor.",
       "up_to_date": "-> Flux mavi ışık filtresi {version} zaten kurulu."

@@ -185,7 +185,7 @@ class TestUpdateCli(unittest.TestCase):
             self.assertEqual(p_ru.returncode, 0)
             self.assertIn("Использование:", p_ru.stdout)
 
-            (upaths.system_bin_dir / "serpantinum-core").unlink()
+            (upaths.system_bin_dir / "flux-core").unlink()
             no_sudo_bin = root / "no_sudo_bin"
             no_sudo_bin.mkdir()
             (no_sudo_bin / "sudo").write_text("#!/usr/bin/env bash\nexit 1\n", encoding="utf-8")
@@ -222,8 +222,8 @@ class TestUpdateCli(unittest.TestCase):
             cli_bin = upaths.user_bin_dir / "fluxsh"
 
             sys_bin = upaths.system_bin_dir
-            (sys_bin / "serpantinum-core").unlink()
-            (sys_bin / "serpantinum-core").write_text("old binary\n", encoding="utf-8")
+            (sys_bin / "flux-core").unlink()
+            (sys_bin / "flux-core").write_text("old binary\n", encoding="utf-8")
             (sys_bin / "fluxd").unlink()
 
             stub_bin = root / "stub_bin"
@@ -250,7 +250,7 @@ class TestUpdateCli(unittest.TestCase):
                 self.assertIn("Command links repaired.", proc.stdout)
                 self.assertIn("already up to date", proc.stdout)
 
-            self.assertTrue((sys_bin / "serpantinum-core").is_symlink())
+            self.assertTrue((sys_bin / "flux-core").is_symlink())
             self.assertTrue((sys_bin / "fluxd").is_symlink())
             self.assertIn("ln -sfn", sudo_log.read_text(encoding="utf-8"))
             self.assertEqual(json.loads(upaths.status_file.read_text(encoding="utf-8"))["state"], "idle")

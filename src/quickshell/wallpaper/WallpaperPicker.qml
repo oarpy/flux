@@ -1449,7 +1449,7 @@ HostedPanel {
         id: indexProcess
         running: false
         command: [
-            "serpantinum-core",
+            "flux-core",
             "wallpaper",
             "index",
             window.srcDir,

@@ -119,7 +119,7 @@ GuideTab {
     Process {
         id: workspaceMonitorDetector
         running: false
-        command: ["serpantinum-core", "monitors"]
+        command: ["flux-core", "monitors"]
         stdout: StdioCollector {
             onStreamFinished: {
                 try {

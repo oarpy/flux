@@ -28,25 +28,25 @@ optdepends=(
     'qt6-declarative: Login screen theme'
     'qt6-svg: Login screen theme'
 )
-conflicts=('quickshell-git')
+conflicts=('quickshell-git' 'fily' 'flux-core' 'flux-audio' 'flux-gamma')
 backup=('etc/pam.d/flux')
 install=flux.install
 _filyver=0.1.0
-_audiover=0.4.2
-_gammaver=0.7.1
-_corever=0.11.1
+_audiover=0.1.0
+_gammaver=0.1.0
+_corever=0.1.0
 _todover=0.1.0
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "fily-$_filyver-x86_64-linux.tar.gz::https://github.com/oarpy/fily/releases/download/v$_filyver/fily-$_filyver-x86_64-linux.tar.gz"
-        "serpantinum-audio-$_audiover-x86_64-linux.tar.gz::https://github.com/ilyamiro/serpantinum-audio/releases/download/v$_audiover/serpantinum-audio-$_audiover-x86_64-linux.tar.gz"
-        "serpantinum-gamma-$_gammaver-x86_64-linux.tar.gz::https://github.com/ilyamiro/serpantinum-gamma/releases/download/v$_gammaver/serpantinum-gamma-$_gammaver-x86_64-linux.tar.gz"
-        "serpantinum-core-$_corever-x86_64-linux.tar.gz::https://github.com/ilyamiro/serpantinum-core/releases/download/v$_corever/serpantinum-core-$_corever-x86_64-linux.tar.gz"
+        "flux-audio-$_audiover-x86_64-linux.tar.gz::https://github.com/oarpy/flux-audio/releases/download/v$_audiover/flux-audio-$_audiover-x86_64-linux.tar.gz"
+        "flux-gamma-$_gammaver-x86_64-linux.tar.gz::https://github.com/oarpy/flux-gamma/releases/download/v$_gammaver/flux-gamma-$_gammaver-x86_64-linux.tar.gz"
+        "flux-core-$_corever-x86_64-linux.tar.gz::https://github.com/oarpy/flux-core/releases/download/v$_corever/flux-core-$_corever-x86_64-linux.tar.gz"
         "flux-todo-$_todover-x86_64-linux.tar.gz::https://github.com/oarpy/flux-todo/releases/download/v$_todover/flux-todo-$_todover-x86_64-linux.tar.gz")
 sha256sums=('63dde78567668c0882b6da28f5f310179f2ccb21991dbd136551c6ae473f08d6'
             '0c30e0716492e2714a855584c7650f5cd4d7b71ba49868a8964af2119dba7703'
-            'f7088df94572338631697394c255360ac0e2b3254e984011c0627334ccc9bbd1'
-            '55e52fcb891f26c33795d7c84a8f8cb3a609f78a2682fc0ccbc0c1d6ca6baf7f'
-            'a09967176bd0ccc3394823c494ad64b94c619193099e9d825a7047a4a8ecba06'
+            'c33ba1c2b20d8bc1f0605e60b22843001944da3f7f7a981222b3c5a36b4d320e'
+            'ea908c5aa6bd98aa4dae69e01b695584dca742be8da87259fc89e81e74e44025'
+            'bd68782fbb9616a813afc95c622bcd4549c8a6c1a55bc9b90c7cc31608d8f29e'
             'e5a4bf43c21b5aa6f4797ff33a942be76a5dc50904f76849c87e9019de44be4c')
 
 package() {

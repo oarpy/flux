@@ -236,7 +236,7 @@ RowLayout {
                     if (isDisabled) {
                         actionCapsule.triggerError();
                         Quickshell.execDetached([
-                            "serpantinum-core", "notify",
+                            "flux-core", "notify",
                             "--app", I18n.t("syspanel.actions.system_name"),
                             "--urgency", "normal",
                             "--icon", "dialog-warning",

@@ -143,9 +143,9 @@ Do not run the installer script on a system where Flux is installed as a package
 | Install dependencies | Done, including Iosevka Nerd Font |
 | Replace `quickshell-git` with `quickshell` | Done, the package conflicts with `quickshell-git` and installs `quickshell` |
 | Install `fluxsh` and `fluxd` | Done, in `/usr/bin` |
-| Install [serpantinum-audio](/audio) | Done, `serpantinum-audio` in `/usr/bin` |
-| Install [serpantinum-gamma](/gamma) | Done, `serpantinum-gamma` in `/usr/bin` |
-| Install [serpantinum-core](/core) | Done, `serpantinum-core` in `/usr/bin` |
+| Install [flux-audio](/audio) | Done, `flux-audio` in `/usr/bin` |
+| Install [flux-gamma](/gamma) | Done, `flux-gamma` in `/usr/bin` |
+| Install [flux-core](/core) | Done, `flux-core` in `/usr/bin` |
 | Install [flux-todo](/todo) | Done, `flux-todo` in `/usr/bin` |
 | Lock screen PAM service | Done, `/etc/pam.d/flux` |
 | SDDM theme files | Done, in `/usr/share/sddm/themes/material-you` |

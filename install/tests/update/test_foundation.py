@@ -401,11 +401,11 @@ class TestKindAndEngineCli(unittest.TestCase):
             ok, issues = kind.check_layout_links(up)
             self.assertTrue(ok, issues)
 
-            (up.system_bin_dir / "serpantinum-core").unlink()
-            (up.system_bin_dir / "serpantinum-core").write_text("binary", encoding="utf-8")
+            (up.system_bin_dir / "flux-core").unlink()
+            (up.system_bin_dir / "flux-core").write_text("binary", encoding="utf-8")
             ok, issues = kind.check_layout_links(up)
             self.assertFalse(ok)
-            self.assertTrue(any("serpantinum-core" in item for item in issues))
+            self.assertTrue(any("flux-core" in item for item in issues))
 
     def test_engine_status_isolated_mode(self):
         with tempfile.TemporaryDirectory() as tmp:

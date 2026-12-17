@@ -58,7 +58,7 @@ RefCountedService {
     JsonStreamProcess {
         id: coreWatch
         active: base.watching
-        command: ["serpantinum-core", "watch", "compositor"]
+        command: ["flux-core", "watch", "compositor"]
         restartInterval: 1000
         onMessage: json => base.coreState(JSON.parse(json))
     }

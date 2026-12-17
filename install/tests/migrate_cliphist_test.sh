@@ -55,9 +55,9 @@ chmod 700 "$XDG_RUNTIME_DIR"
 
 core_version() {
     if [ -z "$1" ]; then
-        rm -f "$STUBS/serpantinum-core"
+        rm -f "$STUBS/flux-core"
     else
-        stub serpantinum-core "[ \"\$1\" = --version ] && echo 'serpantinum-core $1'"
+        stub flux-core "[ \"\$1\" = --version ] && echo 'flux-core $1'"
     fi
 }
 
@@ -108,20 +108,17 @@ EOF
 
 SHIPPED=(hypr/config/autostart.lua hypr/config/autostart.conf niri/config/autostart.kdl sway/configDir/autostart mango/config/autostart.conf umbriel/config/autostart.toml)
 
-echo "== with a serpantinum-core that does not keep the history yet"
-core_version 0.8.2
-reset_home old-core
+echo "== without flux-core"
+core_version ""
+reset_home no-core
 write_shipped_autostart "$XDG_CONFIG_HOME"
 watcher="$(spawn_watcher wl-paste --type text --watch cliphist store)"
 run_migration
-check "nothing is touched" "[ ! -f '$MARKER' ] && grep -q cliphist '$XDG_CONFIG_HOME/sway/configDir/autostart'"
+check "nothing is touched" "[ ! -f '$MARKER' ] && grep -q cliphist '$XDG_CONFIG_HOME/niri/config/autostart.kdl'"
 check "its watcher keeps running" "alive $watcher"
-core_version ""
-run_migration
-check "nothing is touched without serpantinum-core" "[ ! -f '$MARKER' ] && grep -q cliphist '$XDG_CONFIG_HOME/niri/config/autostart.kdl'"
 kill -KILL "$watcher" 2>/dev/null
 
-core_version 0.9.0
+core_version 0.1.0
 
 echo "== a user updating from cliphist"
 reset_home update

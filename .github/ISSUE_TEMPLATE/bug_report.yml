@@ -108,7 +108,7 @@ body:
       description: Output of these commands.
       value: |
         quickshell --version:
-        serpantinum-core --version:
+        flux-core --version:
         compositor version (e.g. hyprctl version | head -1, niri --version):
       render: text
 

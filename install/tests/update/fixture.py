@@ -23,9 +23,9 @@ from status import atomic_write_json
 
 
 DEFAULT_DAEMON_VERSIONS = {
-    "serpantinum-core": "0.9.0",
-    "serpantinum-audio": "0.4.1",
-    "serpantinum-gamma": "0.7.0",
+    "flux-core": "0.9.0",
+    "flux-audio": "0.4.1",
+    "flux-gamma": "0.7.0",
     "flux-todo": "0.1.0",
 }
 
@@ -41,7 +41,7 @@ def create_fake_binary_archive(
     archive_path = out_dir / archive_name
     member_name = f"usr/bin/{bin_name}"
 
-    if bin_name == "serpantinum-audio":
+    if bin_name == "flux-audio":
         body = (
             "#!/usr/bin/env bash\n"
             f'if [ "${{1:-}}" = "version" ] || [ "${{1:-}}" = "--version" ]; then echo "{bin_name} {version}"; exit 0; fi\n'

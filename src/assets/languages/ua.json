@@ -228,7 +228,7 @@
       "warning_command": {
         "title": "Команда попередження",
         "desc": "Зміщення і команда, що виконується перед дією",
-        "placeholder": "напр. serpantinum-core notify 'попередження'"
+        "placeholder": "напр. flux-core notify 'попередження'"
       },
       "before_command": {
         "title": "Команда перед дією",
@@ -238,7 +238,7 @@
       "resume_command": {
         "title": "Команда відновлення",
         "desc": "Виконується під час відновлення активності",
-        "placeholder": "напр. serpantinum-core notify 'відновлено'"
+        "placeholder": "напр. flux-core notify 'відновлено'"
       },
       "dim": {
         "title": "Затемнення екрана",
@@ -2572,7 +2572,7 @@
       "menu_exit": "Вихід",
       "menu_uninstall": "Видалити",
       "uninstall_title": "Ви впевнені, що хочете видалити Flux?",
-      "uninstall_removes": "Буде видалено оболонку, serpantinum-core, serpantinum-audio, serpantinum-gamma, тему SDDM, а також налаштування, стан і кеш Flux; оформлення застосунків, Qt і SDDM повернеться до системного за замовчуванням.",
+      "uninstall_removes": "Буде видалено оболонку, flux-core, flux-audio, flux-gamma, тему SDDM, а також налаштування, стан і кеш Flux; оформлення застосунків, Qt і SDDM повернеться до системного за замовчуванням.",
       "uninstall_keeps": "Fily, композитори, їхні конфігурації, шпалери та системні пакети залишаться без змін.",
       "uninstall_cancel": "Ні, назад",
       "uninstall_confirm": "Так, видалити Flux",
@@ -2688,26 +2688,26 @@
     "audio": {
       "building": "Для цієї системи немає готового аудіодвигуна, збирання з вихідного коду...",
       "checksum_failed": "Завантажений аудіодвигун не пройшов перевірку контрольної суми, пропуск.",
-      "download_failed": "Не вдалося завантажити аудіодвигун Flux, пропуск. Ви можете встановити його пізніше з github.com/ilyamiro/serpantinum-audio.",
+      "download_failed": "Не вдалося завантажити аудіодвигун Flux, пропуск. Ви можете встановити його пізніше з github.com/oarpy/flux-audio.",
       "installed": "Аудіодвигун Flux {version} встановлено",
-      "install_failed": "Не вдалося встановити аудіодвигун Flux. Еквалайзер не працюватиме, доки його не встановлять із github.com/ilyamiro/serpantinum-audio.",
+      "install_failed": "Не вдалося встановити аудіодвигун Flux. Еквалайзер не працюватиме, доки його не встановлять із github.com/oarpy/flux-audio.",
       "installing": "Встановлення аудіодвигуна Flux...",
       "up_to_date": "-> Аудіодвигун Flux {version} уже встановлено."
     },
     "core": {
       "checksum_failed": "Завантажені основні служби не пройшли перевірку контрольної суми, пропуск.",
-      "download_failed": "Не вдалося завантажити основні служби Flux, пропуск. Ви можете встановити їх пізніше з github.com/ilyamiro/serpantinum-core.",
+      "download_failed": "Не вдалося завантажити основні служби Flux, пропуск. Ви можете встановити їх пізніше з github.com/oarpy/flux-core.",
       "installed": "Основні служби Flux {version} встановлено",
-      "install_failed": "Не вдалося встановити основні служби Flux. Використання системи, індикатори блокування клавіатури та буфер обміну не працюватимуть, доки їх не встановлять із github.com/ilyamiro/serpantinum-core.",
+      "install_failed": "Не вдалося встановити основні служби Flux. Використання системи, індикатори блокування клавіатури та буфер обміну не працюватимуть, доки їх не встановлять із github.com/oarpy/flux-core.",
       "installing": "Встановлення основних служб Flux...",
       "unsupported_arch": "Готові пакети основних служб існують лише для x86_64, пропуск.",
       "up_to_date": "-> Основні служби Flux {version} уже встановлено."
     },
     "gamma": {
       "checksum_failed": "Завантажений фільтр синього світла не пройшов перевірку контрольної суми, пропуск.",
-      "download_failed": "Не вдалося завантажити фільтр синього світла Flux, пропуск. Ви можете встановити його пізніше з github.com/ilyamiro/serpantinum-gamma.",
+      "download_failed": "Не вдалося завантажити фільтр синього світла Flux, пропуск. Ви можете встановити його пізніше з github.com/oarpy/flux-gamma.",
       "installed": "Фільтр синього світла Flux {version} встановлено",
-      "install_failed": "Не вдалося встановити фільтр синього світла Flux. Він не працюватиме, доки його не встановлять із github.com/ilyamiro/serpantinum-gamma.",
+      "install_failed": "Не вдалося встановити фільтр синього світла Flux. Він не працюватиме, доки його не встановлять із github.com/oarpy/flux-gamma.",
       "installing": "Встановлення фільтра синього світла Flux...",
       "unsupported_arch": "Готові пакети фільтра синього світла існують лише для x86_64, пропуск.",
       "up_to_date": "-> Фільтр синього світла Flux {version} уже встановлено."

@@ -228,7 +228,7 @@
       "warning_command": {
         "title": "সতর্কতা কমান্ড",
         "desc": "অ্যাকশনের আগে চালানোর জন্য অফসেট ও কমান্ড",
-        "placeholder": "যেমন: serpantinum-core notify 'warning'"
+        "placeholder": "যেমন: flux-core notify 'warning'"
       },
       "before_command": {
         "title": "আগের কমান্ড",
@@ -238,7 +238,7 @@
       "resume_command": {
         "title": "রিজিউম কমান্ড",
         "desc": "আবার কাজ শুরু করলে চলবে",
-        "placeholder": "যেমন: serpantinum-core notify 'resumed'"
+        "placeholder": "যেমন: flux-core notify 'resumed'"
       },
       "dim": {
         "title": "স্ক্রিন ডিম করুন",
@@ -2571,7 +2571,7 @@
       "menu_exit": "বের হন",
       "menu_uninstall": "আনইনস্টল করুন",
       "uninstall_title": "আপনি কি নিশ্চিত যে Flux আনইনস্টল করতে চান?",
-      "uninstall_removes": "এটি শেল, serpantinum-core, serpantinum-audio, serpantinum-gamma, SDDM থিম এবং আপনার Flux সেটিংস, স্টেট ও ক্যাশ মুছে ফেলবে এবং থিম করা অ্যাপ, Qt ও SDDM-কে সিস্টেম ডিফল্টে রিসেট করবে।",
+      "uninstall_removes": "এটি শেল, flux-core, flux-audio, flux-gamma, SDDM থিম এবং আপনার Flux সেটিংস, স্টেট ও ক্যাশ মুছে ফেলবে এবং থিম করা অ্যাপ, Qt ও SDDM-কে সিস্টেম ডিফল্টে রিসেট করবে।",
       "uninstall_keeps": "Fily, কম্পোজিটর, কম্পোজিটর কনফিগ, ওয়ালপেপার ও সিস্টেম প্যাকেজগুলো অপরিবর্তিত থাকবে।",
       "uninstall_cancel": "না, ফিরে যান",
       "uninstall_confirm": "হ্যাঁ, Flux আনইনস্টল করুন",
@@ -2704,8 +2704,8 @@
       "up_to_date": "-> Flux অডিও ইঞ্জিন {version} আগেই ইনস্টল করা আছে।",
       "installed": "Flux অডিও ইঞ্জিন {version} ইনস্টল হয়েছে",
       "building": "এই সিস্টেমের জন্য প্রিবিল্ট অডিও ইঞ্জিন নেই, সোর্স থেকে বিল্ড করা হচ্ছে...",
-      "install_failed": "Flux অডিও ইঞ্জিন ইনস্টল করা যায়নি। github.com/ilyamiro/serpantinum-audio থেকে ইনস্টল না করা পর্যন্ত ইকুয়ালাইজার কাজ করবে না।",
-      "download_failed": "Flux অডিও ইঞ্জিন ডাউনলোড করা যায়নি, স্কিপ করা হচ্ছে। পরে github.com/ilyamiro/serpantinum-audio থেকে ইনস্টল করতে পারবেন।",
+      "install_failed": "Flux অডিও ইঞ্জিন ইনস্টল করা যায়নি। github.com/oarpy/flux-audio থেকে ইনস্টল না করা পর্যন্ত ইকুয়ালাইজার কাজ করবে না।",
+      "download_failed": "Flux অডিও ইঞ্জিন ডাউনলোড করা যায়নি, স্কিপ করা হচ্ছে। পরে github.com/oarpy/flux-audio থেকে ইনস্টল করতে পারবেন।",
       "checksum_failed": "অডিও ইঞ্জিন ডাউনলোডের চেকসাম ভেরিফিকেশন ব্যর্থ হয়েছে, স্কিপ করা হচ্ছে।"
     },
     "deploy": {
@@ -2723,8 +2723,8 @@
       "installing": "Flux ব্লু লাইট ফিল্টার ইনস্টল হচ্ছে...",
       "up_to_date": "-> Flux ব্লু লাইট ফিল্টার {version} আগেই ইনস্টল করা আছে।",
       "installed": "Flux ব্লু লাইট ফিল্টার {version} ইনস্টল হয়েছে",
-      "install_failed": "Flux ব্লু লাইট ফিল্টার ইনস্টল করা যায়নি। github.com/ilyamiro/serpantinum-gamma থেকে ইনস্টল না করা পর্যন্ত এটি কাজ করবে না।",
-      "download_failed": "Flux ব্লু লাইট ফিল্টার ডাউনলোড করা যায়নি, স্কিপ করা হচ্ছে। পরে github.com/ilyamiro/serpantinum-gamma থেকে ইনস্টল করতে পারবেন।",
+      "install_failed": "Flux ব্লু লাইট ফিল্টার ইনস্টল করা যায়নি। github.com/oarpy/flux-gamma থেকে ইনস্টল না করা পর্যন্ত এটি কাজ করবে না।",
+      "download_failed": "Flux ব্লু লাইট ফিল্টার ডাউনলোড করা যায়নি, স্কিপ করা হচ্ছে। পরে github.com/oarpy/flux-gamma থেকে ইনস্টল করতে পারবেন।",
       "checksum_failed": "ব্লু লাইট ফিল্টার ডাউনলোডের চেকসাম ভেরিফিকেশন ব্যর্থ হয়েছে, স্কিপ করা হচ্ছে।",
       "unsupported_arch": "প্রিবিল্ট ব্লু লাইট ফিল্টার প্যাকেজ শুধু x86_64-এর জন্য আছে, স্কিপ করা হচ্ছে।"
     },
@@ -2732,8 +2732,8 @@
       "installing": "Flux কোর সার্ভিস ইনস্টল হচ্ছে...",
       "up_to_date": "-> Flux কোর সার্ভিস {version} আগেই ইনস্টল করা আছে।",
       "installed": "Flux কোর সার্ভিস {version} ইনস্টল হয়েছে",
-      "install_failed": "Flux কোর সার্ভিস ইনস্টল করা যায়নি। github.com/ilyamiro/serpantinum-core থেকে ইনস্টল না করা পর্যন্ত সিস্টেম ব্যবহার, কীবোর্ড লক ইন্ডিকেটর ও ক্লিপবোর্ড কাজ করবে না।",
-      "download_failed": "Flux কোর সার্ভিস ডাউনলোড করা যায়নি, স্কিপ করা হচ্ছে। পরে github.com/ilyamiro/serpantinum-core থেকে ইনস্টল করতে পারবেন।",
+      "install_failed": "Flux কোর সার্ভিস ইনস্টল করা যায়নি। github.com/oarpy/flux-core থেকে ইনস্টল না করা পর্যন্ত সিস্টেম ব্যবহার, কীবোর্ড লক ইন্ডিকেটর ও ক্লিপবোর্ড কাজ করবে না।",
+      "download_failed": "Flux কোর সার্ভিস ডাউনলোড করা যায়নি, স্কিপ করা হচ্ছে। পরে github.com/oarpy/flux-core থেকে ইনস্টল করতে পারবেন।",
       "checksum_failed": "কোর সার্ভিস ডাউনলোডের চেকসাম ভেরিফিকেশন ব্যর্থ হয়েছে, স্কিপ করা হচ্ছে।",
       "unsupported_arch": "প্রিবিল্ট কোর সার্ভিস প্যাকেজ শুধু x86_64-এর জন্য আছে, স্কিপ করা হচ্ছে।"
     },

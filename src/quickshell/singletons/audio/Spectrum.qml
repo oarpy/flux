@@ -68,7 +68,7 @@ RefCountedService {
         deduplicate: true
         maxRetries: 5
         restartInterval: 500
-        command: ["serpantinum-audio", "visualizer", "--bars", String(root.barCount), "--framerate", "60", "--sensitivity", "150"]
+        command: ["flux-audio", "visualizer", "--bars", String(root.barCount), "--framerate", "60", "--sensitivity", "150"]
         messageHandler: function(levels) {
             if (!root.processEnabled) return;
             if (!Array.isArray(levels) || levels.length !== root.barCount) return;

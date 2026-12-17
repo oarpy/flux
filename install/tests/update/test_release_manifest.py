@@ -107,13 +107,13 @@ class TestReleaseManifest(unittest.TestCase):
             repo = make_temp_repo(root, version="2.7.0")
             bins_json = root / "bins.json"
             bins_data = {
-                "serpantinum-core": {
+                "flux-core": {
                     "version": "0.9.0",
                     "assets": {
                         "x86_64": {
                             "url": "https://example.invalid/core.tar.gz",
                             "sha256": "1" * 64,
-                            "member": "usr/bin/serpantinum-core",
+                            "member": "usr/bin/flux-core",
                             "binary_sha256": "2" * 64,
                         }
                     },
@@ -186,9 +186,9 @@ class TestReleaseManifest(unittest.TestCase):
 
             self.assertEqual(
                 release_manifest.read_pinned_daemon_versions(repo, "HEAD~1"),
-                {"serpantinum-core": "0.9.0", "serpantinum-audio": "0.4.1", "serpantinum-gamma": "0.7.0", "flux-todo": "0.1.0"},
+                {"flux-core": "0.9.0", "flux-audio": "0.4.1", "flux-gamma": "0.7.0", "flux-todo": "0.1.0"},
             )
-            self.assertEqual(release_manifest.read_pinned_daemon_versions(repo, "HEAD")["serpantinum-core"], "0.9.3")
+            self.assertEqual(release_manifest.read_pinned_daemon_versions(repo, "HEAD")["flux-core"], "0.9.3")
 
             data = release_manifest.build_release_manifest(
                 repo_root=repo,
@@ -196,7 +196,7 @@ class TestReleaseManifest(unittest.TestCase):
                 version="2.7.0",
                 dry_run_binaries=True,
             )
-            self.assertEqual(data["binaries"]["serpantinum-core"], {"version": "0.9.3", "assets": {}})
+            self.assertEqual(data["binaries"]["flux-core"], {"version": "0.9.3", "assets": {}})
 
     def test_missing_daemon_pin_refused(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -224,7 +224,7 @@ class TestReleaseManifest(unittest.TestCase):
             )
             self.assertTrue((out_ok / "latest" / "manifest.json").is_file())
             self.assertTrue((out_ok / "files" / "v2.90.1" / "bin" / "fluxsh").is_file())
-            self.assertTrue((out_ok / "bin" / "serpantinum-core-0.9.0-x86_64-linux.tar.gz").is_file())
+            self.assertTrue((out_ok / "bin" / "flux-core-0.9.0-x86_64-linux.tar.gz").is_file())
             self.assertEqual(m["files_base"], "http://127.0.0.1:9999/files/v2.90.1/")
 
             out_corrupt = root / "corrupt"

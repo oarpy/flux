@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-GAMMA_REPO="ilyamiro/serpantinum-gamma"
+GAMMA_REPO="oarpy/flux-gamma"
 GAMMA_PREFIX="${FLUX_SYSTEM_PREFIX:-/usr/local}"
 
 gamma_release_json() {
@@ -10,8 +10,8 @@ gamma_release_json() {
 }
 
 gamma_installed_version() {
-    command -v serpantinum-gamma >/dev/null 2>&1 || return 0
-    serpantinum-gamma --version 2>/dev/null | awk '{print $2}'
+    command -v flux-gamma >/dev/null 2>&1 || return 0
+    flux-gamma --version 2>/dev/null | awk '{print $2}'
 }
 
 gamma_install_from_archive() {
@@ -23,9 +23,9 @@ gamma_install_from_archive() {
 
     mkdir -p "$work/stage"
     tar -xzf "$archive" -C "$work/stage" || return 1
-    "$work/stage/usr/bin/serpantinum-gamma" --version >/dev/null 2>&1 || return 1
+    "$work/stage/usr/bin/flux-gamma" --version >/dev/null 2>&1 || return 1
 
-    install -Dm755 "$work/stage/usr/bin/serpantinum-gamma" "$dest_dir/serpantinum-gamma" || return 1
+    install -Dm755 "$work/stage/usr/bin/flux-gamma" "$dest_dir/flux-gamma" || return 1
 }
 
 gamma_install_prebuilt() {
@@ -57,20 +57,20 @@ install_gamma_daemon() {
 
     if [ "$(uname -m)" != "x86_64" ]; then
         echo -e "\e[33m[ WARN ]\e[0m $(t "installer.gamma.unsupported_arch")"
-        [ -n "$current" ] || FAILED_PKGS+=("serpantinum-gamma")
+        [ -n "$current" ] || FAILED_PKGS+=("flux-gamma")
         return 0
     fi
 
     if [ -z "$pinned" ]; then
         echo -e "\e[33m[ WARN ]\e[0m $(t "installer.gamma.download_failed")"
-        [ -n "$current" ] || FAILED_PKGS+=("serpantinum-gamma")
+        [ -n "$current" ] || FAILED_PKGS+=("flux-gamma")
         return 0
     fi
 
     if [ -n "$current" ] && [ "$pinned" = "$current" ]; then
-        existing_bin="$(command -v serpantinum-gamma 2>/dev/null || true)"
+        existing_bin="$(command -v flux-gamma 2>/dev/null || true)"
         if [ -n "$existing_bin" ] && [ -f "$existing_bin" ]; then
-            install -Dm755 "$(realpath "$existing_bin")" "$dest_dir/serpantinum-gamma" 2>/dev/null || true
+            install -Dm755 "$(realpath "$existing_bin")" "$dest_dir/flux-gamma" 2>/dev/null || true
         fi
         echo -e "\e[32m  $(t "installer.gamma.up_to_date" "version=$current")\e[0m"
         return 0
@@ -95,19 +95,19 @@ install_gamma_daemon() {
 
     if ! json="$(gamma_release_json "$tag")" || [ -z "$json" ]; then
         echo -e "\e[33m[ WARN ]\e[0m $(t "installer.gamma.download_failed")"
-        [ -n "$current" ] || FAILED_PKGS+=("serpantinum-gamma")
+        [ -n "$current" ] || FAILED_PKGS+=("flux-gamma")
         return 0
     fi
 
     local cache="${XDG_CACHE_HOME:-$HOME/.cache}"
     mkdir -p "$cache"
-    work="$(mktemp -d "$cache/serpantinum-gamma.XXXXXX")"
+    work="$(mktemp -d "$cache/flux-gamma.XXXXXX")"
 
     if gamma_install_prebuilt "$json" "$work" "$dest_dir"; then
         echo -e "\e[32m[ OK ] $(t "installer.gamma.installed" "version=$pinned")\e[0m"
     else
         echo -e "\e[31m[ FAILED ] $(t "installer.gamma.install_failed")\e[0m"
-        FAILED_PKGS+=("serpantinum-gamma")
+        FAILED_PKGS+=("flux-gamma")
     fi
     rm -rf "$work"
 }

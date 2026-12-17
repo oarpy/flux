@@ -227,7 +227,7 @@ Item {
     JsonStreamProcess {
         id: kbWatcher
         active: true
-        command: ["serpantinum-core", "watch", "locks"]
+        command: ["flux-core", "watch", "locks"]
         onMessage: json => {
             let locks = JSON.parse(json);
             let caps = locks.capsLock ? 1 : 0;

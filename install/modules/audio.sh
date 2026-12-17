@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-AUDIO_REPO="ilyamiro/serpantinum-audio"
+AUDIO_REPO="oarpy/flux-audio"
 AUDIO_PREFIX="${FLUX_SYSTEM_PREFIX:-/usr/local}"
 
 audio_release_json() {
@@ -10,8 +10,8 @@ audio_release_json() {
 }
 
 audio_installed_version() {
-    command -v serpantinum-audio >/dev/null 2>&1 || return 0
-    serpantinum-audio version 2>/dev/null | awk '{print $2}'
+    command -v flux-audio >/dev/null 2>&1 || return 0
+    flux-audio version 2>/dev/null | awk '{print $2}'
 }
 
 audio_arch() {
@@ -31,9 +31,9 @@ audio_install_from_archive() {
 
     mkdir -p "$work/stage"
     tar -xzf "$archive" -C "$work/stage" || return 1
-    "$work/stage/usr/bin/serpantinum-audio" version >/dev/null 2>&1 || return 1
+    "$work/stage/usr/bin/flux-audio" version >/dev/null 2>&1 || return 1
 
-    install -Dm755 "$work/stage/usr/bin/serpantinum-audio" "$dest_dir/serpantinum-audio" || return 1
+    install -Dm755 "$work/stage/usr/bin/flux-audio" "$dest_dir/flux-audio" || return 1
 }
 
 audio_install_prebuilt() {
@@ -57,9 +57,12 @@ audio_install_prebuilt() {
 }
 
 audio_build_tools() {
-    [ ${#PM_AUDIO_BUILD_PKGS[@]} -gt 0 ] || return 0
+    local wanted=("${PM_AUDIO_BUILD_PKGS[@]}")
+    # flux-audio is written in Rust; a cargo from rustup is as good as the rust package
+    command -v cargo >/dev/null 2>&1 || wanted+=(rust)
+    [ ${#wanted[@]} -gt 0 ] || return 0
     local missing=() pkg
-    mapfile -t missing < <(pm_missing_pkgs "${PM_AUDIO_BUILD_PKGS[@]}")
+    mapfile -t missing < <(pm_missing_pkgs "${wanted[@]}")
     for pkg in "${missing[@]}"; do
         [ -n "$pkg" ] || continue
         pm_install_pkg "$pkg" 1 || return 1
@@ -80,14 +83,14 @@ audio_build_from_source() {
     tar -xzf "$work/source.tar.gz" -C "$work/source" --strip-components=1 || return 1
     src_dir="$work/source"
 
-    make -C "$src_dir" >/dev/null || return 1
-    "$src_dir/serpantinum-audio" version >/dev/null 2>&1 || return 1
-    install -Dm755 "$src_dir/serpantinum-audio" "$dest_dir/serpantinum-audio"
+    CARGO_TARGET_DIR="$src_dir/target" cargo build --release --locked --manifest-path "$src_dir/Cargo.toml" >/dev/null 2>&1 || return 1
+    "$src_dir/target/release/flux-audio" version >/dev/null 2>&1 || return 1
+    install -Dm755 "$src_dir/target/release/flux-audio" "$dest_dir/flux-audio"
 }
 
 start_audio_engine() {
-    command -v serpantinum-audio >/dev/null 2>&1 || return 0
-    serpantinum-audio start >/dev/null 2>&1 || true
+    command -v flux-audio >/dev/null 2>&1 || return 0
+    flux-audio start >/dev/null 2>&1 || true
 }
 
 install_audio_daemon() {
@@ -100,14 +103,14 @@ install_audio_daemon() {
 
     if [ -z "$pinned" ]; then
         echo -e "\e[33m[ WARN ]\e[0m $(t "installer.audio.download_failed")"
-        [ -n "$current" ] || FAILED_PKGS+=("serpantinum-audio")
+        [ -n "$current" ] || FAILED_PKGS+=("flux-audio")
         return 0
     fi
 
     if [ -n "$current" ] && [ "$pinned" = "$current" ]; then
-        existing_bin="$(command -v serpantinum-audio 2>/dev/null || true)"
+        existing_bin="$(command -v flux-audio 2>/dev/null || true)"
         if [ -n "$existing_bin" ] && [ -f "$existing_bin" ]; then
-            install -Dm755 "$(realpath "$existing_bin")" "$dest_dir/serpantinum-audio" 2>/dev/null || true
+            install -Dm755 "$(realpath "$existing_bin")" "$dest_dir/flux-audio" 2>/dev/null || true
         fi
         echo -e "\e[32m  $(t "installer.audio.up_to_date" "version=$current")\e[0m"
         return 0
@@ -132,19 +135,19 @@ install_audio_daemon() {
 
     if ! json="$(audio_release_json "$tag")" || [ -z "$json" ]; then
         echo -e "\e[33m[ WARN ]\e[0m $(t "installer.audio.download_failed")"
-        [ -n "$current" ] || FAILED_PKGS+=("serpantinum-audio")
+        [ -n "$current" ] || FAILED_PKGS+=("flux-audio")
         return 0
     fi
 
     local cache="${XDG_CACHE_HOME:-$HOME/.cache}"
     mkdir -p "$cache"
-    work="$(mktemp -d "$cache/serpantinum-audio.XXXXXX")"
+    work="$(mktemp -d "$cache/flux-audio.XXXXXX")"
 
     if audio_install_prebuilt "$json" "$work" "$dest_dir" || audio_build_from_source "$json" "$work" "$dest_dir"; then
         echo -e "\e[32m[ OK ] $(t "installer.audio.installed" "version=$pinned")\e[0m"
     else
         echo -e "\e[31m[ FAILED ] $(t "installer.audio.install_failed")\e[0m"
-        FAILED_PKGS+=("serpantinum-audio")
+        FAILED_PKGS+=("flux-audio")
     fi
     rm -rf "$work"
 }

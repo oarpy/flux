@@ -9,7 +9,7 @@ ScreenToggleController {
 
     JsonStreamProcess {
         active: true
-        command: ["serpantinum-core", "watch", "clipboard"]
+        command: ["flux-core", "watch", "clipboard"]
         onMessage: root.revision++
     }
 }

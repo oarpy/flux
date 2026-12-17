@@ -85,9 +85,9 @@ def _read_local_requires(repo_root: Path) -> dict:
 
 def _read_local_daemon_pins(repo_root: Path) -> dict[str, str]:
     mapping = (
-        ("serpantinum-core", "core", "0.11.1"),
-        ("serpantinum-audio", "audio", "0.4.2"),
-        ("serpantinum-gamma", "gamma", "0.7.1"),
+        ("flux-core", "core", "0.1.0"),
+        ("flux-audio", "audio", "0.1.0"),
+        ("flux-gamma", "gamma", "0.1.0"),
         ("flux-todo", "todo", "0.1.0"),
     )
     daemons: dict = {}

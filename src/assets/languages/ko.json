@@ -228,7 +228,7 @@
       "warning_command": {
         "title": "경고 명령",
         "desc": "동작 실행 전 오프셋과 실행할 명령",
-        "placeholder": "예: serpantinum-core notify 'warning'"
+        "placeholder": "예: flux-core notify 'warning'"
       },
       "before_command": {
         "title": "사전 명령",
@@ -238,7 +238,7 @@
       "resume_command": {
         "title": "복귀 명령",
         "desc": "사용자 활동이 재개될 때 실행됩니다",
-        "placeholder": "예: serpantinum-core notify 'resumed'"
+        "placeholder": "예: flux-core notify 'resumed'"
       },
       "dim": {
         "title": "화면 어둡게",
@@ -2571,7 +2571,7 @@
       "menu_exit": "종료",
       "menu_uninstall": "제거",
       "uninstall_title": "Flux을 제거하시겠습니까?",
-      "uninstall_removes": "셸, serpantinum-core, serpantinum-audio, serpantinum-gamma, SDDM 테마와 Flux 설정, 상태, 캐시가 삭제되고, 테마가 적용된 앱, Qt, SDDM은 시스템 기본값으로 되돌아갑니다.",
+      "uninstall_removes": "셸, flux-core, flux-audio, flux-gamma, SDDM 테마와 Flux 설정, 상태, 캐시가 삭제되고, 테마가 적용된 앱, Qt, SDDM은 시스템 기본값으로 되돌아갑니다.",
       "uninstall_keeps": "Fily, 컴포지터, 컴포지터 설정, 배경화면, 시스템 패키지는 그대로 유지됩니다.",
       "uninstall_cancel": "아니요, 돌아가기",
       "uninstall_confirm": "예, Flux 제거",
@@ -2704,26 +2704,26 @@
     "audio": {
       "building": "이 시스템용 사전 빌드 오디오 엔진이 없어 소스에서 빌드하는 중...",
       "checksum_failed": "오디오 엔진 다운로드가 체크섬 검사에 실패하여 건너뜁니다.",
-      "download_failed": "Flux 오디오 엔진을 다운로드할 수 없어 건너뜁니다. 나중에 github.com/ilyamiro/serpantinum-audio에서 설치할 수 있습니다.",
+      "download_failed": "Flux 오디오 엔진을 다운로드할 수 없어 건너뜁니다. 나중에 github.com/oarpy/flux-audio에서 설치할 수 있습니다.",
       "installed": "Flux 오디오 엔진 {version} 설치됨",
-      "install_failed": "Flux 오디오 엔진 설치에 실패했습니다. github.com/ilyamiro/serpantinum-audio에서 설치하기 전까지 이퀄라이저가 작동하지 않습니다.",
+      "install_failed": "Flux 오디오 엔진 설치에 실패했습니다. github.com/oarpy/flux-audio에서 설치하기 전까지 이퀄라이저가 작동하지 않습니다.",
       "installing": "Flux 오디오 엔진 설치 중...",
       "up_to_date": "-> Flux 오디오 엔진 {version}이(가) 이미 설치되어 있습니다."
     },
     "core": {
       "checksum_failed": "핵심 서비스 다운로드가 체크섬 검사에 실패하여 건너뜁니다.",
-      "download_failed": "Flux 핵심 서비스를 다운로드할 수 없어 건너뜁니다. 나중에 github.com/ilyamiro/serpantinum-core에서 설치할 수 있습니다.",
+      "download_failed": "Flux 핵심 서비스를 다운로드할 수 없어 건너뜁니다. 나중에 github.com/oarpy/flux-core에서 설치할 수 있습니다.",
       "installed": "Flux 핵심 서비스 {version} 설치됨",
-      "install_failed": "Flux 핵심 서비스 설치에 실패했습니다. github.com/ilyamiro/serpantinum-core에서 설치하기 전까지 시스템 사용량, 키보드 잠금 표시기, 클립보드가 작동하지 않습니다.",
+      "install_failed": "Flux 핵심 서비스 설치에 실패했습니다. github.com/oarpy/flux-core에서 설치하기 전까지 시스템 사용량, 키보드 잠금 표시기, 클립보드가 작동하지 않습니다.",
       "installing": "Flux 핵심 서비스 설치 중...",
       "unsupported_arch": "사전 빌드된 핵심 서비스 패키지는 x86_64에만 있어 건너뜁니다.",
       "up_to_date": "-> Flux 핵심 서비스 {version}이(가) 이미 설치되어 있습니다."
     },
     "gamma": {
       "checksum_failed": "블루라이트 필터 다운로드가 체크섬 검사에 실패하여 건너뜁니다.",
-      "download_failed": "Flux 블루라이트 필터를 다운로드할 수 없어 건너뜁니다. 나중에 github.com/ilyamiro/serpantinum-gamma에서 설치할 수 있습니다.",
+      "download_failed": "Flux 블루라이트 필터를 다운로드할 수 없어 건너뜁니다. 나중에 github.com/oarpy/flux-gamma에서 설치할 수 있습니다.",
       "installed": "Flux 블루라이트 필터 {version} 설치됨",
-      "install_failed": "Flux 블루라이트 필터 설치에 실패했습니다. github.com/ilyamiro/serpantinum-gamma에서 설치하기 전까지 작동하지 않습니다.",
+      "install_failed": "Flux 블루라이트 필터 설치에 실패했습니다. github.com/oarpy/flux-gamma에서 설치하기 전까지 작동하지 않습니다.",
       "installing": "Flux 블루라이트 필터 설치 중...",
       "unsupported_arch": "사전 빌드된 블루라이트 필터 패키지는 x86_64에만 있어 건너뜁니다.",
       "up_to_date": "-> Flux 블루라이트 필터 {version}이(가) 이미 설치되어 있습니다."

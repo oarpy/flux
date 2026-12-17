@@ -228,7 +228,7 @@
       "warning_command": {
         "title": "Waarschuwingsopdracht",
         "desc": "Verschuiving en opdracht die vóór de actie wordt uitgevoerd",
-        "placeholder": "bijv. serpantinum-core notify 'waarschuwing'"
+        "placeholder": "bijv. flux-core notify 'waarschuwing'"
       },
       "before_command": {
         "title": "Voorafgaande opdracht",
@@ -238,7 +238,7 @@
       "resume_command": {
         "title": "Hervattingsopdracht",
         "desc": "Wordt uitgevoerd wanneer gebruikersactiviteit wordt hervat",
-        "placeholder": "bijv. serpantinum-core notify 'hervat'"
+        "placeholder": "bijv. flux-core notify 'hervat'"
       },
       "dim": {
         "title": "Scherm dimmen",
@@ -2571,7 +2571,7 @@
       "menu_exit": "Afsluiten",
       "menu_uninstall": "Verwijderen",
       "uninstall_title": "Weet je zeker dat je Flux wilt verwijderen?",
-      "uninstall_removes": "Dit verwijdert de shell, serpantinum-core, serpantinum-audio, serpantinum-gamma, het SDDM-thema en je Flux-instellingen, -status en -cache, en zet thema-apps, Qt en SDDM terug naar de systeemstandaard.",
+      "uninstall_removes": "Dit verwijdert de shell, flux-core, flux-audio, flux-gamma, het SDDM-thema en je Flux-instellingen, -status en -cache, en zet thema-apps, Qt en SDDM terug naar de systeemstandaard.",
       "uninstall_keeps": "Fily, compositors, compositorconfiguraties, achtergronden en systeempakketten blijven onaangetast.",
       "uninstall_cancel": "Nee, terug",
       "uninstall_confirm": "Ja, Flux verwijderen",
@@ -2704,26 +2704,26 @@
     "audio": {
       "building": "Geen vooraf gebouwde audio-engine voor dit systeem, wordt gebouwd vanuit de broncode...",
       "checksum_failed": "De download van de audio-engine is niet door de checksumcontrole gekomen, wordt overgeslagen.",
-      "download_failed": "Kon de Flux-audio-engine niet downloaden, wordt overgeslagen. Je kunt hem later installeren via github.com/ilyamiro/serpantinum-audio.",
+      "download_failed": "Kon de Flux-audio-engine niet downloaden, wordt overgeslagen. Je kunt hem later installeren via github.com/oarpy/flux-audio.",
       "installed": "Flux-audio-engine {version} geïnstalleerd",
-      "install_failed": "Installeren van de Flux-audio-engine mislukt. De equalizer werkt pas als hij is geïnstalleerd via github.com/ilyamiro/serpantinum-audio.",
+      "install_failed": "Installeren van de Flux-audio-engine mislukt. De equalizer werkt pas als hij is geïnstalleerd via github.com/oarpy/flux-audio.",
       "installing": "Flux-audio-engine wordt geïnstalleerd...",
       "up_to_date": "-> Flux-audio-engine {version} is al geïnstalleerd."
     },
     "core": {
       "checksum_failed": "De download van de kernservices is niet door de checksumcontrole gekomen, wordt overgeslagen.",
-      "download_failed": "Kon de Flux-kernservices niet downloaden, wordt overgeslagen. Je kunt ze later installeren via github.com/ilyamiro/serpantinum-core.",
+      "download_failed": "Kon de Flux-kernservices niet downloaden, wordt overgeslagen. Je kunt ze later installeren via github.com/oarpy/flux-core.",
       "installed": "Flux-kernservices {version} geïnstalleerd",
-      "install_failed": "Installeren van de Flux-kernservices mislukt. Systeemgebruik, toetsenbordvergrendelingsindicatoren en het klembord werken pas als ze zijn geïnstalleerd via github.com/ilyamiro/serpantinum-core.",
+      "install_failed": "Installeren van de Flux-kernservices mislukt. Systeemgebruik, toetsenbordvergrendelingsindicatoren en het klembord werken pas als ze zijn geïnstalleerd via github.com/oarpy/flux-core.",
       "installing": "Flux-kernservices worden geïnstalleerd...",
       "unsupported_arch": "Vooraf gebouwde pakketten van de kernservices bestaan alleen voor x86_64, wordt overgeslagen.",
       "up_to_date": "-> Flux-kernservices {version} zijn al geïnstalleerd."
     },
     "gamma": {
       "checksum_failed": "De download van het blauwlichtfilter is niet door de checksumcontrole gekomen, wordt overgeslagen.",
-      "download_failed": "Kon het Flux-blauwlichtfilter niet downloaden, wordt overgeslagen. Je kunt het later installeren via github.com/ilyamiro/serpantinum-gamma.",
+      "download_failed": "Kon het Flux-blauwlichtfilter niet downloaden, wordt overgeslagen. Je kunt het later installeren via github.com/oarpy/flux-gamma.",
       "installed": "Flux-blauwlichtfilter {version} geïnstalleerd",
-      "install_failed": "Installeren van het Flux-blauwlichtfilter mislukt. Het werkt pas als het is geïnstalleerd via github.com/ilyamiro/serpantinum-gamma.",
+      "install_failed": "Installeren van het Flux-blauwlichtfilter mislukt. Het werkt pas als het is geïnstalleerd via github.com/oarpy/flux-gamma.",
       "installing": "Flux-blauwlichtfilter wordt geïnstalleerd...",
       "unsupported_arch": "Vooraf gebouwde pakketten van het blauwlichtfilter bestaan alleen voor x86_64, wordt overgeslagen.",
       "up_to_date": "-> Flux-blauwlichtfilter {version} is al geïnstalleerd."

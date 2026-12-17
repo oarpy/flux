@@ -26,9 +26,9 @@ from versions import parse_version
 
 # (binary name, key under "daemons" in install/requirements.json, upstream repo name)
 DAEMON_SPECS = (
-    ("serpantinum-core", "core", "serpantinum-core"),
-    ("serpantinum-audio", "audio", "serpantinum-audio"),
-    ("serpantinum-gamma", "gamma", "serpantinum-gamma"),
+    ("flux-core", "core", "flux-core"),
+    ("flux-audio", "audio", "flux-audio"),
+    ("flux-gamma", "gamma", "flux-gamma"),
     ("flux-todo", "todo", "flux-todo"),
 )
 

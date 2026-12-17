@@ -401,7 +401,7 @@ ShellOverlayWindow {
     Process {
         id: rankFetcher
         running: false
-        command: ["serpantinum-core", "launcher", "rank"]
+        command: ["flux-core", "launcher", "rank"]
 
         stdout: StdioCollector {
             onStreamFinished: {
@@ -801,7 +801,7 @@ ShellOverlayWindow {
         if (fileSearchProcess.running) {
             fileSearchProcess.running = false;
         }
-        fileSearchProcess.command = ["serpantinum-core", "launcher", "files", query ? query.trim() : ""];
+        fileSearchProcess.command = ["flux-core", "launcher", "files", query ? query.trim() : ""];
         fileSearchProcess.running = true;
     }
 
@@ -1346,10 +1346,10 @@ ShellOverlayWindow {
 
     function launchWidget(widgetName, widgetTarget) {
         if (widgetTarget) {
-            Quickshell.execDetached(["serpantinum-core", "launcher", "log", widgetTarget]);
+            Quickshell.execDetached(["flux-core", "launcher", "log", widgetTarget]);
         }
         if (widgetName && widgetName !== widgetTarget) {
-            Quickshell.execDetached(["serpantinum-core", "launcher", "log", widgetName]);
+            Quickshell.execDetached(["flux-core", "launcher", "log", widgetName]);
         }
         closeLauncher();
         ShellRouter.open(widgetTarget, "", launcherWindow.screen);
@@ -1361,7 +1361,7 @@ ShellOverlayWindow {
             AppMatcher.launch(entry);
         }
         if (Caching.qsDir) {
-            Quickshell.execDetached(["serpantinum-core", "launcher", "log", appName]);
+            Quickshell.execDetached(["flux-core", "launcher", "log", appName]);
         }
         closeLauncher();
     }

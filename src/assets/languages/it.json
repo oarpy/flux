@@ -228,7 +228,7 @@
       "warning_command": {
         "title": "Comando preavviso",
         "desc": "Tempo di anticipo e comando da eseguire prima di avviare l'azione",
-        "placeholder": "es. serpantinum-core notify 'avviso'"
+        "placeholder": "es. flux-core notify 'avviso'"
       },
       "before_command": {
         "title": "Prima del comando",
@@ -238,7 +238,7 @@
       "resume_command": {
         "title": "Comando al ripristino",
         "desc": "Eseguito quando l'utente ritorna ad usare il dispositivo",
-        "placeholder": "es. serpantinum-core notify 'ripristinato'"
+        "placeholder": "es. flux-core notify 'ripristinato'"
       },
       "dim": {
         "title": "Oscura schermo",
@@ -2571,7 +2571,7 @@
       "menu_exit": "Esci",
       "menu_uninstall": "Disinstalla",
       "uninstall_title": "Vuoi davvero disinstallare Flux?",
-      "uninstall_removes": "Verranno rimossi la shell, serpantinum-core, serpantinum-audio, serpantinum-gamma, il tema SDDM e le impostazioni, lo stato e la cache di Flux, e le app con tema, Qt e SDDM torneranno ai valori predefiniti di sistema.",
+      "uninstall_removes": "Verranno rimossi la shell, flux-core, flux-audio, flux-gamma, il tema SDDM e le impostazioni, lo stato e la cache di Flux, e le app con tema, Qt e SDDM torneranno ai valori predefiniti di sistema.",
       "uninstall_keeps": "Fily, i compositor, le loro configurazioni, gli sfondi e i pacchetti di sistema restano invariati.",
       "uninstall_cancel": "No, torna indietro",
       "uninstall_confirm": "Sì, disinstalla Flux",
@@ -2687,26 +2687,26 @@
     "audio": {
       "building": "Nessun motore audio precompilato per questo sistema, compilazione dai sorgenti...",
       "checksum_failed": "Il download del motore audio non ha superato il controllo del checksum, saltato.",
-      "download_failed": "Impossibile scaricare il motore audio di Flux, saltato. Puoi installarlo più tardi da github.com/ilyamiro/serpantinum-audio.",
+      "download_failed": "Impossibile scaricare il motore audio di Flux, saltato. Puoi installarlo più tardi da github.com/oarpy/flux-audio.",
       "installed": "Motore audio di Flux {version} installato",
-      "install_failed": "Installazione del motore audio di Flux non riuscita. L'equalizzatore non funzionerà finché non verrà installato da github.com/ilyamiro/serpantinum-audio.",
+      "install_failed": "Installazione del motore audio di Flux non riuscita. L'equalizzatore non funzionerà finché non verrà installato da github.com/oarpy/flux-audio.",
       "installing": "Installazione del motore audio di Flux...",
       "up_to_date": "-> Il motore audio di Flux {version} è già installato."
     },
     "core": {
       "checksum_failed": "Il download dei servizi principali non ha superato il controllo del checksum, saltato.",
-      "download_failed": "Impossibile scaricare i servizi principali di Flux, saltato. Puoi installarli più tardi da github.com/ilyamiro/serpantinum-core.",
+      "download_failed": "Impossibile scaricare i servizi principali di Flux, saltato. Puoi installarli più tardi da github.com/oarpy/flux-core.",
       "installed": "Servizi principali di Flux {version} installati",
-      "install_failed": "Installazione dei servizi principali di Flux non riuscita. L'utilizzo del sistema, gli indicatori di blocco della tastiera e gli appunti non funzioneranno finché non verranno installati da github.com/ilyamiro/serpantinum-core.",
+      "install_failed": "Installazione dei servizi principali di Flux non riuscita. L'utilizzo del sistema, gli indicatori di blocco della tastiera e gli appunti non funzioneranno finché non verranno installati da github.com/oarpy/flux-core.",
       "installing": "Installazione dei servizi principali di Flux...",
       "unsupported_arch": "I pacchetti precompilati dei servizi principali esistono solo per x86_64, saltato.",
       "up_to_date": "-> I servizi principali di Flux {version} sono già installati."
     },
     "gamma": {
       "checksum_failed": "Il download del filtro luce blu non ha superato il controllo del checksum, saltato.",
-      "download_failed": "Impossibile scaricare il filtro luce blu di Flux, saltato. Puoi installarlo più tardi da github.com/ilyamiro/serpantinum-gamma.",
+      "download_failed": "Impossibile scaricare il filtro luce blu di Flux, saltato. Puoi installarlo più tardi da github.com/oarpy/flux-gamma.",
       "installed": "Filtro luce blu di Flux {version} installato",
-      "install_failed": "Installazione del filtro luce blu di Flux non riuscita. Non funzionerà finché non verrà installato da github.com/ilyamiro/serpantinum-gamma.",
+      "install_failed": "Installazione del filtro luce blu di Flux non riuscita. Non funzionerà finché non verrà installato da github.com/oarpy/flux-gamma.",
       "installing": "Installazione del filtro luce blu di Flux...",
       "unsupported_arch": "I pacchetti precompilati del filtro luce blu esistono solo per x86_64, saltato.",
       "up_to_date": "-> Il filtro luce blu di Flux {version} è già installato."

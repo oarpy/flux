@@ -228,7 +228,7 @@
       "warning_command": {
         "title": "Perintah peringatan",
         "desc": "Selang waktu dan perintah untuk dieksekusi sebelum tindakan",
-        "placeholder": "misalnya serpantinum-core notify 'peringatan'"
+        "placeholder": "misalnya flux-core notify 'peringatan'"
       },
       "before_command": {
         "title": "Perintah sebelum tindakan",
@@ -238,7 +238,7 @@
       "resume_command": {
         "title": "Perintah saat kembali aktif",
         "desc": "Dieksekusi saat aktivitas pengguna kembali dilanjutkan",
-        "placeholder": "misalnya serpantinum-core notify 'dilanjutkan'"
+        "placeholder": "misalnya flux-core notify 'dilanjutkan'"
       },
       "dim": {
         "title": "Redupkan layar",
@@ -2571,7 +2571,7 @@
       "menu_exit": "Keluar",
       "menu_uninstall": "Copot",
       "uninstall_title": "Yakin ingin mencopot Flux?",
-      "uninstall_removes": "Ini akan menghapus shell, serpantinum-core, serpantinum-audio, serpantinum-gamma, tema SDDM, serta pengaturan, status, dan cache Flux, lalu mengembalikan aplikasi bertema, Qt, dan SDDM ke bawaan sistem.",
+      "uninstall_removes": "Ini akan menghapus shell, flux-core, flux-audio, flux-gamma, tema SDDM, serta pengaturan, status, dan cache Flux, lalu mengembalikan aplikasi bertema, Qt, dan SDDM ke bawaan sistem.",
       "uninstall_keeps": "Fily, compositor, konfigurasinya, wallpaper, dan paket sistem tidak akan diubah.",
       "uninstall_cancel": "Tidak, kembali",
       "uninstall_confirm": "Ya, copot Flux",
@@ -2687,26 +2687,26 @@
     "audio": {
       "building": "Tidak ada mesin audio prakompilasi untuk sistem ini, membangun dari sumber...",
       "checksum_failed": "Unduhan mesin audio gagal pemeriksaan checksum, dilewati.",
-      "download_failed": "Tidak dapat mengunduh mesin audio Flux, dilewati. Anda dapat memasangnya nanti dari github.com/ilyamiro/serpantinum-audio.",
+      "download_failed": "Tidak dapat mengunduh mesin audio Flux, dilewati. Anda dapat memasangnya nanti dari github.com/oarpy/flux-audio.",
       "installed": "Mesin audio Flux {version} terpasang",
-      "install_failed": "Gagal memasang mesin audio Flux. Equalizer tidak akan berfungsi sampai dipasang dari github.com/ilyamiro/serpantinum-audio.",
+      "install_failed": "Gagal memasang mesin audio Flux. Equalizer tidak akan berfungsi sampai dipasang dari github.com/oarpy/flux-audio.",
       "installing": "Memasang mesin audio Flux...",
       "up_to_date": "-> Mesin audio Flux {version} sudah terpasang."
     },
     "core": {
       "checksum_failed": "Unduhan layanan inti gagal pemeriksaan checksum, dilewati.",
-      "download_failed": "Tidak dapat mengunduh layanan inti Flux, dilewati. Anda dapat memasangnya nanti dari github.com/ilyamiro/serpantinum-core.",
+      "download_failed": "Tidak dapat mengunduh layanan inti Flux, dilewati. Anda dapat memasangnya nanti dari github.com/oarpy/flux-core.",
       "installed": "Layanan inti Flux {version} terpasang",
-      "install_failed": "Gagal memasang layanan inti Flux. Penggunaan sistem, indikator kunci keyboard, dan papan klip tidak akan berfungsi sampai dipasang dari github.com/ilyamiro/serpantinum-core.",
+      "install_failed": "Gagal memasang layanan inti Flux. Penggunaan sistem, indikator kunci keyboard, dan papan klip tidak akan berfungsi sampai dipasang dari github.com/oarpy/flux-core.",
       "installing": "Memasang layanan inti Flux...",
       "unsupported_arch": "Paket prakompilasi layanan inti hanya tersedia untuk x86_64, dilewati.",
       "up_to_date": "-> Layanan inti Flux {version} sudah terpasang."
     },
     "gamma": {
       "checksum_failed": "Unduhan filter cahaya biru gagal pemeriksaan checksum, dilewati.",
-      "download_failed": "Tidak dapat mengunduh filter cahaya biru Flux, dilewati. Anda dapat memasangnya nanti dari github.com/ilyamiro/serpantinum-gamma.",
+      "download_failed": "Tidak dapat mengunduh filter cahaya biru Flux, dilewati. Anda dapat memasangnya nanti dari github.com/oarpy/flux-gamma.",
       "installed": "Filter cahaya biru Flux {version} terpasang",
-      "install_failed": "Gagal memasang filter cahaya biru Flux. Filter tidak akan berfungsi sampai dipasang dari github.com/ilyamiro/serpantinum-gamma.",
+      "install_failed": "Gagal memasang filter cahaya biru Flux. Filter tidak akan berfungsi sampai dipasang dari github.com/oarpy/flux-gamma.",
       "installing": "Memasang filter cahaya biru Flux...",
       "unsupported_arch": "Paket prakompilasi filter cahaya biru hanya tersedia untuk x86_64, dilewati.",
       "up_to_date": "-> Filter cahaya biru Flux {version} sudah terpasang."

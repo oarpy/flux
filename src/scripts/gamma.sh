@@ -41,15 +41,15 @@ usage() {
 
 gamma() {
     if [[ "$VERBOSE" -eq 1 ]]; then
-        serpantinum-gamma "$@"
+        flux-gamma "$@"
     else
-        serpantinum-gamma "$@" 2>/dev/null
+        flux-gamma "$@" 2>/dev/null
     fi
 }
 
 gamma_installed() {
-    if ! command -v serpantinum-gamma >/dev/null 2>&1; then
-        log "serpantinum-gamma is not installed."
+    if ! command -v flux-gamma >/dev/null 2>&1; then
+        log "flux-gamma is not installed."
         return 1
     fi
 }
@@ -57,9 +57,9 @@ gamma_installed() {
 gamma_running() {
     gamma_installed 2>/dev/null || return 1
     local rc=0
-    serpantinum-gamma running >/dev/null 2>&1 || rc=$?
+    flux-gamma running >/dev/null 2>&1 || rc=$?
     if [[ "$rc" -eq 2 ]]; then
-        serpantinum-gamma status >/dev/null 2>&1
+        flux-gamma status >/dev/null 2>&1
         return $?
     fi
     return "$rc"
@@ -91,13 +91,13 @@ gamma_start() {
         done
     fi
 
-    log "Starting serpantinum-gamma."
+    log "Starting flux-gamma."
     gamma start
 }
 
 gamma_stop() {
-    command -v serpantinum-gamma >/dev/null 2>&1 || return 0
-    log "Stopping serpantinum-gamma."
+    command -v flux-gamma >/dev/null 2>&1 || return 0
+    log "Stopping flux-gamma."
     gamma quit
 }
 

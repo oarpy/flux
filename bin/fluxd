@@ -200,21 +200,21 @@ if [ "$COMMAND" == "stop" ]; then
     if [ -n "$pid" ] && is_alive "$pid"; then
         terminate_and_wait "$pid" 3
     else
-        pkill -TERM -f "serpantinum-core screentime track" 2>/dev/null
+        pkill -TERM -f "flux-core screentime track" 2>/dev/null
         if [ -n "$MAIN_QML" ]; then
             pkill -TERM -f "quickshell.*$MAIN_QML" 2>/dev/null
         fi
         sleep 0.2
     fi
 
-    pkill -KILL -f "serpantinum-core screentime track" 2>/dev/null
+    pkill -KILL -f "flux-core screentime track" 2>/dev/null
     if [ -n "$MAIN_QML" ]; then
         pkill -KILL -f "quickshell.*$MAIN_QML" 2>/dev/null
     fi
     pkill -TERM -f "wl-paste --watch echo 1" 2>/dev/null
     bash "$FLUX_DIR/scripts/gamma.sh" stop >/dev/null 2>&1
-    command -v serpantinum-core >/dev/null 2>&1 && serpantinum-core quit >/dev/null 2>&1
-    command -v serpantinum-audio >/dev/null 2>&1 && serpantinum-audio ctl quit >/dev/null 2>&1
+    command -v flux-core >/dev/null 2>&1 && flux-core quit >/dev/null 2>&1
+    command -v flux-audio >/dev/null 2>&1 && flux-audio ctl quit >/dev/null 2>&1
 
     rm -f "$DAEMON_PID_FILE" 2>/dev/null
     echo "$(t "daemon.cli.stopped")"
@@ -285,7 +285,7 @@ if [ "$COMMAND" == "start" ]; then
             exit 1
         fi
 
-        pkill -KILL -f "serpantinum-core screentime track" 2>/dev/null
+        pkill -KILL -f "flux-core screentime track" 2>/dev/null
         if [ -n "$MAIN_QML" ]; then
             pkill -KILL -f "quickshell.*$MAIN_QML" 2>/dev/null
         fi
@@ -327,7 +327,7 @@ if [ "$COMMAND" == "start" ]; then
         for group in "$QS_PID" "$LAUNCH_PID"; do
             [ -n "$group" ] && kill -TERM -- "-$group" 2>/dev/null
         done
-        pkill -TERM -f "serpantinum-core screentime track" 2>/dev/null
+        pkill -TERM -f "flux-core screentime track" 2>/dev/null
 
         local count=0
         while [ "$count" -lt 20 ]; do
@@ -341,10 +341,10 @@ if [ "$COMMAND" == "start" ]; then
         for group in "$QS_PID" "$LAUNCH_PID"; do
             [ -n "$group" ] && kill -KILL -- "-$group" 2>/dev/null
         done
-        pkill -KILL -f "serpantinum-core screentime track" 2>/dev/null
+        pkill -KILL -f "flux-core screentime track" 2>/dev/null
         bash "$FLUX_DIR/scripts/gamma.sh" stop 8>&- 9>&- >/dev/null 2>&1
-        command -v serpantinum-core >/dev/null 2>&1 && serpantinum-core quit 8>&- 9>&- >/dev/null 2>&1
-        command -v serpantinum-audio >/dev/null 2>&1 && serpantinum-audio ctl quit 8>&- 9>&- >/dev/null 2>&1
+        command -v flux-core >/dev/null 2>&1 && flux-core quit 8>&- 9>&- >/dev/null 2>&1
+        command -v flux-audio >/dev/null 2>&1 && flux-audio ctl quit 8>&- 9>&- >/dev/null 2>&1
     }
 
     exec_current_daemon() {
@@ -435,11 +435,13 @@ if [ "$COMMAND" == "start" ]; then
     [ "$VERBOSE" = true ] && echo "$(t "daemon.launching")"
 
     [ -f "$STATE_DIR_ROOT/first-launch-checked" ] || bash "$FLUX_DIR/scripts/first_launch.sh" --skip-if-already-used 8>&- 9>&- >/dev/null 2>&1
+    # Before anything starts a flux daemon: it must not open a fresh clipboard history first
+    [ -f "$STATE_DIR_ROOT/serpantinum-migrated" ] || bash "$FLUX_DIR/scripts/migrate_serpantinum.sh" 8>&- 9>&- >/dev/null 2>&1
 
     (
         [ -f "$STATE_DIR_ROOT/niri-overview-migrated" ] || bash "$FLUX_DIR/scripts/migrate_niri_overview.sh"
         [ -f "$STATE_DIR_ROOT/cliphist-migrated" ] || bash "$FLUX_DIR/scripts/migrate_cliphist.sh"
-        command -v serpantinum-audio >/dev/null 2>&1 && serpantinum-audio start
+        command -v flux-audio >/dev/null 2>&1 && flux-audio start
     ) 8>&- 9>&- >/dev/null 2>&1 &
 
     setsid bash "$FLUX_DIR/quickshell/guide/wellbeing/launch_daemon.sh" 8>&- 9>&- &

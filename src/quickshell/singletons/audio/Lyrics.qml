@@ -479,7 +479,7 @@ Item {
 
         stopSearch();
         findProcess.pendingKey = requestKey;
-        findProcess.command = ["serpantinum-core", "lyrics", "find", "--title", title || "", "--artist", artist || "", "--album", album, "--length", String(length)];
+        findProcess.command = ["flux-core", "lyrics", "find", "--title", title || "", "--artist", artist || "", "--album", album, "--length", String(length)];
         searchTimeoutTimer.restart();
         findProcess.running = true;
     }
@@ -496,7 +496,7 @@ Item {
 
         stopFileRead();
         fileProcess.pendingKey = root.currentTrackKey;
-        fileProcess.command = ["serpantinum-core", "lyrics", "file", cleanPath];
+        fileProcess.command = ["flux-core", "lyrics", "file", cleanPath];
         fileProcess.running = true;
     }
 

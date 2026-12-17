@@ -14,12 +14,6 @@ if [ -z "${FLUX_DIR:-}" ]; then
     unset _src_path _script_dir
 fi
 
-# External libraries (serpantinum-core/-audio/-gamma) keep their upstream
-# names for now and read these locations themselves. Keep every reference to
-# their legacy naming here so renaming the libraries later is a one-file change.
-export SERPANTINUM_DIR="$FLUX_DIR"
-export FLUX_LIB_STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/serpantinum"
-
 export QS_DIR="$FLUX_DIR/quickshell"
 export MAIN_QML="$QS_DIR/Shell.qml"
 export IPC_SOCKET="${XDG_RUNTIME_DIR:-/tmp}/flux.sock"

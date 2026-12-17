@@ -228,7 +228,7 @@
       "warning_command": {
         "title": "警告指令",
         "desc": "動作執行前的時間差與要執行的指令",
-        "placeholder": "例如 serpantinum-core notify 'warning'"
+        "placeholder": "例如 flux-core notify 'warning'"
       },
       "before_command": {
         "title": "前置指令",
@@ -238,7 +238,7 @@
       "resume_command": {
         "title": "恢復指令",
         "desc": "當使用者活動恢復時執行",
-        "placeholder": "例如 serpantinum-core notify 'resumed'"
+        "placeholder": "例如 flux-core notify 'resumed'"
       },
       "dim": {
         "title": "調暗螢幕",
@@ -2571,7 +2571,7 @@
       "menu_exit": "結束",
       "menu_uninstall": "解除安裝",
       "uninstall_title": "確定要解除安裝 Flux 嗎？",
-      "uninstall_removes": "這將移除 Shell、serpantinum-core, serpantinum-audio, serpantinum-gamma、SDDM 主題以及 Flux 的設定、狀態和快取，並將已套用主題的應用程式、Qt 和 SDDM 還原為系統預設外觀。",
+      "uninstall_removes": "這將移除 Shell、flux-core, flux-audio, flux-gamma、SDDM 主題以及 Flux 的設定、狀態和快取，並將已套用主題的應用程式、Qt 和 SDDM 還原為系統預設外觀。",
       "uninstall_keeps": "Fily、合成器及其設定、桌布和系統套件將保持不變。",
       "uninstall_cancel": "不，返回",
       "uninstall_confirm": "是，解除安裝 Flux",
@@ -2687,26 +2687,26 @@
     "audio": {
       "building": "此系統沒有預先編譯的音訊引擎，正在從原始碼建置...",
       "checksum_failed": "音訊引擎下載未通過檢查碼驗證，已略過。",
-      "download_failed": "無法下載 Flux 音訊引擎，已略過。您可以稍後從 github.com/ilyamiro/serpantinum-audio 安裝。",
+      "download_failed": "無法下載 Flux 音訊引擎，已略過。您可以稍後從 github.com/oarpy/flux-audio 安裝。",
       "installed": "已安裝 Flux 音訊引擎 {version}",
-      "install_failed": "安裝 Flux 音訊引擎失敗。在從 github.com/ilyamiro/serpantinum-audio 安裝之前，等化器將無法運作。",
+      "install_failed": "安裝 Flux 音訊引擎失敗。在從 github.com/oarpy/flux-audio 安裝之前，等化器將無法運作。",
       "installing": "正在安裝 Flux 音訊引擎...",
       "up_to_date": "-> Flux 音訊引擎 {version} 已安裝。"
     },
     "core": {
       "checksum_failed": "核心服務下載未通過檢查碼驗證，已略過。",
-      "download_failed": "無法下載 Flux 核心服務，已略過。您可以稍後從 github.com/ilyamiro/serpantinum-core 安裝。",
+      "download_failed": "無法下載 Flux 核心服務，已略過。您可以稍後從 github.com/oarpy/flux-core 安裝。",
       "installed": "已安裝 Flux 核心服務 {version}",
-      "install_failed": "安裝 Flux 核心服務失敗。在從 github.com/ilyamiro/serpantinum-core 安裝之前，系統使用情況、鍵盤鎖定指示器和剪貼簿將無法運作。",
+      "install_failed": "安裝 Flux 核心服務失敗。在從 github.com/oarpy/flux-core 安裝之前，系統使用情況、鍵盤鎖定指示器和剪貼簿將無法運作。",
       "installing": "正在安裝 Flux 核心服務...",
       "unsupported_arch": "預先編譯的核心服務套件僅提供 x86_64 版本，已略過。",
       "up_to_date": "-> Flux 核心服務 {version} 已安裝。"
     },
     "gamma": {
       "checksum_failed": "藍光濾鏡下載未通過檢查碼驗證，已略過。",
-      "download_failed": "無法下載 Flux 藍光濾鏡，已略過。您可以稍後從 github.com/ilyamiro/serpantinum-gamma 安裝。",
+      "download_failed": "無法下載 Flux 藍光濾鏡，已略過。您可以稍後從 github.com/oarpy/flux-gamma 安裝。",
       "installed": "已安裝 Flux 藍光濾鏡 {version}",
-      "install_failed": "安裝 Flux 藍光濾鏡失敗。在從 github.com/ilyamiro/serpantinum-gamma 安裝之前，它將無法運作。",
+      "install_failed": "安裝 Flux 藍光濾鏡失敗。在從 github.com/oarpy/flux-gamma 安裝之前，它將無法運作。",
       "installing": "正在安裝 Flux 藍光濾鏡...",
       "unsupported_arch": "預先編譯的藍光濾鏡套件僅提供 x86_64 版本，已略過。",
       "up_to_date": "-> Flux 藍光濾鏡 {version} 已安裝。"

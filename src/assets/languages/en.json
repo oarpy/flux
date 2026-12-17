@@ -229,7 +229,7 @@
       "warning_command": {
         "title": "Warning command",
         "desc": "Offset and command to execute before action",
-        "placeholder": "e.g. serpantinum-core notify 'warning'"
+        "placeholder": "e.g. flux-core notify 'warning'"
       },
       "before_command": {
         "title": "Before command",
@@ -239,7 +239,7 @@
       "resume_command": {
         "title": "Resume command",
         "desc": "Executed when user activity resumes",
-        "placeholder": "e.g. serpantinum-core notify 'resumed'"
+        "placeholder": "e.g. flux-core notify 'resumed'"
       },
       "dim": {
         "title": "Dim screen",
@@ -2714,7 +2714,7 @@
       "menu_exit": "Exit",
       "menu_uninstall": "Uninstall",
       "uninstall_title": "Are you sure you want to uninstall Flux?",
-      "uninstall_removes": "This removes the shell, serpantinum-core, serpantinum-audio, serpantinum-gamma, the SDDM theme and your Flux settings, state and cache, and resets themed apps, Qt and SDDM to their system defaults.",
+      "uninstall_removes": "This removes the shell, flux-core, flux-audio, flux-gamma, the SDDM theme and your Flux settings, state and cache, and resets themed apps, Qt and SDDM to their system defaults.",
       "uninstall_keeps": "Fily, compositors, compositor configs, wallpapers and system packages are left untouched.",
       "uninstall_cancel": "No, go back",
       "uninstall_confirm": "Yes, uninstall Flux",
@@ -2871,8 +2871,8 @@
       "up_to_date": "-> Flux audio engine {version} is already installed.",
       "installed": "Installed the Flux audio engine {version}",
       "building": "No prebuilt audio engine for this system, building it from source...",
-      "install_failed": "Failed to install the Flux audio engine. The equalizer will not work until it is installed from github.com/ilyamiro/serpantinum-audio.",
-      "download_failed": "Could not download the Flux audio engine, skipping. You can install it later from github.com/ilyamiro/serpantinum-audio.",
+      "install_failed": "Failed to install the Flux audio engine. The equalizer will not work until it is installed from github.com/oarpy/flux-audio.",
+      "download_failed": "Could not download the Flux audio engine, skipping. You can install it later from github.com/oarpy/flux-audio.",
       "checksum_failed": "The audio engine download failed its checksum check, skipping."
     },
     "deploy": {
@@ -2893,8 +2893,8 @@
       "installing": "Installing the Flux blue light filter...",
       "up_to_date": "-> Flux blue light filter {version} is already installed.",
       "installed": "Installed the Flux blue light filter {version}",
-      "install_failed": "Failed to install the Flux blue light filter. It will not work until it is installed from github.com/ilyamiro/serpantinum-gamma.",
-      "download_failed": "Could not download the Flux blue light filter, skipping. You can install it later from github.com/ilyamiro/serpantinum-gamma.",
+      "install_failed": "Failed to install the Flux blue light filter. It will not work until it is installed from github.com/oarpy/flux-gamma.",
+      "download_failed": "Could not download the Flux blue light filter, skipping. You can install it later from github.com/oarpy/flux-gamma.",
       "checksum_failed": "The blue light filter download failed its checksum check, skipping.",
       "unsupported_arch": "Prebuilt blue light filter packages exist only for x86_64, skipping."
     },
@@ -2902,8 +2902,8 @@
       "installing": "Installing the Flux core services...",
       "up_to_date": "-> Flux core services {version} are already installed.",
       "installed": "Installed the Flux core services {version}",
-      "install_failed": "Failed to install the Flux core services. System usage, keyboard lock indicators and the clipboard will not work until they are installed from github.com/ilyamiro/serpantinum-core.",
-      "download_failed": "Could not download the Flux core services, skipping. You can install them later from github.com/ilyamiro/serpantinum-core.",
+      "install_failed": "Failed to install the Flux core services. System usage, keyboard lock indicators and the clipboard will not work until they are installed from github.com/oarpy/flux-core.",
+      "download_failed": "Could not download the Flux core services, skipping. You can install them later from github.com/oarpy/flux-core.",
       "checksum_failed": "The core services download failed its checksum check, skipping.",
       "unsupported_arch": "Prebuilt core services packages exist only for x86_64, skipping."
     },

@@ -48,9 +48,9 @@ Singleton {
         let p = node.properties;
         let appId = p["application.id"] || "";
         let appName = p["application.name"] || "";
-        if (appId === "flux-sfx" || appId === "flux" || appId === "org.serpantinum.sfx") return true;
+        if (appId === "flux-sfx" || appId === "flux" || appId === "org.flux.sfx") return true;
         if (appName === "flux-sfx" || appName === "flux") return true;
-        if (p["node.group"] === "serpantinum-audio" || p["node.link-group"] === "serpantinum-audio") return true;
+        if (p["node.group"] === "flux-audio" || p["node.link-group"] === "flux-audio") return true;
         let mediaFile = p["media.filename"] || p["media.name"] || "";
         if (mediaFile.indexOf("assets/sounds/") !== -1) return true;
         return false;

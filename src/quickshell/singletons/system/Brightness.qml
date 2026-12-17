@@ -18,7 +18,7 @@ Item {
         if (root._pendingPercent < 0) return;
         let pct = root._pendingPercent;
         root._pendingPercent = -1;
-        Quickshell.execDetached(["serpantinum-core", "brightness", "set", String(pct)]);
+        Quickshell.execDetached(["flux-core", "brightness", "set", String(pct)]);
     }
 
     function set(percent) {
@@ -40,7 +40,7 @@ Item {
         root._pendingPercent = -1;
         let target = root.value > 0 ? 0 : 100;
         root.value = target;
-        Quickshell.execDetached(["serpantinum-core", "brightness", "set", String(target)]);
+        Quickshell.execDetached(["flux-core", "brightness", "set", String(target)]);
     }
 
     function refresh() {
@@ -57,7 +57,7 @@ Item {
     JsonStreamProcess {
         id: watcher
         active: true
-        command: ["serpantinum-core", "watch", "brightness"]
+        command: ["flux-core", "watch", "brightness"]
         onMessage: json => {
             let state = JSON.parse(json);
             root.backend = state.backend || "";
@@ -71,7 +71,7 @@ Item {
     Process {
         id: refreshProc
         running: false
-        command: ["serpantinum-core", "brightness", "get"]
+        command: ["flux-core", "brightness", "get"]
         stdout: StdioCollector {
             onStreamFinished: {
                 let val = parseInt(this.text.trim());

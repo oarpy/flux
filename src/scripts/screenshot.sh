@@ -118,11 +118,11 @@ if [ -n "$COPY_COLOR" ]; then
         notif_app="$(t "screenshot.notifications.system_app_name")"
         notif_title="$(t "screenshot.notifications.missing_deps_title")"
         notif_body="$(t "screenshot.notifications.missing_deps_body" "cmds=wl-copy")"
-        serpantinum-core notify --urgency critical --app "$notif_app" -- "$notif_title" "$notif_body"
+        flux-core notify --urgency critical --app "$notif_app" -- "$notif_title" "$notif_body"
         exit 1
     fi
     printf '%s' "$COPY_COLOR" | wl-copy
-    if [ "$QUIET_MODE" = false ] && command -v serpantinum-core &>/dev/null; then
+    if [ "$QUIET_MODE" = false ] && command -v flux-core &>/dev/null; then
         SWATCH_PNG=""
         if [[ "$COLOR_HEX" =~ ^#[0-9A-Fa-f]{6}$ ]] && command -v python3 &>/dev/null; then
             rm -f "$QS_RUN_SCREENSHOT"/color_swatch_*.png
@@ -193,9 +193,9 @@ EOF
             notif_body="$COPY_COLOR"
         fi
         if [ -n "$SWATCH_PNG" ]; then
-            serpantinum-core notify --app "$notif_app" --icon "$SWATCH_PNG" -- "$notif_title" "$notif_body"
+            flux-core notify --app "$notif_app" --icon "$SWATCH_PNG" -- "$notif_title" "$notif_body"
         else
-            serpantinum-core notify --app "$notif_app" -- "$notif_title" "$notif_body"
+            flux-core notify --app "$notif_app" -- "$notif_title" "$notif_body"
         fi
     fi
     exit 0
@@ -225,8 +225,8 @@ get_active_monitor() {
         mon=$(umbriel workspaces --json 2>/dev/null | jq -r '.[] | select(.focused) | .output' 2>/dev/null | head -n1)
     fi
     if [ -z "$mon" ] || [ "$mon" = "null" ]; then
-        if command -v serpantinum-core &>/dev/null; then
-            mon=$(serpantinum-core monitors 2>/dev/null | jq -r '.[0].name // empty' 2>/dev/null)
+        if command -v flux-core &>/dev/null; then
+            mon=$(flux-core monitors 2>/dev/null | jq -r '.[0].name // empty' 2>/dev/null)
         fi
     fi
     echo "$mon"
@@ -243,7 +243,7 @@ if [ "$COLOR_PICKER_MODE" = true ]; then
         notif_app="$(t "screenshot.notifications.system_app_name")"
         notif_title="$(t "screenshot.notifications.missing_deps_title")"
         notif_body="$(t "screenshot.notifications.missing_deps_body" "cmds=${MISSING_CP[*]}")"
-        serpantinum-core notify --urgency critical --app "$notif_app" -- "$notif_title" "$notif_body"
+        flux-core notify --urgency critical --app "$notif_app" -- "$notif_title" "$notif_body"
         exit 1
     fi
     if [ -z "$TARGET_MON" ]; then
@@ -302,7 +302,7 @@ if [ ${#MISSING_CMDS[@]} -ne 0 ]; then
     notif_app="$(t "screenshot.notifications.system_app_name")"
     notif_title="$(t "screenshot.notifications.missing_deps_title")"
     notif_body="$(t "screenshot.notifications.missing_deps_body" "cmds=${MISSING_CMDS[*]}")"
-    serpantinum-core notify --urgency critical --app "$notif_app" -- "$notif_title" "$notif_body"
+    flux-core notify --urgency critical --app "$notif_app" -- "$notif_title" "$notif_body"
     exit 1
 fi
 
@@ -337,13 +337,13 @@ if [ -f "$CACHE_DIR/rec_pid" ]; then
                 notif_action="$(t "screenshot.notifications.open_folder")"
                 notif_title="$(t "screenshot.notifications.recording_saved_title")"
                 notif_body="$(t "screenshot.notifications.recording_saved_body" "file=$(basename "$FINAL_FILE")" "folder=$RECORD_DIR")"
-                serpantinum-core notify --no-wait --app "$notif_app" --icon "$NOTIF_ICON" --action "open-folder:$(jq -rn --arg p "$RECORD_DIR" '$p | @uri')=$notif_action" -- "$notif_title" "$notif_body"
+                flux-core notify --no-wait --app "$notif_app" --icon "$NOTIF_ICON" --action "open-folder:$(jq -rn --arg p "$RECORD_DIR" '$p | @uri')=$notif_action" -- "$notif_title" "$notif_body"
             ) &
         else
             notif_app="$(t "screenshot.notifications.recorder_app_name")"
             notif_title="$(t "screenshot.notifications.recording_error_title")"
             notif_body="$(t "screenshot.notifications.recording_error_body")"
-            serpantinum-core notify --app "$notif_app" -- "$notif_title" "$notif_body"
+            flux-core notify --app "$notif_app" -- "$notif_title" "$notif_body"
         fi
         if [ -f "$CACHE_DIR/rec_modules" ]; then
             while read -r mod_id; do
@@ -655,7 +655,7 @@ if [ "$OCR_MODE" = true ]; then
         ocr_install eng && ocr_use_user_data
     fi
     if ! tesseract --list-langs 2>/dev/null | tail -n +2 | grep -qvx osd; then
-        serpantinum-core notify --urgency critical --app "$notif_app" -- "$(t "screenshot.notifications.ocr_missing_title")" "$(t "screenshot.notifications.ocr_missing_body")"
+        flux-core notify --urgency critical --app "$notif_app" -- "$(t "screenshot.notifications.ocr_missing_title")" "$(t "screenshot.notifications.ocr_missing_body")"
         [ -n "$SOURCE_IMG" ] && rm -f "$SOURCE_IMG"
         exit 1
     fi
@@ -674,12 +674,12 @@ if [ "$OCR_MODE" = true ]; then
         printf '%s' "$OCR_TEXT" | wl-copy
         notif_preview=$(printf '%s' "${OCR_TEXT:0:200}" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g')
         if [ "$OCR_CONF" -lt 65 ]; then
-            serpantinum-core notify --no-wait --app "$notif_app" --action "open-settings:screenshot=$notif_action" -- "$(t "screenshot.notifications.ocr_uncertain_title")" "$notif_hint"$'\n'"$notif_preview"
+            flux-core notify --no-wait --app "$notif_app" --action "open-settings:screenshot=$notif_action" -- "$(t "screenshot.notifications.ocr_uncertain_title")" "$notif_hint"$'\n'"$notif_preview"
         else
-            serpantinum-core notify --app "$notif_app" -- "$(t "screenshot.notifications.ocr_copied_title")" "$notif_preview"
+            flux-core notify --app "$notif_app" -- "$(t "screenshot.notifications.ocr_copied_title")" "$notif_preview"
         fi
     else
-        serpantinum-core notify --no-wait --app "$notif_app" --action "open-settings:screenshot=$notif_action" -- "$(t "screenshot.notifications.ocr_empty_title")" "$(t "screenshot.notifications.ocr_empty_body") $notif_hint"
+        flux-core notify --no-wait --app "$notif_app" --action "open-settings:screenshot=$notif_action" -- "$(t "screenshot.notifications.ocr_empty_title")" "$(t "screenshot.notifications.ocr_empty_body") $notif_hint"
     fi
     exit 0
 fi
@@ -796,7 +796,7 @@ if [ "$FULL_MODE" = true ] || [ -n "$GEOMETRY" ]; then
         notif_app="$(t "screenshot.notifications.recorder_app_name")"
         notif_title="$(t "screenshot.notifications.recording_started_title")"
         notif_body="$(t "screenshot.notifications.recording_started_body")"
-        serpantinum-core notify --app "$notif_app" -- "$notif_title" "$notif_body"
+        flux-core notify --app "$notif_app" -- "$notif_title" "$notif_body"
         exit 0
     fi
 
@@ -827,7 +827,7 @@ if [ "$FULL_MODE" = true ] || [ -n "$GEOMETRY" ]; then
         notif_action="$(t "screenshot.notifications.open_folder")"
         notif_title="$(t "screenshot.notifications.screenshot_saved_title")"
         notif_body="$(t "screenshot.notifications.screenshot_saved_body" "file=Screenshot_$time.png" "folder=$SAVE_DIR")"
-        serpantinum-core notify --no-wait --app "$notif_app" --icon "$FILENAME" --action "open-folder:$(jq -rn --arg p "$SAVE_DIR" '$p | @uri')=$notif_action" -- "$notif_title" "$notif_body"
+        flux-core notify --no-wait --app "$notif_app" --icon "$FILENAME" --action "open-folder:$(jq -rn --arg p "$SAVE_DIR" '$p | @uri')=$notif_action" -- "$notif_title" "$notif_body"
     fi
     exit 0
 fi

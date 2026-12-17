@@ -159,7 +159,7 @@ GuideTab {
 
     function runPresets(args, postSave) {
         startProcessRun({
-            command: ["serpantinum-core", "presets"].concat(args),
+            command: ["flux-core", "presets"].concat(args),
             postSave: postSave || null,
             isList: args.length > 0 && args[0] !== "widgets"
         });
@@ -183,7 +183,7 @@ GuideTab {
 
     function reloadSystemPresets() {
         if (systemPresetsDir === "" || systemPresetsProc.running) return;
-        systemPresetsProc.command = ["serpantinum-core", "presets", "list", systemPresetsDir, systemPresetsDir];
+        systemPresetsProc.command = ["flux-core", "presets", "list", systemPresetsDir, systemPresetsDir];
         systemPresetsProc.running = true;
     }
 

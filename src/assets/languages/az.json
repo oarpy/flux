@@ -228,7 +228,7 @@
       "warning_command": {
         "title": "Xəbərdarlıq əmri",
         "desc": "Əməliyyatdan nə qədər əvvəl xəbərdarlıq veriləcəyini və icra olunacaq əmri təyin et",
-        "placeholder": "Məsələn, serpantinum-core notify 'xəbərdarlıq'"
+        "placeholder": "Məsələn, flux-core notify 'xəbərdarlıq'"
       },
       "before_command": {
         "title": "Əvvəl icra olunan əmr",
@@ -238,7 +238,7 @@
       "resume_command": {
         "title": "Fəaliyyət bərpa olunanda icra olunan əmr",
         "desc": "İstifadəçi fəaliyyəti bərpa olunanda icra olunur",
-        "placeholder": "Məsələn, serpantinum-core notify 'bərpa olundu'"
+        "placeholder": "Məsələn, flux-core notify 'bərpa olundu'"
       },
       "dim": {
         "title": "Ekranı tutqunlaşdır",
@@ -2571,7 +2571,7 @@
       "menu_exit": "Çıx",
       "menu_uninstall": "Sil",
       "uninstall_title": "Flux-u silmək istədiyinizə əminsiniz?",
-      "uninstall_removes": "Bu, qabığı, serpantinum-core, serpantinum-audio, serpantinum-gamma, SDDM mövzusunu və Flux ayarlarını, vəziyyətini və keşini silir, mövzulu tətbiqləri, Qt və SDDM-i sistem standartlarına qaytarır.",
+      "uninstall_removes": "Bu, qabığı, flux-core, flux-audio, flux-gamma, SDDM mövzusunu və Flux ayarlarını, vəziyyətini və keşini silir, mövzulu tətbiqləri, Qt və SDDM-i sistem standartlarına qaytarır.",
       "uninstall_keeps": "Fily, kompozitorlar, onların konfiqurasiyaları, divar kağızları və sistem paketlərinə toxunulmur.",
       "uninstall_cancel": "Xeyr, geri",
       "uninstall_confirm": "Bəli, Flux-u sil",
@@ -2704,26 +2704,26 @@
     "audio": {
       "building": "Bu sistem üçün hazır səs mühərriki yoxdur, mənbədən qurulur...",
       "checksum_failed": "Səs mühərriki yükləməsi yoxlama cəmi yoxlamasından keçmədi, keçilir.",
-      "download_failed": "Flux səs mühərriki yüklənə bilmədi, keçilir. Sonra github.com/ilyamiro/serpantinum-audio ünvanından quraşdıra bilərsiniz.",
+      "download_failed": "Flux səs mühərriki yüklənə bilmədi, keçilir. Sonra github.com/oarpy/flux-audio ünvanından quraşdıra bilərsiniz.",
       "installed": "Flux səs mühərriki {version} quraşdırıldı",
-      "install_failed": "Flux səs mühərriki quraşdırıla bilmədi. Ekvalayzer github.com/ilyamiro/serpantinum-audio ünvanından quraşdırılana qədər işləməyəcək.",
+      "install_failed": "Flux səs mühərriki quraşdırıla bilmədi. Ekvalayzer github.com/oarpy/flux-audio ünvanından quraşdırılana qədər işləməyəcək.",
       "installing": "Flux səs mühərriki quraşdırılır...",
       "up_to_date": "-> Flux səs mühərriki {version} artıq quraşdırılıb."
     },
     "core": {
       "checksum_failed": "Əsas xidmətlərin yüklənməsi yoxlama cəmi yoxlamasından keçmədi, keçilir.",
-      "download_failed": "Flux əsas xidmətləri yüklənə bilmədi, keçilir. Sonra github.com/ilyamiro/serpantinum-core ünvanından quraşdıra bilərsiniz.",
+      "download_failed": "Flux əsas xidmətləri yüklənə bilmədi, keçilir. Sonra github.com/oarpy/flux-core ünvanından quraşdıra bilərsiniz.",
       "installed": "Flux əsas xidmətləri {version} quraşdırıldı",
-      "install_failed": "Flux əsas xidmətləri quraşdırıla bilmədi. Sistem istifadəsi, klaviatura kilidi göstəriciləri və mübadilə buferi github.com/ilyamiro/serpantinum-core ünvanından quraşdırılana qədər işləməyəcək.",
+      "install_failed": "Flux əsas xidmətləri quraşdırıla bilmədi. Sistem istifadəsi, klaviatura kilidi göstəriciləri və mübadilə buferi github.com/oarpy/flux-core ünvanından quraşdırılana qədər işləməyəcək.",
       "installing": "Flux əsas xidmətləri quraşdırılır...",
       "unsupported_arch": "Əsas xidmətlərin hazır paketləri yalnız x86_64 üçün mövcuddur, keçilir.",
       "up_to_date": "-> Flux əsas xidmətləri {version} artıq quraşdırılıb."
     },
     "gamma": {
       "checksum_failed": "Mavi işıq filtrinin yüklənməsi yoxlama cəmi yoxlamasından keçmədi, keçilir.",
-      "download_failed": "Flux mavi işıq filtri yüklənə bilmədi, keçilir. Sonra github.com/ilyamiro/serpantinum-gamma ünvanından quraşdıra bilərsiniz.",
+      "download_failed": "Flux mavi işıq filtri yüklənə bilmədi, keçilir. Sonra github.com/oarpy/flux-gamma ünvanından quraşdıra bilərsiniz.",
       "installed": "Flux mavi işıq filtri {version} quraşdırıldı",
-      "install_failed": "Flux mavi işıq filtri quraşdırıla bilmədi. github.com/ilyamiro/serpantinum-gamma ünvanından quraşdırılana qədər işləməyəcək.",
+      "install_failed": "Flux mavi işıq filtri quraşdırıla bilmədi. github.com/oarpy/flux-gamma ünvanından quraşdırılana qədər işləməyəcək.",
       "installing": "Flux mavi işıq filtri quraşdırılır...",
       "unsupported_arch": "Mavi işıq filtrinin hazır paketləri yalnız x86_64 üçün mövcuddur, keçilir.",
       "up_to_date": "-> Flux mavi işıq filtri {version} artıq quraşdırılıb."

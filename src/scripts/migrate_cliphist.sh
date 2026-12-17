@@ -7,13 +7,12 @@ SCRIPT_DIR="$(dirname "$(realpath "${BASH_SOURCE[0]}")")"
 QS_CACHE_FAST=1 source "$SCRIPT_DIR/caching.sh"
 
 MARKER="$QS_STATE_DIR/cliphist-migrated"
-CORE_VERSION_NEEDED="0.9.0"
 [ -f "$MARKER" ] && exit 0
-command -v serpantinum-core >/dev/null 2>&1 || exit 0
-core_version="$(serpantinum-core --version 2>/dev/null)"
+# Every flux-core keeps the clipboard history, so only a working one is needed
+command -v flux-core >/dev/null 2>&1 || exit 0
+core_version="$(flux-core --version 2>/dev/null)"
 core_version="${core_version##* }"
 [ -n "$core_version" ] || exit 0
-[ "$(printf '%s\n%s\n' "$CORE_VERSION_NEEDED" "$core_version" | sort -V | head -n 1)" = "$CORE_VERSION_NEEDED" ] || exit 0
 
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 SHIPPED_AUTOSTART_FILES=(

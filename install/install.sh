@@ -202,26 +202,26 @@ PY
 
     local libexec_dir="$staged_root/libexec"
     mkdir -p "$libexec_dir"
-    if [ ! -f "$libexec_dir/serpantinum-audio" ]; then
+    if [ ! -f "$libexec_dir/flux-audio" ]; then
         local audio_pin audio_json audio_work
         audio_pin="$(pinned_daemon_version audio "$staged_root")"
-        audio_work="$(mktemp -d "${XDG_CACHE_HOME:-$HOME/.cache}/serpantinum-audio.XXXXXX")"
+        audio_work="$(mktemp -d "${XDG_CACHE_HOME:-$HOME/.cache}/flux-audio.XXXXXX")"
         if [ -n "$audio_pin" ] && audio_json="$(audio_release_json "v$audio_pin")" && audio_build_from_source "$audio_json" "$audio_work" "$libexec_dir"; then
             rm -rf "$audio_work"
         else
             rm -rf "$audio_work"
-            record_self_update_error "build_failed" "failed to build serpantinum-audio from source"
+            record_self_update_error "build_failed" "failed to build flux-audio from source"
             exit 1
         fi
     fi
-    if [ ! -f "$libexec_dir/serpantinum-core" ]; then
+    if [ ! -f "$libexec_dir/flux-core" ]; then
         echo -e "\e[31m[ FAILED ]\e[0m $(t "installer.core.unsupported_arch")" >&2
-        record_self_update_error "unsupported_arch" "serpantinum-core has no prebuilt binary for $(uname -m)"
+        record_self_update_error "unsupported_arch" "flux-core has no prebuilt binary for $(uname -m)"
         exit 1
     fi
-    if [ ! -f "$libexec_dir/serpantinum-gamma" ]; then
+    if [ ! -f "$libexec_dir/flux-gamma" ]; then
         echo -e "\e[31m[ FAILED ]\e[0m $(t "installer.gamma.unsupported_arch")" >&2
-        record_self_update_error "unsupported_arch" "serpantinum-gamma has no prebuilt binary for $(uname -m)"
+        record_self_update_error "unsupported_arch" "flux-gamma has no prebuilt binary for $(uname -m)"
         exit 1
     fi
     if [ ! -f "$libexec_dir/flux-todo" ]; then

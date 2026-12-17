@@ -96,7 +96,7 @@ def make_installer_repo(root: Path, version: str = "2.7.0", system_rev: int = 1)
 
 def make_fake_libexec(dest: Path) -> None:
     dest.mkdir(parents=True, exist_ok=True)
-    for name in ("serpantinum-core", "serpantinum-audio", "serpantinum-gamma", "flux-todo"):
+    for name in ("flux-core", "flux-audio", "flux-gamma", "flux-todo"):
         fp = dest / name
         fp.write_text(f"#!/usr/bin/env bash\necho '{name} 0.9.0'\n", encoding="utf-8")
         fp.chmod(0o755)
@@ -159,7 +159,7 @@ class TestInstallerIntegration(unittest.TestCase):
             (base / "tessdata" / "eng.traineddata").write_text("keep", encoding="utf-8")
 
             (sys_prefix / "bin").mkdir(parents=True)
-            (sys_prefix / "bin" / "serpantinum-core").write_text("old-regular-file", encoding="utf-8")
+            (sys_prefix / "bin" / "flux-core").write_text("old-regular-file", encoding="utf-8")
             (sys_prefix / "bin" / "foreign-tool").write_text("keep-me", encoding="utf-8")
 
             commit1 = tsb.run_git(repo, "rev-parse", "HEAD")
@@ -181,11 +181,11 @@ class TestInstallerIntegration(unittest.TestCase):
             self.assertFalse((base / "bin").exists())
             self.assertFalse((base / "src").exists())
             self.assertTrue((base / "tessdata" / "eng.traineddata").is_file())
-            self.assertTrue((base / "current" / "libexec" / "serpantinum-core").is_file())
-            self.assertTrue((sys_prefix / "bin" / "serpantinum-core").is_symlink())
+            self.assertTrue((base / "current" / "libexec" / "flux-core").is_file())
+            self.assertTrue((sys_prefix / "bin" / "flux-core").is_symlink())
             self.assertEqual(
-                os.readlink(sys_prefix / "bin" / "serpantinum-core"),
-                str(base / "current" / "libexec" / "serpantinum-core"),
+                os.readlink(sys_prefix / "bin" / "flux-core"),
+                str(base / "current" / "libexec" / "flux-core"),
             )
             self.assertTrue((home / ".local" / "bin" / "fluxsh").is_symlink())
 
@@ -231,7 +231,7 @@ class TestInstallerIntegration(unittest.TestCase):
             )
             subprocess.check_call(["bash", "-euo", "pipefail", "-c", uninstall_script], env=env)
             self.assertFalse(base.exists())
-            self.assertFalse((sys_prefix / "bin" / "serpantinum-core").exists())
+            self.assertFalse((sys_prefix / "bin" / "flux-core").exists())
             self.assertFalse((home / ".local" / "bin" / "fluxsh").exists())
             self.assertTrue((sys_prefix / "bin" / "foreign-tool").is_file())
             self.assertFalse((state_dir / "update").exists())
@@ -375,7 +375,7 @@ class TestInstallerIntegration(unittest.TestCase):
             for name in ("fluxsh", "fluxd"):
                 (user_bin / name).symlink_to(flat / "bin" / name)
                 (sys_bin / name).symlink_to(flat / "bin" / name)
-            for name in ("serpantinum-core", "serpantinum-audio", "serpantinum-gamma", "flux-todo"):
+            for name in ("flux-core", "flux-audio", "flux-gamma", "flux-todo"):
                 (sys_bin / name).write_text("binary\n", encoding="utf-8")
                 (sys_bin / name).chmod(0o755)
             (sys_bin / "foreign-tool").write_text("keep\n", encoding="utf-8")
@@ -393,7 +393,7 @@ class TestInstallerIntegration(unittest.TestCase):
                 f'uninstall_remove_files "{repo}"\n'
             )
             subprocess.check_call(["bash", "-euo", "pipefail", "-c", script], env=env, stdout=subprocess.DEVNULL)
-            for name in ("flux", "fluxd", "serpantinum-core", "serpantinum-audio", "serpantinum-gamma", "flux-todo"):
+            for name in ("flux", "fluxd", "flux-core", "flux-audio", "flux-gamma", "flux-todo"):
                 self.assertFalse((sys_bin / name).exists() or (sys_bin / name).is_symlink(), name)
             for name in ("fluxsh", "fluxd"):
                 self.assertFalse((user_bin / name).is_symlink(), name)

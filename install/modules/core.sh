@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-CORE_REPO="ilyamiro/serpantinum-core"
+CORE_REPO="oarpy/flux-core"
 CORE_PREFIX="${FLUX_SYSTEM_PREFIX:-/usr/local}"
 
 core_release_json() {
@@ -10,8 +10,8 @@ core_release_json() {
 }
 
 core_installed_version() {
-    command -v serpantinum-core >/dev/null 2>&1 || return 0
-    serpantinum-core --version 2>/dev/null | awk '{print $2}'
+    command -v flux-core >/dev/null 2>&1 || return 0
+    flux-core --version 2>/dev/null | awk '{print $2}'
 }
 
 core_install_from_archive() {
@@ -23,9 +23,9 @@ core_install_from_archive() {
 
     mkdir -p "$work/stage"
     tar -xzf "$archive" -C "$work/stage" || return 1
-    "$work/stage/usr/bin/serpantinum-core" --version >/dev/null 2>&1 || return 1
+    "$work/stage/usr/bin/flux-core" --version >/dev/null 2>&1 || return 1
 
-    install -Dm755 "$work/stage/usr/bin/serpantinum-core" "$dest_dir/serpantinum-core" || return 1
+    install -Dm755 "$work/stage/usr/bin/flux-core" "$dest_dir/flux-core" || return 1
 }
 
 core_install_prebuilt() {
@@ -48,7 +48,7 @@ core_install_prebuilt() {
 }
 
 hand_over_from_cliphist() {
-    command -v serpantinum-core >/dev/null 2>&1 || return 0
+    command -v flux-core >/dev/null 2>&1 || return 0
     bash "$FLUX_DIR/scripts/migrate_cliphist.sh" 2>/dev/null || true
 }
 
@@ -62,20 +62,20 @@ install_core_daemon() {
 
     if [ "$(uname -m)" != "x86_64" ]; then
         echo -e "\e[33m[ WARN ]\e[0m $(t "installer.core.unsupported_arch")"
-        [ -n "$current" ] || FAILED_PKGS+=("serpantinum-core")
+        [ -n "$current" ] || FAILED_PKGS+=("flux-core")
         return 0
     fi
 
     if [ -z "$pinned" ]; then
         echo -e "\e[33m[ WARN ]\e[0m $(t "installer.core.download_failed")"
-        [ -n "$current" ] || FAILED_PKGS+=("serpantinum-core")
+        [ -n "$current" ] || FAILED_PKGS+=("flux-core")
         return 0
     fi
 
     if [ -n "$current" ] && [ "$pinned" = "$current" ]; then
-        existing_bin="$(command -v serpantinum-core 2>/dev/null || true)"
+        existing_bin="$(command -v flux-core 2>/dev/null || true)"
         if [ -n "$existing_bin" ] && [ -f "$existing_bin" ]; then
-            install -Dm755 "$(realpath "$existing_bin")" "$dest_dir/serpantinum-core" 2>/dev/null || true
+            install -Dm755 "$(realpath "$existing_bin")" "$dest_dir/flux-core" 2>/dev/null || true
         fi
         echo -e "\e[32m  $(t "installer.core.up_to_date" "version=$current")\e[0m"
         return 0
@@ -100,19 +100,19 @@ install_core_daemon() {
 
     if ! json="$(core_release_json "$tag")" || [ -z "$json" ]; then
         echo -e "\e[33m[ WARN ]\e[0m $(t "installer.core.download_failed")"
-        [ -n "$current" ] || FAILED_PKGS+=("serpantinum-core")
+        [ -n "$current" ] || FAILED_PKGS+=("flux-core")
         return 0
     fi
 
     local cache="${XDG_CACHE_HOME:-$HOME/.cache}"
     mkdir -p "$cache"
-    work="$(mktemp -d "$cache/serpantinum-core.XXXXXX")"
+    work="$(mktemp -d "$cache/flux-core.XXXXXX")"
 
     if core_install_prebuilt "$json" "$work" "$dest_dir"; then
         echo -e "\e[32m[ OK ] $(t "installer.core.installed" "version=$pinned")\e[0m"
     else
         echo -e "\e[31m[ FAILED ] $(t "installer.core.install_failed")\e[0m"
-        FAILED_PKGS+=("serpantinum-core")
+        FAILED_PKGS+=("flux-core")
     fi
     rm -rf "$work"
 }

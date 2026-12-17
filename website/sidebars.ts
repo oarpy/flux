@@ -29,9 +29,9 @@ const sidebars: SidebarsConfig = {
       label: 'Components',
       collapsible: false,
       items: [
-        'components/serpantinum-audio',
-        'components/serpantinum-core',
-        'components/serpantinum-gamma',
+        'components/flux-audio',
+        'components/flux-core',
+        'components/flux-gamma',
       ],
     },
     {

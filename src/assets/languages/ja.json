@@ -950,7 +950,7 @@
       "menu_exit": "終了",
       "menu_uninstall": "アンインストール",
       "uninstall_title": "Flux をアンインストールしてもよろしいですか？",
-      "uninstall_removes": "シェル、serpantinum-core, serpantinum-audio, serpantinum-gamma、SDDM テーマ、および Flux の設定・状態・キャッシュが削除され、テーマを適用したアプリ、Qt、SDDM はシステムの既定に戻ります。",
+      "uninstall_removes": "シェル、flux-core, flux-audio, flux-gamma、SDDM テーマ、および Flux の設定・状態・キャッシュが削除され、テーマを適用したアプリ、Qt、SDDM はシステムの既定に戻ります。",
       "uninstall_keeps": "Fily、コンポジター、その設定、壁紙、システムパッケージは変更されません。",
       "uninstall_cancel": "いいえ、戻る",
       "uninstall_confirm": "はい、Flux をアンインストール",
@@ -1083,26 +1083,26 @@
     "audio": {
       "building": "このシステム用のビルド済みオーディオエンジンがないため、ソースからビルドしています...",
       "checksum_failed": "オーディオエンジンのダウンロードがチェックサム検証に失敗したため、スキップします。",
-      "download_failed": "Flux オーディオエンジンをダウンロードできなかったため、スキップします。後で github.com/ilyamiro/serpantinum-audio からインストールできます。",
+      "download_failed": "Flux オーディオエンジンをダウンロードできなかったため、スキップします。後で github.com/oarpy/flux-audio からインストールできます。",
       "installed": "Flux オーディオエンジン {version} をインストールしました",
-      "install_failed": "Flux オーディオエンジンのインストールに失敗しました。github.com/ilyamiro/serpantinum-audio からインストールするまでイコライザーは動作しません。",
+      "install_failed": "Flux オーディオエンジンのインストールに失敗しました。github.com/oarpy/flux-audio からインストールするまでイコライザーは動作しません。",
       "installing": "Flux オーディオエンジンをインストールしています...",
       "up_to_date": "-> Flux オーディオエンジン {version} は既にインストールされています。"
     },
     "core": {
       "checksum_failed": "コアサービスのダウンロードがチェックサム検証に失敗したため、スキップします。",
-      "download_failed": "Flux コアサービスをダウンロードできなかったため、スキップします。後で github.com/ilyamiro/serpantinum-core からインストールできます。",
+      "download_failed": "Flux コアサービスをダウンロードできなかったため、スキップします。後で github.com/oarpy/flux-core からインストールできます。",
       "installed": "Flux コアサービス {version} をインストールしました",
-      "install_failed": "Flux コアサービスのインストールに失敗しました。github.com/ilyamiro/serpantinum-core からインストールするまで、システム使用状況、キーボードロック表示、クリップボードは動作しません。",
+      "install_failed": "Flux コアサービスのインストールに失敗しました。github.com/oarpy/flux-core からインストールするまで、システム使用状況、キーボードロック表示、クリップボードは動作しません。",
       "installing": "Flux コアサービスをインストールしています...",
       "unsupported_arch": "ビルド済みのコアサービスパッケージは x86_64 のみ提供されているため、スキップします。",
       "up_to_date": "-> Flux コアサービス {version} は既にインストールされています。"
     },
     "gamma": {
       "checksum_failed": "ブルーライトフィルターのダウンロードがチェックサム検証に失敗したため、スキップします。",
-      "download_failed": "Flux ブルーライトフィルターをダウンロードできなかったため、スキップします。後で github.com/ilyamiro/serpantinum-gamma からインストールできます。",
+      "download_failed": "Flux ブルーライトフィルターをダウンロードできなかったため、スキップします。後で github.com/oarpy/flux-gamma からインストールできます。",
       "installed": "Flux ブルーライトフィルター {version} をインストールしました",
-      "install_failed": "Flux ブルーライトフィルターのインストールに失敗しました。github.com/ilyamiro/serpantinum-gamma からインストールするまで動作しません。",
+      "install_failed": "Flux ブルーライトフィルターのインストールに失敗しました。github.com/oarpy/flux-gamma からインストールするまで動作しません。",
       "installing": "Flux ブルーライトフィルターをインストールしています...",
       "unsupported_arch": "ビルド済みのブルーライトフィルターパッケージは x86_64 のみ提供されているため、スキップします。",
       "up_to_date": "-> Flux ブルーライトフィルター {version} は既にインストールされています。"
@@ -1367,7 +1367,7 @@
       "warning_command": {
         "title": "警告コマンド",
         "desc": "アクションの前に実行するオフセットとコマンド",
-        "placeholder": "例: serpantinum-core notify 'warning'"
+        "placeholder": "例: flux-core notify 'warning'"
       },
       "before_command": {
         "title": "直前コマンド",
@@ -1377,7 +1377,7 @@
       "resume_command": {
         "title": "復帰時コマンド",
         "desc": "ユーザーのアクティビティが再開されたときに実行されます",
-        "placeholder": "例: serpantinum-core notify 'resumed'"
+        "placeholder": "例: flux-core notify 'resumed'"
       },
       "dim": {
         "title": "画面の減光",

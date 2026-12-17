@@ -110,7 +110,7 @@ ShellRoot {
     Process {
         id: btAgentProc
         running: shellRoot.bluetoothPairingAgentEnabled && !btAgentRestartTimer.running
-        command: ["serpantinum-core", "bluetooth", "agent"]
+        command: ["flux-core", "bluetooth", "agent"]
         onExited: {
             if (shellRoot.bluetoothPairingAgentEnabled) btAgentRestartTimer.restart();
         }

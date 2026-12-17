@@ -58,7 +58,7 @@ GuideTab {
 
     Process {
         id: fingerprintProbe
-        command: ["serpantinum-core", "system", "fingerprint"]
+        command: ["flux-core", "system", "fingerprint"]
         onExited: (exitCode) => {
             DisplayCache.fingerprintState = exitCode === 0 ? 1 : 0;
             displayLockscreenRoot.fingerprintSupported = exitCode === 0;

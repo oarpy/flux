@@ -105,7 +105,7 @@ HostedPanel {
     Process {
         id: hibernateCheck
         running: false
-        command: ["serpantinum-core", "system", "can-hibernate"]
+        command: ["flux-core", "system", "can-hibernate"]
         stdout: StdioCollector {
             onStreamFinished: {
                 let out = this.text.trim();

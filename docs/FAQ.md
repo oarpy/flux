@@ -225,10 +225,10 @@ Laptops use `brightnessctl`. External monitors need DDC: install `ddcutil` and l
 - **Recording:** open the screenshot tool and switch it to **record**. Microphone and system audio go into one track.
 - **OCR:** text recognition is in the screenshot editor.
 
-### 27. Equalizer, serpantinum-audio and EasyEffects
-- Since 2.3.2 the equalizer runs on [**serpantinum-audio**](/audio), which replaced EasyEffects. Your EasyEffects setup is left untouched.
-- **Don't run EasyEffects/PulseEffects at the same time.** They compete for the audio stream. To use them instead, run `serpantinum-audio ctl quit` and select their output as the default.
-- serpantinum-audio can't be removed, because the bar and music equalizers depend on it.
+### 27. Equalizer, flux-audio and EasyEffects
+- Since 2.3.2 the equalizer runs on [**flux-audio**](/audio), which replaced EasyEffects. Your EasyEffects setup is left untouched.
+- **Don't run EasyEffects/PulseEffects at the same time.** They compete for the audio stream. To use them instead, run `flux-audio ctl quit` and select their output as the default.
+- flux-audio can't be removed, because the bar and music equalizers depend on it.
 - **"Adapting…" on the dynamic EQ:** it is tuning itself to what's playing.
 
 ### 28. Bar, dock and clock questions

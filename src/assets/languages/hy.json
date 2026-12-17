@@ -228,7 +228,7 @@
       "warning_command": {
         "title": "Նախազգուշացման հրաման",
         "desc": "Գործողությունից առաջ կատարվող հրամանն ու ժամանակային շեղումը",
-        "placeholder": "օր.՝ serpantinum-core notify 'warning'"
+        "placeholder": "օր.՝ flux-core notify 'warning'"
       },
       "before_command": {
         "title": "Նախորդող հրաման",
@@ -238,7 +238,7 @@
       "resume_command": {
         "title": "Վերսկսման հրաման",
         "desc": "Կատարվում է օգտատիրոջ ակտիվության վերսկսման ժամանակ",
-        "placeholder": "օր.՝ serpantinum-core notify 'resumed'"
+        "placeholder": "օր.՝ flux-core notify 'resumed'"
       },
       "dim": {
         "title": "Մգացնել էկրանը",
@@ -2571,7 +2571,7 @@
       "menu_exit": "Դուրս գալ",
       "menu_uninstall": "Ապատեղադրել",
       "uninstall_title": "Վստա՞հ եք, որ ցանկանում եք ապատեղադրել Flux-ը",
-      "uninstall_removes": "Կհեռացվեն շելը, serpantinum-core, serpantinum-audio, serpantinum-gamma, SDDM թեման, ինչպես նաև Flux-ի կարգավորումները, վիճակը և քեշը, իսկ հավելվածների, Qt-ի և SDDM-ի տեսքը կվերադառնա համակարգային լռելյայնին։",
+      "uninstall_removes": "Կհեռացվեն շելը, flux-core, flux-audio, flux-gamma, SDDM թեման, ինչպես նաև Flux-ի կարգավորումները, վիճակը և քեշը, իսկ հավելվածների, Qt-ի և SDDM-ի տեսքը կվերադառնա համակարգային լռելյայնին։",
       "uninstall_keeps": "Fily-ը, կոմպոզիտորները, դրանց կարգավորումները, պաստառները և համակարգային փաթեթները մնում են անփոփոխ։",
       "uninstall_cancel": "Ոչ, հետ",
       "uninstall_confirm": "Այո, ապատեղադրել Flux-ը",
@@ -2687,26 +2687,26 @@
     "audio": {
       "building": "Այս համակարգի համար պատրաստի աուդիո շարժիչ չկա, կառուցվում է սկզբնական կոդից...",
       "checksum_failed": "Աուդիո շարժիչի ներբեռնումը չանցավ վերահսկիչ գումարի ստուգումը, բաց է թողնվում։",
-      "download_failed": "Չհաջողվեց ներբեռնել Flux աուդիո շարժիչը, բաց է թողնվում։ Կարող եք տեղադրել այն ավելի ուշ github.com/ilyamiro/serpantinum-audio-ից։",
+      "download_failed": "Չհաջողվեց ներբեռնել Flux աուդիո շարժիչը, բաց է թողնվում։ Կարող եք տեղադրել այն ավելի ուշ github.com/oarpy/flux-audio-ից։",
       "installed": "Flux աուդիո շարժիչ {version} տեղադրվեց",
-      "install_failed": "Չհաջողվեց տեղադրել Flux աուդիո շարժիչը։ Էկվալայզերը չի աշխատի, մինչև այն չտեղադրվի github.com/ilyamiro/serpantinum-audio-ից։",
+      "install_failed": "Չհաջողվեց տեղադրել Flux աուդիո շարժիչը։ Էկվալայզերը չի աշխատի, մինչև այն չտեղադրվի github.com/oarpy/flux-audio-ից։",
       "installing": "Flux աուդիո շարժիչը տեղադրվում է...",
       "up_to_date": "-> Flux աուդիո շարժիչ {version}-ը արդեն տեղադրված է։"
     },
     "core": {
       "checksum_failed": "Հիմնական ծառայությունների ներբեռնումը չանցավ վերահսկիչ գումարի ստուգումը, բաց է թողնվում։",
-      "download_failed": "Չհաջողվեց ներբեռնել Flux հիմնական ծառայությունները, բաց է թողնվում։ Կարող եք տեղադրել դրանք ավելի ուշ github.com/ilyamiro/serpantinum-core-ից։",
+      "download_failed": "Չհաջողվեց ներբեռնել Flux հիմնական ծառայությունները, բաց է թողնվում։ Կարող եք տեղադրել դրանք ավելի ուշ github.com/oarpy/flux-core-ից։",
       "installed": "Flux հիմնական ծառայություններ {version} տեղադրվեցին",
-      "install_failed": "Չհաջողվեց տեղադրել Flux հիմնական ծառայությունները։ Համակարգի օգտագործումը, ստեղնաշարի կողպման ցուցիչները և clipboard-ը չեն աշխատի, մինչև դրանք չտեղադրվեն github.com/ilyamiro/serpantinum-core-ից։",
+      "install_failed": "Չհաջողվեց տեղադրել Flux հիմնական ծառայությունները։ Համակարգի օգտագործումը, ստեղնաշարի կողպման ցուցիչները և clipboard-ը չեն աշխատի, մինչև դրանք չտեղադրվեն github.com/oarpy/flux-core-ից։",
       "installing": "Flux հիմնական ծառայությունները տեղադրվում են...",
       "unsupported_arch": "Հիմնական ծառայությունների պատրաստի փաթեթներ կան միայն x86_64-ի համար, բաց է թողնվում։",
       "up_to_date": "-> Flux հիմնական ծառայություններ {version}-ը արդեն տեղադրված են։"
     },
     "gamma": {
       "checksum_failed": "Կապույտ լույսի զտիչի ներբեռնումը չանցավ վերահսկիչ գումարի ստուգումը, բաց է թողնվում։",
-      "download_failed": "Չհաջողվեց ներբեռնել Flux կապույտ լույսի զտիչը, բաց է թողնվում։ Կարող եք տեղադրել այն ավելի ուշ github.com/ilyamiro/serpantinum-gamma-ից։",
+      "download_failed": "Չհաջողվեց ներբեռնել Flux կապույտ լույսի զտիչը, բաց է թողնվում։ Կարող եք տեղադրել այն ավելի ուշ github.com/oarpy/flux-gamma-ից։",
       "installed": "Flux կապույտ լույսի զտիչ {version} տեղադրվեց",
-      "install_failed": "Չհաջողվեց տեղադրել Flux կապույտ լույսի զտիչը։ Այն չի աշխատի, մինչև չտեղադրվի github.com/ilyamiro/serpantinum-gamma-ից։",
+      "install_failed": "Չհաջողվեց տեղադրել Flux կապույտ լույսի զտիչը։ Այն չի աշխատի, մինչև չտեղադրվի github.com/oarpy/flux-gamma-ից։",
       "installing": "Flux կապույտ լույսի զտիչը տեղադրվում է...",
       "unsupported_arch": "Կապույտ լույսի զտիչի պատրաստի փաթեթներ կան միայն x86_64-ի համար, բաց է թողնվում։",
       "up_to_date": "-> Flux կապույտ լույսի զտիչ {version}-ը արդեն տեղադրված է։"

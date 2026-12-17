@@ -24,7 +24,7 @@ slug: /cli/daemon
 
 ### `stop`
 
-- `fluxd stop`: Stop the running daemon and all background shell processes (`serpantinum-core screentime track`, `quickshell`).
+- `fluxd stop`: Stop the running daemon and all background shell processes (`flux-core screentime track`, `quickshell`).
 
 ### `status`
 

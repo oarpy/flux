@@ -49,9 +49,9 @@ function parseEntry(line: string, commit: string | null): ChangelogEntry {
 
 const PACKAGES: PackageSource[] = [
   {id: 'flux', label: 'flux', path: '/changelog', repo: 'https://github.com/oarpy/flux', remote: null},
-  {id: 'core', label: 'serpantinum-core', path: '/changelog/core', repo: 'https://github.com/ilyamiro/serpantinum-core', remote: 'serpantinum-core'},
-  {id: 'audio', label: 'serpantinum-audio', path: '/changelog/audio', repo: 'https://github.com/ilyamiro/serpantinum-audio', remote: 'serpantinum-audio'},
-  {id: 'gamma', label: 'serpantinum-gamma', path: '/changelog/gamma', repo: 'https://github.com/ilyamiro/serpantinum-gamma', remote: 'serpantinum-gamma'},
+  {id: 'core', label: 'flux-core', path: '/changelog/core', repo: 'https://github.com/oarpy/flux-core', remote: 'flux-core'},
+  {id: 'audio', label: 'flux-audio', path: '/changelog/audio', repo: 'https://github.com/oarpy/flux-audio', remote: 'flux-audio'},
+  {id: 'gamma', label: 'flux-gamma', path: '/changelog/gamma', repo: 'https://github.com/oarpy/flux-gamma', remote: 'flux-gamma'},
 ];
 
 const GIT_ENV = {

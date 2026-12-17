@@ -181,7 +181,7 @@ ShellOverlayWindow {
         clipboardWindow.expandedClipFullText = "";
         clipboardWindow.expandedClipId = id ? id.toString() : "";
         if (clipboardWindow.expandedClipId !== "") {
-            fullTextFetcher.command = ["serpantinum-core", "clipboard", "text", clipboardWindow.expandedClipId];
+            fullTextFetcher.command = ["flux-core", "clipboard", "text", clipboardWindow.expandedClipId];
             fullTextFetcher.running = true;
         }
     }
@@ -373,20 +373,20 @@ ShellOverlayWindow {
     function fetchNextClipPage() {
         if (clipFetcherProc.running || !clipboardWindow.hasMoreClips) return;
         let cacheDir = (typeof Caching !== "undefined" && Caching.getCacheDir) ? Caching.getCacheDir("clipboard") : "";
-        let command = ["serpantinum-core", "clipboard", "list", clipboardWindow.clipOffset.toString(), clipboardWindow.clipPageSize.toString()];
+        let command = ["flux-core", "clipboard", "list", clipboardWindow.clipOffset.toString(), clipboardWindow.clipPageSize.toString()];
         clipFetcherProc.command = cacheDir ? command.concat(["--cache-dir", cacheDir]) : command;
         clipFetcherProc.running = true;
     }
 
     function copyClip(id) {
         if (typeof Sounds !== "undefined") Sounds.playSfx("system/quick_click.wav");
-        Quickshell.execDetached(["serpantinum-core", "clipboard", "copy", id.toString()]);
+        Quickshell.execDetached(["flux-core", "clipboard", "copy", id.toString()]);
         closeClipboard();
     }
 
     function pinClip(id, index) {
         let cacheDir = (typeof Caching !== "undefined" && Caching.getCacheDir) ? Caching.getCacheDir("clipboard") : "";
-        let cmd = ["serpantinum-core", "clipboard", "pin", id.toString()];
+        let cmd = ["flux-core", "clipboard", "pin", id.toString()];
         Quickshell.execDetached(cacheDir ? cmd.concat(["--cache-dir", cacheDir]) : cmd);
         for (let i = 0; i < clipboardWindow.allFetchedClips.length; i++) {
             if (clipboardWindow.allFetchedClips[i].id.toString() === id.toString()) {
@@ -399,7 +399,7 @@ ShellOverlayWindow {
 
     function deleteClip(id) {
         let cacheDir = (typeof Caching !== "undefined" && Caching.getCacheDir) ? Caching.getCacheDir("clipboard") : "";
-        let cmd = ["serpantinum-core", "clipboard", "delete", id.toString()];
+        let cmd = ["flux-core", "clipboard", "delete", id.toString()];
         Quickshell.execDetached(cacheDir ? cmd.concat(["--cache-dir", cacheDir]) : cmd);
         clipboardWindow.allFetchedClips = clipboardWindow.allFetchedClips.filter(item => item.id.toString() !== id.toString());
         for (let i = clipBoxModel.count - 1; i >= 0; i--) {
@@ -415,7 +415,7 @@ ShellOverlayWindow {
         clipBoxModel.clear();
         clipList.resetScroll();
         let cacheDir = (typeof Caching !== "undefined" && Caching.getCacheDir) ? Caching.getCacheDir("clipboard") : "";
-        let cmd = ["serpantinum-core", "clipboard", "wipe"];
+        let cmd = ["flux-core", "clipboard", "wipe"];
         Quickshell.execDetached(cacheDir ? cmd.concat(["--cache-dir", cacheDir]) : cmd);
     }
 

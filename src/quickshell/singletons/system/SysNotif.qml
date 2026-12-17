@@ -70,7 +70,7 @@ Item {
 
     function send(opts) {
         if (!opts || typeof opts !== "object") return;
-        let args = ["serpantinum-core", "notify"];
+        let args = ["flux-core", "notify"];
         if (opts.app) {
             args.push("--app", String(opts.app));
         }

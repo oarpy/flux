@@ -529,9 +529,9 @@ deploy_package() {
     for pair in \
         "fluxsh:bin/fluxsh" \
         "fluxd:bin/fluxd" \
-        "serpantinum-core:libexec/serpantinum-core" \
-        "serpantinum-audio:libexec/serpantinum-audio" \
-        "serpantinum-gamma:libexec/serpantinum-gamma" \
+        "flux-core:libexec/flux-core" \
+        "flux-audio:libexec/flux-audio" \
+        "flux-gamma:libexec/flux-gamma" \
         "flux-todo:libexec/flux-todo"
     do
         name="${pair%%:*}"
@@ -548,8 +548,8 @@ deploy_package() {
     fi
 
     hash -r
-    restart_daemon_if_running serpantinum-core '(^|/)serpantinum-core$' quit
-    restart_daemon_if_running serpantinum-audio '(^|/)serpantinum-audio daemon$' ctl quit
+    restart_daemon_if_running flux-core '(^|/)flux-core$' quit
+    restart_daemon_if_running flux-audio '(^|/)flux-audio daemon$' ctl quit
 
     remove_settings_desktop_entry
 

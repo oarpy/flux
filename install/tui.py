@@ -1105,7 +1105,7 @@ class PreviewSimulator:
             return {
                 "uninstall_stop": [
                     (0.20, "[ INFO ] Stopping fluxd...", -1, ""),
-                    (0.25, "[ INFO ] Stopping serpantinum-core, audio, and gamma daemons...", -1, ""),
+                    (0.25, "[ INFO ] Stopping flux-core, audio, and gamma daemons...", -1, ""),
                     (0.20, "[ OK ] All Flux services stopped.", -1, ""),
                 ],
                 "uninstall_reset": [
@@ -1158,15 +1158,15 @@ class PreviewSimulator:
                 (0.22, "[ OK ] Installed Fily 0.1.0", 1.0, ""),
             ],
             "audio": [
-                (0.26, "[ INFO ] Fetching serpantinum-audio prebuilt release...", 0.40, "downloading"),
+                (0.26, "[ INFO ] Fetching flux-audio prebuilt release...", 0.40, "downloading"),
                 (0.26, "[ OK ] Installed Flux audio engine 0.4.2", 1.0, ""),
             ],
             "gamma": [
-                (0.24, "[ INFO ] Fetching serpantinum-gamma prebuilt release...", 0.45, "downloading"),
+                (0.24, "[ INFO ] Fetching flux-gamma prebuilt release...", 0.45, "downloading"),
                 (0.22, "[ OK ] Installed Flux blue light filter 0.3.1", 1.0, ""),
             ],
             "core": [
-                (0.24, "[ INFO ] Fetching serpantinum-core prebuilt release...", 0.45, "downloading"),
+                (0.24, "[ INFO ] Fetching flux-core prebuilt release...", 0.45, "downloading"),
                 (0.22, "[ OK ] Installed Flux core services 0.5.0", 1.0, ""),
             ],
             "todo": [
