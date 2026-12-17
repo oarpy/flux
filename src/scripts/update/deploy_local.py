@@ -24,7 +24,7 @@ from versions import is_valid_version, parse_version
 
 
 QUICKSHELL_MIN_RE = re.compile(r'MIN_QUICKSHELL_VERSION="(\d+\.\d+\.\d+)"')
-SKIVER_RE = re.compile(r"^_skiver=(\d+\.\d+\.\d+)$", re.MULTILINE)
+FILYVER_RE = re.compile(r"^_filyver=(\d+\.\d+\.\d+)$", re.MULTILINE)
 COMMIT40_RE = re.compile(r"^[0-9a-f]{40}$")
 LOCK_WAIT_TIMEOUT_SEC = 600.0
 
@@ -47,10 +47,10 @@ def _resolve_commit_40(repo_root: Path, raw_commit: str | None, files_map: dict)
     return hashlib.sha256(seed).hexdigest()[:40]
 
 
-def _bundled_ski_version(repo_root: Path) -> str:
-    """The Ski release the AUR package bundles, or no minimum at all when it cannot be read."""
+def _bundled_fily_version(repo_root: Path) -> str:
+    """The fily release the AUR package bundles, or no minimum at all when it cannot be read."""
     try:
-        m = SKIVER_RE.search((repo_root / "packaging" / "aur" / "flux" / "PKGBUILD").read_text(encoding="utf-8"))
+        m = FILYVER_RE.search((repo_root / "packaging" / "aur" / "flux" / "PKGBUILD").read_text(encoding="utf-8"))
     except OSError:
         m = None
     return m.group(1) if m and is_valid_version(m.group(1)) else "0.0.0"
@@ -58,15 +58,15 @@ def _bundled_ski_version(repo_root: Path) -> str:
 
 def _read_local_requires(repo_root: Path) -> dict:
     sys_rev = 1
-    ski_ver = _bundled_ski_version(repo_root)
+    fily_ver = _bundled_fily_version(repo_root)
     req_path = repo_root / "install" / "requirements.json"
     if req_path.is_file():
         try:
             req = json.loads(req_path.read_text(encoding="utf-8"))
             if isinstance(req.get("system_rev"), int) and req["system_rev"] >= 1:
                 sys_rev = req["system_rev"]
-            if isinstance(req.get("ski"), str) and is_valid_version(req["ski"]):
-                ski_ver = req["ski"]
+            if isinstance(req.get("fily"), str) and is_valid_version(req["fily"]):
+                fily_ver = req["fily"]
         except (OSError, ValueError):
             pass
 
@@ -80,7 +80,7 @@ def _read_local_requires(repo_root: Path) -> dict:
         except OSError:
             pass
 
-    return {"system_rev": sys_rev, "quickshell": qs_ver, "ski": ski_ver}
+    return {"system_rev": sys_rev, "quickshell": qs_ver, "fily": fily_ver}
 
 
 def _read_local_daemon_pins(repo_root: Path) -> dict[str, str]:

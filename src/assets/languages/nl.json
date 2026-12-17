@@ -1673,7 +1673,7 @@
     "reasons": {
       "system_rev": "Systeempakketten of configuratie",
       "quickshell": "Nieuwere Quickshell-versie",
-      "ski": "Nieuwere Ski-versie",
+      "fily": "Nieuwere Fily-versie",
       "migration": "Systeemmigratie ({id})",
       "build": "{name} bouwen vanaf broncode"
     },
@@ -2572,7 +2572,7 @@
       "menu_uninstall": "Verwijderen",
       "uninstall_title": "Weet je zeker dat je Flux wilt verwijderen?",
       "uninstall_removes": "Dit verwijdert de shell, serpantinum-core, serpantinum-audio, serpantinum-gamma, het SDDM-thema en je Flux-instellingen, -status en -cache, en zet thema-apps, Qt en SDDM terug naar de systeemstandaard.",
-      "uninstall_keeps": "Ski, compositors, compositorconfiguraties, achtergronden en systeempakketten blijven onaangetast.",
+      "uninstall_keeps": "Fily, compositors, compositorconfiguraties, achtergronden en systeempakketten blijven onaangetast.",
       "uninstall_cancel": "Nee, terug",
       "uninstall_confirm": "Ja, Flux verwijderen",
       "error_no_compositor": "U moet ten minste één ondersteunde compositor kiezen voordat u doorgaat.",
@@ -2665,7 +2665,7 @@
       "migrate": "Verouderde configuratie migreren",
       "backup": "Back-up maken van bestaande compositorconfiguraties",
       "deps": "Systeempakketten en lettertypen installeren",
-      "ski": "Bestandsbeheerder Ski installeren",
+      "fily": "Bestandsbeheerder Fily installeren",
       "audio": "Flux-audio-engine installeren",
       "gamma": "Flux-blauwlichtfilter installeren",
       "core": "Flux-kernservices installeren",
@@ -2728,14 +2728,14 @@
       "unsupported_arch": "Vooraf gebouwde pakketten van het blauwlichtfilter bestaan alleen voor x86_64, wordt overgeslagen.",
       "up_to_date": "-> Flux-blauwlichtfilter {version} is al geïnstalleerd."
     },
-    "ski": {
-      "checksum_failed": "De download van Ski is niet door de checksumcontrole gekomen, wordt overgeslagen.",
-      "download_failed": "Kon Ski niet downloaden, wordt overgeslagen. Je kunt het later installeren via github.com/ilyamiro/Ski.",
-      "installed": "Ski {version} geïnstalleerd",
-      "install_failed": "Installeren van Ski mislukt",
-      "installing": "Bestandsbeheerder Ski wordt geïnstalleerd...",
-      "unsupported_arch": "Vooraf gebouwde Ski-pakketten bestaan alleen voor x86_64, wordt overgeslagen.",
-      "up_to_date": "-> Ski {version} is al geïnstalleerd."
+    "fily": {
+      "checksum_failed": "De download van Fily is niet door de checksumcontrole gekomen, wordt overgeslagen.",
+      "download_failed": "Kon Fily niet downloaden, wordt overgeslagen. Je kunt het later installeren via github.com/oarpy/fily.",
+      "installed": "Fily {version} geïnstalleerd",
+      "install_failed": "Installeren van Fily mislukt",
+      "installing": "Bestandsbeheerder Fily wordt geïnstalleerd...",
+      "unsupported_arch": "Vooraf gebouwde Fily-pakketten bestaan alleen voor x86_64, wordt overgeslagen.",
+      "up_to_date": "-> Fily {version} is al geïnstalleerd."
     },
     "uninstall": {
       "stopping": "Flux en de bijbehorende diensten stoppen...",

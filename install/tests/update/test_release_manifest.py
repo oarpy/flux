@@ -78,7 +78,7 @@ def make_temp_repo(root: Path, version: str = "2.7.0", system_rev: int = 1) -> P
         json.dumps(
             {
                 "system_rev": system_rev,
-                "ski": "0.7.4",
+                "fily": "0.7.4",
                 "daemons": {"core": "0.9.0", "audio": "0.4.1", "gamma": "0.7.0", "todo": "0.1.0"},
             }
         )
@@ -144,7 +144,7 @@ class TestReleaseManifest(unittest.TestCase):
 
             self.assertEqual(data["version"], "2.7.0")
             self.assertEqual(data["tag"], "v2.7.0")
-            self.assertEqual(data["requires"], {"system_rev": 1, "quickshell": "0.3.0", "ski": "0.7.4"})
+            self.assertEqual(data["requires"], {"system_rev": 1, "quickshell": "0.3.0", "fily": "0.7.4", "ski": "0.0.0"})
             self.assertEqual(
                 data["migrations"],
                 [

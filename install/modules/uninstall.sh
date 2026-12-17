@@ -131,7 +131,7 @@ uninstall_remove_files() {
         "$cache_home/flux/update" "$cache_home/flux" "$cache_home/flux-wallpapers" \
         "$cache_home/flux-fonts" "$cache_home/flux-yay-bin" \
         "$cache_home"/serpantinum-core.* "$cache_home"/serpantinum-audio.* \
-        "$cache_home"/serpantinum-gamma.* "$cache_home"/flux-todo.* "$cache_home"/flux-ski.* \
+        "$cache_home"/serpantinum-gamma.* "$cache_home"/flux-todo.* "$cache_home"/flux-ski.* "$cache_home"/flux-fily.* \
         "$cache_home"/flux-wallpapers.* \
         "$runtime_dir/flux" "$runtime_dir/flux.sock"
 

@@ -1152,10 +1152,10 @@ class PreviewSimulator:
                 (0.20, "[ OK ] Existing compositor configurations preserved.", -1, ""),
             ],
             "deps": dep_events,
-            "ski": [
-                (0.28, "[ INFO ] Fetching latest Ski release archive...", 0.35, "downloading"),
+            "fily": [
+                (0.28, "[ INFO ] Fetching latest Fily release archive...", 0.35, "downloading"),
                 (0.24, "[ INFO ] Verifying SHA256SUMS checksum...", 0.72, "verifying"),
-                (0.22, "[ OK ] Installed Ski 0.9.4", 1.0, ""),
+                (0.22, "[ OK ] Installed Fily 0.8.0", 1.0, ""),
             ],
             "audio": [
                 (0.26, "[ INFO ] Fetching serpantinum-audio prebuilt release...", 0.40, "downloading"),
@@ -1190,7 +1190,7 @@ class PreviewSimulator:
             "wallpapers": wp_events,
             "config": [
                 (0.22, "[ INFO ] Merging ~/.config/flux/settings.json...", 0.33, "settings"),
-                (0.24, "[ INFO ] Configuring Ski XDG portal and MIME defaults...", 0.66, "portals"),
+                (0.24, "[ INFO ] Configuring Fily XDG portal and MIME defaults...", 0.66, "portals"),
                 (0.24, "[ OK ] PipeWire, NetworkManager, and power-profiles-daemon ready.", 1.0, ""),
             ],
             "finalize": [
@@ -2574,7 +2574,7 @@ class InstallerTUI:
             steps.append(StepItem("backup", self.t("installer.steps.backup"), weight=0.8))
         steps.extend([
             StepItem("deps", self.t("installer.steps.deps"), weight=4.5),
-            StepItem("ski", self.t("installer.steps.ski"), weight=1.2),
+            StepItem("fily", self.t("installer.steps.fily"), weight=1.2),
             StepItem("audio", self.t("installer.steps.audio"), weight=1.2),
             StepItem("gamma", self.t("installer.steps.gamma"), weight=1.0),
             StepItem("core", self.t("installer.steps.core"), weight=1.0),

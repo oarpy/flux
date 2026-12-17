@@ -1673,7 +1673,7 @@
     "reasons": {
       "system_rev": "Paquets système ou configuration",
       "quickshell": "Version plus récente de Quickshell",
-      "ski": "Version plus récente de Ski",
+      "fily": "Version plus récente de Fily",
       "migration": "Migration système ({id})",
       "build": "Compilation de {name} depuis les sources"
     },
@@ -2572,7 +2572,7 @@
       "menu_uninstall": "Désinstaller",
       "uninstall_title": "Voulez-vous vraiment désinstaller Flux ?",
       "uninstall_removes": "Cela supprime le shell, serpantinum-core, serpantinum-audio, serpantinum-gamma, le thème SDDM ainsi que les paramètres, l'état et le cache de Flux, et rétablit l'apparence système par défaut des apps thématisées, de Qt et de SDDM.",
-      "uninstall_keeps": "Ski, les compositeurs, leurs configurations, les fonds d'écran et les paquets système ne sont pas modifiés.",
+      "uninstall_keeps": "Fily, les compositeurs, leurs configurations, les fonds d'écran et les paquets système ne sont pas modifiés.",
       "uninstall_cancel": "Non, retour",
       "uninstall_confirm": "Oui, désinstaller Flux",
       "error_no_compositor": "Vous devez choisir au moins un compositeur pris en charge avant de continuer.",
@@ -2711,14 +2711,14 @@
       "unsupported_arch": "Les paquets précompilés du filtre de lumière bleue n'existent que pour x86_64, ignoré.",
       "up_to_date": "-> Le filtre de lumière bleue Flux {version} est déjà installé."
     },
-    "ski": {
-      "checksum_failed": "Le téléchargement de Ski a échoué à la vérification de la somme de contrôle, ignoré.",
-      "download_failed": "Impossible de télécharger Ski, ignoré. Vous pourrez l'installer plus tard depuis github.com/ilyamiro/Ski.",
-      "installed": "Ski {version} installé",
-      "install_failed": "Échec de l'installation de Ski",
-      "installing": "Installation du gestionnaire de fichiers Ski...",
-      "unsupported_arch": "Les paquets précompilés de Ski n'existent que pour x86_64, ignoré.",
-      "up_to_date": "-> Ski {version} est déjà installé."
+    "fily": {
+      "checksum_failed": "Le téléchargement de Fily a échoué à la vérification de la somme de contrôle, ignoré.",
+      "download_failed": "Impossible de télécharger Fily, ignoré. Vous pourrez l'installer plus tard depuis github.com/oarpy/fily.",
+      "installed": "Fily {version} installé",
+      "install_failed": "Échec de l'installation de Fily",
+      "installing": "Installation du gestionnaire de fichiers Fily...",
+      "unsupported_arch": "Les paquets précompilés de Fily n'existent que pour x86_64, ignoré.",
+      "up_to_date": "-> Fily {version} est déjà installé."
     },
     "uninstall": {
       "stopping": "Arrêt de Flux et de ses services...",
@@ -2731,7 +2731,7 @@
       "migrate": "Migrer l'ancienne configuration",
       "backup": "Sauvegarder les configurations existantes des compositeurs",
       "deps": "Installer les paquets système et les polices",
-      "ski": "Installer le gestionnaire de fichiers Ski",
+      "fily": "Installer le gestionnaire de fichiers Fily",
       "audio": "Installer le moteur audio Flux",
       "gamma": "Installer le filtre de lumière bleue Flux",
       "core": "Installer les services principaux Flux",

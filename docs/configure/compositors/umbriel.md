@@ -46,7 +46,7 @@ Window and workspace controls use native Umbriel actions:
 
 | Key | Action |
 | --- | --- |
-| `Mod+Return`, `Mod+F`, `Mod+E` | Open kitty, Firefox and Ski |
+| `Mod+Return`, `Mod+F`, `Mod+E` | Open kitty, Firefox and Fily |
 | `Mod+Q` | `window-close` |
 | `Mod+Shift+F` | `window-toggle-floating` |
 | `Mod+BackSpace` | `scratchpad-toggle` |

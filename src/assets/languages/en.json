@@ -1758,7 +1758,7 @@
     "reasons": {
       "system_rev": "System packages or configuration",
       "quickshell": "Newer Quickshell version",
-      "ski": "Newer Ski version",
+      "fily": "Newer Fily version",
       "migration": "System migration ({id})",
       "build": "Building {name} from source"
     },
@@ -2715,7 +2715,7 @@
       "menu_uninstall": "Uninstall",
       "uninstall_title": "Are you sure you want to uninstall Flux?",
       "uninstall_removes": "This removes the shell, serpantinum-core, serpantinum-audio, serpantinum-gamma, the SDDM theme and your Flux settings, state and cache, and resets themed apps, Qt and SDDM to their system defaults.",
-      "uninstall_keeps": "Ski, compositors, compositor configs, wallpapers and system packages are left untouched.",
+      "uninstall_keeps": "Fily, compositors, compositor configs, wallpapers and system packages are left untouched.",
       "uninstall_cancel": "No, go back",
       "uninstall_confirm": "Yes, uninstall Flux",
       "error_no_compositor": "You must choose at least one supported compositor before proceeding.",
@@ -2827,7 +2827,7 @@
       "migrate": "Migrate legacy configuration",
       "backup": "Back up existing compositor configs",
       "deps": "Install system packages and fonts",
-      "ski": "Install Ski file manager",
+      "fily": "Install Fily file manager",
       "audio": "Install Flux audio engine",
       "gamma": "Install Flux blue light filter",
       "core": "Install Flux core services",
@@ -2857,14 +2857,14 @@
       "quickshell_still_old": "Quickshell is still older than {minimum}. Update it manually, otherwise settings will not open.",
       "optional_unknown": "Skipping {pkg}: it is not in the optional package list."
     },
-    "ski": {
-      "installing": "Installing the Ski file manager...",
-      "up_to_date": "-> Ski {version} is already installed.",
-      "installed": "Installed Ski {version}",
-      "install_failed": "Failed to install Ski",
-      "download_failed": "Could not download Ski, skipping. You can install it later from github.com/ilyamiro/Ski.",
-      "checksum_failed": "Ski download failed its checksum check, skipping.",
-      "unsupported_arch": "Prebuilt Ski packages exist only for x86_64, skipping."
+    "fily": {
+      "installing": "Installing the Fily file manager...",
+      "up_to_date": "-> Fily {version} is already installed.",
+      "installed": "Installed Fily {version}",
+      "install_failed": "Failed to install Fily",
+      "download_failed": "Could not download Fily, skipping. You can install it later from github.com/oarpy/fily.",
+      "checksum_failed": "Fily download failed its checksum check, skipping.",
+      "unsupported_arch": "Prebuilt Fily packages exist only for x86_64, skipping."
     },
     "audio": {
       "installing": "Installing the Flux audio engine...",

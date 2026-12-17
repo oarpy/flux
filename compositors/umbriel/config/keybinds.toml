@@ -1,7 +1,7 @@
 [keybinds]
 "Mod+Return" = { action = "spawn kitty", repeat = false }
 "Mod+F" = { action = "spawn firefox", repeat = false }
-"Mod+E" = { action = "spawn ski", repeat = false }
+"Mod+E" = { action = "spawn fily", repeat = false }
 "Mod+BackSpace" = { action = "scratchpad-toggle", repeat = false }
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Shift+F" = { action = "window-toggle-floating", repeat = false }

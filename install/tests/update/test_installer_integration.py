@@ -55,7 +55,7 @@ def make_installer_repo(root: Path, version: str = "2.7.0", system_rev: int = 1)
         "gamma.sh",
         "todo.sh",
         "agents.sh",
-        "ski.sh",
+        "fily.sh",
         "deps.sh",
         "state.sh",
         "migrate.sh",
@@ -82,7 +82,7 @@ def make_installer_repo(root: Path, version: str = "2.7.0", system_rev: int = 1)
         json.dumps(
             {
                 "system_rev": system_rev,
-                "ski": "0.7.4",
+                "fily": "0.7.4",
                 "daemons": {"core": "0.9.0", "audio": "0.4.1", "gamma": "0.7.0", "todo": "0.1.0"},
             }
         )
@@ -472,8 +472,8 @@ class TestInstallerIntegration(unittest.TestCase):
             hook.write_text(
                 f'install_dependencies() {{ echo "deps:$*" >> "{calls_log}"; }}\n'
                 f'ensure_quickshell_version() {{ echo "quickshell" >> "{calls_log}"; }}\n'
-                f'ski_installed_version() {{ echo "0.7.0"; }}\n'
-                f'install_ski() {{ echo "ski" >> "{calls_log}"; }}\n'
+                f'fily_installed_version() {{ echo "0.7.0"; }}\n'
+                f'install_fily() {{ echo "fily" >> "{calls_log}"; }}\n'
                 f'setup_sddm() {{ echo "sddm" >> "{calls_log}"; }}\n'
                 f'setup_services() {{ echo "services" >> "{calls_log}"; }}\n'
                 f'setup_pam_service() {{ echo "pam" >> "{calls_log}"; }}\n',
@@ -491,7 +491,7 @@ class TestInstallerIntegration(unittest.TestCase):
             calls = calls_log.read_text(encoding="utf-8").splitlines()
             self.assertEqual(
                 calls,
-                ["deps:current false hyprland", "quickshell", "ski", "sddm", "services", "pam", "sys-mig"],
+                ["deps:current false hyprland", "quickshell", "fily", "sddm", "services", "pam", "sys-mig"],
             )
             self.assertIn('FLUX_SYSTEM_REV="2"', (state_dir / "version").read_text(encoding="utf-8"))
 

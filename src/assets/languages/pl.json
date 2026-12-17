@@ -58,7 +58,7 @@
     "reasons": {
       "system_rev": "Pakiety lub konfiguracja systemu",
       "quickshell": "Nowsza wersja Quickshell",
-      "ski": "Nowsza wersja Ski",
+      "fily": "Nowsza wersja Fily",
       "migration": "Migracja systemu ({id})",
       "build": "Kompilacja {name} ze źródeł"
     },
@@ -957,7 +957,7 @@
       "menu_uninstall": "Odinstaluj",
       "uninstall_title": "Czy na pewno chcesz odinstalować Flux?",
       "uninstall_removes": "Zostaną usunięte powłoka, serpantinum-core, serpantinum-audio, serpantinum-gamma, motyw SDDM oraz ustawienia, stan i pamięć podręczna Flux, a wygląd aplikacji, Qt i SDDM zostanie przywrócony do domyślnego systemowego.",
-      "uninstall_keeps": "Ski, kompozytory, ich konfiguracje, tapety i pakiety systemowe pozostaną nietknięte.",
+      "uninstall_keeps": "Fily, kompozytory, ich konfiguracje, tapety i pakiety systemowe pozostaną nietknięte.",
       "uninstall_cancel": "Nie, wróć",
       "uninstall_confirm": "Tak, odinstaluj Flux",
       "error_no_compositor": "Musisz wybrać co najmniej jeden obsługiwany kompozytor przed kontynuowaniem.",
@@ -1050,7 +1050,7 @@
       "migrate": "Zmigruj starszą konfigurację",
       "backup": "Utwórz kopię zapasową istniejących konfiguracji kompozytorów",
       "deps": "Zainstaluj pakiety systemowe i czcionki",
-      "ski": "Zainstaluj menedżer plików Ski",
+      "fily": "Zainstaluj menedżer plików Fily",
       "audio": "Zainstaluj silnik audio Flux",
       "gamma": "Zainstaluj filtr światła niebieskiego Flux",
       "core": "Zainstaluj usługi podstawowe Flux",
@@ -1113,14 +1113,14 @@
       "unsupported_arch": "Gotowe pakiety filtra światła niebieskiego istnieją tylko dla x86_64, pomijanie.",
       "up_to_date": "-> Filtr światła niebieskiego Flux {version} jest już zainstalowany."
     },
-    "ski": {
-      "checksum_failed": "Pobrany Ski nie przeszedł weryfikacji sumy kontrolnej, pomijanie.",
-      "download_failed": "Nie można pobrać Ski, pomijanie. Możesz zainstalować go później z github.com/ilyamiro/Ski.",
-      "installed": "Zainstalowano Ski {version}",
-      "install_failed": "Nie udało się zainstalować Ski",
-      "installing": "Instalowanie menedżera plików Ski...",
-      "unsupported_arch": "Gotowe pakiety Ski istnieją tylko dla x86_64, pomijanie.",
-      "up_to_date": "-> Ski {version} jest już zainstalowany."
+    "fily": {
+      "checksum_failed": "Pobrany Fily nie przeszedł weryfikacji sumy kontrolnej, pomijanie.",
+      "download_failed": "Nie można pobrać Fily, pomijanie. Możesz zainstalować go później z github.com/oarpy/fily.",
+      "installed": "Zainstalowano Fily {version}",
+      "install_failed": "Nie udało się zainstalować Fily",
+      "installing": "Instalowanie menedżera plików Fily...",
+      "unsupported_arch": "Gotowe pakiety Fily istnieją tylko dla x86_64, pomijanie.",
+      "up_to_date": "-> Fily {version} jest już zainstalowany."
     },
     "uninstall": {
       "stopping": "Zatrzymywanie Flux i jego usług...",

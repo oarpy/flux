@@ -33,19 +33,19 @@ provides=('flux')
 conflicts=('flux' 'quickshell-git')
 backup=('etc/pam.d/flux')
 install=flux-git.install
-_skiver=0.7.12
+_filyver=0.8.0
 _audiover=0.4.2
 _gammaver=0.7.1
 _corever=0.11.1
 _todover=0.1.0
 source=("$pkgname::git+$url.git"
-        "ski-$_skiver-x86_64-linux.tar.gz::https://github.com/ilyamiro/Ski/releases/download/v$_skiver/ski-$_skiver-x86_64-linux.tar.gz"
+        "fily-$_filyver-x86_64-linux.tar.gz::https://github.com/oarpy/fily/releases/download/v$_filyver/fily-$_filyver-x86_64-linux.tar.gz"
         "serpantinum-audio-$_audiover-x86_64-linux.tar.gz::https://github.com/ilyamiro/serpantinum-audio/releases/download/v$_audiover/serpantinum-audio-$_audiover-x86_64-linux.tar.gz"
         "serpantinum-gamma-$_gammaver-x86_64-linux.tar.gz::https://github.com/ilyamiro/serpantinum-gamma/releases/download/v$_gammaver/serpantinum-gamma-$_gammaver-x86_64-linux.tar.gz"
         "serpantinum-core-$_corever-x86_64-linux.tar.gz::https://github.com/ilyamiro/serpantinum-core/releases/download/v$_corever/serpantinum-core-$_corever-x86_64-linux.tar.gz"
         "flux-todo-$_todover-x86_64-linux.tar.gz::https://github.com/oarpy/flux-todo/releases/download/v$_todover/flux-todo-$_todover-x86_64-linux.tar.gz")
 sha256sums=('SKIP'
-            'a205d860b7996e75efeb2dd2a8760af5c263468001e802081ab71488c89b86f1'
+            '53a8b0ab716137d87f4e4cfd9201ed1592b206328fae3bf04302d0dc7ad6d373'
             'f7088df94572338631697394c255360ac0e2b3254e984011c0627334ccc9bbd1'
             '55e52fcb891f26c33795d7c84a8f8cb3a609f78a2682fc0ccbc0c1d6ca6baf7f'
             'a09967176bd0ccc3394823c494ad64b94c619193099e9d825a7047a4a8ecba06'
@@ -88,12 +88,12 @@ EOF
 
     install -Dm644 /dev/stdin "$pkgdir/etc/xdg/xdg-desktop-portal/portals.conf" <<'EOF'
 [preferred]
-org.freedesktop.impl.portal.FileChooser=ski
+org.freedesktop.impl.portal.FileChooser=fily
 EOF
 
     install -Dm644 /dev/stdin "$pkgdir/etc/xdg/mimeapps.list" <<'EOF'
 [Default Applications]
-inode/directory=ski.desktop
+inode/directory=fily.desktop
 EOF
 
     install -Dm644 /dev/stdin "$pkgdir/usr/lib/environment.d/50-flux-portal.conf" <<'EOF'

@@ -46,7 +46,7 @@ These are the Hyprland defaults. Niri, Sway, Mango and Umbriel use the same keys
 | Super + D | App launcher |
 | Super + H | Settings |
 | Super + Q | Close window |
-| Super + E / Super + F | Ski file manager / Firefox |
+| Super + E / Super + F | Fily file manager / Firefox |
 | Super + W | Wallpaper picker |
 | Super + B | System / power menu |
 | Super + N | Network (Wi-Fi + Bluetooth) |

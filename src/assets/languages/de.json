@@ -1674,7 +1674,7 @@
     "reasons": {
       "system_rev": "Systempakete oder Konfiguration",
       "quickshell": "Neuere Quickshell-Version",
-      "ski": "Neuere Ski-Version",
+      "fily": "Neuere Fily-Version",
       "migration": "Systemmigration ({id})",
       "build": "{name} aus Quellen erstellen"
     },
@@ -2573,7 +2573,7 @@
       "menu_uninstall": "Deinstallieren",
       "uninstall_title": "Möchtest du Flux wirklich deinstallieren?",
       "uninstall_removes": "Entfernt werden die Shell, serpantinum-core, serpantinum-audio, serpantinum-gamma, das SDDM-Theme sowie deine Flux-Einstellungen, -Zustände und der Cache; thematisierte Apps, Qt und SDDM werden auf die Systemstandards zurückgesetzt.",
-      "uninstall_keeps": "Ski, Compositoren, Compositor-Konfigurationen, Hintergrundbilder und Systempakete bleiben unberührt.",
+      "uninstall_keeps": "Fily, Compositoren, Compositor-Konfigurationen, Hintergrundbilder und Systempakete bleiben unberührt.",
       "uninstall_cancel": "Nein, zurück",
       "uninstall_confirm": "Ja, Flux deinstallieren",
       "error_no_compositor": "Sie müssen mindestens einen unterstützten Compositor auswählen, bevor Sie fortfahren können.",
@@ -2666,7 +2666,7 @@
       "migrate": "Alte Konfiguration migrieren",
       "backup": "Vorhandene Compositor-Konfigurationen sichern",
       "deps": "Systempakete und Schriftarten installieren",
-      "ski": "Dateimanager Ski installieren",
+      "fily": "Dateimanager Fily installieren",
       "audio": "Flux-Audio-Engine installieren",
       "gamma": "Flux-Blaulichtfilter installieren",
       "core": "Flux-Kerndienste installieren",
@@ -2729,14 +2729,14 @@
       "unsupported_arch": "Vorkompilierte Pakete des Blaulichtfilters gibt es nur für x86_64, wird übersprungen.",
       "up_to_date": "-> Flux-Blaulichtfilter {version} ist bereits installiert."
     },
-    "ski": {
-      "checksum_failed": "Der Download von Ski hat die Prüfsummenprüfung nicht bestanden, wird übersprungen.",
-      "download_failed": "Ski konnte nicht heruntergeladen werden, wird übersprungen. Du kannst es später über github.com/ilyamiro/Ski installieren.",
-      "installed": "Ski {version} installiert",
-      "install_failed": "Ski konnte nicht installiert werden",
-      "installing": "Dateimanager Ski wird installiert...",
-      "unsupported_arch": "Vorkompilierte Ski-Pakete gibt es nur für x86_64, wird übersprungen.",
-      "up_to_date": "-> Ski {version} ist bereits installiert."
+    "fily": {
+      "checksum_failed": "Der Download von Fily hat die Prüfsummenprüfung nicht bestanden, wird übersprungen.",
+      "download_failed": "Fily konnte nicht heruntergeladen werden, wird übersprungen. Du kannst es später über github.com/oarpy/fily installieren.",
+      "installed": "Fily {version} installiert",
+      "install_failed": "Fily konnte nicht installiert werden",
+      "installing": "Dateimanager Fily wird installiert...",
+      "unsupported_arch": "Vorkompilierte Fily-Pakete gibt es nur für x86_64, wird übersprungen.",
+      "up_to_date": "-> Fily {version} ist bereits installiert."
     },
     "uninstall": {
       "stopping": "Flux und seine Dienste werden beendet...",

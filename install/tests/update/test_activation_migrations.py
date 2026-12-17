@@ -86,7 +86,7 @@ def stage_commit(upaths, repo: Path, root: Path, version: str, origin: str = "se
             serve_dir / "latest" / "manifest.json",
             origin=origin,
             qs_probe=False,
-            ski_probe=False,
+            fily_probe=False,
         )
         return rc
 
@@ -133,7 +133,7 @@ class TestActivationMigrationsTelemetry(unittest.TestCase):
             old_cur = os.readlink(upaths.current_link)
             pend_target = os.readlink(upaths.pending_link)
 
-            act = activation.preflight(upaths, qs_probe=False, ski_probe=False)
+            act = activation.preflight(upaths, qs_probe=False, fily_probe=False)
             self.assertEqual(act, "activate")
             self.assertEqual(os.readlink(upaths.current_link), pend_target)
             self.assertEqual(os.readlink(upaths.previous_link), old_cur)
@@ -148,7 +148,7 @@ class TestActivationMigrationsTelemetry(unittest.TestCase):
             self.assertIn('INSTALL_FULL_WALLPAPERS="true"', state_text)
             self.assertIn('FLUX_SYSTEM_REV="1"', state_text)
 
-            self.assertEqual(activation.preflight(upaths, qs_probe=False, ski_probe=False), "run")
+            self.assertEqual(activation.preflight(upaths, qs_probe=False, fily_probe=False), "run")
             self.assertEqual(activation.post_activate(upaths), "ok")
             act_data = activation.read_activation(upaths)
             self.assertEqual(act_data["started"], 1)
@@ -194,14 +194,14 @@ class TestActivationMigrationsTelemetry(unittest.TestCase):
             self.assertEqual(stage_commit(upaths, repo, root, "2.7.1", origin="cli"), 0)
 
             old_cur = os.readlink(upaths.current_link)
-            self.assertEqual(activation.preflight(upaths, qs_probe=False, ski_probe=False), "activate")
+            self.assertEqual(activation.preflight(upaths, qs_probe=False, fily_probe=False), "activate")
             self.assertEqual(activation.post_activate(upaths), "ok")
-            self.assertEqual(activation.preflight(upaths, qs_probe=False, ski_probe=False), "run")
+            self.assertEqual(activation.preflight(upaths, qs_probe=False, fily_probe=False), "run")
             self.assertEqual(activation.post_activate(upaths), "ok")
 
             with TelemetrySink() as sink:
                 with mock.patch.dict(os.environ, {"FLUX_TELEMETRY_URL": sink.url}):
-                    self.assertEqual(activation.preflight(upaths, qs_probe=False, ski_probe=False), "rollback")
+                    self.assertEqual(activation.preflight(upaths, qs_probe=False, fily_probe=False), "rollback")
                     time.sleep(0.15)
                     self.assertEqual(sink.payloads, [])
 
@@ -226,7 +226,7 @@ class TestActivationMigrationsTelemetry(unittest.TestCase):
         return upaths, commits
 
     def start(self, upaths) -> str:
-        action = activation.preflight(upaths, qs_probe=False, ski_probe=False)
+        action = activation.preflight(upaths, qs_probe=False, fily_probe=False)
         if action != "rollback":
             activation.post_activate(upaths)
         return action
@@ -249,12 +249,12 @@ class TestActivationMigrationsTelemetry(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             upaths, _ = self.deploy_two_builds_of_one_version(Path(tmp))
             upaths.clean_stop_file.touch()
-            self.assertEqual(activation.preflight(upaths, qs_probe=False, ski_probe=False), "run")
+            self.assertEqual(activation.preflight(upaths, qs_probe=False, fily_probe=False), "run")
             self.assertEqual(activation.read_activation(upaths)["started"], 0)
             self.assertFalse(upaths.clean_stop_file.exists())
             activation.clear_activation(upaths)
             upaths.clean_stop_file.touch()
-            self.assertEqual(activation.preflight(upaths, qs_probe=False, ski_probe=False), "run")
+            self.assertEqual(activation.preflight(upaths, qs_probe=False, fily_probe=False), "run")
             self.assertFalse(upaths.clean_stop_file.exists())
 
     def test_same_version_rollback_names_commits_and_exit_code(self):
@@ -285,11 +285,11 @@ class TestActivationMigrationsTelemetry(unittest.TestCase):
             tsb.run_git(repo, "commit", "-m", "v2.8.0")
             self.assertEqual(stage_commit(upaths, repo, root, "2.8.0", system_rev=2), 0)
 
-            self.assertEqual(activation.preflight(upaths, qs_probe=False, ski_probe=False), "run")
+            self.assertEqual(activation.preflight(upaths, qs_probe=False, fily_probe=False), "run")
             self.assertTrue(upaths.pending_link.is_symlink())
 
             activation.update_version_state_file(upaths.version_state_file, system_rev=2)
-            self.assertEqual(activation.preflight(upaths, qs_probe=False, ski_probe=False), "activate")
+            self.assertEqual(activation.preflight(upaths, qs_probe=False, fily_probe=False), "activate")
             self.assertFalse(upaths.pending_link.exists())
 
     def test_apply_restart_drops_tree_paths_inherited_from_another_version(self):
@@ -392,7 +392,7 @@ class TestActivationMigrationsTelemetry(unittest.TestCase):
             tsb.run_git(repo, "commit", "-m", "v2.7.5 broken migration")
             self.assertEqual(stage_commit(upaths, repo, root, "2.7.5"), 0)
             old_cur = os.readlink(upaths.current_link)
-            self.assertEqual(activation.preflight(upaths, qs_probe=False, ski_probe=False), "activate")
+            self.assertEqual(activation.preflight(upaths, qs_probe=False, fily_probe=False), "activate")
             self.assertEqual(activation.post_activate(upaths), "rollback")
             self.assertEqual(os.readlink(upaths.current_link), old_cur)
             st = status.read_status(upaths.status_file)

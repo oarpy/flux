@@ -1869,7 +1869,7 @@
       "menu_uninstall": "إلغاء التثبيت",
       "uninstall_title": "هل أنت متأكد من أنك تريد إلغاء تثبيت Flux؟",
       "uninstall_removes": "سيؤدي هذا إلى إزالة الواجهة وserpantinum-core, serpantinum-audio, serpantinum-gamma وسمة SDDM وإعدادات Flux وحالته وذاكرته المؤقتة، وإعادة التطبيقات المنسّقة وQt وSDDM إلى الإعدادات الافتراضية للنظام.",
-      "uninstall_keeps": "لن يتم المساس بـ Ski والمؤلفات وإعداداتها والخلفيات وحزم النظام.",
+      "uninstall_keeps": "لن يتم المساس بـ Fily والمؤلفات وإعداداتها والخلفيات وحزم النظام.",
       "uninstall_cancel": "لا، رجوع",
       "uninstall_confirm": "نعم، ألغِ تثبيت Flux",
       "menu_install": "بدء التثبيت الكامل",
@@ -1983,7 +1983,7 @@
       "migrate": "ترحيل الإعدادات القديمة",
       "backup": "نسخ إعدادات مديري النوافذ الحالية احتياطيًا",
       "deps": "تثبيت حزم النظام والخطوط",
-      "ski": "تثبيت مدير الملفات Ski",
+      "fily": "تثبيت مدير الملفات Fily",
       "audio": "تثبيت محرك الصوت من Flux",
       "gamma": "تثبيت مرشح الضوء الأزرق من Flux",
       "core": "تثبيت الخدمات الأساسية من Flux",
@@ -2022,14 +2022,14 @@
       "unsupported_arch": "الحزم المُجمَّعة مسبقًا لمرشح الضوء الأزرق متوفرة فقط لمعمارية x86_64، سيتم التخطي.",
       "up_to_date": "-> مرشح الضوء الأزرق من Flux {version} مثبّت بالفعل."
     },
-    "ski": {
-      "checksum_failed": "فشل تنزيل Ski في فحص المجموع الاختباري، سيتم التخطي.",
-      "download_failed": "تعذّر تنزيل Ski، سيتم التخطي. يمكنك تثبيته لاحقًا من github.com/ilyamiro/Ski.",
-      "installed": "تم تثبيت Ski {version}",
-      "install_failed": "فشل تثبيت Ski",
-      "installing": "جارٍ تثبيت مدير الملفات Ski...",
-      "unsupported_arch": "حزم Ski المُجمَّعة مسبقًا متوفرة فقط لمعمارية x86_64، سيتم التخطي.",
-      "up_to_date": "-> Ski {version} مثبّت بالفعل."
+    "fily": {
+      "checksum_failed": "فشل تنزيل Fily في فحص المجموع الاختباري، سيتم التخطي.",
+      "download_failed": "تعذّر تنزيل Fily، سيتم التخطي. يمكنك تثبيته لاحقًا من github.com/oarpy/fily.",
+      "installed": "تم تثبيت Fily {version}",
+      "install_failed": "فشل تثبيت Fily",
+      "installing": "جارٍ تثبيت مدير الملفات Fily...",
+      "unsupported_arch": "حزم Fily المُجمَّعة مسبقًا متوفرة فقط لمعمارية x86_64، سيتم التخطي.",
+      "up_to_date": "-> Fily {version} مثبّت بالفعل."
     },
     "uninstall": {
       "stopping": "جارٍ إيقاف Flux وخدماته...",
@@ -2488,7 +2488,7 @@
     "reasons": {
       "system_rev": "حزم أو إعدادات النظام",
       "quickshell": "إصدار أحدث من Quickshell",
-      "ski": "إصدار أحدث من Ski",
+      "fily": "إصدار أحدث من Fily",
       "migration": "ترحيل النظام ({id})",
       "build": "بناء {name} من المصدر"
     },

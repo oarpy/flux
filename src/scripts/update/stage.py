@@ -115,10 +115,10 @@ def installed_quickshell_version() -> str | None:
     return None
 
 
-def installed_ski_version(paths: UpdatePaths) -> str | None:
-    if not shutil.which("ski"):
+def installed_fily_version(paths: UpdatePaths) -> str | None:
+    if not shutil.which("fily"):
         return None
-    stamp = paths.state_dir / "ski-version"
+    stamp = paths.state_dir / "fily-version"
     try:
         val = stamp.read_text(encoding="utf-8").strip()
         return val if is_valid_version(val) else None
@@ -189,9 +189,9 @@ def classify_manifest(
     arch_name: str | None = None,
     ignore_blocked: bool = False,
     qs_version: str | None = None,
-    ski_version: str | None = None,
+    fily_version: str | None = None,
     qs_probe: bool = True,
-    ski_probe: bool = True,
+    fily_probe: bool = True,
 ) -> dict:
     target_version = manifest_data["version"]
 
@@ -244,9 +244,10 @@ def classify_manifest(
     if actual_qs and is_valid_version(actual_qs) and not is_at_least(actual_qs, requires["quickshell"]):
         reasons.append("quickshell")
 
-    actual_ski = ski_version if ski_version is not None else (installed_ski_version(paths) if ski_probe else None)
-    if actual_ski and is_valid_version(actual_ski) and not is_at_least(actual_ski, requires["ski"]):
-        reasons.append("ski")
+    req_fily = requires.get("fily")
+    actual_fily = fily_version if fily_version is not None else (installed_fily_version(paths) if fily_probe else None)
+    if req_fily and actual_fily and is_valid_version(actual_fily) and not is_at_least(actual_fily, req_fily):
+        reasons.append("fily")
 
     applied = read_applied_migrations(paths)
     for mig in manifest_data.get("migrations", []):
@@ -369,9 +370,9 @@ def stage_manifest(
     progress_cb: Callable[[int, int, int, int], None] | None = None,
     arch_name: str | None = None,
     qs_version: str | None = None,
-    ski_version: str | None = None,
+    fily_version: str | None = None,
     qs_probe: bool = True,
-    ski_probe: bool = True,
+    fily_probe: bool = True,
 ) -> int:
     logger = logger or UpdateLogger(paths.log_file, paths.log_rotated_file)
     try:
@@ -404,9 +405,9 @@ def stage_manifest(
             arch_name=arch_name,
             ignore_blocked=(origin == "cli"),
             qs_version=qs_version,
-            ski_version=ski_version,
+            fily_version=fily_version,
             qs_probe=qs_probe,
-            ski_probe=ski_probe,
+            fily_probe=fily_probe,
         )
 
         tier = classification.get("tier")
@@ -801,9 +802,9 @@ def check_for_update(
     logger: UpdateLogger | None = None,
     arch_name: str | None = None,
     qs_version: str | None = None,
-    ski_version: str | None = None,
+    fily_version: str | None = None,
     qs_probe: bool = True,
-    ski_probe: bool = True,
+    fily_probe: bool = True,
 ) -> tuple[dict, int]:
     logger = logger or UpdateLogger(paths.log_file, paths.log_rotated_file)
     current_version, current_manifest = read_current_version_and_manifest(paths)
@@ -1007,9 +1008,9 @@ def check_for_update(
         arch_name=arch_name,
         ignore_blocked=False,
         qs_version=qs_version,
-        ski_version=ski_version,
+        fily_version=fily_version,
         qs_probe=qs_probe,
-        ski_probe=ski_probe,
+        fily_probe=fily_probe,
     )
 
     action = cls["action"]

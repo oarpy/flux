@@ -154,7 +154,7 @@ class TestUpdateCli(unittest.TestCase):
                 self.assertEqual(info_data["remote"], "2.7.1")
                 self.assertTrue(info_data["has_update"])
 
-            self.assertEqual(activation.preflight(upaths, qs_probe=False, ski_probe=False), "activate")
+            self.assertEqual(activation.preflight(upaths, qs_probe=False, fily_probe=False), "activate")
             proc_rb2 = subprocess.run(
                 [str(cli_bin), "update", "rollback", "--no-restart"],
                 env=self._cli_env(root, upaths),
@@ -275,18 +275,18 @@ class TestUpdateCli(unittest.TestCase):
             self.assertIn("Could not repair the command links.", proc.stderr)
             self.assertFalse((upaths.system_bin_dir / "fluxd").exists())
 
-    def test_update_reports_system_steps_that_left_ski_outdated(self):
+    def test_update_reports_system_steps_that_left_fily_outdated(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             repo = self._make_full_repo(root, version="2.7.0")
             upaths, _ = tsb.install_initial_tree(root, repo, version="2.7.0", system_rev=1)
             cli_bin = upaths.user_bin_dir / "fluxsh"
-            stamp = upaths.state_dir / "ski-version"
+            stamp = upaths.state_dir / "fily-version"
             stamp.parent.mkdir(parents=True, exist_ok=True)
             stamp.write_text("0.7.4\n", encoding="utf-8")
 
             (repo / "install" / "install.sh").write_text(
-                '#!/usr/bin/env bash\n[ -n "$SKI_NEW" ] && echo "$SKI_NEW" > "$XDG_STATE_HOME/flux/ski-version"\nexit 0\n',
+                '#!/usr/bin/env bash\n[ -n "$FILY_NEW" ] && echo "$FILY_NEW" > "$XDG_STATE_HOME/flux/fily-version"\nexit 0\n',
                 encoding="utf-8",
             )
             (repo / "version.txt").write_text("2.7.1\n", encoding="utf-8")
@@ -295,11 +295,11 @@ class TestUpdateCli(unittest.TestCase):
 
             serve = root / "serve"
             with tsb.CountingServer(serve) as srv:
-                fixture.build_fixture_release(repo, "HEAD", "2.7.1", serve, srv.base_url, ski_min="0.7.9")
+                fixture.build_fixture_release(repo, "HEAD", "2.7.1", serve, srv.base_url, fily_min="0.7.9")
                 env = self._cli_env(root, upaths, update_url=f"{srv.base_url}/latest/manifest.json")
-                ski = root / "guard_bin" / "ski"
-                ski.write_text("#!/usr/bin/env bash\n", encoding="utf-8")
-                ski.chmod(0o755)
+                fily = root / "guard_bin" / "fily"
+                fily.write_text("#!/usr/bin/env bash\n", encoding="utf-8")
+                fily.chmod(0o755)
 
                 proc = subprocess.run([str(cli_bin), "update", "--yes"], env=env, capture_output=True, text=True)
                 self.assertEqual(proc.returncode, 1, proc.stderr + proc.stdout)
@@ -307,7 +307,7 @@ class TestUpdateCli(unittest.TestCase):
                 self.assertNotIn("is ready", proc.stdout)
                 self.assertTrue(upaths.pending_link.is_symlink())
 
-                env["SKI_NEW"] = "0.7.9"
+                env["FILY_NEW"] = "0.7.9"
                 proc = subprocess.run([str(cli_bin), "update", "--yes"], env=env, capture_output=True, text=True)
                 self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
                 self.assertIn("Flux 2.7.1 is ready.", proc.stdout)

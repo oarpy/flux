@@ -1673,7 +1673,7 @@
     "reasons": {
       "system_rev": "Gói hoặc cấu hình hệ thống",
       "quickshell": "Phiên bản Quickshell mới hơn",
-      "ski": "Phiên bản Ski mới hơn",
+      "fily": "Phiên bản Fily mới hơn",
       "migration": "Di chuyển hệ thống ({id})",
       "build": "Biên dịch {name} từ mã nguồn"
     },
@@ -2572,7 +2572,7 @@
       "menu_uninstall": "Gỡ cài đặt",
       "uninstall_title": "Bạn có chắc chắn muốn gỡ cài đặt Flux không?",
       "uninstall_removes": "Thao tác này sẽ xóa shell, serpantinum-core, serpantinum-audio, serpantinum-gamma, giao diện SDDM cùng cài đặt, trạng thái và bộ nhớ đệm của Flux, đồng thời đưa các ứng dụng đã áp chủ đề, Qt và SDDM về mặc định hệ thống.",
-      "uninstall_keeps": "Ski, các compositor, cấu hình của chúng, hình nền và các gói hệ thống sẽ được giữ nguyên.",
+      "uninstall_keeps": "Fily, các compositor, cấu hình của chúng, hình nền và các gói hệ thống sẽ được giữ nguyên.",
       "uninstall_cancel": "Không, quay lại",
       "uninstall_confirm": "Có, gỡ cài đặt Flux",
       "error_no_compositor": "Bạn phải chọn ít nhất một compositor được hỗ trợ trước khi tiếp tục.",
@@ -2711,14 +2711,14 @@
       "unsupported_arch": "Gói dựng sẵn của bộ lọc ánh sáng xanh chỉ có cho x86_64, bỏ qua.",
       "up_to_date": "-> Bộ lọc ánh sáng xanh Flux {version} đã được cài đặt."
     },
-    "ski": {
-      "checksum_failed": "Bản tải xuống Ski không qua được bước kiểm tra checksum, bỏ qua.",
-      "download_failed": "Không thể tải xuống Ski, bỏ qua. Bạn có thể cài đặt sau từ github.com/ilyamiro/Ski.",
-      "installed": "Đã cài đặt Ski {version}",
-      "install_failed": "Cài đặt Ski thất bại",
-      "installing": "Đang cài đặt trình quản lý tệp Ski...",
-      "unsupported_arch": "Gói dựng sẵn của Ski chỉ có cho x86_64, bỏ qua.",
-      "up_to_date": "-> Ski {version} đã được cài đặt."
+    "fily": {
+      "checksum_failed": "Bản tải xuống Fily không qua được bước kiểm tra checksum, bỏ qua.",
+      "download_failed": "Không thể tải xuống Fily, bỏ qua. Bạn có thể cài đặt sau từ github.com/oarpy/fily.",
+      "installed": "Đã cài đặt Fily {version}",
+      "install_failed": "Cài đặt Fily thất bại",
+      "installing": "Đang cài đặt trình quản lý tệp Fily...",
+      "unsupported_arch": "Gói dựng sẵn của Fily chỉ có cho x86_64, bỏ qua.",
+      "up_to_date": "-> Fily {version} đã được cài đặt."
     },
     "uninstall": {
       "stopping": "Đang dừng Flux và các dịch vụ của nó...",
@@ -2731,7 +2731,7 @@
       "migrate": "Di chuyển cấu hình cũ",
       "backup": "Sao lưu cấu hình compositor hiện có",
       "deps": "Cài đặt gói hệ thống và phông chữ",
-      "ski": "Cài đặt trình quản lý tệp Ski",
+      "fily": "Cài đặt trình quản lý tệp Fily",
       "audio": "Cài đặt công cụ âm thanh Flux",
       "gamma": "Cài đặt bộ lọc ánh sáng xanh Flux",
       "core": "Cài đặt các dịch vụ lõi Flux",

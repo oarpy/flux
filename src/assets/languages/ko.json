@@ -1673,7 +1673,7 @@
     "reasons": {
       "system_rev": "시스템 패키지 또는 구성",
       "quickshell": "최신 Quickshell 버전",
-      "ski": "최신 Ski 버전",
+      "fily": "최신 Fily 버전",
       "migration": "시스템 마이그레이션 ({id})",
       "build": "소스에서 {name} 빌드"
     },
@@ -2572,7 +2572,7 @@
       "menu_uninstall": "제거",
       "uninstall_title": "Flux을 제거하시겠습니까?",
       "uninstall_removes": "셸, serpantinum-core, serpantinum-audio, serpantinum-gamma, SDDM 테마와 Flux 설정, 상태, 캐시가 삭제되고, 테마가 적용된 앱, Qt, SDDM은 시스템 기본값으로 되돌아갑니다.",
-      "uninstall_keeps": "Ski, 컴포지터, 컴포지터 설정, 배경화면, 시스템 패키지는 그대로 유지됩니다.",
+      "uninstall_keeps": "Fily, 컴포지터, 컴포지터 설정, 배경화면, 시스템 패키지는 그대로 유지됩니다.",
       "uninstall_cancel": "아니요, 돌아가기",
       "uninstall_confirm": "예, Flux 제거",
       "error_no_compositor": "계속하려면 지원되는 컴포지터를 최소 하나 선택해야 합니다.",
@@ -2665,7 +2665,7 @@
       "migrate": "구버전 설정 마이그레이션",
       "backup": "기존 컴포지터 설정 백업",
       "deps": "시스템 패키지 및 글꼴 설치",
-      "ski": "파일 관리자 Ski 설치",
+      "fily": "파일 관리자 Fily 설치",
       "audio": "Flux 오디오 엔진 설치",
       "gamma": "Flux 블루라이트 필터 설치",
       "core": "Flux 핵심 서비스 설치",
@@ -2728,14 +2728,14 @@
       "unsupported_arch": "사전 빌드된 블루라이트 필터 패키지는 x86_64에만 있어 건너뜁니다.",
       "up_to_date": "-> Flux 블루라이트 필터 {version}이(가) 이미 설치되어 있습니다."
     },
-    "ski": {
-      "checksum_failed": "Ski 다운로드가 체크섬 검사에 실패하여 건너뜁니다.",
-      "download_failed": "Ski를 다운로드할 수 없어 건너뜁니다. 나중에 github.com/ilyamiro/Ski에서 설치할 수 있습니다.",
-      "installed": "Ski {version} 설치됨",
-      "install_failed": "Ski 설치에 실패했습니다",
-      "installing": "파일 관리자 Ski 설치 중...",
-      "unsupported_arch": "사전 빌드된 Ski 패키지는 x86_64에만 있어 건너뜁니다.",
-      "up_to_date": "-> Ski {version}이(가) 이미 설치되어 있습니다."
+    "fily": {
+      "checksum_failed": "Fily 다운로드가 체크섬 검사에 실패하여 건너뜁니다.",
+      "download_failed": "Ski를 다운로드할 수 없어 건너뜁니다. 나중에 github.com/oarpy/fily에서 설치할 수 있습니다.",
+      "installed": "Fily {version} 설치됨",
+      "install_failed": "Fily 설치에 실패했습니다",
+      "installing": "파일 관리자 Fily 설치 중...",
+      "unsupported_arch": "사전 빌드된 Fily 패키지는 x86_64에만 있어 건너뜁니다.",
+      "up_to_date": "-> Fily {version}이(가) 이미 설치되어 있습니다."
     },
     "uninstall": {
       "stopping": "Flux과 관련 서비스를 중지하는 중...",

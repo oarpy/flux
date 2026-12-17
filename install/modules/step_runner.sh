@@ -20,7 +20,7 @@ source "$MODULES_DIR/os_release.sh"
 source "$MODULES_DIR/pm.sh"
 [ -f "$MODULES_DIR/prefetch.sh" ] && source "$MODULES_DIR/prefetch.sh"
 source "$MODULES_DIR/deps.sh"
-source "$MODULES_DIR/ski.sh"
+source "$MODULES_DIR/fily.sh"
 source "$MODULES_DIR/daemons.sh"
 source "$MODULES_DIR/audio.sh"
 source "$MODULES_DIR/gamma.sh"
@@ -83,8 +83,8 @@ case "$STEP" in
             python3 -I "$PROJECT_ROOT/src/scripts/update/engine.py" migrations --scope system --tree "$PROJECT_ROOT" || FAILED_PKGS+=("migrations")
         fi
         ;;
-    ski)
-        install_ski
+    fily)
+        install_fily
         ;;
     audio)
         install_audio_daemon
@@ -115,7 +115,7 @@ case "$STEP" in
         WALLPAPER_DIR="$(get_wallpaper_dir)"
         init_flux_config "$PROJECT_ROOT" "$WALLPAPER_DIR" "$INSTALL_STATE" "$IS_REINSTALL"
         enable_optional_app_themes "$PROJECT_ROOT"
-        configure_ski_defaults
+        configure_fily_defaults
         setup_services
         start_audio_engine
         hand_over_from_cliphist

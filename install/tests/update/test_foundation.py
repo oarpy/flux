@@ -45,7 +45,7 @@ def make_sample_manifest(files_map: dict, version: str = "2.7.0", commit: str | 
         "requires": {
             "system_rev": 1,
             "quickshell": "0.3.0",
-            "ski": "0.7.4",
+            "fily": "0.7.4",
         },
         "binaries": {},
         "migrations": [],
@@ -112,6 +112,23 @@ class TestManifestValidation(unittest.TestCase):
         m = make_sample_manifest(dict(self.base_files))
         validated = manifest.validate_manifest(m)
         self.assertEqual(validated["version"], "2.7.0")
+
+    def test_manifest_from_before_fily_is_still_valid(self):
+        m = make_sample_manifest(dict(self.base_files))
+        del m["requires"]["fily"]
+        m["requires"]["ski"] = "0.7.12"
+        manifest.validate_manifest(m)
+
+    def test_manifest_with_fily_and_legacy_ski_is_valid(self):
+        m = make_sample_manifest(dict(self.base_files))
+        m["requires"]["ski"] = "0.0.0"
+        manifest.validate_manifest(m)
+
+    def test_reject_invalid_fily_requirement(self):
+        m = make_sample_manifest(dict(self.base_files))
+        m["requires"]["fily"] = "latest"
+        with self.assertRaises(manifest.ManifestError):
+            manifest.validate_manifest(m)
 
     def test_reject_parent_traversal(self):
         files = dict(self.base_files)
@@ -472,12 +489,12 @@ class TestStatusWritesAndDurability(unittest.TestCase):
                  mock.patch.object(stage, "check_layout_links", return_value=(True, [])), \
                  mock.patch.object(stage, "fetch_bytes", return_value=raw_manifest), \
                  mock.patch.object(status.os, "fsync", wraps=os.fsync) as fsync_mock:
-                res1, rc1 = stage.check_for_update(up, qs_probe=False, ski_probe=False)
+                res1, rc1 = stage.check_for_update(up, qs_probe=False, fily_probe=False)
                 self.assertEqual(rc1, 0)
                 self.assertEqual(res1["state"], "idle")
                 self.assertEqual(fsync_mock.call_count, 1)
 
-                res2, rc2 = stage.check_for_update(up, qs_probe=False, ski_probe=False)
+                res2, rc2 = stage.check_for_update(up, qs_probe=False, fily_probe=False)
                 self.assertEqual(rc2, 0)
                 self.assertEqual(res2["state"], "idle")
                 self.assertEqual(fsync_mock.call_count, 1)

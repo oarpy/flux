@@ -128,11 +128,11 @@ _prefetch_release_tarball() {
     return 0
 }
 
-_prefetch_ski() {
+_prefetch_fily() {
     local pdir="$1" current json tag tarball_url sums_url part
     if [ "$(uname -m)" = "x86_64" ]; then
-        current="$(ski_installed_version)"
-        if json="$(ski_release_json 2>/dev/null)" && [ -n "$json" ]; then
+        current="$(fily_installed_version)"
+        if json="$(fily_release_json 2>/dev/null)" && [ -n "$json" ]; then
             {
                 IFS= read -r tag
                 IFS= read -r tarball_url
@@ -145,20 +145,20 @@ _prefetch_ski() {
                 ' <<< "$json" 2>/dev/null || true
             )
             if [ -n "$tag" ] && [ -n "$current" ] && [ "${tag#v}" = "$current" ]; then
-                printf '%s\n' "$current" > "$pdir/ski.current"
+                printf '%s\n' "$current" > "$pdir/fily.current"
             fi
             if [ -n "$tag" ] && [ -n "$tarball_url" ]; then
                 if [ -z "$current" ] || [ "${tag#v}" != "$current" ]; then
-                    part="$pdir/ski.part"
+                    part="$pdir/fily.part"
                     rm -rf "$part"
                     if _prefetch_release_tarball "$part" "$tag" "$tarball_url" "$sums_url" 0; then
-                        mv "$part" "$pdir/ski.ready"
+                        mv "$part" "$pdir/fily.ready"
                     fi
                 fi
             fi
         fi
     fi
-    : > "$pdir/ski.done"
+    : > "$pdir/fily.done"
 }
 
 _prefetch_audio() {
@@ -254,7 +254,7 @@ if [[ "${BASH_SOURCE[0]}" == "${0}" ]] && [ "${1:-}" = "worker" ]; then
     _proj_root="${PROJECT_ROOT:-$(dirname "$(dirname "$_mod_dir")")}"
     export PROJECT_ROOT="$_proj_root"
     source "$_mod_dir/daemons.sh"
-    source "$_mod_dir/ski.sh"
+    source "$_mod_dir/fily.sh"
     source "$_mod_dir/audio.sh"
     source "$_mod_dir/gamma.sh"
     source "$_mod_dir/core.sh"
@@ -263,7 +263,7 @@ if [[ "${BASH_SOURCE[0]}" == "${0}" ]] && [ "${1:-}" = "worker" ]; then
     case "$_kind" in
         fast)
             _prefetch_fonts "$_pdir"
-            _prefetch_ski "$_pdir"
+            _prefetch_fily "$_pdir"
             _prefetch_audio "$_pdir"
             _prefetch_gamma "$_pdir"
             _prefetch_core "$_pdir"

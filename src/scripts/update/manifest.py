@@ -189,10 +189,15 @@ def validate_manifest(data: dict) -> dict:
     sys_rev = requires.get("system_rev")
     if not isinstance(sys_rev, int) or isinstance(sys_rev, bool) or sys_rev < 1:
         raise ManifestError(f"invalid requires.system_rev: {sys_rev!r}")
-    for req_key in ("quickshell", "ski"):
-        req_ver = requires.get(req_key)
-        if not isinstance(req_ver, str) or not is_valid_version(req_ver):
-            raise ManifestError(f"invalid requires.{req_key}: {req_ver!r}")
+    qs_ver = requires.get("quickshell")
+    if not isinstance(qs_ver, str) or not is_valid_version(qs_ver):
+        raise ManifestError(f"invalid requires.quickshell: {qs_ver!r}")
+    # "fily" is absent from manifests released before fily replaced Ski; "ski" is the legacy key
+    for req_key in ("fily", "ski"):
+        if req_key in requires:
+            req_ver = requires[req_key]
+            if not isinstance(req_ver, str) or not is_valid_version(req_ver):
+                raise ManifestError(f"invalid requires.{req_key}: {req_ver!r}")
 
     binaries = data.get("binaries")
     if not isinstance(binaries, dict):

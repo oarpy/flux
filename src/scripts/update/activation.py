@@ -8,7 +8,7 @@ from migrations import run_pending_migrations
 from paths import UpdatePaths
 from stage import (
     installed_quickshell_version,
-    installed_ski_version,
+    installed_fily_version,
     read_applied_migrations,
     read_system_rev,
 )
@@ -119,7 +119,7 @@ def is_pending_activatable(
     paths: UpdatePaths,
     pending_dir: Path,
     qs_probe: bool = True,
-    ski_probe: bool = True,
+    fily_probe: bool = True,
 ) -> bool:
     manifest_data = read_tree_manifest(pending_dir)
     if not isinstance(manifest_data, dict):
@@ -142,11 +142,11 @@ def is_pending_activatable(
             if not is_at_least(qs_ver, req_qs):
                 return False
 
-    if ski_probe:
-        ski_ver = installed_ski_version(paths)
-        req_ski = requires.get("ski")
-        if ski_ver and req_ski and is_valid_version(ski_ver) and is_valid_version(req_ski):
-            if not is_at_least(ski_ver, req_ski):
+    if fily_probe:
+        fily_ver = installed_fily_version(paths)
+        req_fily = requires.get("fily")
+        if fily_ver and req_fily and is_valid_version(fily_ver) and is_valid_version(req_fily):
+            if not is_at_least(fily_ver, req_fily):
                 return False
 
     for bin_name in manifest_data.get("binaries", {}):
@@ -217,7 +217,7 @@ def preflight(
     paths: UpdatePaths,
     logger: UpdateLogger | None = None,
     qs_probe: bool = True,
-    ski_probe: bool = True,
+    fily_probe: bool = True,
 ) -> str:
     logger = logger or UpdateLogger(paths.log_file, paths.log_rotated_file)
     with UpdateLock(paths.lock_file, blocking=True, timeout=LOCK_TIMEOUT_SEC):
@@ -248,7 +248,7 @@ def preflight(
             remove_link(paths.pending_link)
             return "run"
 
-        if not is_pending_activatable(paths, pend_dir, qs_probe=qs_probe, ski_probe=ski_probe):
+        if not is_pending_activatable(paths, pend_dir, qs_probe=qs_probe, fily_probe=fily_probe):
             return "run"
 
         old_ver, _ = _tree_version_and_commit(cur_dir)

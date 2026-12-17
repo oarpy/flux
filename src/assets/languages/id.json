@@ -1673,7 +1673,7 @@
     "reasons": {
       "system_rev": "Paket atau konfigurasi sistem",
       "quickshell": "Versi Quickshell lebih baru",
-      "ski": "Versi Ski lebih baru",
+      "fily": "Versi Fily lebih baru",
       "migration": "Migrasi sistem ({id})",
       "build": "Membangun {name} dari sumber"
     },
@@ -2572,7 +2572,7 @@
       "menu_uninstall": "Copot",
       "uninstall_title": "Yakin ingin mencopot Flux?",
       "uninstall_removes": "Ini akan menghapus shell, serpantinum-core, serpantinum-audio, serpantinum-gamma, tema SDDM, serta pengaturan, status, dan cache Flux, lalu mengembalikan aplikasi bertema, Qt, dan SDDM ke bawaan sistem.",
-      "uninstall_keeps": "Ski, compositor, konfigurasinya, wallpaper, dan paket sistem tidak akan diubah.",
+      "uninstall_keeps": "Fily, compositor, konfigurasinya, wallpaper, dan paket sistem tidak akan diubah.",
       "uninstall_cancel": "Tidak, kembali",
       "uninstall_confirm": "Ya, copot Flux",
       "error_no_compositor": "Anda harus memilih setidaknya satu kompositor yang didukung sebelum melanjutkan.",
@@ -2711,14 +2711,14 @@
       "unsupported_arch": "Paket prakompilasi filter cahaya biru hanya tersedia untuk x86_64, dilewati.",
       "up_to_date": "-> Filter cahaya biru Flux {version} sudah terpasang."
     },
-    "ski": {
-      "checksum_failed": "Unduhan Ski gagal pemeriksaan checksum, dilewati.",
-      "download_failed": "Tidak dapat mengunduh Ski, dilewati. Anda dapat memasangnya nanti dari github.com/ilyamiro/Ski.",
-      "installed": "Ski {version} terpasang",
-      "install_failed": "Gagal memasang Ski",
-      "installing": "Memasang pengelola file Ski...",
-      "unsupported_arch": "Paket prakompilasi Ski hanya tersedia untuk x86_64, dilewati.",
-      "up_to_date": "-> Ski {version} sudah terpasang."
+    "fily": {
+      "checksum_failed": "Unduhan Fily gagal pemeriksaan checksum, dilewati.",
+      "download_failed": "Tidak dapat mengunduh Fily, dilewati. Anda dapat memasangnya nanti dari github.com/oarpy/fily.",
+      "installed": "Fily {version} terpasang",
+      "install_failed": "Gagal memasang Fily",
+      "installing": "Memasang pengelola file Fily...",
+      "unsupported_arch": "Paket prakompilasi Fily hanya tersedia untuk x86_64, dilewati.",
+      "up_to_date": "-> Fily {version} sudah terpasang."
     },
     "uninstall": {
       "stopping": "Menghentikan Flux dan layanannya...",
@@ -2731,7 +2731,7 @@
       "migrate": "Migrasikan konfigurasi lama",
       "backup": "Cadangkan konfigurasi kompositor yang ada",
       "deps": "Instal paket sistem dan font",
-      "ski": "Instal pengelola file Ski",
+      "fily": "Instal pengelola file Fily",
       "audio": "Instal mesin audio Flux",
       "gamma": "Instal filter cahaya biru Flux",
       "core": "Instal layanan inti Flux",

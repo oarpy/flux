@@ -91,7 +91,7 @@ def build_fixture_release(
     break_kind: str | None = None,
     system_rev: int | None = None,
     quickshell_min: str | None = None,
-    ski_min: str | None = None,
+    fily_min: str | None = None,
     skip_version_check: bool = False,
 ) -> dict:
     repo_root = Path(repo_root).resolve()
@@ -173,8 +173,8 @@ def build_fixture_release(
         m["requires"]["system_rev"] = int(system_rev)
     if quickshell_min is not None:
         m["requires"]["quickshell"] = quickshell_min
-    if ski_min is not None:
-        m["requires"]["ski"] = ski_min
+    if fily_min is not None:
+        m["requires"]["fily"] = fily_min
 
     commit = m["commit"]
     for rel_path, entry in m["files"].items():
@@ -223,7 +223,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--break", dest="break_kind", default=None)
     parser.add_argument("--system-rev", type=int, default=None)
     parser.add_argument("--quickshell", default=None)
-    parser.add_argument("--ski", default=None)
+    parser.add_argument("--fily", default=None)
     parser.add_argument("--skip-version-check", action="store_true")
     args = parser.parse_args(argv)
 
@@ -241,7 +241,7 @@ def main(argv: list[str] | None = None) -> int:
         break_kind=args.break_kind,
         system_rev=args.system_rev,
         quickshell_min=args.quickshell,
-        ski_min=args.ski,
+        fily_min=args.fily,
         skip_version_check=args.skip_version_check,
     )
     return 0

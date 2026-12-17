@@ -1673,7 +1673,7 @@
     "reasons": {
       "system_rev": "Sistem paketleri veya yapılandırma",
       "quickshell": "Daha yeni Quickshell sürümü",
-      "ski": "Daha yeni Ski sürümü",
+      "fily": "Daha yeni Fily sürümü",
       "migration": "Sistem geçişi ({id})",
       "build": "{name} kaynaktan derleniyor"
     },
@@ -2572,7 +2572,7 @@
       "menu_uninstall": "Kaldır",
       "uninstall_title": "Flux'u kaldırmak istediğinizden emin misiniz?",
       "uninstall_removes": "Bu işlem kabuğu, serpantinum-core, serpantinum-audio, serpantinum-gamma, SDDM temasını ve Flux ayarlarını, durumunu ve önbelleğini kaldırır; temalı uygulamalar, Qt ve SDDM sistem varsayılanlarına döndürülür.",
-      "uninstall_keeps": "Ski, bileşikleyiciler, yapılandırmaları, duvar kâğıtları ve sistem paketlerine dokunulmaz.",
+      "uninstall_keeps": "Fily, bileşikleyiciler, yapılandırmaları, duvar kâğıtları ve sistem paketlerine dokunulmaz.",
       "uninstall_cancel": "Hayır, geri dön",
       "uninstall_confirm": "Evet, Flux'u kaldır",
       "error_no_compositor": "Devam etmeden önce desteklenen en az bir birleştirici seçmelisiniz.",
@@ -2711,14 +2711,14 @@
       "unsupported_arch": "Hazır mavi ışık filtresi paketleri yalnızca x86_64 için mevcut, atlanıyor.",
       "up_to_date": "-> Flux mavi ışık filtresi {version} zaten kurulu."
     },
-    "ski": {
-      "checksum_failed": "Ski indirmesi sağlama toplamı denetimini geçemedi, atlanıyor.",
-      "download_failed": "Ski indirilemedi, atlanıyor. Daha sonra github.com/ilyamiro/Ski adresinden kurabilirsiniz.",
-      "installed": "Ski {version} kuruldu",
-      "install_failed": "Ski kurulamadı",
-      "installing": "Ski dosya yöneticisi kuruluyor...",
-      "unsupported_arch": "Hazır Ski paketleri yalnızca x86_64 için mevcut, atlanıyor.",
-      "up_to_date": "-> Ski {version} zaten kurulu."
+    "fily": {
+      "checksum_failed": "Fily indirmesi sağlama toplamı denetimini geçemedi, atlanıyor.",
+      "download_failed": "Fily indirilemedi, atlanıyor. Daha sonra github.com/oarpy/fily adresinden kurabilirsiniz.",
+      "installed": "Fily {version} kuruldu",
+      "install_failed": "Fily kurulamadı",
+      "installing": "Fily dosya yöneticisi kuruluyor...",
+      "unsupported_arch": "Hazır Fily paketleri yalnızca x86_64 için mevcut, atlanıyor.",
+      "up_to_date": "-> Fily {version} zaten kurulu."
     },
     "uninstall": {
       "stopping": "Flux ve hizmetleri durduruluyor...",
@@ -2731,7 +2731,7 @@
       "migrate": "Eski yapılandırmayı geçir",
       "backup": "Mevcut birleştirici yapılandırmalarını yedekle",
       "deps": "Sistem paketlerini ve yazı tiplerini yükle",
-      "ski": "Ski dosya yöneticisini kur",
+      "fily": "Fily dosya yöneticisini kur",
       "audio": "Flux ses motorunu kur",
       "gamma": "Flux mavi ışık filtresini kur",
       "core": "Flux çekirdek hizmetlerini kur",

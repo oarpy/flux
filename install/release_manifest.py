@@ -78,10 +78,10 @@ def load_requirements_json(repo_root: Path, ref: str) -> dict:
 def read_requirements(repo_root: Path, ref: str) -> dict:
     req_data = load_requirements_json(repo_root, ref)
     sys_rev = req_data.get("system_rev")
-    ski_ver = req_data.get("ski")
+    fily_ver = req_data.get("fily")
     if not isinstance(sys_rev, int) or isinstance(sys_rev, bool) or sys_rev < 1:
         raise RuntimeError(f"invalid system_rev in install/requirements.json: {sys_rev!r}")
-    parse_version(ski_ver)
+    parse_version(fily_ver)
 
     deps_sh = git_show(repo_root, ref, "install/modules/deps.sh")
     if deps_sh is None:
@@ -95,7 +95,9 @@ def read_requirements(repo_root: Path, ref: str) -> dict:
     return {
         "system_rev": sys_rev,
         "quickshell": qs_ver,
-        "ski": ski_ver,
+        "fily": fily_ver,
+        # Clients released before fily replaced Ski reject a manifest without "ski"; 0.0.0 never blocks them
+        "ski": "0.0.0",
     }
 
 

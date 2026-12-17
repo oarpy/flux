@@ -37,7 +37,7 @@ PanelWindow {
         "editing": false,
         "apps": [
             { "name": "Kitty", "comment": "Fast, feature-rich, GPU based terminal", "desktop_id": "kitty.desktop", "icon": "kitty" },
-            { "name": "Files", "comment": "Access and organize files", "desktop_id": "ski.desktop", "icon": "ski" }
+            { "name": "Files", "comment": "Access and organize files", "desktop_id": "fily.desktop", "icon": "fily" }
         ],
         "overrideBoundsCorrection": false,
         "enableScrolling": false,

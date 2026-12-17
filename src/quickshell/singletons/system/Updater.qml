@@ -88,7 +88,7 @@ Singleton {
         if (!reason) return "";
         if (reason === "system_rev") return I18n.t("updater.reasons.system_rev") || "System packages or configuration";
         if (reason === "quickshell") return I18n.t("updater.reasons.quickshell") || "Newer Quickshell version";
-        if (reason === "ski") return I18n.t("updater.reasons.ski") || "Newer Ski version";
+        if (reason === "fily") return I18n.t("updater.reasons.fily") || "Newer Fily version";
         if (reason.indexOf("migration:") === 0) {
             return I18n.t("updater.reasons.migration", { id: reason.substring("migration:".length) }) || "System migration";
         }

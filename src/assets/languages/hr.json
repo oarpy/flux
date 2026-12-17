@@ -1673,7 +1673,7 @@
     "reasons": {
       "system_rev": "Sistemski paketi ili postavke",
       "quickshell": "Novija verzija Quickshella",
-      "ski": "Novija verzija Skija",
+      "fily": "Novija verzija Skija",
       "migration": "Sistemska migracija ({id})",
       "build": "Izgradnja {name} iz izvornog koda"
     },
@@ -2572,7 +2572,7 @@
       "menu_uninstall": "Deinstaliraj",
       "uninstall_title": "Jeste li sigurni da želite deinstalirati Flux?",
       "uninstall_removes": "Bit će uklonjeni ljuska, serpantinum-core, serpantinum-audio, serpantinum-gamma, SDDM tema te postavke, stanje i predmemorija Fluxa, a izgled aplikacija, Qt-a i SDDM-a bit će vraćen na zadane postavke sustava.",
-      "uninstall_keeps": "Ski, kompozitori, njihove konfiguracije, pozadine i sistemski paketi ostaju netaknuti.",
+      "uninstall_keeps": "Fily, kompozitori, njihove konfiguracije, pozadine i sistemski paketi ostaju netaknuti.",
       "uninstall_cancel": "Ne, natrag",
       "uninstall_confirm": "Da, deinstaliraj Flux",
       "error_no_compositor": "Prije nastavka morate odabrati barem jedan podržani upravitelj kompozicije.",
@@ -2673,14 +2673,14 @@
       "quickshell_outdated": "Quickshell {version} je prestara verzija; potrebna je verzija {minimum} ili novija. Nadogradnja...",
       "quickshell_still_old": "Quickshell je i dalje stariji od verzije {minimum}. Ručno ga ažurirajte jer se u suprotnom postavke neće otvoriti."
     },
-    "ski": {
-      "installing": "Instaliranje upravitelja datoteka Ski...",
-      "up_to_date": "-> Ski {version} već je instaliran.",
-      "installed": "Instaliran je Ski {version}",
-      "install_failed": "Instalacija Ski-ja nije uspjela",
-      "download_failed": "Nije moguće preuzeti Ski; preskače se. Možete ga naknadno instalirati s github.com/ilyamiro/Ski.",
-      "checksum_failed": "Provjera kontrolnog zbroja preuzete datoteke Ski nije uspjela; preskače se.",
-      "unsupported_arch": "Unaprijed izgrađeni paketi Ski dostupni su samo za x86_64; preskače se."
+    "fily": {
+      "installing": "Instaliranje upravitelja datoteka Fily...",
+      "up_to_date": "-> Fily {version} već je instaliran.",
+      "installed": "Instaliran je Fily {version}",
+      "install_failed": "Instalacija Fily-ja nije uspjela",
+      "download_failed": "Nije moguće preuzeti Fily; preskače se. Možete ga naknadno instalirati s github.com/oarpy/fily.",
+      "checksum_failed": "Provjera kontrolnog zbroja preuzete datoteke Fily nije uspjela; preskače se.",
+      "unsupported_arch": "Unaprijed izgrađeni paketi Fily dostupni su samo za x86_64; preskače se."
     },
     "audio": {
       "installing": "Instaliranje audiopogona Flux...",
@@ -2731,7 +2731,7 @@
       "migrate": "Migriraj staru konfiguraciju",
       "backup": "Izradi sigurnosnu kopiju postojećih konfiguracija kompozitora",
       "deps": "Instaliraj sistemske pakete i fontove",
-      "ski": "Instaliraj upravitelj datoteka Ski",
+      "fily": "Instaliraj upravitelj datoteka Fily",
       "audio": "Instaliraj audiopogon Flux",
       "gamma": "Instaliraj filtar plavog svjetla Flux",
       "core": "Instaliraj osnovne servise Flux",

@@ -82,7 +82,7 @@ source "$MODULES_DIR/os_release.sh"
 source "$MODULES_DIR/pm.sh"
 [ -f "$MODULES_DIR/prefetch.sh" ] && source "$MODULES_DIR/prefetch.sh"
 source "$MODULES_DIR/deps.sh"
-source "$MODULES_DIR/ski.sh"
+source "$MODULES_DIR/fily.sh"
 source "$MODULES_DIR/daemons.sh"
 source "$MODULES_DIR/audio.sh"
 source "$MODULES_DIR/gamma.sh"
@@ -187,14 +187,16 @@ PY
         exit 1
     fi
 
-    local req_ski="" cur_ski=""
+    local req_fily="" cur_fily=""
     if [ -f "$staged_root/install/requirements.json" ]; then
-        req_ski="$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1])).get("ski", ""))' "$staged_root/install/requirements.json" 2>/dev/null || true)"
+        req_fily="$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1])).get("fily", ""))' "$staged_root/install/requirements.json" 2>/dev/null || true)"
     fi
-    cur_ski="$(ski_installed_version)"
-    if [ -n "$req_ski" ]; then
-        if [ -z "$cur_ski" ] || [ "$(printf '%s\n%s\n' "$req_ski" "$cur_ski" | sort -V | head -n 1)" != "$req_ski" ]; then
-            install_ski
+    cur_fily="$(fily_installed_version)"
+    if [ -n "$req_fily" ]; then
+        if [ -z "$cur_fily" ] || [ "$(printf '%s\n%s\n' "$req_fily" "$cur_fily" | sort -V | head -n 1)" != "$req_fily" ]; then
+            install_fily
+            # First fily install on this machine (e.g. moving over from Ski): make it the default file manager
+            [ -z "$cur_fily" ] && configure_fily_defaults
         fi
     fi
 
@@ -327,8 +329,8 @@ install_dependencies "$INSTALL_STATE" "$IS_REINSTALL" "${SELECTED_COMPOSITORS[@]
 if [[ "$INSTALL_STATE" == "current" && "$IS_REINSTALL" != "true" ]]; then
     python3 -I "$PROJECT_ROOT/src/scripts/update/engine.py" migrations --scope system --tree "$PROJECT_ROOT" || FAILED_PKGS+=("migrations")
 fi
-plain_step_begin ski "$(t "installer.steps.ski")"
-install_ski
+plain_step_begin fily "$(t "installer.steps.fily")"
+install_fily
 plain_step_begin audio "$(t "installer.steps.audio")"
 install_audio_daemon
 plain_step_begin gamma "$(t "installer.steps.gamma")"
@@ -355,7 +357,7 @@ plain_step_begin config "$(t "installer.steps.config")"
 WALLPAPER_DIR=$(get_wallpaper_dir)
 init_flux_config "$PROJECT_ROOT" "$WALLPAPER_DIR" "$INSTALL_STATE" "$IS_REINSTALL"
 enable_optional_app_themes "$PROJECT_ROOT"
-configure_ski_defaults
+configure_fily_defaults
 
 setup_services
 start_audio_engine

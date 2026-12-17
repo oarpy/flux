@@ -1673,7 +1673,7 @@
     "reasons": {
       "system_rev": "系統套件或設定",
       "quickshell": "更新的 Quickshell 版本",
-      "ski": "更新的 Ski 版本",
+      "fily": "更新的 Fily 版本",
       "migration": "系統遷移 ({id})",
       "build": "從原始碼建置 {name}"
     },
@@ -2572,7 +2572,7 @@
       "menu_uninstall": "解除安裝",
       "uninstall_title": "確定要解除安裝 Flux 嗎？",
       "uninstall_removes": "這將移除 Shell、serpantinum-core, serpantinum-audio, serpantinum-gamma、SDDM 主題以及 Flux 的設定、狀態和快取，並將已套用主題的應用程式、Qt 和 SDDM 還原為系統預設外觀。",
-      "uninstall_keeps": "Ski、合成器及其設定、桌布和系統套件將保持不變。",
+      "uninstall_keeps": "Fily、合成器及其設定、桌布和系統套件將保持不變。",
       "uninstall_cancel": "不，返回",
       "uninstall_confirm": "是，解除安裝 Flux",
       "error_no_compositor": "在繼續之前，您必須至少選擇一個支援的合成器。",
@@ -2711,14 +2711,14 @@
       "unsupported_arch": "預先編譯的藍光濾鏡套件僅提供 x86_64 版本，已略過。",
       "up_to_date": "-> Flux 藍光濾鏡 {version} 已安裝。"
     },
-    "ski": {
-      "checksum_failed": "Ski 下載未通過檢查碼驗證，已略過。",
-      "download_failed": "無法下載 Ski，已略過。您可以稍後從 github.com/ilyamiro/Ski 安裝。",
-      "installed": "已安裝 Ski {version}",
-      "install_failed": "安裝 Ski 失敗",
-      "installing": "正在安裝檔案管理員 Ski...",
-      "unsupported_arch": "預先編譯的 Ski 套件僅提供 x86_64 版本，已略過。",
-      "up_to_date": "-> Ski {version} 已安裝。"
+    "fily": {
+      "checksum_failed": "Fily 下載未通過檢查碼驗證，已略過。",
+      "download_failed": "無法下載 Fily，已略過。您可以稍後從 github.com/oarpy/fily 安裝。",
+      "installed": "已安裝 Fily {version}",
+      "install_failed": "安裝 Fily 失敗",
+      "installing": "正在安裝檔案管理員 Fily...",
+      "unsupported_arch": "預先編譯的 Fily 套件僅提供 x86_64 版本，已略過。",
+      "up_to_date": "-> Fily {version} 已安裝。"
     },
     "uninstall": {
       "stopping": "正在停止 Flux 及其服務...",
@@ -2731,7 +2731,7 @@
       "migrate": "遷移舊版設定",
       "backup": "備份現有合成器設定",
       "deps": "安裝系統套件與字型",
-      "ski": "安裝 Ski 檔案管理員",
+      "fily": "安裝 Fily 檔案管理員",
       "audio": "安裝 Flux 音訊引擎",
       "gamma": "安裝 Flux 藍光濾鏡",
       "core": "安裝 Flux 核心服務",

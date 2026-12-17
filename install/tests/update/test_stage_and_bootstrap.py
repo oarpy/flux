@@ -120,7 +120,7 @@ def make_fixture_repo(root: Path, version: str = "2.7.0", system_rev: int = 1) -
         json.dumps(
             {
                 "system_rev": system_rev,
-                "ski": "0.7.4",
+                "fily": "0.7.4",
                 "daemons": {"core": "0.9.0", "audio": "0.4.1", "gamma": "0.7.0", "todo": "0.1.0"},
             }
         )
@@ -243,7 +243,7 @@ class TestStageAndBootstrap(unittest.TestCase):
                     upaths,
                     serve_dir / "latest" / "manifest.json",
                     qs_probe=False,
-                    ski_probe=False,
+                    fily_probe=False,
                 )
                 self.assertEqual(rc, 0)
                 file_reqs = [r for r in srv.requests if r.startswith("/files/")]
@@ -293,7 +293,7 @@ class TestStageAndBootstrap(unittest.TestCase):
                     upaths,
                     serve_dir / "latest" / "manifest.json",
                     qs_probe=False,
-                    ski_probe=False,
+                    fily_probe=False,
                 )
                 self.assertEqual(rc, 0)
                 bin_reqs = [r for r in srv.requests if r.startswith("/bin/")]
@@ -323,7 +323,7 @@ class TestStageAndBootstrap(unittest.TestCase):
                     base_url=srv.base_url,
                     break_kind="hash_mismatch",
                 )
-                rc = stage.stage_manifest(upaths, serve_bad / "latest" / "manifest.json", qs_probe=False, ski_probe=False)
+                rc = stage.stage_manifest(upaths, serve_bad / "latest" / "manifest.json", qs_probe=False, fily_probe=False)
                 self.assertNotEqual(rc, 0)
                 st = status.read_status(upaths.status_file)
                 self.assertEqual(st["state"], "error")
@@ -341,7 +341,7 @@ class TestStageAndBootstrap(unittest.TestCase):
                     base_url=srv.base_url,
                     break_kind="missing_file",
                 )
-                rc = stage.stage_manifest(upaths, serve_404 / "latest" / "manifest.json", qs_probe=False, ski_probe=False)
+                rc = stage.stage_manifest(upaths, serve_404 / "latest" / "manifest.json", qs_probe=False, fily_probe=False)
                 self.assertNotEqual(rc, 0)
                 st = status.read_status(upaths.status_file)
                 self.assertEqual(st["state"], "error")
@@ -356,7 +356,7 @@ class TestStageAndBootstrap(unittest.TestCase):
                     out_dir=serve_trunc,
                     base_url=srv.base_url,
                 )
-                rc = stage.stage_manifest(upaths, serve_trunc / "latest" / "manifest.json", qs_probe=False, ski_probe=False)
+                rc = stage.stage_manifest(upaths, serve_trunc / "latest" / "manifest.json", qs_probe=False, fily_probe=False)
                 self.assertNotEqual(rc, 0)
                 st = status.read_status(upaths.status_file)
                 self.assertEqual(st["state"], "error")
@@ -376,7 +376,7 @@ class TestStageAndBootstrap(unittest.TestCase):
             serve1 = root / "s1"
             with CountingServer(serve1) as srv:
                 fixture.build_fixture_release(repo, "HEAD", "2.7.1", serve1, srv.base_url)
-                self.assertEqual(stage.stage_manifest(upaths, serve1 / "latest" / "manifest.json", qs_probe=False, ski_probe=False), 0)
+                self.assertEqual(stage.stage_manifest(upaths, serve1 / "latest" / "manifest.json", qs_probe=False, fily_probe=False), 0)
             first_pending = upaths.pending_link.resolve()
             self.assertTrue(first_pending.is_dir())
 
@@ -388,7 +388,7 @@ class TestStageAndBootstrap(unittest.TestCase):
             serve2 = root / "s2"
             with CountingServer(serve2) as srv:
                 fixture.build_fixture_release(repo, "HEAD", "2.7.2", serve2, srv.base_url)
-                self.assertEqual(stage.stage_manifest(upaths, serve2 / "latest" / "manifest.json", qs_probe=False, ski_probe=False), 0)
+                self.assertEqual(stage.stage_manifest(upaths, serve2 / "latest" / "manifest.json", qs_probe=False, fily_probe=False), 0)
             second_pending = upaths.pending_link.resolve()
             self.assertNotEqual(first_pending, second_pending)
             self.assertFalse(first_pending.exists())
@@ -412,7 +412,7 @@ class TestStageAndBootstrap(unittest.TestCase):
 
             out = root / "out"
             m = fixture.build_fixture_release(
-                repo, "HEAD", "2.8.0", out, "http://127.0.0.1:1", system_rev=2, quickshell_min="0.4.0", ski_min="0.8.0"
+                repo, "HEAD", "2.8.0", out, "http://127.0.0.1:1", system_rev=2, quickshell_min="0.4.0", fily_min="0.8.0"
             )
 
             cls = stage.classify_manifest(
@@ -423,23 +423,23 @@ class TestStageAndBootstrap(unittest.TestCase):
                 current_manifest=cur_m,
                 arch_name="aarch64",
                 qs_version="0.3.2",
-                ski_version="0.7.4",
+                fily_version="0.7.4",
             )
             self.assertEqual(cls["tier"], "system")
             self.assertIn("system_rev", cls["reasons"])
             self.assertIn("quickshell", cls["reasons"])
-            self.assertIn("ski", cls["reasons"])
+            self.assertIn("fily", cls["reasons"])
             self.assertIn("migration:0001-sys", cls["reasons"])
             self.assertIn("build:serpantinum-core", cls["reasons"])
 
             upaths.blocked_file.parent.mkdir(parents=True, exist_ok=True)
             upaths.blocked_file.write_text("2.8.0\n", encoding="utf-8")
             cls_blocked = stage.classify_manifest(
-                upaths, m, kind_name="script", current_version="2.7.0", current_manifest=cur_m, qs_probe=False, ski_probe=False
+                upaths, m, kind_name="script", current_version="2.7.0", current_manifest=cur_m, qs_probe=False, fily_probe=False
             )
             self.assertEqual(cls_blocked["state"], "blocked")
             cls_cli = stage.classify_manifest(
-                upaths, m, kind_name="script", current_version="2.7.0", current_manifest=cur_m, ignore_blocked=True, qs_probe=False, ski_probe=False
+                upaths, m, kind_name="script", current_version="2.7.0", current_manifest=cur_m, ignore_blocked=True, qs_probe=False, fily_probe=False
             )
             self.assertEqual(cls_cli["action"], "stage")
 
@@ -510,7 +510,7 @@ class TestStageAndBootstrap(unittest.TestCase):
             with CountingServer(serve_dir) as srv:
                 fixture.build_fixture_release(repo, "HEAD", "2.7.1", serve_dir, srv.base_url)
                 with lock.UpdateLock(upaths.lock_file, blocking=False):
-                    rc = stage.stage_manifest(upaths, serve_dir / "latest" / "manifest.json", qs_probe=False, ski_probe=False)
+                    rc = stage.stage_manifest(upaths, serve_dir / "latest" / "manifest.json", qs_probe=False, fily_probe=False)
                     self.assertEqual(rc, 75)
 
                 seen: list[tuple[int, int]] = []
@@ -523,7 +523,7 @@ class TestStageAndBootstrap(unittest.TestCase):
                     serve_dir / "latest" / "manifest.json",
                     progress_cb=on_prog,
                     qs_probe=False,
-                    ski_probe=False,
+                    fily_probe=False,
                 )
                 self.assertEqual(rc, 0)
                 self.assertTrue(len(seen) >= 2)
@@ -541,12 +541,12 @@ class TestStageAndBootstrap(unittest.TestCase):
             empty_dir.mkdir()
             with CountingServer(empty_dir) as srv:
                 with mock.patch.dict(os.environ, {"FLUX_UPDATE_URL": f"{srv.base_url}/latest/manifest.json"}):
-                    res, rc = stage.check_for_update(upaths, qs_probe=False, ski_probe=False)
+                    res, rc = stage.check_for_update(upaths, qs_probe=False, fily_probe=False)
                     self.assertEqual(rc, 0)
                     self.assertEqual(res["state"], "idle")
 
             with mock.patch.dict(os.environ, {"FLUX_UPDATE_URL": "http://127.0.0.1:1/latest/manifest.json"}):
-                res, rc = stage.check_for_update(upaths, qs_probe=False, ski_probe=False)
+                res, rc = stage.check_for_update(upaths, qs_probe=False, fily_probe=False)
                 self.assertEqual(rc, 0)
                 self.assertEqual(res["state"], "idle")
 
@@ -565,7 +565,7 @@ class TestStageAndBootstrap(unittest.TestCase):
             with CountingServer(serve_dir) as srv:
                 fixture.build_fixture_release(repo, "HEAD", "2.7.1", serve_dir, srv.base_url)
                 with mock.patch.object(stage, "_check_free_space", return_value=False):
-                    rc = stage.stage_manifest(upaths, serve_dir / "latest" / "manifest.json", qs_probe=False, ski_probe=False)
+                    rc = stage.stage_manifest(upaths, serve_dir / "latest" / "manifest.json", qs_probe=False, fily_probe=False)
                     self.assertEqual(rc, 1)
                     st = status.read_status(upaths.status_file)
                     self.assertEqual(st["error_code"], "no_space")
@@ -575,7 +575,7 @@ class TestStageAndBootstrap(unittest.TestCase):
                     "download_verified_to_temp",
                     side_effect=OSError(errno.ENOSPC, "No space left on device"),
                 ):
-                    rc = stage.stage_manifest(upaths, serve_dir / "latest" / "manifest.json", qs_probe=False, ski_probe=False)
+                    rc = stage.stage_manifest(upaths, serve_dir / "latest" / "manifest.json", qs_probe=False, fily_probe=False)
                     self.assertEqual(rc, 1)
                     st = status.read_status(upaths.status_file)
                     self.assertEqual(st["error_code"], "no_space")

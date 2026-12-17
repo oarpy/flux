@@ -1673,7 +1673,7 @@
     "reasons": {
       "system_rev": "সিস্টেম প্যাকেজ বা কনফিগারেশন",
       "quickshell": "নতুন Quickshell ভার্সন",
-      "ski": "নতুন Ski ভার্সন",
+      "fily": "নতুন Fily ভার্সন",
       "migration": "সিস্টেম মাইগ্রেশন ({id})",
       "build": "সোর্স থেকে {name} বিল্ড হচ্ছে"
     },
@@ -2572,7 +2572,7 @@
       "menu_uninstall": "আনইনস্টল করুন",
       "uninstall_title": "আপনি কি নিশ্চিত যে Flux আনইনস্টল করতে চান?",
       "uninstall_removes": "এটি শেল, serpantinum-core, serpantinum-audio, serpantinum-gamma, SDDM থিম এবং আপনার Flux সেটিংস, স্টেট ও ক্যাশ মুছে ফেলবে এবং থিম করা অ্যাপ, Qt ও SDDM-কে সিস্টেম ডিফল্টে রিসেট করবে।",
-      "uninstall_keeps": "Ski, কম্পোজিটর, কম্পোজিটর কনফিগ, ওয়ালপেপার ও সিস্টেম প্যাকেজগুলো অপরিবর্তিত থাকবে।",
+      "uninstall_keeps": "Fily, কম্পোজিটর, কম্পোজিটর কনফিগ, ওয়ালপেপার ও সিস্টেম প্যাকেজগুলো অপরিবর্তিত থাকবে।",
       "uninstall_cancel": "না, ফিরে যান",
       "uninstall_confirm": "হ্যাঁ, Flux আনইনস্টল করুন",
       "error_no_compositor": "এগিয়ে যাওয়ার আগে আপনাকে অন্তত একটি সমর্থিত কম্পোজিটর বেছে নিতে হবে।",
@@ -2665,7 +2665,7 @@
       "migrate": "পুরনো কনফিগারেশন মাইগ্রেট করুন",
       "backup": "আগের কম্পোজিটর কনফিগ ব্যাকআপ নিন",
       "deps": "সিস্টেম প্যাকেজ ও ফন্ট ইনস্টল করুন",
-      "ski": "Ski ফাইল ম্যানেজার ইনস্টল করুন",
+      "fily": "Fily ফাইল ম্যানেজার ইনস্টল করুন",
       "audio": "Flux অডিও ইঞ্জিন ইনস্টল করুন",
       "gamma": "Flux ব্লু লাইট ফিল্টার ইনস্টল করুন",
       "core": "Flux কোর সার্ভিস ইনস্টল করুন",
@@ -2690,14 +2690,14 @@
       "quickshell_outdated": "Quickshell {version} অনেক পুরনো, {minimum} বা নতুন ভার্সন দরকার। আপগ্রেড হচ্ছে...",
       "quickshell_still_old": "Quickshell এখনো {minimum}-এর চেয়ে পুরনো। ম্যানুয়ালি আপডেট করুন, নইলে সেটিংস খুলবে না।"
     },
-    "ski": {
-      "installing": "Ski ফাইল ম্যানেজার ইনস্টল হচ্ছে...",
-      "up_to_date": "-> Ski {version} আগেই ইনস্টল করা আছে।",
-      "installed": "Ski {version} ইনস্টল হয়েছে",
-      "install_failed": "Ski ইনস্টল করা যায়নি",
-      "download_failed": "Ski ডাউনলোড করা যায়নি, স্কিপ করা হচ্ছে। পরে github.com/ilyamiro/Ski থেকে ইনস্টল করতে পারবেন।",
-      "checksum_failed": "Ski ডাউনলোডের চেকসাম ভেরিফিকেশন ব্যর্থ হয়েছে, স্কিপ করা হচ্ছে।",
-      "unsupported_arch": "প্রিবিল্ট Ski প্যাকেজ শুধু x86_64-এর জন্য আছে, স্কিপ করা হচ্ছে।"
+    "fily": {
+      "installing": "Fily ফাইল ম্যানেজার ইনস্টল হচ্ছে...",
+      "up_to_date": "-> Fily {version} আগেই ইনস্টল করা আছে।",
+      "installed": "Fily {version} ইনস্টল হয়েছে",
+      "install_failed": "Fily ইনস্টল করা যায়নি",
+      "download_failed": "Fily ডাউনলোড করা যায়নি, স্কিপ করা হচ্ছে। পরে github.com/oarpy/fily থেকে ইনস্টল করতে পারবেন।",
+      "checksum_failed": "Fily ডাউনলোডের চেকসাম ভেরিফিকেশন ব্যর্থ হয়েছে, স্কিপ করা হচ্ছে।",
+      "unsupported_arch": "প্রিবিল্ট Fily প্যাকেজ শুধু x86_64-এর জন্য আছে, স্কিপ করা হচ্ছে।"
     },
     "audio": {
       "installing": "Flux অডিও ইঞ্জিন ইনস্টল হচ্ছে...",
