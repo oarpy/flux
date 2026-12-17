@@ -1,0 +1,29 @@
+{
+  "name": "Bash prompt",
+  "category": "tools",
+  "icon": "",
+  "hint": "restart",
+  "detect": {
+    "bin": [
+      "bash"
+    ]
+  },
+  "templates": [
+    {
+      "input": "prompt.sh",
+      "output": "$XDG_CONFIG_HOME/bash/flux-prompt.sh"
+    }
+  ],
+  "integrate": [
+    {
+      "type": "line",
+      "file": "$HOME/.bashrc",
+      "line": "[ -f $TILDE_CONFIG_HOME/bash/flux-prompt.sh ] && . $TILDE_CONFIG_HOME/bash/flux-prompt.sh",
+      "when": {
+        "path": [
+          "$HOME/.bashrc"
+        ]
+      }
+    }
+  ]
+}

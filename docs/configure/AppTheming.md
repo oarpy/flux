@@ -60,6 +60,7 @@ Apps are only reloaded when their colors actually changed. A broken template onl
 | Cava | `~/.config/cava/themes/flux` | `theme` under `[color]` |
 | Fastfetch | `~/.config/fastfetch/flux.jsonc` | None, run `fastfetch -c flux` |
 | Fish | `~/.config/fish/conf.d/flux.fish` | None, loaded by new shells |
+| Bash prompt | `~/.config/bash/flux-prompt.sh` | Sources it from `~/.bashrc` if that file exists. See [Bash prompt](#bash-prompt) |
 | Bat | `~/.config/bat/themes/flux.tmTheme` | `--theme="flux"` in `bat/config`; runs `bat cache --build` |
 | Yazi | `~/.config/yazi/flavors/flux.yazi/` | `dark` and `light` under `[flavor]` in `theme.toml` |
 | Lazygit | `~/.cache/flux/apps/lazygit.yml` | A `gui.theme` block in `config.yml`. If it already has a `gui:` section, a warning shows the block to add |
@@ -85,6 +86,30 @@ Apps are only reloaded when their colors actually changed. A broken template onl
 | spotify-player | A `[[themes]]` entry in `theme.toml` | `theme` in `app.toml` |
 
 Compositor borders are never themed. They stay in your compositor config.
+
+## Bash prompt
+
+**Bash prompt** replaces your `PS1` with a single-line prompt in the palette's colors: the current folder, then the git state of the repository you're in.
+
+```
+ ~/flux trunk ⇡2 ⇣1 ≡1 +3 !2 ?1 $
+```
+
+| Mark | Meaning |
+| :--- | :--- |
+| `⇡2` / `⇣1` | Commits to push / to pull, compared with the upstream branch |
+| `󰅤` | The branch has no upstream yet. `󰅤 gone` means its upstream was deleted |
+| `≡1` | Stashes |
+| `~1` | Files with conflicts |
+| `+3` / `!2` / `?1` | Staged / changed but not staged / untracked files |
+| `REBASE 2/5`, `MERGING`, `CHERRY-PICK`, `REVERTING`, `BISECTING` | An operation in progress |
+| ` v1.0` / ` 1a2b3c4` | A detached `HEAD`, on a tag or a commit |
+
+After the git chip come the Python virtual environment, the number of background jobs, and the exit status of the last command when it failed (`✘ 1`, or the signal name such as `✘ INT`). Over SSH the prompt starts with `user@host`, and as root the folder chip turns red. The prompt ends in `$`, or `#` as root, which turns red when the last command failed. Every prompt but the first of a session starts with a blank line, so the chips of two prompts in a row never touch.
+
+Each prompt runs `git status` once. In a very large repository, set `FLUX_PROMPT_UNTRACKED=0` in `~/.bashrc` to skip untracked files. `FLUX_PROMPT_DIRS` (default `3`) sets how many folders of the path are kept before it is shortened with `…`.
+
+The prompt needs a [Nerd Font](https://www.nerdfonts.com/) for its icons. In the Linux console it falls back to plain characters. If [Starship](https://starship.rs/) is set up in the same shell, Starship keeps the prompt.
 
 ## Live colors in Zen Browser
 
