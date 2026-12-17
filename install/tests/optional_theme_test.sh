@@ -46,7 +46,7 @@ apps_of() { jq -c '.theme.apps' <<< "$1"; }
 
 # The shipped catalog maps Zen to its theme.
 out="$(run_themes "$REPO_ROOT" '{"theme": {"matugen": true, "mode": "dark"}, "dock": {"x": 1}}' zen-browser-bin)"
-assert_eq "zen joins the default apps" '["cava","gtk","kitty","qt","zen-browser"]' "$(apps_of "$out")"
+assert_eq "zen joins the default apps" '["bash","cava","gtk","kitty","qt","zen-browser"]' "$(apps_of "$out")"
 assert_eq "other theme keys stay" 'true dark' "$(jq -r '"\(.theme.matugen) \(.theme.mode)"' <<< "$out")"
 assert_eq "other settings stay" '1' "$(jq -r '.dock.x' <<< "$out")"
 

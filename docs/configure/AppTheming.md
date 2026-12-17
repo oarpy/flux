@@ -11,7 +11,7 @@ Flux can recolor other apps with the same palette as the shell, whether it comes
 
 **Add app** only offers apps that are installed. Nothing is installed for you, and an app that is switched on but not installed is skipped.
 
-On by default: **Kitty**, **Cava**, **GTK** and **Qt**. Everything else is opt-in.
+On by default: **Kitty**, **Cava**, **GTK**, **Qt** and **Bash prompt**. Everything else is opt-in.
 
 ## How it works
 
@@ -109,7 +109,7 @@ After the git chip come the Python virtual environment, the number of background
 
 Each prompt runs `git status` once. In a very large repository, set `FLUX_PROMPT_UNTRACKED=0` in `~/.bashrc` to skip untracked files. `FLUX_PROMPT_DIRS` (default `3`) sets how many folders of the path are kept before it is shortened with `…`.
 
-The prompt needs a [Nerd Font](https://www.nerdfonts.com/) for its icons. In the Linux console it falls back to plain characters. If [Starship](https://starship.rs/) is set up in the same shell, Starship keeps the prompt.
+The prompt needs a [Nerd Font](https://www.nerdfonts.com/) for its icons. In the Linux console it falls back to plain characters. If [Starship](https://starship.rs/), [Oh My Bash](https://ohmybash.nntoan.com/) or [Bash-it](https://github.com/Bash-it/bash-it) is set up in the same shell, it keeps the prompt.
 
 ## Live colors in Zen Browser
 

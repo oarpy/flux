@@ -3,6 +3,7 @@
   "category": "tools",
   "icon": "",
   "hint": "restart",
+  "default": true,
   "detect": {
     "bin": [
       "bash"

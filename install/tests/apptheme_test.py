@@ -187,7 +187,7 @@ class CatalogTests(Sandbox):
             self.assertIsNone(app.error, app.id)
             self.assertIn(app.data.get("category"), apptheme.CATEGORIES, app.id)
         defaults = sorted(a.id for a in apps.values() if a.data.get("default"))
-        self.assertEqual(defaults, ["cava", "gtk", "kitty", "qt"])
+        self.assertEqual(defaults, ["bash", "cava", "gtk", "kitty", "qt"])
 
     def test_no_compositor_templates(self):
         for name in ALL_BUILTIN:
@@ -866,7 +866,7 @@ class RobustnessTests(Sandbox):
 
     def test_defaults_when_settings_absent(self):
         self.install("kitty", "cava")
-        self.assertEqual(apptheme.enabled_ids(self.ctx, apptheme.load_apps(self.ctx)), {"kitty", "cava", "gtk", "qt"})
+        self.assertEqual(apptheme.enabled_ids(self.ctx, apptheme.load_apps(self.ctx)), {"bash", "kitty", "cava", "gtk", "qt"})
         self.write(self.ctx.settings, json.dumps({"theme": {"apps": ["alacritty"]}}))
         self.assertEqual(apptheme.enabled_ids(self.ctx, apptheme.load_apps(self.ctx)), {"alacritty"})
         res = apptheme.apply(self.ctx, None)
