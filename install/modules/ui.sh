@@ -207,8 +207,9 @@ compositor_display_name() {
 init_compositor_detection() {
     # FLUX_COMPOSITORS (space-separated ids) is set by flux-iso's first boot,
     # where no compositor runs yet. It wins over detection when it names a known id.
-    local forced=() id known
-    for id in ${FLUX_COMPOSITORS:-}; do
+    local forced=() id known requested=()
+    read -r -a requested <<< "${FLUX_COMPOSITORS:-}"
+    for id in "${requested[@]}"; do
         id="${id,,}"
         case "$id" in hyprland|niri|sway|mango|umbriel) ;; *) continue ;; esac
         for known in "${forced[@]}"; do [[ "$known" == "$id" ]] && continue 2; done
