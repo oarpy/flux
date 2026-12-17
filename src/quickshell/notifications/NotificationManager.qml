@@ -362,6 +362,133 @@ Item {
         }
     }
 
+    property var _pendingFocus: null
+    property bool _focusSubscribed: false
+
+    function _windowKeysFor(source) {
+        let keys = [];
+        let add = function(k) {
+            let c = AppMatcher.canonicalId(k);
+            if (c !== "" && c !== "system" && keys.indexOf(c) === -1) keys.push(c);
+        };
+        if (!source) return keys;
+        let resolved = resolveApp(source);
+        if (resolved.desktopEntry && resolved.desktopEntry.id) add(resolved.desktopEntry.id);
+        let de = String(source.desktopEntry || "").trim();
+        if (de !== "") {
+            add(de);
+            add(AppMatcher.resolve(de));
+        }
+        let appName = String(source.appName || "").trim();
+        if (appName !== "") {
+            add(AppMatcher.resolve(appName));
+            add(appName);
+        }
+        return keys;
+    }
+
+    function _windowMatches(win, keys) {
+        if (!win) return false;
+        let ids = [win.canonicalId, win.appKey, win.desktopId];
+        for (let i = 0; i < ids.length; i++) {
+            let c = AppMatcher.canonicalId(ids[i]);
+            if (c !== "" && keys.indexOf(c) !== -1) return true;
+        }
+        return false;
+    }
+
+    function _pickWindow(req) {
+        let wins = WindowTracker.windows || [];
+        let matches = [];
+        for (let i = 0; i < wins.length; i++) {
+            if (root._windowMatches(wins[i], req.keys)) matches.push(wins[i]);
+        }
+        if (matches.length === 0) return null;
+        let summary = String(req.summary || "").toLowerCase().trim();
+        if (summary.length >= 3) {
+            let byTitle = matches.filter(w => String(w.title || "").toLowerCase().indexOf(summary) !== -1);
+            if (byTitle.length > 0) matches = byTitle;
+        }
+        matches.sort(function(a, b) {
+            if (a.focused !== b.focused) return a.focused ? -1 : 1;
+            return (b.lastFocus || 0) - (a.lastFocus || 0);
+        });
+        return matches[0];
+    }
+
+    function _tryPendingFocus() {
+        let req = root._pendingFocus;
+        if (!req || !req.ready || !req.delayElapsed) return;
+        let win = root._pickWindow(req);
+        if (!win) return;
+        if (!win.focused) WindowTracker.focusWindow(win);
+        let cb = req.onFocused;
+        root._finishPendingFocus();
+        if (typeof cb === "function") cb();
+    }
+
+    function _finishPendingFocus() {
+        root._pendingFocus = null;
+        focusDelayTimer.stop();
+        focusTimeoutTimer.stop();
+        if (root._focusSubscribed) {
+            root._focusSubscribed = false;
+            WindowTracker.unsubscribe();
+        }
+    }
+
+    // Raises the window of the app that sent a notification. Apps cannot
+    // raise themselves from a notification action on Wayland without an
+    // activation token, so the shell does it. delayMs gives an invoked
+    // action time to open or focus a window of its own first.
+    function focusAppWindow(source, delayMs, onFocused) {
+        let keys = root._windowKeysFor(source);
+        if (keys.length === 0) return;
+        let wasActive = WindowTracker.active;
+        if (!root._focusSubscribed) {
+            root._focusSubscribed = true;
+            WindowTracker.subscribe();
+        }
+        let summary = source && source.summary !== "No Title" ? source.summary : "";
+        root._pendingFocus = {
+            keys: keys,
+            summary: summary || "",
+            onFocused: onFocused,
+            ready: wasActive,
+            delayElapsed: false
+        };
+        focusTimeoutTimer.restart();
+        focusDelayTimer.interval = Math.max(1, delayMs || 0);
+        focusDelayTimer.restart();
+    }
+
+    Timer {
+        id: focusDelayTimer
+        repeat: false
+        onTriggered: {
+            if (!root._pendingFocus) return;
+            root._pendingFocus.delayElapsed = true;
+            root._tryPendingFocus();
+        }
+    }
+
+    Timer {
+        id: focusTimeoutTimer
+        interval: 1500
+        repeat: false
+        onTriggered: root._finishPendingFocus()
+    }
+
+    Connections {
+        target: WindowTracker
+        enabled: root._pendingFocus !== null
+        function onUpdated() {
+            if (!root._pendingFocus) return;
+            root._pendingFocus.ready = true;
+            root._tryPendingFocus();
+        }
+    }
+
     function removePopup(uid) {
         if (!popupsModel || popupsModel.count === 0) return;
         for (let i = popupsModel.count - 1; i >= 0; i--) {
@@ -446,6 +573,7 @@ Item {
                 "actionsJson": JSON.stringify(extractedActions),
                 "hasActions":  hasAct,
                 "uid":         currentUid,
+                "desktopEntry": n.desktopEntry || "",
                 "notif":       n,
                 "timestamp":   now,
                 "urgency":     n.urgency,
@@ -477,6 +605,7 @@ Item {
                     "iconPath":      notifData.iconPath,
                     "actionsJson":   JSON.stringify(extractedActions),
                     "hasActions":    hasAct,
+                    "desktopEntry":  n.desktopEntry || "",
                     "notif":         n,
                     "urgency":       n.urgency,
                     "timestamp":     now

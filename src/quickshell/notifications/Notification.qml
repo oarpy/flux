@@ -362,6 +362,7 @@ Rectangle {
                     typeRoot.cardClicked();
                 } else {
                     var n = delegateWrapper ? delegateWrapper.realNotif : null;
+                    var invoked = false;
                     if (n && n.actions && n.actions.length > 0) {
                         var mainAction = null;
                         for (var i = 0; i < n.actions.length; i++) {
@@ -375,8 +376,13 @@ Rectangle {
                         }
                         if (mainAction) {
                             NotificationManager.invokeAction(n, mainAction.identifier);
+                            invoked = true;
                         }
                     }
+                    var fromPanel = delegateWrapper && !delegateWrapper.isPopupContext;
+                    NotificationManager.focusAppWindow(n || model, invoked ? 250 : 0, function() {
+                        if (fromPanel) ShellRouter.close("system");
+                    });
                 }
             }
         }
