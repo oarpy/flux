@@ -66,7 +66,8 @@ ScreenToggleController {
         return true;
     }
 
-    function toggle(id) {
+    // Not "toggle": that is ScreenToggleController.toggle(), which opens and closes the panel.
+    function toggleTask(id) {
         root.run(["toggle", String(id)]);
     }
 

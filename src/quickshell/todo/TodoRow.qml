@@ -51,7 +51,7 @@ Rectangle {
             checked: row.item.done
             accentColor: ThemeBackend.mauve
             baseColor: ThemeBackend.surface1
-            onToggled: TodoController.toggle(row.item.id)
+            onToggled: TodoController.toggleTask(row.item.id)
         }
 
         Item {
