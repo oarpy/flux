@@ -349,7 +349,7 @@ if [ "$OPT_SDDM" = true ]; then
 fi
 setup_sddm "$PROJECT_ROOT" "$INSTALL_STATE" "$IS_REINSTALL"
 plain_step_begin wallpapers "$(t "installer.steps.wallpapers")"
-install_wallpapers "$INSTALL_FULL_WALLPAPERS"
+install_wallpapers
 
 plain_step_begin config "$(t "installer.steps.config")"
 WALLPAPER_DIR=$(get_wallpaper_dir)

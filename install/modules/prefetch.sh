@@ -72,18 +72,6 @@ start_install_prefetch() {
     fi
     printf '%s\n' "$pid" > "$pdir/fast.pid"
     printf '%s\n' "$pid" >> "$pdir/pids"
-
-    if [ "${INSTALL_FULL_WALLPAPERS:-true}" = "true" ]; then
-        if command -v setsid &>/dev/null; then
-            setsid bash "$mod_dir/prefetch.sh" worker wallpapers "$pdir" </dev/null >/dev/null 2>&1 &
-            pid=$!
-        else
-            bash "$mod_dir/prefetch.sh" worker wallpapers "$pdir" </dev/null >/dev/null 2>&1 &
-            pid=$!
-        fi
-        printf '%s\n' "$pid" > "$pdir/wallpapers.pid"
-        printf '%s\n' "$pid" >> "$pdir/pids"
-    fi
 }
 
 stop_install_prefetch() {
@@ -94,7 +82,7 @@ stop_install_prefetch() {
         [ -n "$pid" ] || continue
         kill -- -"$pid" 2>/dev/null || kill "$pid" 2>/dev/null || true
     done < "$pdir/pids"
-    rm -f "$pdir/pids" "$pdir/fast.pid" "$pdir/wallpapers.pid"
+    rm -f "$pdir/pids" "$pdir/fast.pid"
 }
 
 _prefetch_fonts() {
@@ -258,39 +246,6 @@ _prefetch_core() {
     : > "$pdir/core.done"
 }
 
-_prefetch_wallpapers() {
-    local pdir="$1" wallpaper_dir current json tag tarball_url sums_url part
-    wallpaper_dir="$(get_wallpaper_dir)"
-    current="$(wallpapers_installed_version)"
-    if json="$(wallpapers_release_json 2>/dev/null)" && [ -n "$json" ]; then
-        {
-            IFS= read -r tag
-            IFS= read -r tarball_url
-            IFS= read -r sums_url
-        } < <(
-            jq -r '
-                (.tag_name // ""),
-                (([.assets[]? | select(.name == "wallpapers.tar.gz")][0] // [.assets[]? | select(.name | test("\\.tar\\.gz$"))][0]).browser_download_url // ""),
-                ([.assets[]? | select(.name == "SHA256SUMS")][0].browser_download_url // "")
-            ' <<< "$json" 2>/dev/null || true
-        )
-        if [ -n "$tag" ] && [ -n "$current" ] && [ "${tag#v}" = "$current" ] && wallpapers_dir_has_images "$wallpaper_dir"; then
-            printf '%s\n' "$current" > "$pdir/wallpapers.current"
-            : > "$pdir/wallpapers.done"
-            return 0
-        fi
-        if [ -n "$tarball_url" ]; then
-            part="$pdir/wallpapers.part"
-            rm -rf "$part"
-            if _prefetch_release_tarball "$part" "$tag" "$tarball_url" "$sums_url" 1; then
-                printf 'true\n' > "$part/used_release_tag"
-                mv "$part" "$pdir/wallpapers.ready"
-            fi
-        fi
-    fi
-    : > "$pdir/wallpapers.done"
-}
-
 if [[ "${BASH_SOURCE[0]}" == "${0}" ]] && [ "${1:-}" = "worker" ]; then
     set +e
     _kind="${2:-}"
@@ -312,9 +267,6 @@ if [[ "${BASH_SOURCE[0]}" == "${0}" ]] && [ "${1:-}" = "worker" ]; then
             _prefetch_audio "$_pdir"
             _prefetch_gamma "$_pdir"
             _prefetch_core "$_pdir"
-            ;;
-        wallpapers)
-            _prefetch_wallpapers "$_pdir"
             ;;
     esac
     exit 0

@@ -141,16 +141,10 @@ class InteractionAndPreviewSafetyTests(unittest.TestCase):
         term = FakeTerminal(cols=110, rows=36)
         app = tui.InstallerTUI(state, i18n, term=term)
 
-        self.assertTrue(app.state.install_full_wallpapers)
         app.handle_main_key("DOWN")
         app.handle_main_key("DOWN")
         app.handle_main_key("DOWN")
         self.assertEqual(app.main_config_idx, 3)
-        app.handle_main_key("RIGHT")
-        self.assertFalse(app.state.install_full_wallpapers)
-
-        app.handle_main_key("DOWN")
-        self.assertEqual(app.main_config_idx, 4)
         app.handle_main_key("LEFT")
         self.assertFalse(app.state.enable_telemetry)
 

@@ -2565,7 +2565,6 @@
       "unsupported_compositor": "Неподдерживаемый композитор",
       "menu_overview": "Обзор установки пакетов ({count} основных пакетов)",
       "menu_sddm": "Дисплейный менеджер SDDM",
-      "menu_wallpapers": "Набор обоев",
       "menu_telemetry": "Анонимная телеметрия",
       "menu_update": "Обновить",
       "menu_reinstall": "Переустановить",
@@ -2597,8 +2596,6 @@
       "status_no": "Нет",
       "status_wayland": "Wayland",
       "status_x11": "X11 / по умолчанию",
-      "status_full_pack": "Полный набор",
-      "status_random_pack": "3 случайных",
       "status_none_selected": "Не выбрано",
       "status_missing_count": "Не хватает: {missing}",
       "status_all_installed": "Все установлены",
@@ -2651,7 +2648,6 @@
       "complete_version": "Версия",
       "complete_compositors": "Композиторы",
       "complete_sddm": "SDDM",
-      "complete_wallpapers": "Обои",
       "complete_duration": "Затраченное время",
       "btn_restart": "Перезагрузить сейчас",
       "btn_exit": "Выйти в оболочку",
@@ -2676,7 +2672,6 @@
       "core": "Установить основные службы Flux",
       "deploy": "Развернуть конфигурации оболочки и композиторов",
       "sddm": "Настроить дисплейный менеджер SDDM",
-      "wallpapers": "Установить набор обоев",
       "config": "Инициализировать настройки и службы",
       "finalize": "Сохранить состояние версии и завершить",
       "uninstall_stop": "Остановить Flux и фоновые службы",
@@ -2724,14 +2719,6 @@
       "installing": "Установка основных служб Flux...",
       "unsupported_arch": "Готовые пакеты основных служб существуют только для x86_64, пропуск.",
       "up_to_date": "-> Основные службы Flux {version} уже установлены."
-    },
-    "wallpapers": {
-      "downloading": "Загрузка набора обоев...",
-      "installing": "Установка обоев",
-      "up_to_date": "-> Набор обоев {version} уже установлен.",
-      "download_failed": "Не удалось загрузить набор обоев, пропуск. Вы можете загрузить его позже с github.com/ilyamiro/shell-wallpapers.",
-      "extract_failed": "Не удалось распаковать архив с обоями, пропуск.",
-      "checksum_failed": "Загруженный набор обоев не прошёл проверку контрольной суммы, пропуск."
     },
     "gamma": {
       "checksum_failed": "Загруженный фильтр синего света не прошёл проверку контрольной суммы, пропуск.",

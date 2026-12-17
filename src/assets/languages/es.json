@@ -2708,7 +2708,6 @@
       "unsupported_compositor": "Compositor no compatible",
       "menu_overview": "Resumen de instalación de paquetes ({count} paquetes esenciales)",
       "menu_sddm": "Gestor de inicio de sesión SDDM",
-      "menu_wallpapers": "Paquete de fondos de pantalla",
       "menu_telemetry": "Telemetría anónima",
       "menu_update": "Actualizar",
       "menu_reinstall": "Reinstalar",
@@ -2740,8 +2739,6 @@
       "status_no": "No",
       "status_wayland": "Wayland",
       "status_x11": "X11 / predeterminado",
-      "status_full_pack": "Paquete completo",
-      "status_random_pack": "3 aleatorios",
       "status_none_selected": "Ninguno seleccionado",
       "status_missing_count": "{missing} faltantes",
       "status_all_installed": "Todos instalados",
@@ -2794,7 +2791,6 @@
       "complete_version": "Versión",
       "complete_compositors": "Compositores",
       "complete_sddm": "SDDM",
-      "complete_wallpapers": "Fondos de pantalla",
       "complete_duration": "Tiempo transcurrido",
       "btn_restart": "Reiniciar ahora",
       "btn_exit": "Salir a la terminal",
@@ -2838,7 +2834,7 @@
       "core": "Instalar servicios principales de Flux",
       "deploy": "Desplegar configuraciones del shell y compositores",
       "sddm": "Configurar gestor de pantalla SDDM",
-      "wallpapers": "Instalar paquete de fondos de pantalla",
+      "wallpapers": "Descargar un fondo de pantalla",
       "config": "Inicializar ajustes y servicios",
       "finalize": "Guardar estado de la versión y finalizar",
       "uninstall_stop": "Detener Flux y demonios",
@@ -2895,12 +2891,10 @@
       "up_to_date": "-> Los servicios principales de Flux {version} ya están instalados."
     },
     "wallpapers": {
-      "downloading": "Descargando el paquete de fondos de pantalla...",
-      "installing": "Instalando fondos de pantalla",
-      "up_to_date": "-> El paquete de fondos de pantalla {version} ya está instalado.",
-      "download_failed": "No se pudo descargar el paquete de fondos de pantalla, se omite. Puedes descargarlo más tarde desde github.com/ilyamiro/shell-wallpapers.",
-      "extract_failed": "No se pudo descomprimir el archivo de fondos de pantalla, se omite.",
-      "checksum_failed": "La descarga del paquete de fondos de pantalla no superó la comprobación de suma de verificación, se omite."
+      "downloading": "Descargando un fondo de pantalla de Wallhalla...",
+      "installed": "Fondo de pantalla listo: {name}",
+      "already_present": "-> Tu carpeta de fondos ya tiene imágenes, no hay nada que descargar.",
+      "download_failed": "No se pudo descargar un fondo de pantalla de Wallhalla, se omite. Puedes elegir uno más tarde en la pestaña Wallhalla del selector de fondos."
     },
     "gamma": {
       "checksum_failed": "La descarga del filtro de luz azul no superó la comprobación de suma de verificación, se omite.",

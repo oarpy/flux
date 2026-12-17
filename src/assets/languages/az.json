@@ -2564,7 +2564,6 @@
       "unsupported_compositor": "Dəstəklənməyən görüntü birləşdiricisi",
       "menu_overview": "Paket quraşdırılmasının icmalı ({count} əsas paket)",
       "menu_sddm": "SDDM giriş idarəedicisi",
-      "menu_wallpapers": "Fon şəkilləri toplusu",
       "menu_telemetry": "Anonim telemetriya",
       "menu_update": "Yenilə",
       "menu_reinstall": "Yenidən quraşdır",
@@ -2596,8 +2595,6 @@
       "status_no": "Xeyr",
       "status_wayland": "Wayland",
       "status_x11": "X11 / standart",
-      "status_full_pack": "Tam paket",
-      "status_random_pack": "3 təsadüfi",
       "status_none_selected": "Heç biri seçilməyib",
       "status_missing_count": "{missing} əskik",
       "status_all_installed": "Hamısı quraşdırılıb",
@@ -2650,7 +2647,6 @@
       "complete_version": "Versiya",
       "complete_compositors": "Kompozitorlar",
       "complete_sddm": "SDDM",
-      "complete_wallpapers": "Fon şəkilləri",
       "complete_duration": "Keçən vaxt",
       "btn_restart": "İndi yenidən başlat",
       "btn_exit": "Terminala çıx",
@@ -2675,7 +2671,6 @@
       "core": "Flux əsas xidmətlərini quraşdır",
       "deploy": "Qabıq və kompozitor konfiqurasiyalarını yerləşdir",
       "sddm": "SDDM giriş idarəedicisini tənzimlə",
-      "wallpapers": "Fon şəkilləri toplusunu quraşdır",
       "config": "Ayarları və xidmətləri başlat",
       "finalize": "Versiya vəziyyətini saxla və bitir",
       "uninstall_stop": "Flux və fon xidmətlərini dayandır",
@@ -2723,14 +2718,6 @@
       "installing": "Flux əsas xidmətləri quraşdırılır...",
       "unsupported_arch": "Əsas xidmətlərin hazır paketləri yalnız x86_64 üçün mövcuddur, keçilir.",
       "up_to_date": "-> Flux əsas xidmətləri {version} artıq quraşdırılıb."
-    },
-    "wallpapers": {
-      "downloading": "Fon şəkilləri paketi endirilir...",
-      "installing": "Fon şəkilləri quraşdırılır",
-      "up_to_date": "-> Fon şəkilləri paketi {version} artıq quraşdırılıb.",
-      "download_failed": "Fon şəkilləri paketi endirilə bilmədi, keçilir. Sonra github.com/ilyamiro/shell-wallpapers ünvanından endirə bilərsiniz.",
-      "extract_failed": "Fon şəkilləri arxivi açıla bilmədi, keçilir.",
-      "checksum_failed": "Fon şəkilləri paketinin endirilməsi yoxlama cəmi yoxlamasından keçmədi, keçilir."
     },
     "gamma": {
       "checksum_failed": "Mavi işıq filtrinin yüklənməsi yoxlama cəmi yoxlamasından keçmədi, keçilir.",

@@ -2564,7 +2564,6 @@
       "unsupported_compositor": "অসমর্থিত কম্পোজিটর",
       "menu_overview": "প্যাকেজ ইনস্টল ওভারভিউ ({count}টি কোর প্যাকেজ)",
       "menu_sddm": "SDDM লগইন ম্যানেজার",
-      "menu_wallpapers": "ওয়ালপেপার প্যাক",
       "menu_telemetry": "অ্যানোনিমাস টেলিমেট্রি",
       "menu_update": "আপডেট করুন",
       "menu_reinstall": "রি-ইনস্টল করুন",
@@ -2596,8 +2595,6 @@
       "status_no": "না",
       "status_wayland": "Wayland",
       "status_x11": "X11 / ডিফল্ট",
-      "status_full_pack": "ফুল প্যাক",
-      "status_random_pack": "৩টি অটোমেটিক",
       "status_none_selected": "কিছু সিলেক্ট করা হয়নি",
       "status_missing_count": "{missing}টি নেই",
       "status_all_installed": "সব ইনস্টল করা",
@@ -2650,7 +2647,6 @@
       "complete_version": "ভার্সন",
       "complete_compositors": "কম্পোজিটর",
       "complete_sddm": "SDDM",
-      "complete_wallpapers": "ওয়ালপেপার",
       "complete_duration": "মোট সময়",
       "btn_restart": "এখনই রিস্টার্ট করুন",
       "btn_exit": "শেলে বের হন",
@@ -2675,7 +2671,6 @@
       "core": "Flux কোর সার্ভিস ইনস্টল করুন",
       "deploy": "শেল ও কম্পোজিটর কনফিগ ডিপ্লয় করুন",
       "sddm": "SDDM ডিসপ্লে ম্যানেজার কনফিগার করুন",
-      "wallpapers": "ওয়ালপেপার প্যাক ইনস্টল করুন",
       "config": "সেটিংস ও সার্ভিস চালু করুন",
       "finalize": "ভার্সন স্ট্যাটাস সেভ করে শেষ করুন",
       "uninstall_stop": "Flux ও ডেমন বন্ধ করুন",
@@ -2741,14 +2736,6 @@
       "download_failed": "Flux কোর সার্ভিস ডাউনলোড করা যায়নি, স্কিপ করা হচ্ছে। পরে github.com/ilyamiro/serpantinum-core থেকে ইনস্টল করতে পারবেন।",
       "checksum_failed": "কোর সার্ভিস ডাউনলোডের চেকসাম ভেরিফিকেশন ব্যর্থ হয়েছে, স্কিপ করা হচ্ছে।",
       "unsupported_arch": "প্রিবিল্ট কোর সার্ভিস প্যাকেজ শুধু x86_64-এর জন্য আছে, স্কিপ করা হচ্ছে।"
-    },
-    "wallpapers": {
-      "downloading": "ওয়ালপেপার প্যাক ডাউনলোড হচ্ছে...",
-      "installing": "ওয়ালপেপার ইনস্টল হচ্ছে",
-      "up_to_date": "-> ওয়ালপেপার প্যাক {version} আগেই ইনস্টল করা আছে।",
-      "download_failed": "ওয়ালপেপার প্যাক ডাউনলোড করা যায়নি, স্কিপ করা হচ্ছে। পরে github.com/ilyamiro/shell-wallpapers থেকে ডাউনলোড করতে পারবেন।",
-      "extract_failed": "ওয়ালপেপার আর্কাইভ আনপ্যাক করা যায়নি, স্কিপ করা হচ্ছে।",
-      "checksum_failed": "ওয়ালপেপার প্যাক ডাউনলোডের চেকসাম ভেরিফিকেশন ব্যর্থ হয়েছে, স্কিপ করা হচ্ছে।"
     },
     "uninstall": {
       "stopping": "Flux ও এর ডেমনগুলো বন্ধ করা হচ্ছে...",

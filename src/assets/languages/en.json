@@ -2707,7 +2707,6 @@
       "unsupported_compositor": "Unsupported compositor",
       "menu_overview": "Package installation overview ({count} core packages)",
       "menu_sddm": "SDDM login manager",
-      "menu_wallpapers": "Wallpaper pack",
       "menu_telemetry": "Anonymous telemetry",
       "menu_update": "Update",
       "menu_reinstall": "Reinstall",
@@ -2739,8 +2738,6 @@
       "status_no": "No",
       "status_wayland": "Wayland",
       "status_x11": "X11 / default",
-      "status_full_pack": "Full pack",
-      "status_random_pack": "3 random",
       "status_none_selected": "None selected",
       "status_missing_count": "{missing} missing",
       "status_all_installed": "All installed",
@@ -2793,7 +2790,6 @@
       "complete_version": "Version",
       "complete_compositors": "Compositors",
       "complete_sddm": "SDDM",
-      "complete_wallpapers": "Wallpapers",
       "complete_duration": "Elapsed time",
       "btn_restart": "Restart now",
       "btn_exit": "Exit to shell",
@@ -2837,7 +2833,7 @@
       "core": "Install Flux core services",
       "deploy": "Deploy shell and compositor configs",
       "sddm": "Configure SDDM display manager",
-      "wallpapers": "Install wallpaper pack",
+      "wallpapers": "Download a wallpaper",
       "config": "Initialize settings and services",
       "finalize": "Save version state and finish",
       "uninstall_stop": "Stop Flux and daemons",
@@ -2912,12 +2908,10 @@
       "unsupported_arch": "Prebuilt core services packages exist only for x86_64, skipping."
     },
     "wallpapers": {
-      "downloading": "Downloading wallpaper pack...",
-      "installing": "Installing wallpapers",
-      "up_to_date": "-> Wallpaper pack {version} is already installed.",
-      "download_failed": "Could not download the wallpaper pack, skipping. You can download it later from github.com/ilyamiro/shell-wallpapers.",
-      "extract_failed": "Could not unpack the wallpaper archive, skipping.",
-      "checksum_failed": "Wallpaper pack download failed its checksum check, skipping."
+      "downloading": "Downloading a wallpaper from Wallhalla...",
+      "installed": "Wallpaper ready: {name}",
+      "already_present": "-> Your wallpaper folder already has images, nothing to download.",
+      "download_failed": "Could not download a wallpaper from Wallhalla, skipping. Pick one later from the Wallhalla tab of the wallpaper picker."
     },
     "uninstall": {
       "stopping": "Stopping Flux and its daemons...",

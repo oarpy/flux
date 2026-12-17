@@ -949,7 +949,6 @@
       "unsupported_compositor": "Nieobsługiwany kompozytor",
       "menu_overview": "Przegląd instalacji pakietów ({count} głównych pakietów)",
       "menu_sddm": "Menedżer logowania SDDM",
-      "menu_wallpapers": "Pakiet tapet",
       "menu_telemetry": "Anonimowa telemetria",
       "menu_update": "Aktualizuj",
       "menu_reinstall": "Zainstaluj ponownie",
@@ -981,8 +980,6 @@
       "status_no": "Nie",
       "status_wayland": "Wayland",
       "status_x11": "X11 / domyślny",
-      "status_full_pack": "Pełny pakiet",
-      "status_random_pack": "3 losowe",
       "status_none_selected": "Nie wybrano",
       "status_missing_count": "Brakuje: {missing}",
       "status_all_installed": "Wszystkie zainstalowane",
@@ -1035,7 +1032,6 @@
       "complete_version": "Wersja",
       "complete_compositors": "Kompozytory",
       "complete_sddm": "SDDM",
-      "complete_wallpapers": "Tapety",
       "complete_duration": "Czas trwania",
       "btn_restart": "Uruchom ponownie teraz",
       "btn_exit": "Wyjdź do powłoki",
@@ -1060,7 +1056,6 @@
       "core": "Zainstaluj usługi podstawowe Flux",
       "deploy": "Wdróż konfiguracje powłoki i kompozytorów",
       "sddm": "Skonfiguruj menedżer logowania SDDM",
-      "wallpapers": "Zainstaluj pakiet tapet",
       "config": "Zainicjuj ustawienia i usługi",
       "finalize": "Zapisz stan wersji i zakończ",
       "uninstall_stop": "Zatrzymaj Flux i demony",
@@ -1108,14 +1103,6 @@
       "installing": "Instalowanie usług podstawowych Flux...",
       "unsupported_arch": "Gotowe pakiety usług podstawowych istnieją tylko dla x86_64, pomijanie.",
       "up_to_date": "-> Usługi podstawowe Flux {version} są już zainstalowane."
-    },
-    "wallpapers": {
-      "downloading": "Pobieranie pakietu tapet...",
-      "installing": "Instalowanie tapet",
-      "up_to_date": "-> Pakiet tapet {version} jest już zainstalowany.",
-      "download_failed": "Nie można pobrać pakietu tapet, pomijanie. Możesz pobrać go później z github.com/ilyamiro/shell-wallpapers.",
-      "extract_failed": "Nie można rozpakować archiwum tapet, pomijanie.",
-      "checksum_failed": "Pobrany pakiet tapet nie przeszedł weryfikacji sumy kontrolnej, pomijanie."
     },
     "gamma": {
       "checksum_failed": "Pobrany filtr światła niebieskiego nie przeszedł weryfikacji sumy kontrolnej, pomijanie.",

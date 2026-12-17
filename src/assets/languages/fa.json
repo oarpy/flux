@@ -2564,7 +2564,6 @@
       "unsupported_compositor": "کامپوزیتور پشتیبانی‌نشده",
       "menu_overview": "نمای کلی نصب بسته‌ها ({count} بسته اصلی)",
       "menu_sddm": "مدیر ورود SDDM",
-      "menu_wallpapers": "بسته تصاویر پس‌زمینه",
       "menu_telemetry": "داده‌سنجی ناشناس",
       "menu_update": "به‌روزرسانی",
       "menu_reinstall": "نصب مجدد",
@@ -2596,8 +2595,6 @@
       "status_no": "خیر",
       "status_wayland": "Wayland",
       "status_x11": "X11 / پیش‌فرض",
-      "status_full_pack": "بسته کامل",
-      "status_random_pack": "۳ مورد تصادفی",
       "status_none_selected": "هیچ‌کدام انتخاب نشده",
       "status_missing_count": "{missing} ناموجود",
       "status_all_installed": "همه نصب شده‌اند",
@@ -2650,7 +2647,6 @@
       "complete_version": "نسخه",
       "complete_compositors": "کامپوزیتورها",
       "complete_sddm": "SDDM",
-      "complete_wallpapers": "تصاویر پس‌زمینه",
       "complete_duration": "زمان سپری‌شده",
       "btn_restart": "بازراه‌اندازی اکنون",
       "btn_exit": "خروج به خط فرمان",
@@ -2675,7 +2671,6 @@
       "core": "نصب سرویس‌های اصلی Flux",
       "deploy": "استقرار پیکربندی‌های پوسته و کامپوزیتور",
       "sddm": "پیکربندی مدیر نمایش SDDM",
-      "wallpapers": "نصب بسته تصاویر پس‌زمینه",
       "config": "مقداردهی اولیه تنظیمات و سرویس‌ها",
       "finalize": "ذخیره وضعیت نسخه و پایان",
       "uninstall_stop": "توقف Flux و سرویس‌های پس‌زمینه",
@@ -2723,14 +2718,6 @@
       "installing": "در حال نصب سرویس‌های اصلی Flux...",
       "unsupported_arch": "بسته‌های از پیش ساخته‌شده سرویس‌های اصلی فقط برای x86_64 وجود دارند، نادیده گرفته می‌شود.",
       "up_to_date": "-> سرویس‌های اصلی Flux {version} از قبل نصب شده‌اند."
-    },
-    "wallpapers": {
-      "downloading": "در حال بارگیری بسته پس‌زمینه‌ها...",
-      "installing": "در حال نصب پس‌زمینه‌ها",
-      "up_to_date": "-> بسته پس‌زمینه‌ها {version} از قبل نصب شده است.",
-      "download_failed": "دانلود بسته پس‌زمینه‌ها ممکن نشد، نادیده گرفته می‌شود. می‌توانید بعداً آن را از github.com/ilyamiro/shell-wallpapers دانلود کنید.",
-      "extract_failed": "باز کردن آرشیو پس‌زمینه‌ها ممکن نشد، نادیده گرفته می‌شود.",
-      "checksum_failed": "دانلود بسته پس‌زمینه‌ها در بررسی چک‌سام رد شد، نادیده گرفته می‌شود."
     },
     "gamma": {
       "checksum_failed": "دانلود فیلتر نور آبی در بررسی چک‌سام رد شد، نادیده گرفته می‌شود.",

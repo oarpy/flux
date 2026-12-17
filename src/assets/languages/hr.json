@@ -2564,7 +2564,6 @@
       "unsupported_compositor": "Nepodržani upravitelj kompozicije",
       "menu_overview": "Pregled instalacije paketa ({count} osnovnih paketa)",
       "menu_sddm": "Upravitelj prijave SDDM",
-      "menu_wallpapers": "Paket pozadina",
       "menu_telemetry": "Anonimna telemetrija",
       "menu_update": "Ažuriranje",
       "menu_reinstall": "Ponovno instaliraj",
@@ -2596,8 +2595,6 @@
       "status_no": "Ne",
       "status_wayland": "Wayland",
       "status_x11": "X11 / zadano",
-      "status_full_pack": "Cijeli paket",
-      "status_random_pack": "3 nasumične",
       "status_none_selected": "Ništa nije odabrano",
       "status_missing_count": "{missing} nedostaje",
       "status_all_installed": "Sve je instalirano",
@@ -2650,7 +2647,6 @@
       "complete_version": "Verzija",
       "complete_compositors": "Kompozitori",
       "complete_sddm": "SDDM",
-      "complete_wallpapers": "Pozadine",
       "complete_duration": "Proteklo vrijeme",
       "btn_restart": "Ponovno pokreni sada",
       "btn_exit": "Izađi u ljusku",
@@ -2724,14 +2720,6 @@
       "checksum_failed": "Provjera kontrolnog zbroja preuzimanja osnovnih servisa nije uspjela.",
       "unsupported_arch": "Unaprijed izgrađeni osnovni servisi dostupni su samo za x86_64; preskače se."
     },
-    "wallpapers": {
-      "downloading": "Preuzimanje paketa pozadina...",
-      "installing": "Instaliranje pozadina",
-      "up_to_date": "-> Paket pozadina {version} već je instaliran.",
-      "download_failed": "Nije moguće preuzeti paket pozadina; preskače se. Možete ga naknadno preuzeti s github.com/ilyamiro/shell-wallpapers.",
-      "extract_failed": "Nije moguće raspakirati arhivu pozadina; preskače se.",
-      "checksum_failed": "Provjera kontrolnog zbroja preuzetog paketa pozadina nije uspjela; preskače se."
-    },
     "uninstall": {
       "stopping": "Zaustavljanje Fluxa i njegovih servisa...",
       "resetting": "Vraćanje tema aplikacija na zadane postavke sustava...",
@@ -2749,7 +2737,6 @@
       "core": "Instaliraj osnovne servise Flux",
       "deploy": "Postavi ljusku i konfiguracije kompozitora",
       "sddm": "Konfiguriraj upravitelj prijave SDDM",
-      "wallpapers": "Instaliraj paket pozadina",
       "config": "Inicijaliziraj postavke i servise",
       "finalize": "Spremi stanje verzije i završi",
       "uninstall_stop": "Zaustavi Flux i pozadinske servise",

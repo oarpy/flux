@@ -2564,7 +2564,6 @@
       "unsupported_compositor": "Kompositor tidak didukung",
       "menu_overview": "Ringkasan instalasi paket ({count} paket inti)",
       "menu_sddm": "Manajer login SDDM",
-      "menu_wallpapers": "Paket gambar latar",
       "menu_telemetry": "Telemetri anonim",
       "menu_update": "Perbarui",
       "menu_reinstall": "Instal ulang",
@@ -2596,8 +2595,6 @@
       "status_no": "Tidak",
       "status_wayland": "Wayland",
       "status_x11": "X11 / bawaan",
-      "status_full_pack": "Paket lengkap",
-      "status_random_pack": "3 acak",
       "status_none_selected": "Belum ada yang dipilih",
       "status_missing_count": "{missing} hilang",
       "status_all_installed": "Semua terinstal",
@@ -2650,7 +2647,6 @@
       "complete_version": "Versi",
       "complete_compositors": "Kompositor",
       "complete_sddm": "SDDM",
-      "complete_wallpapers": "Gambar latar",
       "complete_duration": "Waktu berlalu",
       "btn_restart": "Mulai ulang sekarang",
       "btn_exit": "Keluar ke shell",
@@ -2706,14 +2702,6 @@
       "unsupported_arch": "Paket prakompilasi layanan inti hanya tersedia untuk x86_64, dilewati.",
       "up_to_date": "-> Layanan inti Flux {version} sudah terpasang."
     },
-    "wallpapers": {
-      "downloading": "Mengunduh paket gambar latar...",
-      "installing": "Memasang gambar latar",
-      "up_to_date": "-> Paket gambar latar {version} sudah terpasang.",
-      "download_failed": "Tidak dapat mengunduh paket gambar latar, dilewati. Anda dapat mengunduhnya nanti dari github.com/ilyamiro/shell-wallpapers.",
-      "extract_failed": "Tidak dapat membongkar arsip gambar latar, dilewati.",
-      "checksum_failed": "Unduhan paket gambar latar gagal pemeriksaan checksum, dilewati."
-    },
     "gamma": {
       "checksum_failed": "Unduhan filter cahaya biru gagal pemeriksaan checksum, dilewati.",
       "download_failed": "Tidak dapat mengunduh filter cahaya biru Flux, dilewati. Anda dapat memasangnya nanti dari github.com/ilyamiro/serpantinum-gamma.",
@@ -2749,7 +2737,6 @@
       "core": "Instal layanan inti Flux",
       "deploy": "Terapkan shell dan konfigurasi kompositor",
       "sddm": "Konfigurasikan manajer tampilan SDDM",
-      "wallpapers": "Instal paket gambar latar",
       "config": "Inisialisasi pengaturan dan layanan",
       "finalize": "Simpan status versi dan selesaikan",
       "uninstall_stop": "Hentikan Flux dan daemon",

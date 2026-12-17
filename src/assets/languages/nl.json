@@ -2564,7 +2564,6 @@
       "unsupported_compositor": "Niet-ondersteunde compositor",
       "menu_overview": "Overzicht pakketinstallatie ({count} basispakketten)",
       "menu_sddm": "SDDM-inlogbeheerder",
-      "menu_wallpapers": "Achtergrondpakket",
       "menu_telemetry": "Anonieme telemetrie",
       "menu_update": "Bijwerken",
       "menu_reinstall": "Opnieuw installeren",
@@ -2596,8 +2595,6 @@
       "status_no": "Nee",
       "status_wayland": "Wayland",
       "status_x11": "X11 / standaard",
-      "status_full_pack": "Volledig pakket",
-      "status_random_pack": "3 willekeurig",
       "status_none_selected": "Geen geselecteerd",
       "status_missing_count": "{missing} ontbrekend",
       "status_all_installed": "Alles geïnstalleerd",
@@ -2650,7 +2647,6 @@
       "complete_version": "Versie",
       "complete_compositors": "Compositors",
       "complete_sddm": "SDDM",
-      "complete_wallpapers": "Achtergronden",
       "complete_duration": "Verstreken tijd",
       "btn_restart": "Nu opnieuw opstarten",
       "btn_exit": "Terug naar shell",
@@ -2675,7 +2671,6 @@
       "core": "Flux-kernservices installeren",
       "deploy": "Shell- en compositorconfiguraties uitrollen",
       "sddm": "SDDM-inlogbeheerder configureren",
-      "wallpapers": "Achtergrondpakket installeren",
       "config": "Instellingen en services initialiseren",
       "finalize": "Versiestatus opslaan en afronden",
       "uninstall_stop": "Flux en daemons stoppen",
@@ -2723,14 +2718,6 @@
       "installing": "Flux-kernservices worden geïnstalleerd...",
       "unsupported_arch": "Vooraf gebouwde pakketten van de kernservices bestaan alleen voor x86_64, wordt overgeslagen.",
       "up_to_date": "-> Flux-kernservices {version} zijn al geïnstalleerd."
-    },
-    "wallpapers": {
-      "downloading": "Achtergrondpakket downloaden...",
-      "installing": "Achtergronden installeren",
-      "up_to_date": "-> Achtergrondpakket {version} is al geïnstalleerd.",
-      "download_failed": "Kon het achtergrondpakket niet downloaden, wordt overgeslagen. Je kunt het later downloaden via github.com/ilyamiro/shell-wallpapers.",
-      "extract_failed": "Kon het achtergrondarchief niet uitpakken, wordt overgeslagen.",
-      "checksum_failed": "De download van het achtergrondpakket is niet door de checksumcontrole gekomen, wordt overgeslagen."
     },
     "gamma": {
       "checksum_failed": "De download van het blauwlichtfilter is niet door de checksumcontrole gekomen, wordt overgeslagen.",

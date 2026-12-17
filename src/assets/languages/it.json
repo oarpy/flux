@@ -2564,7 +2564,6 @@
       "unsupported_compositor": "Compositor non supportato",
       "menu_overview": "Panoramica installazione pacchetti ({count} pacchetti base)",
       "menu_sddm": "Gestore accessi SDDM",
-      "menu_wallpapers": "Pacchetto sfondi",
       "menu_telemetry": "Telemetria anonima",
       "menu_update": "Aggiorna",
       "menu_reinstall": "Reinstalla",
@@ -2596,8 +2595,6 @@
       "status_no": "No",
       "status_wayland": "Wayland",
       "status_x11": "X11 / predefinito",
-      "status_full_pack": "Pacchetto completo",
-      "status_random_pack": "3 casuali",
       "status_none_selected": "Nessuno selezionato",
       "status_missing_count": "{missing} mancanti",
       "status_all_installed": "Tutti installati",
@@ -2650,7 +2647,6 @@
       "complete_version": "Versione",
       "complete_compositors": "Compositor",
       "complete_sddm": "SDDM",
-      "complete_wallpapers": "Sfondi",
       "complete_duration": "Tempo trascorso",
       "btn_restart": "Riavvia ora",
       "btn_exit": "Esci alla shell",
@@ -2706,14 +2702,6 @@
       "unsupported_arch": "I pacchetti precompilati dei servizi principali esistono solo per x86_64, saltato.",
       "up_to_date": "-> I servizi principali di Flux {version} sono già installati."
     },
-    "wallpapers": {
-      "downloading": "Scaricamento del pacchetto di sfondi...",
-      "installing": "Installazione degli sfondi",
-      "up_to_date": "-> Il pacchetto di sfondi {version} è già installato.",
-      "download_failed": "Impossibile scaricare il pacchetto di sfondi, saltato. Puoi scaricarlo più tardi da github.com/ilyamiro/shell-wallpapers.",
-      "extract_failed": "Impossibile estrarre l'archivio degli sfondi, saltato.",
-      "checksum_failed": "Il download del pacchetto di sfondi non ha superato il controllo del checksum, saltato."
-    },
     "gamma": {
       "checksum_failed": "Il download del filtro luce blu non ha superato il controllo del checksum, saltato.",
       "download_failed": "Impossibile scaricare il filtro luce blu di Flux, saltato. Puoi installarlo più tardi da github.com/ilyamiro/serpantinum-gamma.",
@@ -2749,7 +2737,6 @@
       "core": "Installa i servizi principali di Flux",
       "deploy": "Distribuisci la shell e le configurazioni dei compositor",
       "sddm": "Configura il display manager SDDM",
-      "wallpapers": "Installa il pacchetto sfondi",
       "config": "Inizializza impostazioni e servizi",
       "finalize": "Salva lo stato della versione e concludi",
       "uninstall_stop": "Arresta Flux e i demoni",

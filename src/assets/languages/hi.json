@@ -2564,7 +2564,6 @@
       "unsupported_compositor": "असमर्थित कंपोज़िटर",
       "menu_overview": "पैकेज इंस्टॉलेशन अवलोकन ({count} कोर पैकेज)",
       "menu_sddm": "SDDM लॉगिन मैनेजर",
-      "menu_wallpapers": "वॉलपेपर पैक",
       "menu_telemetry": "गुमनाम टेलीमेट्री",
       "menu_update": "अपडेट करें",
       "menu_reinstall": "पुनः इंस्टॉल करें",
@@ -2596,8 +2595,6 @@
       "status_no": "नहीं",
       "status_wayland": "Wayland",
       "status_x11": "X11 / डिफ़ॉल्ट",
-      "status_full_pack": "पूरा पैक",
-      "status_random_pack": "3 रैंडम",
       "status_none_selected": "कोई नहीं चुना गया",
       "status_missing_count": "{missing} अनुपलब्ध",
       "status_all_installed": "सभी इंस्टॉल हैं",
@@ -2650,7 +2647,6 @@
       "complete_version": "संस्करण",
       "complete_compositors": "कंपोज़िटर",
       "complete_sddm": "SDDM",
-      "complete_wallpapers": "वॉलपेपर",
       "complete_duration": "बीता हुआ समय",
       "btn_restart": "अभी रीस्टार्ट करें",
       "btn_exit": "शेल पर बाहर निकलें",
@@ -2706,14 +2702,6 @@
       "unsupported_arch": "मुख्य सेवाओं के पहले से बने पैकेज केवल x86_64 के लिए उपलब्ध हैं, छोड़ा जा रहा है।",
       "up_to_date": "-> Flux मुख्य सेवाएँ {version} पहले से इंस्टॉल हैं।"
     },
-    "wallpapers": {
-      "downloading": "वॉलपेपर पैक डाउनलोड हो रहा है...",
-      "installing": "वॉलपेपर इंस्टॉल हो रहे हैं",
-      "up_to_date": "-> वॉलपेपर पैक {version} पहले से इंस्टॉल है।",
-      "download_failed": "वॉलपेपर पैक डाउनलोड नहीं हो सका, छोड़ा जा रहा है। आप इसे बाद में github.com/ilyamiro/shell-wallpapers से डाउनलोड कर सकते हैं।",
-      "extract_failed": "वॉलपेपर आर्काइव अनपैक नहीं हो सका, छोड़ा जा रहा है।",
-      "checksum_failed": "वॉलपेपर पैक का डाउनलोड चेकसम जाँच में विफल रहा, छोड़ा जा रहा है।"
-    },
     "gamma": {
       "checksum_failed": "ब्लू लाइट फ़िल्टर का डाउनलोड चेकसम जाँच में विफल रहा, छोड़ा जा रहा है।",
       "download_failed": "Flux ब्लू लाइट फ़िल्टर डाउनलोड नहीं हो सका, छोड़ा जा रहा है। आप इसे बाद में github.com/ilyamiro/serpantinum-gamma से इंस्टॉल कर सकते हैं।",
@@ -2749,7 +2737,6 @@
       "core": "Flux मुख्य सेवाएँ इंस्टॉल करें",
       "deploy": "शेल और कंपोज़िटर कॉन्फ़िगरेशन तैनात करें",
       "sddm": "SDDM डिस्प्ले मैनेजर कॉन्फ़िगर करें",
-      "wallpapers": "वॉलपेपर पैक इंस्टॉल करें",
       "config": "सेटिंग्स और सेवाएँ प्रारंभ करें",
       "finalize": "संस्करण स्थिति सहेजें और समाप्त करें",
       "uninstall_stop": "Flux और डेमन रोकें",

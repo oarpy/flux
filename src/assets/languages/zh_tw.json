@@ -2564,7 +2564,6 @@
       "unsupported_compositor": "不支援的合成器",
       "menu_overview": "套件安裝概覽（{count} 個核心套件）",
       "menu_sddm": "SDDM 登入管理器",
-      "menu_wallpapers": "桌布包",
       "menu_telemetry": "匿名遙測",
       "menu_update": "更新",
       "menu_reinstall": "重新安裝",
@@ -2596,8 +2595,6 @@
       "status_no": "否",
       "status_wayland": "Wayland",
       "status_x11": "X11 / 預設",
-      "status_full_pack": "完整包",
-      "status_random_pack": "隨機 3 張",
       "status_none_selected": "尚未選取",
       "status_missing_count": "缺少 {missing} 個",
       "status_all_installed": "全部已安裝",
@@ -2650,7 +2647,6 @@
       "complete_version": "版本",
       "complete_compositors": "合成器",
       "complete_sddm": "SDDM",
-      "complete_wallpapers": "桌布",
       "complete_duration": "耗時",
       "btn_restart": "立即重新開機",
       "btn_exit": "結束至 Shell",
@@ -2706,14 +2702,6 @@
       "unsupported_arch": "預先編譯的核心服務套件僅提供 x86_64 版本，已略過。",
       "up_to_date": "-> Flux 核心服務 {version} 已安裝。"
     },
-    "wallpapers": {
-      "downloading": "正在下載桌布套件...",
-      "installing": "正在安裝桌布",
-      "up_to_date": "-> 桌布套件 {version} 已安裝。",
-      "download_failed": "無法下載桌布套件，已略過。您可以稍後從 github.com/ilyamiro/shell-wallpapers 下載。",
-      "extract_failed": "無法解壓縮桌布封存檔，已略過。",
-      "checksum_failed": "桌布套件下載未通過檢查碼驗證，已略過。"
-    },
     "gamma": {
       "checksum_failed": "藍光濾鏡下載未通過檢查碼驗證，已略過。",
       "download_failed": "無法下載 Flux 藍光濾鏡，已略過。您可以稍後從 github.com/ilyamiro/serpantinum-gamma 安裝。",
@@ -2749,7 +2737,6 @@
       "core": "安裝 Flux 核心服務",
       "deploy": "部署 Shell 與合成器設定",
       "sddm": "設定 SDDM 顯示管理器",
-      "wallpapers": "安裝桌布包",
       "config": "初始化設定與服務",
       "finalize": "儲存版本狀態並完成",
       "uninstall_stop": "停止 Flux 及其常駐程式",

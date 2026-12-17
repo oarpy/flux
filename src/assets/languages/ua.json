@@ -2565,7 +2565,6 @@
       "unsupported_compositor": "Непідтримуваний композитор",
       "menu_overview": "Огляд встановлення пакетів ({count} основних пакетів)",
       "menu_sddm": "Дисплейний менеджер SDDM",
-      "menu_wallpapers": "Набір шпалер",
       "menu_telemetry": "Анонімна телеметрія",
       "menu_update": "Оновити",
       "menu_reinstall": "Перевстановити",
@@ -2597,8 +2596,6 @@
       "status_no": "Ні",
       "status_wayland": "Wayland",
       "status_x11": "X11 / за замовчуванням",
-      "status_full_pack": "Повний набір",
-      "status_random_pack": "3 випадкові",
       "status_none_selected": "Нічого не обрано",
       "status_missing_count": "{missing} відсутньо",
       "status_all_installed": "Усі встановлено",
@@ -2651,7 +2648,6 @@
       "complete_version": "Версія",
       "complete_compositors": "Композитори",
       "complete_sddm": "SDDM",
-      "complete_wallpapers": "Шпалери",
       "complete_duration": "Витрачений час",
       "btn_restart": "Перезавантажити зараз",
       "btn_exit": "Вийти в оболонку",
@@ -2707,14 +2703,6 @@
       "unsupported_arch": "Готові пакети основних служб існують лише для x86_64, пропуск.",
       "up_to_date": "-> Основні служби Flux {version} уже встановлено."
     },
-    "wallpapers": {
-      "downloading": "Завантаження набору шпалер...",
-      "installing": "Встановлення шпалер",
-      "up_to_date": "-> Набір шпалер {version} уже встановлено.",
-      "download_failed": "Не вдалося завантажити набір шпалер, пропуск. Ви можете завантажити його пізніше з github.com/ilyamiro/shell-wallpapers.",
-      "extract_failed": "Не вдалося розпакувати архів зі шпалерами, пропуск.",
-      "checksum_failed": "Завантажений набір шпалер не пройшов перевірку контрольної суми, пропуск."
-    },
     "gamma": {
       "checksum_failed": "Завантажений фільтр синього світла не пройшов перевірку контрольної суми, пропуск.",
       "download_failed": "Не вдалося завантажити фільтр синього світла Flux, пропуск. Ви можете встановити його пізніше з github.com/ilyamiro/serpantinum-gamma.",
@@ -2750,7 +2738,6 @@
       "core": "Встановити основні служби Flux",
       "deploy": "Розгорнути конфігурації оболонки та композиторів",
       "sddm": "Налаштувати дисплейний менеджер SDDM",
-      "wallpapers": "Встановити набір шпалер",
       "config": "Ініціалізувати налаштування та служби",
       "finalize": "Зберегти стан версії та завершити",
       "uninstall_stop": "Зупинити Flux і фонові служби",

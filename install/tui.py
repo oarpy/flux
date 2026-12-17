@@ -1132,14 +1132,10 @@ class PreviewSimulator:
         dep_events.append((0.25, "[ INFO ] Downloading Iosevka Nerd Font...", 0.92, "Iosevka Nerd Font"))
         dep_events.append((0.20, "[ OK ] Font cache and Qt icon theme configured.", 1.0, ""))
 
-        wp_total = 24 if self.state.install_full_wallpapers else 3
-        wp_events = [(0.24, "[ INFO ] Downloading wallpaper pack...", 0.05, "downloading")]
-        step_inc = max(1, wp_total // 6)
-        for cur in range(step_inc, wp_total + 1, step_inc):
-            c = min(cur, wp_total)
-            wp_events.append((0.18, f"[ INFO ] Installing wallpapers ({c}/{wp_total})", c / wp_total, f"{c}/{wp_total}"))
-        if wp_total % step_inc != 0:
-            wp_events.append((0.15, f"[ INFO ] Installing wallpapers ({wp_total}/{wp_total})", 1.0, f"{wp_total}/{wp_total}"))
+        wp_events = [
+            (0.24, "[ INFO ] Downloading a wallpaper from Wallhalla...", 0.10, "Wallhalla"),
+            (0.40, "[ OK ] Wallpaper ready: starlit-meadow.png", 1.0, "starlit-meadow.png"),
+        ]
 
         comps = ", ".join(self.state.selected_compositors) or "hyprland"
         return {
@@ -1668,11 +1664,6 @@ class InstallerTUI:
             (self.t("installer.ui.packages_row"), pkg_meta, f"{self.t('installer.ui.action_inspect')} ›"),
             (self.t("installer.ui.compositors_row"), comp_meta, f"{self.t('installer.ui.action_configure')} ›"),
             (self.t("installer.ui.menu_sddm"), sddm_meta, f"{self.t('installer.ui.action_configure')} ›"),
-            (
-                self.t("installer.ui.menu_wallpapers"),
-                self.render_pill_toggle(self.state.install_full_wallpapers, self.t("installer.ui.status_full_pack"), self.t("installer.ui.status_random_pack")),
-                self.t("installer.ui.action_toggle"),
-            ),
             (
                 self.t("installer.ui.menu_telemetry"),
                 self.render_pill_toggle(self.state.enable_telemetry, self.t("installer.ui.status_enabled"), self.t("installer.ui.status_disabled")),
@@ -2426,14 +2417,12 @@ class InstallerTUI:
             if self.state.opt_sddm
             else self.t("installer.ui.status_disabled")
         )
-        wp_s = self.t("installer.ui.status_full_pack") if self.state.install_full_wallpapers else self.t("installer.ui.status_random_pack")
         summary_rows = []
         if not compact:
             summary_rows.append((self.t("installer.ui.complete_version"), th.style(f"v{self.state.target_version}", fg=th.c_accent, bold=True) + th.style(f"  {self.state.target_commit}", fg=th.c_dim)))
         summary_rows += [
             (self.t("installer.ui.complete_compositors"), self.compositor_names() or "–"),
             (self.t("installer.ui.complete_sddm"), sddm_s),
-            (self.t("installer.ui.complete_wallpapers"), wp_s),
             (self.t("installer.ui.complete_duration"), format_duration(self.run_total_duration).strip()),
         ]
         if self.steps and not compact:
@@ -3142,11 +3131,6 @@ class InstallerTUI:
         if key == "4":
             self.main_focus_section = "config"
             self.main_config_idx = 3
-            self.state.install_full_wallpapers = not self.state.install_full_wallpapers
-            return True
-        if key == "5":
-            self.main_focus_section = "config"
-            self.main_config_idx = 4
             self.state.enable_telemetry = not self.state.enable_telemetry
             return True
         if key == "6":
@@ -3174,7 +3158,7 @@ class InstallerTUI:
                     self.main_focus_section = "actions"
                     self.main_action_idx = min(self.main_action_idx, len(actions) - 1)
             elif key in ("DOWN", "j", "J"):
-                if self.main_config_idx < 4:
+                if self.main_config_idx < 3:
                     self.main_config_idx += 1
                 else:
                     self.main_focus_section = "actions"
@@ -3184,8 +3168,6 @@ class InstallerTUI:
                 self.main_action_idx = 0
             elif key in ("LEFT", "RIGHT", "h", "H", "l", "L"):
                 if self.main_config_idx == 3:
-                    self.state.install_full_wallpapers = not self.state.install_full_wallpapers
-                elif self.main_config_idx == 4:
                     self.state.enable_telemetry = not self.state.enable_telemetry
                 elif key in ("RIGHT", "l", "L"):
                     self._activate_main_config()
@@ -3194,7 +3176,7 @@ class InstallerTUI:
         else:
             if key in ("UP", "k", "K"):
                 self.main_focus_section = "config"
-                self.main_config_idx = 4
+                self.main_config_idx = 3
             elif key in ("DOWN", "j", "J"):
                 self.main_focus_section = "config"
                 self.main_config_idx = 0
@@ -3226,8 +3208,6 @@ class InstallerTUI:
             self.sddm_cursor = 0
             self.screen = "sddm"
         elif self.main_config_idx == 3:
-            self.state.install_full_wallpapers = not self.state.install_full_wallpapers
-        elif self.main_config_idx == 4:
             self.state.enable_telemetry = not self.state.enable_telemetry
 
     def open_packages(self):

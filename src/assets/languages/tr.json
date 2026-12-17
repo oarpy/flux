@@ -2564,7 +2564,6 @@
       "unsupported_compositor": "Desteklenmeyen birleştirici",
       "menu_overview": "Paket kurulumuna genel bakış ({count} temel paket)",
       "menu_sddm": "SDDM giriş yöneticisi",
-      "menu_wallpapers": "Duvar kâğıdı paketi",
       "menu_telemetry": "Anonim telemetri",
       "menu_update": "Güncelle",
       "menu_reinstall": "Yeniden yükle",
@@ -2596,8 +2595,6 @@
       "status_no": "Hayır",
       "status_wayland": "Wayland",
       "status_x11": "X11 / varsayılan",
-      "status_full_pack": "Tam paket",
-      "status_random_pack": "3 rastgele",
       "status_none_selected": "Hiçbiri seçilmedi",
       "status_missing_count": "{missing} eksik",
       "status_all_installed": "Tümü yüklü",
@@ -2650,7 +2647,6 @@
       "complete_version": "Sürüm",
       "complete_compositors": "Birleştiriciler",
       "complete_sddm": "SDDM",
-      "complete_wallpapers": "Duvar kâğıtları",
       "complete_duration": "Geçen süre",
       "btn_restart": "Şimdi yeniden başlat",
       "btn_exit": "Kabuğa çık",
@@ -2706,14 +2702,6 @@
       "unsupported_arch": "Hazır çekirdek hizmet paketleri yalnızca x86_64 için mevcut, atlanıyor.",
       "up_to_date": "-> Flux çekirdek hizmetleri {version} zaten kurulu."
     },
-    "wallpapers": {
-      "downloading": "Duvar kâğıdı paketi indiriliyor...",
-      "installing": "Duvar kâğıtları kuruluyor",
-      "up_to_date": "-> Duvar kâğıdı paketi {version} zaten kurulu.",
-      "download_failed": "Duvar kâğıdı paketi indirilemedi, atlanıyor. Daha sonra github.com/ilyamiro/shell-wallpapers adresinden indirebilirsiniz.",
-      "extract_failed": "Duvar kâğıdı arşivi açılamadı, atlanıyor.",
-      "checksum_failed": "Duvar kâğıdı paketi indirmesi sağlama toplamı denetimini geçemedi, atlanıyor."
-    },
     "gamma": {
       "checksum_failed": "Mavi ışık filtresi indirmesi sağlama toplamı denetimini geçemedi, atlanıyor.",
       "download_failed": "Flux mavi ışık filtresi indirilemedi, atlanıyor. Daha sonra github.com/ilyamiro/serpantinum-gamma adresinden kurabilirsiniz.",
@@ -2749,7 +2737,6 @@
       "core": "Flux çekirdek hizmetlerini kur",
       "deploy": "Kabuk ve birleştirici yapılandırmalarını dağıt",
       "sddm": "SDDM giriş yöneticisini yapılandır",
-      "wallpapers": "Duvar kâğıdı paketini kur",
       "config": "Ayarları ve hizmetleri başlat",
       "finalize": "Sürüm durumunu kaydet ve bitir",
       "uninstall_stop": "Flux ve arka plan hizmetlerini durdur",

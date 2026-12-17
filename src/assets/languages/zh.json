@@ -2564,7 +2564,6 @@
       "unsupported_compositor": "不支持的合成器",
       "menu_overview": "软件包安装概览 ({count} 个核心包)",
       "menu_sddm": "SDDM 登录管理器",
-      "menu_wallpapers": "壁纸包",
       "menu_telemetry": "匿名遥测",
       "menu_update": "更新",
       "menu_reinstall": "重新安装",
@@ -2596,8 +2595,6 @@
       "status_no": "否",
       "status_wayland": "Wayland",
       "status_x11": "X11 / 默认",
-      "status_full_pack": "完整包",
-      "status_random_pack": "随机 3 张",
       "status_none_selected": "尚未选择",
       "status_missing_count": "缺失 {missing} 个",
       "status_all_installed": "全部已安装",
@@ -2650,7 +2647,6 @@
       "complete_version": "版本",
       "complete_compositors": "合成器",
       "complete_sddm": "SDDM",
-      "complete_wallpapers": "壁纸",
       "complete_duration": "耗时",
       "btn_restart": "立即重启",
       "btn_exit": "退出到 Shell",
@@ -2706,14 +2702,6 @@
       "unsupported_arch": "预编译的核心服务包仅提供 x86_64 版本，已跳过。",
       "up_to_date": "-> Flux 核心服务 {version} 已安装。"
     },
-    "wallpapers": {
-      "downloading": "正在下载壁纸包...",
-      "installing": "正在安装壁纸",
-      "up_to_date": "-> 壁纸包 {version} 已安装。",
-      "download_failed": "无法下载壁纸包，已跳过。您可以稍后从 github.com/ilyamiro/shell-wallpapers 下载。",
-      "extract_failed": "无法解压壁纸压缩包，已跳过。",
-      "checksum_failed": "壁纸包下载未通过校验和检查，已跳过。"
-    },
     "gamma": {
       "checksum_failed": "蓝光过滤器下载未通过校验和检查，已跳过。",
       "download_failed": "无法下载 Flux 蓝光过滤器，已跳过。您可以稍后从 github.com/ilyamiro/serpantinum-gamma 安装。",
@@ -2749,7 +2737,6 @@
       "core": "安装 Flux 核心服务",
       "deploy": "部署 Shell 与合成器配置",
       "sddm": "配置 SDDM 显示管理器",
-      "wallpapers": "安装壁纸包",
       "config": "初始化设置与服务",
       "finalize": "保存版本状态并完成",
       "uninstall_stop": "停止 Flux 及其后台服务",

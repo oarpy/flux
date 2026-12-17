@@ -2565,7 +2565,6 @@
       "unsupported_compositor": "Nicht unterstützter Compositor",
       "menu_overview": "Paketinstallations-Übersicht ({count} Kernpakete)",
       "menu_sddm": "SDDM-Login-Manager",
-      "menu_wallpapers": "Hintergrundbild-Paket",
       "menu_telemetry": "Anonyme Telemetrie",
       "menu_update": "Aktualisieren",
       "menu_reinstall": "Neu installieren",
@@ -2597,8 +2596,6 @@
       "status_no": "Nein",
       "status_wayland": "Wayland",
       "status_x11": "X11 / Standard",
-      "status_full_pack": "Vollständiges Paket",
-      "status_random_pack": "3 zufällige",
       "status_none_selected": "Keine ausgewählt",
       "status_missing_count": "{missing} fehlen",
       "status_all_installed": "Alle installiert",
@@ -2651,7 +2648,6 @@
       "complete_version": "Version",
       "complete_compositors": "Compositoren",
       "complete_sddm": "SDDM",
-      "complete_wallpapers": "Hintergrundbilder",
       "complete_duration": "Verstrichene Zeit",
       "btn_restart": "Jetzt neu starten",
       "btn_exit": "Zur Shell beenden",
@@ -2676,7 +2672,6 @@
       "core": "Flux-Kerndienste installieren",
       "deploy": "Shell und Compositor-Konfigurationen bereitstellen",
       "sddm": "SDDM-Display-Manager konfigurieren",
-      "wallpapers": "Hintergrundbild-Paket installieren",
       "config": "Einstellungen und Dienste initialisieren",
       "finalize": "Versionsstatus speichern und abschließen",
       "uninstall_stop": "Flux und Hintergrunddienste beenden",
@@ -2724,14 +2719,6 @@
       "installing": "Flux-Kerndienste werden installiert...",
       "unsupported_arch": "Vorkompilierte Pakete der Kerndienste gibt es nur für x86_64, wird übersprungen.",
       "up_to_date": "-> Flux-Kerndienste {version} sind bereits installiert."
-    },
-    "wallpapers": {
-      "downloading": "Hintergrundbild-Paket wird heruntergeladen...",
-      "installing": "Hintergrundbilder werden installiert",
-      "up_to_date": "-> Hintergrundbild-Paket {version} ist bereits installiert.",
-      "download_failed": "Das Hintergrundbild-Paket konnte nicht heruntergeladen werden, wird übersprungen. Du kannst es später über github.com/ilyamiro/shell-wallpapers herunterladen.",
-      "extract_failed": "Das Hintergrundbild-Archiv konnte nicht entpackt werden, wird übersprungen.",
-      "checksum_failed": "Der Download des Hintergrundbild-Pakets hat die Prüfsummenprüfung nicht bestanden, wird übersprungen."
     },
     "gamma": {
       "checksum_failed": "Der Download des Blaulichtfilters hat die Prüfsummenprüfung nicht bestanden, wird übersprungen.",

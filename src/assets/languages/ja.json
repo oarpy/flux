@@ -943,7 +943,6 @@
       "unsupported_compositor": "サポートされていないコンポジター",
       "menu_overview": "パッケージインストール概要 ({count} 個のコアパッケージ)",
       "menu_sddm": "SDDM ログインマネージャー",
-      "menu_wallpapers": "壁紙パック",
       "menu_telemetry": "匿名テレメトリ",
       "menu_update": "アップデート",
       "menu_reinstall": "再インストール",
@@ -975,8 +974,6 @@
       "status_no": "いいえ",
       "status_wayland": "Wayland",
       "status_x11": "X11 / 既定",
-      "status_full_pack": "フルパック",
-      "status_random_pack": "ランダム3枚",
       "status_none_selected": "未選択",
       "status_missing_count": "{missing} 個未インストール",
       "status_all_installed": "すべてインストール済み",
@@ -1029,7 +1026,6 @@
       "complete_version": "バージョン",
       "complete_compositors": "コンポジター",
       "complete_sddm": "SDDM",
-      "complete_wallpapers": "壁紙",
       "complete_duration": "経過時間",
       "btn_restart": "今すぐ再起動",
       "btn_exit": "シェルに戻る",
@@ -1054,7 +1050,6 @@
       "core": "Flux コアサービスをインストール",
       "deploy": "シェルとコンポジター設定を配置",
       "sddm": "SDDM ディスプレイマネージャーを設定",
-      "wallpapers": "壁紙パックをインストール",
       "config": "設定とサービスを初期化",
       "finalize": "バージョン状態を保存して完了",
       "uninstall_stop": "Flux とデーモンを停止",
@@ -1102,14 +1097,6 @@
       "installing": "Flux コアサービスをインストールしています...",
       "unsupported_arch": "ビルド済みのコアサービスパッケージは x86_64 のみ提供されているため、スキップします。",
       "up_to_date": "-> Flux コアサービス {version} は既にインストールされています。"
-    },
-    "wallpapers": {
-      "downloading": "壁紙パックをダウンロード中...",
-      "installing": "壁紙をインストール中",
-      "up_to_date": "-> 壁紙パック {version} は既にインストールされています。",
-      "download_failed": "壁紙パックをダウンロードできなかったため、スキップします。後で github.com/ilyamiro/shell-wallpapers からダウンロードできます。",
-      "extract_failed": "壁紙アーカイブを展開できなかったため、スキップします。",
-      "checksum_failed": "壁紙パックのダウンロードがチェックサム検証に失敗したため、スキップします。"
     },
     "gamma": {
       "checksum_failed": "ブルーライトフィルターのダウンロードがチェックサム検証に失敗したため、スキップします。",

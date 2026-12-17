@@ -2564,7 +2564,6 @@
       "unsupported_compositor": "Compositor không được hỗ trợ",
       "menu_overview": "Tổng quan cài đặt gói ({count} gói cốt lõi)",
       "menu_sddm": "Trình quản lý đăng nhập SDDM",
-      "menu_wallpapers": "Gói hình nền",
       "menu_telemetry": "Gửi dữ liệu chẩn đoán ẩn danh",
       "menu_update": "Cập nhật",
       "menu_reinstall": "Cài đặt lại",
@@ -2596,8 +2595,6 @@
       "status_no": "Không",
       "status_wayland": "Wayland",
       "status_x11": "X11 / mặc định",
-      "status_full_pack": "Trọn bộ",
-      "status_random_pack": "3 ngẫu nhiên",
       "status_none_selected": "Chưa chọn",
       "status_missing_count": "Thiếu {missing}",
       "status_all_installed": "Đã cài tất cả",
@@ -2650,7 +2647,6 @@
       "complete_version": "Phiên bản",
       "complete_compositors": "Compositor",
       "complete_sddm": "SDDM",
-      "complete_wallpapers": "Hình nền",
       "complete_duration": "Thời gian thực hiện",
       "btn_restart": "Khởi động lại ngay",
       "btn_exit": "Thoát ra shell",
@@ -2706,14 +2702,6 @@
       "unsupported_arch": "Gói dựng sẵn của các dịch vụ lõi chỉ có cho x86_64, bỏ qua.",
       "up_to_date": "-> Các dịch vụ lõi Flux {version} đã được cài đặt."
     },
-    "wallpapers": {
-      "downloading": "Đang tải xuống gói hình nền...",
-      "installing": "Đang cài đặt hình nền",
-      "up_to_date": "-> Gói hình nền {version} đã được cài đặt.",
-      "download_failed": "Không thể tải xuống gói hình nền, bỏ qua. Bạn có thể tải xuống sau từ github.com/ilyamiro/shell-wallpapers.",
-      "extract_failed": "Không thể giải nén tệp lưu trữ hình nền, bỏ qua.",
-      "checksum_failed": "Bản tải xuống gói hình nền không qua được bước kiểm tra checksum, bỏ qua."
-    },
     "gamma": {
       "checksum_failed": "Bản tải xuống bộ lọc ánh sáng xanh không qua được bước kiểm tra checksum, bỏ qua.",
       "download_failed": "Không thể tải xuống bộ lọc ánh sáng xanh Flux, bỏ qua. Bạn có thể cài đặt sau từ github.com/ilyamiro/serpantinum-gamma.",
@@ -2749,7 +2737,6 @@
       "core": "Cài đặt các dịch vụ lõi Flux",
       "deploy": "Triển khai cấu hình shell và compositor",
       "sddm": "Cấu hình trình quản lý hiển thị SDDM",
-      "wallpapers": "Cài đặt gói hình nền",
       "config": "Khởi tạo cài đặt và dịch vụ",
       "finalize": "Lưu trạng thái phiên bản và hoàn tất",
       "uninstall_stop": "Dừng Flux và các tiến trình nền",

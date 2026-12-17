@@ -212,7 +212,7 @@ Laptops use `brightnessctl`. External monitors need DDC: install `ddcutil` and l
 - **Localized Pictures folder** (e.g. "Изображения"): select that folder in Settings.
 - **The picker stays open after choosing:** that's intended. Press **Esc** to close it.
 - **Different wallpaper per monitor:** supported.
-- **Where to find wallpapers:** Ilya's pack (installer option), the built-in Wallhaven search (2.6.0+), motionbgs.com, moewalls.com.
+- **Where to find wallpapers:** the picker's **Wallhalla** tab, the built-in Wallhaven search (2.6.0+), motionbgs.com, moewalls.com.
 - **Picker shows a solid color instead of the image:** the core is out of date. Update Flux.
 
 ### 25. Desktop widgets and presets

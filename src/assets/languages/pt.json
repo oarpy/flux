@@ -2564,7 +2564,6 @@
       "unsupported_compositor": "Compositor não suportado",
       "menu_overview": "Visão geral da instalação ({count} pacotes base)",
       "menu_sddm": "Gerenciador de login SDDM",
-      "menu_wallpapers": "Pacote de papéis de parede",
       "menu_telemetry": "Telemetria anônima",
       "menu_update": "Atualizar",
       "menu_reinstall": "Reinstalar",
@@ -2596,8 +2595,6 @@
       "status_no": "Não",
       "status_wayland": "Wayland",
       "status_x11": "X11 / padrão",
-      "status_full_pack": "Pacote completo",
-      "status_random_pack": "3 aleatórios",
       "status_none_selected": "Nenhum selecionado",
       "status_missing_count": "{missing} faltando",
       "status_all_installed": "Todos instalados",
@@ -2650,7 +2647,6 @@
       "complete_version": "Versão",
       "complete_compositors": "Compositores",
       "complete_sddm": "SDDM",
-      "complete_wallpapers": "Papéis de parede",
       "complete_duration": "Tempo decorrido",
       "btn_restart": "Reiniciar agora",
       "btn_exit": "Sair para o shell",
@@ -2675,7 +2671,6 @@
       "core": "Instalar os serviços principais do Flux",
       "deploy": "Implantar configurações do shell e dos compositores",
       "sddm": "Configurar o gerenciador de tela SDDM",
-      "wallpapers": "Instalar o pacote de papéis de parede",
       "config": "Inicializar configurações e serviços",
       "finalize": "Salvar estado da versão e concluir",
       "uninstall_stop": "Parar o Flux e seus daemons",
@@ -2723,14 +2718,6 @@
       "installing": "Instalando os serviços principais do Flux...",
       "unsupported_arch": "Pacotes pré-compilados dos serviços principais existem apenas para x86_64, ignorado.",
       "up_to_date": "-> Os serviços principais do Flux {version} já estão instalados."
-    },
-    "wallpapers": {
-      "downloading": "Baixando o pacote de papéis de parede...",
-      "installing": "Instalando papéis de parede",
-      "up_to_date": "-> O pacote de papéis de parede {version} já está instalado.",
-      "download_failed": "Não foi possível baixar o pacote de papéis de parede, ignorado. Você pode baixá-lo depois em github.com/ilyamiro/shell-wallpapers.",
-      "extract_failed": "Não foi possível extrair o arquivo de papéis de parede, ignorado.",
-      "checksum_failed": "O download do pacote de papéis de parede falhou na verificação de checksum, ignorado."
     },
     "gamma": {
       "checksum_failed": "O download do filtro de luz azul falhou na verificação de checksum, ignorado.",

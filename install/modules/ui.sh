@@ -305,7 +305,7 @@ run_plain_ui() {
 
     ui_banner "$TARGET_VERSION" "$TARGET_COMMIT"
 
-    local mode_label comps_label="" comp sddm_label wp_label tel_label pkgs_label
+    local mode_label comps_label="" comp sddm_label tel_label pkgs_label
     mode_label="$(t "installer.ui.mode_${INSTALL_STATE:-fresh}")"
     for comp in "${SELECTED_COMPOSITORS[@]}"; do
         comps_label="${comps_label:+$comps_label, }$(compositor_display_name "$comp")"
@@ -321,11 +321,6 @@ run_plain_ui() {
         fi
     else
         sddm_label="${C_MUTED}○ $(t "installer.ui.status_disabled")${RESET}"
-    fi
-    if [ "$INSTALL_FULL_WALLPAPERS" = true ]; then
-        wp_label="$(t "installer.ui.status_full_pack")"
-    else
-        wp_label="$(t "installer.ui.status_random_pack")"
     fi
     if [ "$ENABLE_TELEMETRY" = true ]; then
         tel_label="$(t "installer.ui.status_enabled")"
@@ -354,7 +349,6 @@ run_plain_ui() {
         ui_kv "$(t_or "installer.ui.pkg_tab_optional" "Optional")" "${C_ACCENT}${OPTIONAL_PKGS[*]}${RESET}"
     fi
     ui_kv "$(t "installer.ui.menu_sddm")" "$sddm_label"
-    ui_kv "$(t "installer.ui.menu_wallpapers")" "$wp_label"
     ui_kv "$(t "installer.ui.menu_telemetry")" "$tel_label"
     printf '\n'
 

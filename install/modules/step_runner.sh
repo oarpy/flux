@@ -109,7 +109,7 @@ case "$STEP" in
         setup_sddm "$PROJECT_ROOT" "$INSTALL_STATE" "$IS_REINSTALL"
         ;;
     wallpapers)
-        install_wallpapers "$INSTALL_FULL_WALLPAPERS"
+        install_wallpapers
         ;;
     config)
         WALLPAPER_DIR="$(get_wallpaper_dir)"

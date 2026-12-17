@@ -69,6 +69,12 @@ FLUX_OPTIONAL_PKGS="claude-code opencode gentle-shell-gpui-bin" bash install/ins
 ```
 
 In the catalog, an entry's `engram` names its integration (`install/modules/agents.sh`), `npm` marks an app installed with npm, and `requires` lists entries picked along with it.
+### Wallpaper
+
+Flux doesn't ship a wallpaper pack. If your wallpaper folder (`wallpaperDir`, by default `~/Pictures/Wallpapers`) has no images yet, the installer downloads one 4K wallpaper from [Wallhalla](https://wallhalla.com/) so your first session has a background. Pick more from the **Wallhalla** tab of the wallpaper picker: it shows the catalogue as previews and downloads a wallpaper when you choose it.
+
+If the folder already has images, nothing is downloaded. If Wallhalla can't be reached, the installer says so and goes on without a wallpaper.
+
 
 :::info[NOTE]
 Once installed, Flux updates automatically in the background and prompts you to restart when a new release is ready. You can also run `fluxsh update` in a terminal, or disable background downloads in **Settings -> General -> Automatic updates**. With automatic updates off, the shell only tells you when a new release is out, and you install it with `fluxsh update`.
@@ -211,11 +217,9 @@ fi
 wallpapers="$pictures/Wallpapers"
 
 mkdir -p "$wallpapers"
-curl -fL https://github.com/ilyamiro/shell-wallpapers/releases/latest/download/wallpapers.tar.gz \
-    | tar -xz -C "$wallpapers"
 ```
 
-This unpacks the full wallpaper pack. To keep only a few, unpack the archive into a temporary folder and copy the files you want into `$wallpapers`.
+Then copy your own wallpapers into `$wallpapers`, or pick them after the first launch from the **Wallhalla** tab of the wallpaper picker, which downloads each one when you choose it.
 
 #### 4. Flux settings
 

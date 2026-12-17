@@ -2564,7 +2564,6 @@
       "unsupported_compositor": "지원하지 않는 컴포지터",
       "menu_overview": "패키지 설치 개요 (핵심 패키지 {count}개)",
       "menu_sddm": "SDDM 로그인 관리자",
-      "menu_wallpapers": "배경화면 팩",
       "menu_telemetry": "익명 통계 수집",
       "menu_update": "업데이트",
       "menu_reinstall": "재설치",
@@ -2596,8 +2595,6 @@
       "status_no": "아니요",
       "status_wayland": "Wayland",
       "status_x11": "X11 / 기본값",
-      "status_full_pack": "전체 팩",
-      "status_random_pack": "무작위 3개",
       "status_none_selected": "선택 없음",
       "status_missing_count": "{missing}개 미설치",
       "status_all_installed": "모두 설치됨",
@@ -2650,7 +2647,6 @@
       "complete_version": "버전",
       "complete_compositors": "컴포지터",
       "complete_sddm": "SDDM",
-      "complete_wallpapers": "배경화면",
       "complete_duration": "소요 시간",
       "btn_restart": "지금 다시 시작",
       "btn_exit": "셸로 나가기",
@@ -2675,7 +2671,6 @@
       "core": "Flux 핵심 서비스 설치",
       "deploy": "셸 및 컴포지터 설정 배포",
       "sddm": "SDDM 디스플레이 관리자 설정",
-      "wallpapers": "배경화면 팩 설치",
       "config": "설정 및 서비스 초기화",
       "finalize": "버전 상태 저장 및 마무리",
       "uninstall_stop": "Flux 및 데몬 중지",
@@ -2723,14 +2718,6 @@
       "installing": "Flux 핵심 서비스 설치 중...",
       "unsupported_arch": "사전 빌드된 핵심 서비스 패키지는 x86_64에만 있어 건너뜁니다.",
       "up_to_date": "-> Flux 핵심 서비스 {version}이(가) 이미 설치되어 있습니다."
-    },
-    "wallpapers": {
-      "downloading": "배경화면 팩을 내려받는 중...",
-      "installing": "배경화면 설치 중",
-      "up_to_date": "-> 배경화면 팩 {version}이(가) 이미 설치되어 있습니다.",
-      "download_failed": "배경화면 팩을 다운로드할 수 없어 건너뜁니다. 나중에 github.com/ilyamiro/shell-wallpapers에서 다운로드할 수 있습니다.",
-      "extract_failed": "배경화면 압축 파일을 풀 수 없어 건너뜁니다.",
-      "checksum_failed": "배경화면 팩 다운로드가 체크섬 검사에 실패하여 건너뜁니다."
     },
     "gamma": {
       "checksum_failed": "블루라이트 필터 다운로드가 체크섬 검사에 실패하여 건너뜁니다.",
