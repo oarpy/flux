@@ -205,6 +205,23 @@ compositor_display_name() {
 }
 
 init_compositor_detection() {
+    # FLUX_COMPOSITORS (space-separated ids) is set by flux-iso's first boot,
+    # where no compositor runs yet. It wins over detection when it names a known id.
+    local forced=() id known
+    for id in ${FLUX_COMPOSITORS:-}; do
+        id="${id,,}"
+        case "$id" in hyprland|niri|sway|mango|umbriel) ;; *) continue ;; esac
+        for known in "${forced[@]}"; do [[ "$known" == "$id" ]] && continue 2; done
+        forced+=("$id")
+    done
+    if [ ${#forced[@]} -gt 0 ]; then
+        SELECTED_COMPOSITORS=("${forced[@]}")
+        DETECTED_COMPOSITOR_LABEL="$(IFS=, ; echo "${forced[*]}")"
+        MULTIPLE_COMPOSITORS_DETECTED=false
+        UNSUPPORTED_COMPOSITOR_DETECTED=false
+        return 0
+    fi
+
     local installed=()
     for comp in hyprland niri sway mango umbriel; do
         if command -v "$comp" &>/dev/null || pm_is_installed "$(compositor_package_name "$comp")"; then
