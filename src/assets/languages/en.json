@@ -52,7 +52,8 @@
       "general_presets_community": "Community",
       "general_weather": "Weather",
       "notifications_main": "Notifications",
-      "notifications_styles": "Styles"
+      "notifications_styles": "Styles",
+      "todo": "Tasks"
     },
     "launcher": {
       "position": {
@@ -1687,6 +1688,21 @@
           "desc": "Poor air quality is forecast"
         }
       }
+    },
+    "todo": {
+      "position": {
+        "title": "Screen position",
+        "desc": "Select which screen edge the task list slides in from"
+      },
+      "show_done": {
+        "title": "Show completed tasks",
+        "desc": "Keep checked tasks in the list until you clear them"
+      },
+      "shortcut": {
+        "title": "Open from a shortcut",
+        "desc": "Bind this command in your compositor: fluxsh msg toggle todo"
+      },
+      "test": "Open tasks"
     }
   },
   "sysnotif": {
@@ -2475,6 +2491,10 @@
       "now": "Now",
       "kmh": "km/h",
       "mph": "mph"
+    },
+    "todo": {
+      "name": "Tasks",
+      "desc": "Your to-do list"
     }
   },
   "cli": {
@@ -2818,7 +2838,8 @@
       "finalize": "Save version state and finish",
       "uninstall_stop": "Stop Flux and daemons",
       "uninstall_reset": "Reset app themes and Qt defaults",
-      "uninstall_remove": "Remove Flux files and configs"
+      "uninstall_remove": "Remove Flux files and configs",
+      "todo": "Install Flux tasks"
     },
     "deps": {
       "syncing": "Synchronizing and updating system packages (pacman -Syu)...",
@@ -2909,6 +2930,15 @@
       "network_conflict": "Skipping NetworkManager setup because another network service is already active or enabled ({services}).",
       "bluetooth_missing": "Bluetooth has no {init} service. Install bluez-{init} to use it.",
       "bluetooth_kernel_pending": "The kernel was updated. Restart the computer: until then, Bluetooth keyboards and mice connect but do not work."
+    },
+    "todo": {
+      "installing": "Installing Flux tasks...",
+      "up_to_date": "-> Flux tasks {version} is already installed.",
+      "installed": "Installed Flux tasks {version}",
+      "install_failed": "Failed to install Flux tasks. The task list will not work until it is installed from github.com/oarpy/flux-todo.",
+      "download_failed": "Could not download Flux tasks, skipping. You can install it later from github.com/oarpy/flux-todo.",
+      "checksum_failed": "The Flux tasks download failed its checksum check, skipping.",
+      "unsupported_arch": "Prebuilt Flux tasks packages exist only for x86_64, skipping."
     }
   },
   "datetime": {
@@ -3075,5 +3105,18 @@
       "installer": "New installer for Arch Linux and its derivatives",
       "cli": "The command-line client is now fluxsh"
     }
+  },
+  "todo": {
+    "title": "Tasks",
+    "summary_empty": "No tasks yet",
+    "summary_all_done": "All done",
+    "summary_pending": "{count} pending",
+    "unavailable": "flux-todo is not running",
+    "clear_done": "Clear completed",
+    "add_placeholder": "Add a task and press Enter",
+    "empty": "Nothing to do",
+    "empty_done_hidden": "Completed tasks are hidden",
+    "edit": "Edit",
+    "delete": "Delete"
   }
 }

@@ -86,6 +86,7 @@ source "$MODULES_DIR/ski.sh"
 source "$MODULES_DIR/daemons.sh"
 source "$MODULES_DIR/audio.sh"
 source "$MODULES_DIR/gamma.sh"
+source "$MODULES_DIR/todo.sh"
 source "$MODULES_DIR/core.sh"
 source "$MODULES_DIR/state.sh"
 source "$MODULES_DIR/migrate.sh"
@@ -220,6 +221,11 @@ PY
         record_self_update_error "unsupported_arch" "serpantinum-gamma has no prebuilt binary for $(uname -m)"
         exit 1
     fi
+    if [ ! -f "$libexec_dir/flux-todo" ]; then
+        echo -e "\e[31m[ FAILED ]\e[0m $(t "installer.todo.unsupported_arch")" >&2
+        record_self_update_error "unsupported_arch" "flux-todo has no prebuilt binary for $(uname -m)"
+        exit 1
+    fi
 
     if [ "$OPT_SDDM" = true ]; then
         if ! setup_sddm "$staged_root" "current" "false"; then
@@ -328,6 +334,8 @@ plain_step_begin gamma "$(t "installer.steps.gamma")"
 install_gamma_daemon
 plain_step_begin core "$(t "installer.steps.core")"
 install_core_daemon
+plain_step_begin todo "$(t "installer.steps.todo")"
+install_todo_daemon
 
 plain_step_begin deploy "$(t "installer.steps.deploy")"
 deploy_package "$PROJECT_ROOT" "$OLD_COMMIT" "$TARGET_COMMIT" "$IS_REINSTALL" "$INSTALL_STATE" "${SELECTED_COMPOSITORS[@]}"

@@ -52,7 +52,8 @@
       "general_presets_community": "Comunidad",
       "general_weather": "Clima",
       "notifications_main": "Notificaciones",
-      "notifications_styles": "Estilos"
+      "notifications_styles": "Estilos",
+      "todo": "Tareas"
     },
     "launcher": {
       "position": {
@@ -1688,6 +1689,21 @@
           "desc": "Se pronostica mala calidad del aire"
         }
       }
+    },
+    "todo": {
+      "position": {
+        "title": "Posición en pantalla",
+        "desc": "Elige desde qué borde de la pantalla aparece la lista de tareas"
+      },
+      "show_done": {
+        "title": "Mostrar tareas completadas",
+        "desc": "Mantiene las tareas marcadas en la lista hasta que las limpies"
+      },
+      "shortcut": {
+        "title": "Abrir con un atajo",
+        "desc": "Asigna este comando en tu compositor: fluxsh msg toggle todo"
+      },
+      "test": "Abrir tareas"
     }
   },
   "sysnotif": {
@@ -2476,6 +2492,10 @@
       "now": "Ahora",
       "kmh": "km/h",
       "mph": "mph"
+    },
+    "todo": {
+      "name": "Tareas",
+      "desc": "Tu lista de pendientes"
     }
   },
   "cli": {
@@ -2819,7 +2839,8 @@
       "finalize": "Guardar estado de la versión y finalizar",
       "uninstall_stop": "Detener Flux y demonios",
       "uninstall_reset": "Restablecer temas de apps y valores predeterminados de Qt",
-      "uninstall_remove": "Eliminar archivos y configuraciones de Flux"
+      "uninstall_remove": "Eliminar archivos y configuraciones de Flux",
+      "todo": "Instalar Flux tareas"
     },
     "deps": {
       "syncing": "Sincronizando y actualizando paquetes del sistema (pacman -Syu)...",
@@ -2910,6 +2931,15 @@
       "network_conflict": "Omitiendo la configuración de NetworkManager porque otro servicio de red ya está activo o habilitado ({services}).",
       "bluetooth_missing": "Bluetooth no tiene servicio de {init}. Instala bluez-{init} para usarlo.",
       "bluetooth_kernel_pending": "Se actualizó el kernel. Reinicia el equipo: hasta entonces, los teclados y ratones Bluetooth se conectan pero no funcionan."
+    },
+    "todo": {
+      "installing": "Instalando Flux tareas...",
+      "up_to_date": "-> Flux tareas {version} ya está instalado.",
+      "installed": "Flux tareas {version} instalado",
+      "install_failed": "No se pudo instalar Flux tareas. La lista de tareas no funcionará hasta instalarlo desde github.com/oarpy/flux-todo.",
+      "download_failed": "No se pudo descargar Flux tareas, se omite. Puedes instalarlo después desde github.com/oarpy/flux-todo.",
+      "checksum_failed": "La descarga de Flux tareas no pasó la verificación de checksum, se omite.",
+      "unsupported_arch": "Solo hay paquetes precompilados de Flux tareas para x86_64, se omite."
     }
   },
   "datetime": {
@@ -3076,5 +3106,18 @@
       "installer": "Nuevo instalador para Arch Linux y sus derivadas",
       "cli": "El cliente de línea de comandos ahora es fluxsh"
     }
+  },
+  "todo": {
+    "title": "Tareas",
+    "summary_empty": "Aún no hay tareas",
+    "summary_all_done": "Todo hecho",
+    "summary_pending": "{count} pendientes",
+    "unavailable": "flux-todo no está en ejecución",
+    "clear_done": "Limpiar completadas",
+    "add_placeholder": "Escribe una tarea y pulsa Enter",
+    "empty": "Nada pendiente",
+    "empty_done_hidden": "Las tareas completadas están ocultas",
+    "edit": "Editar",
+    "delete": "Eliminar"
   }
 }

@@ -165,6 +165,16 @@ var SURFACES = {
         preservePosition: false,
         exclusiveGroup: "popover"
     },
+    "todo": {
+        id: "todo",
+        aliases: ["tasks", "todos"],
+        host: "standalone",
+        comp: "todo/TodoPanel.qml",
+        barRelative: false,
+        draggable: false,
+        preservePosition: false,
+        exclusiveGroup: "popover"
+    },
     "calendar": {
         id: "calendar",
         aliases: ["dashboard"],
@@ -305,6 +315,13 @@ function getWidgetLauncherEntries(i18n) {
             description: tr("widgets.music.desc", "Control music and media playback"),
             icon: "multimedia-audio-player",
             fontIcon: "󰝚"
+        },
+        {
+            id: "todo",
+            name: tr("widgets.todo.name", "Tasks"),
+            description: tr("widgets.todo.desc", "Your to-do list"),
+            icon: "view-task",
+            fontIcon: "󰝖"
         },
         {
             id: "system",

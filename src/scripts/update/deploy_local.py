@@ -88,6 +88,7 @@ def _read_local_daemon_pins(repo_root: Path) -> dict[str, str]:
         ("serpantinum-core", "core", "0.11.1"),
         ("serpantinum-audio", "audio", "0.4.2"),
         ("serpantinum-gamma", "gamma", "0.7.1"),
+        ("flux-todo", "todo", "0.1.0"),
     )
     daemons: dict = {}
     req_path = repo_root / "install" / "requirements.json"

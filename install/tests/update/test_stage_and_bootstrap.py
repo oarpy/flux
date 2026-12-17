@@ -121,7 +121,7 @@ def make_fixture_repo(root: Path, version: str = "2.7.0", system_rev: int = 1) -
             {
                 "system_rev": system_rev,
                 "ski": "0.7.4",
-                "daemons": {"core": "0.9.0", "audio": "0.4.1", "gamma": "0.7.0"},
+                "daemons": {"core": "0.9.0", "audio": "0.4.1", "gamma": "0.7.0", "todo": "0.1.0"},
             }
         )
         + "\n",
@@ -257,7 +257,7 @@ class TestStageAndBootstrap(unittest.TestCase):
                         "/files/v2.7.1/version.txt",
                     ],
                 )
-                self.assertEqual(len(bin_reqs), 3)
+                self.assertEqual(len(bin_reqs), 4)
                 self.assertTrue(upaths.pending_link.is_symlink())
                 st = status.read_status(upaths.status_file)
                 self.assertEqual(st["state"], "ready")

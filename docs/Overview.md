@@ -36,6 +36,7 @@ Recolor GTK, Qt, terminals, editors and other apps with the shell palette: [App 
 - [serpantinum-audio](./components/serpantinum-audio.md)
 - [serpantinum-core](./components/serpantinum-core.md)
 - [serpantinum-gamma](./components/serpantinum-gamma.md)
+- [flux-todo](./components/flux-todo.md)
 
 ## Telemetry
 

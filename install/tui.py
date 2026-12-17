@@ -1143,6 +1143,10 @@ class PreviewSimulator:
                 (0.24, "[ INFO ] Fetching serpantinum-core prebuilt release...", 0.45, "downloading"),
                 (0.22, "[ OK ] Installed Flux core services 0.5.0", 1.0, ""),
             ],
+            "todo": [
+                (0.20, "[ INFO ] Fetching flux-todo prebuilt release...", 0.45, "downloading"),
+                (0.18, "[ OK ] Installed Flux tasks 0.1.0", 1.0, ""),
+            ],
             "deploy": [
                 (0.24, "[ INFO ] Deploying shell binaries and Quickshell modules...", 0.35, "shell"),
                 (0.28, f"[ INFO ] Deploying compositor configs ({comps})...", 0.75, comps),
@@ -2543,6 +2547,7 @@ class InstallerTUI:
             StepItem("audio", self.t("installer.steps.audio"), weight=1.2),
             StepItem("gamma", self.t("installer.steps.gamma"), weight=1.0),
             StepItem("core", self.t("installer.steps.core"), weight=1.0),
+            StepItem("todo", self.t("installer.steps.todo"), weight=0.6),
             StepItem("deploy", self.t("installer.steps.deploy"), weight=1.5),
             StepItem(
                 "sddm",

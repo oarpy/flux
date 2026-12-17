@@ -10,6 +10,7 @@ REQUIRED_SYSTEM_LINKS = (
     ("serpantinum-core", "libexec/serpantinum-core"),
     ("serpantinum-audio", "libexec/serpantinum-audio"),
     ("serpantinum-gamma", "libexec/serpantinum-gamma"),
+    ("flux-todo", "libexec/flux-todo"),
 )
 
 REQUIRED_USER_LINKS = (

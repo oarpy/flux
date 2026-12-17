@@ -34,6 +34,7 @@ QtObject {
         switch (id) {
         case "launcher": return typeof LauncherController !== "undefined" ? LauncherController : null;
         case "clipboard": return typeof ClipboardController !== "undefined" ? ClipboardController : null;
+        case "todo": return typeof TodoController !== "undefined" ? TodoController : null;
         case "calendar": return typeof DashboardController !== "undefined" ? DashboardController : null;
         case "desktopmenu": return typeof DesktopMenuController !== "undefined" ? DesktopMenuController : null;
         case "dockappmenu": return typeof DockAppMenuController !== "undefined" ? DockAppMenuController : null;

@@ -344,6 +344,7 @@ Panels and workspaces go through `msg`, timers through `timer`, `stopwatch` and 
 fluxsh msg toggle launcher
 fluxsh msg toggle clipboard
 fluxsh msg toggle calendar
+fluxsh msg toggle todo
 fluxsh set notifications dnd toggle
 fluxsh set wallpaper random
 fluxsh set idle caffeine toggle

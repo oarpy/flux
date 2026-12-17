@@ -73,6 +73,10 @@ ShellRoot {
         Clipboard {}
     }
     IdleLazyLoader {
+        wanted: TodoController.isVisible
+        TodoPanel {}
+    }
+    IdleLazyLoader {
         wanted: DashboardController.isVisible
         Dashboard {}
     }

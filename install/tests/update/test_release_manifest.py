@@ -79,7 +79,7 @@ def make_temp_repo(root: Path, version: str = "2.7.0", system_rev: int = 1) -> P
             {
                 "system_rev": system_rev,
                 "ski": "0.7.4",
-                "daemons": {"core": "0.9.0", "audio": "0.4.1", "gamma": "0.7.0"},
+                "daemons": {"core": "0.9.0", "audio": "0.4.1", "gamma": "0.7.0", "todo": "0.1.0"},
             }
         )
         + "\n",
@@ -186,7 +186,7 @@ class TestReleaseManifest(unittest.TestCase):
 
             self.assertEqual(
                 release_manifest.read_pinned_daemon_versions(repo, "HEAD~1"),
-                {"serpantinum-core": "0.9.0", "serpantinum-audio": "0.4.1", "serpantinum-gamma": "0.7.0"},
+                {"serpantinum-core": "0.9.0", "serpantinum-audio": "0.4.1", "serpantinum-gamma": "0.7.0", "flux-todo": "0.1.0"},
             )
             self.assertEqual(release_manifest.read_pinned_daemon_versions(repo, "HEAD")["serpantinum-core"], "0.9.3")
 

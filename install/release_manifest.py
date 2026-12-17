@@ -29,6 +29,7 @@ DAEMON_SPECS = (
     ("serpantinum-core", "core", "serpantinum-core"),
     ("serpantinum-audio", "audio", "serpantinum-audio"),
     ("serpantinum-gamma", "gamma", "serpantinum-gamma"),
+    ("flux-todo", "todo", "flux-todo"),
 )
 
 QUICKSHELL_MIN_RE = re.compile(r'MIN_QUICKSHELL_VERSION="(\d+\.\d+\.\d+)"')

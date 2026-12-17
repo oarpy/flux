@@ -26,6 +26,7 @@ DEFAULT_DAEMON_VERSIONS = {
     "serpantinum-core": "0.9.0",
     "serpantinum-audio": "0.4.1",
     "serpantinum-gamma": "0.7.0",
+    "flux-todo": "0.1.0",
 }
 
 

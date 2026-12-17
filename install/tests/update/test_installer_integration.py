@@ -53,6 +53,7 @@ def make_installer_repo(root: Path, version: str = "2.7.0", system_rev: int = 1)
         "core.sh",
         "audio.sh",
         "gamma.sh",
+        "todo.sh",
         "ski.sh",
         "deps.sh",
         "state.sh",
@@ -81,7 +82,7 @@ def make_installer_repo(root: Path, version: str = "2.7.0", system_rev: int = 1)
             {
                 "system_rev": system_rev,
                 "ski": "0.7.4",
-                "daemons": {"core": "0.9.0", "audio": "0.4.1", "gamma": "0.7.0"},
+                "daemons": {"core": "0.9.0", "audio": "0.4.1", "gamma": "0.7.0", "todo": "0.1.0"},
             }
         )
         + "\n",
@@ -94,7 +95,7 @@ def make_installer_repo(root: Path, version: str = "2.7.0", system_rev: int = 1)
 
 def make_fake_libexec(dest: Path) -> None:
     dest.mkdir(parents=True, exist_ok=True)
-    for name in ("serpantinum-core", "serpantinum-audio", "serpantinum-gamma"):
+    for name in ("serpantinum-core", "serpantinum-audio", "serpantinum-gamma", "flux-todo"):
         fp = dest / name
         fp.write_text(f"#!/usr/bin/env bash\necho '{name} 0.9.0'\n", encoding="utf-8")
         fp.chmod(0o755)
@@ -373,7 +374,7 @@ class TestInstallerIntegration(unittest.TestCase):
             for name in ("fluxsh", "fluxd"):
                 (user_bin / name).symlink_to(flat / "bin" / name)
                 (sys_bin / name).symlink_to(flat / "bin" / name)
-            for name in ("serpantinum-core", "serpantinum-audio", "serpantinum-gamma"):
+            for name in ("serpantinum-core", "serpantinum-audio", "serpantinum-gamma", "flux-todo"):
                 (sys_bin / name).write_text("binary\n", encoding="utf-8")
                 (sys_bin / name).chmod(0o755)
             (sys_bin / "foreign-tool").write_text("keep\n", encoding="utf-8")
@@ -391,7 +392,7 @@ class TestInstallerIntegration(unittest.TestCase):
                 f'uninstall_remove_files "{repo}"\n'
             )
             subprocess.check_call(["bash", "-euo", "pipefail", "-c", script], env=env, stdout=subprocess.DEVNULL)
-            for name in ("flux", "fluxd", "serpantinum-core", "serpantinum-audio", "serpantinum-gamma"):
+            for name in ("flux", "fluxd", "serpantinum-core", "serpantinum-audio", "serpantinum-gamma", "flux-todo"):
                 self.assertFalse((sys_bin / name).exists() or (sys_bin / name).is_symlink(), name)
             for name in ("fluxsh", "fluxd"):
                 self.assertFalse((user_bin / name).is_symlink(), name)

@@ -119,6 +119,7 @@ Do not run the installer script on a system where Flux is installed as a package
 | Install [serpantinum-audio](/audio) | Done, `serpantinum-audio` in `/usr/bin` |
 | Install [serpantinum-gamma](/gamma) | Done, `serpantinum-gamma` in `/usr/bin` |
 | Install [serpantinum-core](/core) | Done, `serpantinum-core` in `/usr/bin` |
+| Install [flux-todo](/todo) | Done, `flux-todo` in `/usr/bin` |
 | Lock screen PAM service | Done, `/etc/pam.d/flux` |
 | SDDM theme files | Done, in `/usr/share/sddm/themes/material-you` |
 | Compositor configs | Manual, step 1 |

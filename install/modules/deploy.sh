@@ -728,7 +728,8 @@ deploy_package() {
         "fluxd:bin/fluxd" \
         "serpantinum-core:libexec/serpantinum-core" \
         "serpantinum-audio:libexec/serpantinum-audio" \
-        "serpantinum-gamma:libexec/serpantinum-gamma"
+        "serpantinum-gamma:libexec/serpantinum-gamma" \
+        "flux-todo:libexec/flux-todo"
     do
         name="${pair%%:*}"
         rel="${pair#*:}"
