@@ -805,5 +805,30 @@ class ColumnWidthTests(unittest.TestCase):
                         self.assertLessEqual(tui.display_width(ln), cols, f"{lang} {screen} {cols}x{rows}")
 
 
+class StepRunnerCoverageTests(unittest.TestCase):
+    """Every step the TUI schedules has to exist in step_runner.sh, or the
+    install stops with "Unknown installer step" halfway through."""
+
+    def runner_steps(self):
+        import re
+        text = (REPO / "install" / "modules" / "step_runner.sh").read_text(encoding="utf-8")
+        labels = re.findall(r"^    ([a-z_|]+)\)\s*$", text, flags=re.MULTILINE)
+        return {name for label in labels for name in label.split("|")}
+
+    def test_every_tui_step_has_a_runner_case(self):
+        known = self.runner_steps()
+        i18n = tui.I18n(str(I18N_DIR), lang_override="en")
+        for state_mode in ("current", "legacy", "fresh"):
+            for mode in ("install", "update", "reinstall", "uninstall"):
+                for reinstall in (False, True):
+                    state = tui.build_preview_state(str(REPO), state_mode, False)
+                    state.is_reinstall = reinstall
+                    state.opt_sddm = True
+                    app = tui.InstallerTUI(state, i18n, term=FakeTerminal(cols=110, rows=36))
+                    for step in app.build_steps(mode):
+                        with self.subTest(state=state_mode, mode=mode, reinstall=reinstall, step=step.id):
+                            self.assertIn(step.id, known)
+
+
 if __name__ == "__main__":
     unittest.main()
