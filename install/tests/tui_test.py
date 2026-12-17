@@ -902,5 +902,32 @@ class StepRunnerCoverageTests(unittest.TestCase):
                                 self.assertIn(step.id, known)
 
 
+class OptionalSelectionTests(unittest.TestCase):
+    def test_context_optional_selection_is_kept(self):
+        ctx = {
+            "project_root": str(REPO),
+            "modules_dir": str(REPO / "install" / "modules"),
+            "optional_selected": ["zen-browser-bin", "glab", "not-in-catalog"],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "ctx.json"
+            path.write_text(json.dumps(ctx), encoding="utf-8")
+            state = tui.load_real_state(str(path))
+        self.assertEqual(state.optional_selected, ["zen-browser-bin", "glab"])
+
+    def test_env_reaches_context(self):
+        script = (
+            'source "$PROJECT_ROOT/install/modules/deps.sh"; '
+            'read -r -a r <<< "$FLUX_OPTIONAL_PKGS"; '
+            'set_optional_pkgs "${r[@]}"; '
+            "printf '%s\\n' \"${OPTIONAL_PKGS[@]}\""
+        )
+        env = dict(os.environ, PROJECT_ROOT=str(REPO), FLUX_OPTIONAL_PKGS="glab zen-browser-bin bogus")
+        out = subprocess.run(["bash", "-c", script], env=env, capture_output=True, text=True, check=True).stdout.split()
+        self.assertIn("glab", out)
+        self.assertIn("zen-browser-bin", out)
+        self.assertNotIn("bogus", out)
+
+
 if __name__ == "__main__":
     unittest.main()
