@@ -137,6 +137,15 @@ case "$1" in
         shift
         exec python3 -I "$FLUX_DIR/scripts/update/engine.py" cli "$@"
         ;;
+    keybinds)
+        shift
+        if [[ "$1" == "run" ]]; then
+            # Binds whose command needs a shell are written as `fluxsh keybinds run <id>`.
+            _kb_cmd="$(python3 -I "$FLUX_DIR/scripts/keybinds/keybinds.py" command "$2")" || exit 1
+            exec sh -c "$_kb_cmd"
+        fi
+        exec python3 -I "$FLUX_DIR/scripts/keybinds/keybinds.py" "$@"
+        ;;
     ipc)
         if [[ "$2" != "-h" && "$2" != "--help" && -f "$FLUX_DIR/quickshell/Shell.qml" ]]; then
             ensure_daemon
@@ -224,6 +233,7 @@ show_help() {
     echo "  restart                      $(t "cli.restart_desc")"
     echo "  update [check|status|rollback] $(t "cli.update_desc")"
     echo "  config <action> [args]       $(t "cli.config_desc")"
+    echo "  keybinds [list|add|remove|apply] $(t "cli.keybinds_desc")"
     echo "  info <topic>                 $(t "cli.info_desc")"
     echo "  set <topic> [value]          $(t "cli.set_desc")"
     echo "  trigger <action> [args]      $(t "cli.trigger_desc")"

@@ -59,6 +59,7 @@ hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("fluxsh msg toggle calendar"))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("fluxsh msg toggle network"))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("fluxsh msg toggle volume"))
 hl.bind(mainMod .. " + H", hl.dsp.exec_cmd("fluxsh msg toggle settings"))
+hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd("fluxsh msg toggle keybinds"))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("fluxsh msg bar autohide"))
 
 for i = 1, 10 do

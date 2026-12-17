@@ -786,6 +786,7 @@ Item {
         },
         { id: "Dock", key: "dock", name: "Dock", icon: "󰮯", file: "DockTab.qml" },
         { id: "Launcher", key: "launcher", name: "Launcher", icon: "󰵆", file: "LauncherTab.qml" },
+        { id: "Keybindings", key: "keybinds", name: "Keybindings", icon: "󰌌", file: "KeybindsTab.qml" },
         { id: "Todo", key: "todo", name: "Tasks", icon: "󰝖", file: "TodoTab.qml" },
         { id: "On-Screen Display", key: "osd", name: "On-Screen Display", icon: "󰕾", file: "OnScreenDisplayTab.qml" },
         {

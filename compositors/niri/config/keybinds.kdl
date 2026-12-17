@@ -38,6 +38,7 @@ binds {
     Mod+N { spawn "fluxsh" "msg" "toggle" "network"; }
     Mod+V { spawn "fluxsh" "msg" "toggle" "volume"; }
     Mod+H { spawn "fluxsh" "msg" "toggle" "settings"; }
+    Mod+Slash { spawn "fluxsh" "msg" "toggle" "keybinds"; }
     Mod+A { spawn "fluxsh" "msg" "bar" "autohide"; }
 
     Mod+Left { focus-column-left; }

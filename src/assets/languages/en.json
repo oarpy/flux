@@ -28,6 +28,7 @@
       "display": "Display",
       "bar": "Bar",
       "launcher": "Launcher",
+      "keybinds": "Keybindings",
       "theme": "Theme",
       "notifications": "Notifications",
       "idle": "Idle",
@@ -1703,6 +1704,82 @@
         "desc": "Bind this command in your compositor: fluxsh msg toggle todo"
       },
       "test": "Open tasks"
+    },
+    "keybinds": {
+      "intro": "Every shortcut of your compositor. Add your own to run a flux action or any command.",
+      "overlay": "Open overlay",
+      "search": "Search by key, action or command",
+      "add": "Add shortcut",
+      "added": "Shortcut added",
+      "removed": "Shortcut removed",
+      "conflict": "Also bound by flux",
+      "mine": "Yours",
+      "no_match": "No shortcut matches your search",
+      "empty_config": "No keybindings found for this compositor",
+      "footer": "{COUNT} shortcuts · {COMPOSITOR}",
+      "status": {
+        "invalid": "The compositor rejected the new config, so it was not changed",
+        "no_include": "Saved, but the compositor config could not be updated to load it"
+      },
+      "category": {
+        "all": "All",
+        "custom": "Your shortcuts",
+        "shell": "Shell",
+        "apps": "Apps",
+        "windows": "Windows",
+        "workspaces": "Workspaces",
+        "media": "Media and hardware",
+        "system": "System",
+        "other": "Other"
+      },
+      "capture": {
+        "listening": "Press the keys… (Esc to stop)",
+        "idle": "Click and press a shortcut"
+      },
+      "form": {
+        "shortcut": "Shortcut",
+        "action": "Action",
+        "command": "Command",
+        "name": "Name",
+        "custom": "Custom command…",
+        "command_hint": "e.g. kitty -e btop",
+        "name_hint": "Optional, shown instead of the command",
+        "taken": "Already used: {ACTION}",
+        "note": "Saved in ~/.config/flux/keybinds.json and added to every installed compositor.",
+        "save": "Save",
+        "saving": "Saving…"
+      },
+      "catalog": {
+        "launcher": "Open the app launcher",
+        "clipboard": "Open the clipboard history",
+        "settings": "Open settings",
+        "keybinds": "Show keybindings",
+        "system": "Open the system panel",
+        "calendar": "Open the calendar",
+        "music": "Open the media player",
+        "network": "Open network settings",
+        "volume": "Open the volume panel",
+        "wallpaper": "Open the wallpaper picker",
+        "notifications": "Open notifications",
+        "todo": "Open tasks",
+        "bar_autohide": "Toggle bar autohide",
+        "reload": "Reload the shell",
+        "lock": "Lock the screen",
+        "screenshot": "Take a screenshot of an area",
+        "screenshot_edit": "Screenshot an area and edit it",
+        "screenshot_full": "Take a screenshot of the screen",
+        "screenshot_full_edit": "Screenshot the screen and edit it",
+        "colorpicker": "Pick a color",
+        "volume_raise": "Raise the volume",
+        "volume_lower": "Lower the volume",
+        "volume_mute": "Mute the sound",
+        "mic_mute": "Mute the microphone",
+        "brightness_raise": "Raise the brightness",
+        "brightness_lower": "Lower the brightness",
+        "play_pause": "Play or pause media",
+        "media_next": "Next track",
+        "media_prev": "Previous track"
+      }
     }
   },
   "sysnotif": {
@@ -2638,7 +2715,8 @@
       "restart": "Restart Zen if it is open.",
       "kept": "The loader in {DIR} stays: a profile still uses its own scripts.",
       "failed": "Could not change {DIR}."
-    }
+    },
+    "keybinds_desc": "List, add and remove keybindings"
   },
   "daemon": {
     "already_running": "Daemon is already running. Exiting...",

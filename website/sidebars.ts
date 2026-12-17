@@ -10,6 +10,7 @@ const sidebars: SidebarsConfig = {
       collapsible: false,
       items: [
         'configure/Configure',
+        'configure/Keybindings',
         {
           type: 'category',
           label: 'Compositors',

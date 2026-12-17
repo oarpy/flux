@@ -4,4 +4,5 @@ files = [
   "config/layout.toml",
   "config/autostart.toml",
   "config/keybinds.toml",
+  "config/user-keybinds.toml",
 ]

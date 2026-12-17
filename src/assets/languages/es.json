@@ -28,6 +28,7 @@
       "display": "Pantalla",
       "bar": "Barra",
       "launcher": "Lanzador",
+      "keybinds": "Atajos de teclado",
       "theme": "Tema",
       "notifications": "Notificaciones",
       "idle": "Inactividad",
@@ -1704,6 +1705,82 @@
         "desc": "Asigna este comando en tu compositor: fluxsh msg toggle todo"
       },
       "test": "Abrir tareas"
+    },
+    "keybinds": {
+      "intro": "Todos los atajos de tu compositor. Añade los tuyos para ejecutar una acción de flux o cualquier comando.",
+      "overlay": "Abrir overlay",
+      "search": "Buscar por tecla, acción o comando",
+      "add": "Añadir atajo",
+      "added": "Atajo agregado",
+      "removed": "Atajo eliminado",
+      "conflict": "También lo usa flux",
+      "mine": "Tuyo",
+      "no_match": "Ningún atajo coincide con la búsqueda",
+      "empty_config": "No se encontraron atajos para este compositor",
+      "footer": "{COUNT} atajos · {COMPOSITOR}",
+      "status": {
+        "invalid": "El compositor rechazó la nueva configuración, así que no se cambió",
+        "no_include": "Guardado, pero no se pudo actualizar la configuración del compositor para cargarlo"
+      },
+      "category": {
+        "all": "Todos",
+        "custom": "Tus atajos",
+        "shell": "Shell",
+        "apps": "Apps",
+        "windows": "Ventanas",
+        "workspaces": "Espacios de trabajo",
+        "media": "Multimedia y hardware",
+        "system": "Sistema",
+        "other": "Otros"
+      },
+      "capture": {
+        "listening": "Pulsa las teclas… (Esc para parar)",
+        "idle": "Haz clic y pulsa un atajo"
+      },
+      "form": {
+        "shortcut": "Atajo",
+        "action": "Acción",
+        "command": "Comando",
+        "name": "Nombre",
+        "custom": "Comando personalizado…",
+        "command_hint": "p. ej. kitty -e btop",
+        "name_hint": "Opcional, se muestra en lugar del comando",
+        "taken": "Ya está en uso: {ACTION}",
+        "note": "Se guarda en ~/.config/flux/keybinds.json y se añade a cada compositor instalado.",
+        "save": "Guardar",
+        "saving": "Guardando…"
+      },
+      "catalog": {
+        "launcher": "Abrir el lanzador de apps",
+        "clipboard": "Abrir el historial del portapapeles",
+        "settings": "Abrir ajustes",
+        "keybinds": "Mostrar atajos de teclado",
+        "system": "Abrir el panel del sistema",
+        "calendar": "Abrir el calendario",
+        "music": "Abrir el reproductor",
+        "network": "Abrir ajustes de red",
+        "volume": "Abrir el panel de volumen",
+        "wallpaper": "Abrir el selector de fondos",
+        "notifications": "Abrir notificaciones",
+        "todo": "Abrir tareas",
+        "bar_autohide": "Alternar ocultado de la barra",
+        "reload": "Recargar el shell",
+        "lock": "Bloquear la pantalla",
+        "screenshot": "Capturar un área",
+        "screenshot_edit": "Capturar un área y editarla",
+        "screenshot_full": "Capturar la pantalla",
+        "screenshot_full_edit": "Capturar la pantalla y editarla",
+        "colorpicker": "Elegir un color",
+        "volume_raise": "Subir el volumen",
+        "volume_lower": "Bajar el volumen",
+        "volume_mute": "Silenciar el sonido",
+        "mic_mute": "Silenciar el micrófono",
+        "brightness_raise": "Subir el brillo",
+        "brightness_lower": "Bajar el brillo",
+        "play_pause": "Reproducir o pausar",
+        "media_next": "Siguiente pista",
+        "media_prev": "Pista anterior"
+      }
     }
   },
   "sysnotif": {
@@ -2639,7 +2716,8 @@
       "restart": "Reinicia Zen si está abierto.",
       "kept": "El cargador de {DIR} se queda: un perfil todavía usa sus propios scripts.",
       "failed": "No se pudo cambiar {DIR}."
-    }
+    },
+    "keybinds_desc": "Listar, añadir y quitar atajos de teclado"
   },
   "daemon": {
     "already_running": "El demonio ya está en ejecución. Saliendo...",

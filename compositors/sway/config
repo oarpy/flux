@@ -5,3 +5,4 @@ include config/layout
 include config/autostart
 include config/window-rules
 include config/keybinds
+include configDir/user-keybinds

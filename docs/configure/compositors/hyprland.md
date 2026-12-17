@@ -40,7 +40,8 @@ Shell overlays and controls are bound in `config/keybinds.lua` using `fluxsh msg
 - `calendar` - calendar popout
 - `network` - wi-fi and network connections
 - `volume` - audio output and input slider
-- `settings` - cheat sheet for keybindings
+- `settings` - settings
+- `keybinds` - keybindings cheat sheet
 
 Workspace switching is routed through the shell to update bar indicators:
 

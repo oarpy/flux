@@ -64,6 +64,7 @@ singleton Brightness 1.0 singletons/system/Brightness.qml
 singleton Caching 1.0 singletons/system/Caching.qml
 JsonStateFile 1.0 singletons/system/JsonStateFile.qml
 singleton Compositor 1.0 singletons/system/Compositor.qml
+singleton Keybinds 1.0 singletons/system/Keybinds.qml
 singleton Config 1.0 singletons/system/Config.qml
 singleton Connectivity 1.0 singletons/system/Connectivity.qml
 singleton CurrentFocus 1.0 singletons/system/CurrentFocus.qml

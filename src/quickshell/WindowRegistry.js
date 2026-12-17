@@ -55,6 +55,24 @@ var SURFACES = {
             "right": { anchor: "center" }
         }
     },
+    "keybinds": {
+        id: "keybinds",
+        aliases: ["shortcuts", "cheatsheet", "keys"],
+        host: "master",
+        comp: "keybinds/KeybindsPopup.qml",
+        barRelative: false,
+        draggable: false,
+        preservePosition: false,
+        exclusiveGroup: "popover",
+        w: 960,
+        h: 700,
+        pos: {
+            "top": { anchor: "center" },
+            "bottom": { anchor: "center" },
+            "left": { anchor: "center" },
+            "right": { anchor: "center" }
+        }
+    },
     "wallpaper": {
         id: "wallpaper",
         aliases: [],

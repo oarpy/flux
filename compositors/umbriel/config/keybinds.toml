@@ -36,6 +36,7 @@
 "Mod+N" = { action = "spawn fluxsh msg toggle network", repeat = false }
 "Mod+V" = { action = "spawn fluxsh msg toggle volume", repeat = false }
 "Mod+H" = { action = "spawn fluxsh msg toggle settings", repeat = false }
+"Mod+slash" = { action = "spawn fluxsh msg toggle keybinds", repeat = false }
 "Mod+A" = { action = "spawn fluxsh msg bar autohide", repeat = false }
 
 "Mod+Left" = "window-focus-left"

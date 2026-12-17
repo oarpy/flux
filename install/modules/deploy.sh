@@ -523,6 +523,13 @@ deploy_package() {
                 deploy_compositor_config "$SRC_COMP_DIR" "$TARGET_CONFIG_DIR" "$BACKUP_DIR"
             fi
         done
+
+        # The configs just copied carry empty user-keybinds files: write the
+        # user's own shortcuts (~/.config/flux/keybinds.json) back into them.
+        if [ -f "$REPO_ROOT/src/scripts/keybinds/keybinds.py" ]; then
+            FLUX_KEYBINDS_NO_RELOAD=1 XDG_CONFIG_HOME="$CONFIG_HOME" \
+                python3 -I "$REPO_ROOT/src/scripts/keybinds/keybinds.py" apply --compositor all >/dev/null 2>&1 || true
+        fi
     fi
 
     local pair name rel target links_failed=false

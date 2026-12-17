@@ -36,6 +36,7 @@ bindsym $mod+S exec fluxsh msg toggle calendar
 bindsym $mod+N exec fluxsh msg toggle network
 bindsym $mod+V exec fluxsh msg toggle volume
 bindsym $mod+H exec fluxsh msg toggle settings
+bindsym $mod+slash exec fluxsh msg toggle keybinds
 bindsym $mod+A exec fluxsh msg bar autohide
 
 bindsym $mod+Left focus left

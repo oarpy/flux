@@ -45,6 +45,7 @@ These are the Hyprland defaults. Niri, Sway, Mango and Umbriel use the same keys
 | Super + Enter | Terminal (kitty) |
 | Super + D | App launcher |
 | Super + H | Settings |
+| Super + / | Keybindings cheat sheet |
 | Super + Q | Close window |
 | Super + E / Super + F | Fily file manager / Firefox |
 | Super + W | Wallpaper picker |
@@ -68,15 +69,17 @@ Older installs used Alt + F4 to close windows. **Reinstall** resets your binds t
 
 ## "Where is the setting for…?" (compositor settings)
 
-### 6. Where are the keybinds? Why is there no keybinds tab?
-Keybinds belong to the compositor, not the shell, and **a keybinds tab is not coming back**. The v1 tab broke with every update. Edit the file directly:
+### 6. Where are the keybinds? How do I add my own?
+Open **Settings → Keybindings**, or press **Super + /** for a cheat sheet. It lists every shortcut of your compositor and lets you add your own: pick a Flux action or type any command. Your shortcuts live in `~/.config/flux/keybinds.json` and are written to a separate `user-keybinds` file next to the compositor's own, so they survive updates **and** "Reinstall". See [Keybindings](/configure/keybindings).
+
+To change or remove one of the default binds, edit the compositor's file directly:
 - Hyprland: `~/.config/hypr/config/keybinds.lua`
 - Niri: `~/.config/niri/config/keybinds.kdl`
 - Sway: `~/.config/sway/configDir/keybinds`
-- Mango: `~/.config/mango/`
-- Umbriel: `~/.config/umbriel/`
+- Mango: `~/.config/mango/config/keybinds.conf`
+- Umbriel: `~/.config/umbriel/config/keybinds.toml`
 
-Your edits survive updates. They do **not** survive "Reinstall".
+Edits to those files survive updates. They do **not** survive "Reinstall".
 
 ### 7. How do I add a Russian (or any other) keyboard layout?
 Hyprland: open `~/.config/hypr/config/settings.lua` and change the input block:
