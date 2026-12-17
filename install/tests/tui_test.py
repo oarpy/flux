@@ -752,6 +752,82 @@ class OptionalPackagesTests(unittest.TestCase):
         self.assertEqual(state.optional_selected, ["glab"])
 
 
+class AIAgentTests(unittest.TestCase):
+    """AI agents in the Optional tab and the Engram step they bring."""
+
+    def make_app(self):
+        state = tui.build_preview_state(str(REPO), "fresh", False)
+        for name in ("claude-code", "gentle-shell", "gentle-shell-gpui"):
+            state.package_installed[name] = False
+        i18n = tui.I18n(str(I18N_DIR), lang_override="en")
+        return tui.InstallerTUI(state, i18n, term=FakeTerminal(cols=110, rows=36))
+
+    def toggle(self, app, name):
+        app.open_packages()
+        app.pkg_tab = tui.PKG_TAB_OPTIONAL
+        pkgs = [r for r in app.optional_rows() if r["kind"] == "pkg"]
+        app.pkg_cursor = next(i for i, r in enumerate(pkgs) if r["name"] == name)
+        app.handle_packages_key("SPACE")
+
+    def test_catalog_keeps_agent_fields(self):
+        cats = tui.load_optional_catalog(str(REPO))
+        agents = next(c for c in cats if c["id"] == "ai_agents")
+        by_name = {p["name"]: p for p in agents["packages"]}
+        self.assertEqual(
+            list(by_name),
+            ["claude-code", "claude-desktop", "opencode", "opencode-desktop", "gentle-shell", "gentle-shell-gpui-bin"],
+        )
+        self.assertEqual(by_name["gentle-shell"]["npm"], "gentle-pi")
+        self.assertEqual(by_name["gentle-shell-gpui-bin"]["requires"], ["gentle-shell"])
+        self.assertEqual(by_name["opencode-desktop"]["engram"], "opencode")
+        self.assertIsNone(next(p for c in cats for p in c["packages"] if p["name"] == "glab")["engram"])
+
+    def test_agents_category_has_translated_label(self):
+        for lang in ("en", "es"):
+            data = json.loads((I18N_DIR / f"{lang}.json").read_text(encoding="utf-8"))
+            self.assertIn("ai_agents", data["installer"]["ui"]["optional_category"])
+
+    def test_desktop_brings_its_terminal_app(self):
+        app = self.make_app()
+        self.toggle(app, "gentle-shell-gpui-bin")
+        self.assertEqual(app.state.optional_selected, ["gentle-shell-gpui-bin", "gentle-shell"])
+
+    def test_dropping_a_required_app_drops_what_needs_it(self):
+        app = self.make_app()
+        self.toggle(app, "gentle-shell-gpui-bin")
+        self.toggle(app, "gentle-shell")
+        self.assertEqual(app.state.optional_selected, [])
+
+    def test_support_packages_join_the_package_list(self):
+        app = self.make_app()
+        app.state.optional_selected = ["claude-code"]
+        self.assertIn("engram-bin", app.state.active_packages())
+        app.state.optional_selected = ["gentle-shell"]
+        active = app.state.active_packages()
+        self.assertNotIn("engram-bin", active)
+        self.assertIn("nodejs", active)
+        self.assertIn("npm", active)
+        app.state.optional_selected = ["glab"]
+        self.assertFalse({"engram-bin", "nodejs", "npm"} & set(app.state.active_packages()))
+
+    def test_agents_step_only_with_an_agent(self):
+        app = self.make_app()
+        self.assertNotIn("agents", [s.id for s in app.build_steps("install")])
+        app.state.optional_selected = ["glab"]
+        self.assertNotIn("agents", [s.id for s in app.build_steps("install")])
+        app.state.optional_selected = ["opencode"]
+        ids = [s.id for s in app.build_steps("install")]
+        self.assertIn("agents", ids)
+        self.assertGreater(ids.index("agents"), ids.index("deps"))
+        self.assertLess(ids.index("agents"), ids.index("finalize"))
+
+    def test_preview_runs_the_agents_step(self):
+        app = self.make_app()
+        app.state.optional_selected = ["claude-code"]
+        sim = tui.PreviewSimulator(app.state, "install")
+        self.assertIn("agents", sim.step_scripts)
+
+
 class ColumnWidthTests(unittest.TestCase):
     """Labels are shown whole whenever the row has room for them."""
 
@@ -821,13 +897,15 @@ class StepRunnerCoverageTests(unittest.TestCase):
         for state_mode in ("current", "legacy", "fresh"):
             for mode in ("install", "update", "reinstall", "uninstall"):
                 for reinstall in (False, True):
-                    state = tui.build_preview_state(str(REPO), state_mode, False)
-                    state.is_reinstall = reinstall
-                    state.opt_sddm = True
-                    app = tui.InstallerTUI(state, i18n, term=FakeTerminal(cols=110, rows=36))
-                    for step in app.build_steps(mode):
-                        with self.subTest(state=state_mode, mode=mode, reinstall=reinstall, step=step.id):
-                            self.assertIn(step.id, known)
+                    for picked in ([], ["claude-code"]):
+                        state = tui.build_preview_state(str(REPO), state_mode, False)
+                        state.is_reinstall = reinstall
+                        state.opt_sddm = True
+                        state.optional_selected = list(picked)
+                        app = tui.InstallerTUI(state, i18n, term=FakeTerminal(cols=110, rows=36))
+                        for step in app.build_steps(mode):
+                            with self.subTest(state=state_mode, mode=mode, reinstall=reinstall, picked=picked, step=step.id):
+                                self.assertIn(step.id, known)
 
 
 if __name__ == "__main__":

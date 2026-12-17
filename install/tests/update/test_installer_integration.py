@@ -54,6 +54,7 @@ def make_installer_repo(root: Path, version: str = "2.7.0", system_rev: int = 1)
         "audio.sh",
         "gamma.sh",
         "todo.sh",
+        "agents.sh",
         "ski.sh",
         "deps.sh",
         "state.sh",

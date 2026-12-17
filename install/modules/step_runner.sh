@@ -26,6 +26,7 @@ source "$MODULES_DIR/audio.sh"
 source "$MODULES_DIR/gamma.sh"
 source "$MODULES_DIR/core.sh"
 source "$MODULES_DIR/todo.sh"
+source "$MODULES_DIR/agents.sh"
 source "$MODULES_DIR/state.sh"
 source "$MODULES_DIR/migrate.sh"
 source "$MODULES_DIR/deploy.sh"
@@ -96,6 +97,9 @@ case "$STEP" in
         ;;
     todo)
         install_todo_daemon
+        ;;
+    agents)
+        connect_agents_to_engram
         ;;
     deploy)
         deploy_package "$PROJECT_ROOT" "$OLD_COMMIT" "$TARGET_COMMIT" "$IS_REINSTALL" "$INSTALL_STATE" "${SELECTED_COMPOSITORS[@]}"

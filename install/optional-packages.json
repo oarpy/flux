@@ -1,6 +1,18 @@
 {
   "categories": [
     {
+      "id": "ai_agents",
+      "label": "AI agents",
+      "packages": [
+        {"name": "claude-code", "label": "Claude Code", "aur": true, "engram": "claude-code"},
+        {"name": "claude-desktop", "label": "Claude Desktop", "aur": true, "engram": "claude-desktop"},
+        {"name": "opencode", "label": "OpenCode", "engram": "opencode"},
+        {"name": "opencode-desktop", "label": "OpenCode Desktop", "engram": "opencode"},
+        {"name": "gentle-shell", "label": "Gentle Shell", "npm": "gentle-pi", "engram": "gentle-shell"},
+        {"name": "gentle-shell-gpui-bin", "label": "Gentle Shell Desktop", "aur": true, "provides": "gentle-shell-gpui", "requires": ["gentle-shell"], "engram": "gentle-shell"}
+      ]
+    },
+    {
       "id": "browsers",
       "label": "Browsers",
       "packages": [

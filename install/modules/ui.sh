@@ -284,6 +284,9 @@ plain_steps_init() {
     if [ "$OPT_SDDM" = true ]; then
         PLAIN_STEP_TOTAL=$((PLAIN_STEP_TOTAL + 1))
     fi
+    if [ -n "$(optional_engram_ids)" ]; then
+        PLAIN_STEP_TOTAL=$((PLAIN_STEP_TOTAL + 1))
+    fi
 }
 
 plain_step_begin() {
@@ -330,13 +333,14 @@ run_plain_ui() {
         tel_label="$(t "installer.ui.status_disabled")"
     fi
 
-    local pkg_targets=("${REQUIRED_PKGS[@]}" "${PM_EXTRA_PKGS[@]}" "${OPTIONAL_PKGS[@]}") missing_count=0 line
+    local pkg_targets=("${REQUIRED_PKGS[@]}" "${PM_EXTRA_PKGS[@]}") missing_count=0 line
     for comp in "${SELECTED_COMPOSITORS[@]}"; do
         pkg_targets+=("$(compositor_package_name "$comp")")
     done
+    mapfile -t -O "${#pkg_targets[@]}" pkg_targets < <(optional_support_pkgs)
     while IFS= read -r line; do
         [ -n "$line" ] && missing_count=$((missing_count + 1))
-    done < <(pm_missing_pkgs "${pkg_targets[@]}")
+    done < <(pm_missing_pkgs "${pkg_targets[@]}"; optional_pkgs_to_install; optional_npm_pkgs_to_install)
     if [ "$missing_count" -gt 0 ]; then
         pkgs_label="${C_WARN}$(t "installer.ui.status_missing_count" "missing=$missing_count")${RESET}"
     else
@@ -407,12 +411,15 @@ run_installer_ui() {
     for comp in hyprland niri sway mango umbriel; do
         all_candidates+=("$(compositor_package_name "$comp")")
     done
-    local optional_names=()
-    mapfile -t optional_names < <(optional_catalog_checks)
-    all_candidates+=("${optional_names[@]}")
-
     local missing_raw
     missing_raw="$(pm_missing_pkgs "${all_candidates[@]}")"
+
+    # Optional apps are checked on their own: an npm app is installed when its
+    # command is, whatever pacman says.
+    local optional_names=()
+    mapfile -t optional_names < <(optional_catalog_checks)
+    all_candidates+=("${optional_names[@]}" engram-bin nodejs npm)
+    missing_raw+=$'\n'"$(optional_missing_checks; pm_missing_pkgs engram-bin nodejs npm)"
 
     local ctx_file res_file
     ctx_file="$(mktemp)"

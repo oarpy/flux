@@ -208,9 +208,10 @@ optional_catalog_file() {
     printf '%s/install/optional-packages.json' "${PROJECT_ROOT:-$(dirname "$(dirname "$(realpath "${BASH_SOURCE[0]}")")")}"
 }
 
-# One "name<TAB>check" line per optional app: the package to install and the
-# name whose presence means it is already installed (its "provides", or the
-# name itself). A missing or broken catalog offers nothing.
+# One "name<TAB>check<TAB>npm" line per optional app: the package to install,
+# the name whose presence means it is already installed (its "provides", or
+# the name itself), and the npm package for an app installed with npm instead
+# of pacman (empty otherwise). A missing or broken catalog offers nothing.
 optional_catalog_entries() {
     local catalog
     catalog="$(optional_catalog_file)"
@@ -225,7 +226,8 @@ except (OSError, ValueError):
 for cat in data.get("categories", []) if isinstance(data, dict) else []:
     for pkg in cat.get("packages", []):
         if isinstance(pkg, dict) and pkg.get("name"):
-            print(f"{pkg['name']}\t{pkg.get('provides') or pkg['name']}")
+            npm = pkg.get("npm") if isinstance(pkg.get("npm"), str) else ""
+            print(f"{pkg['name']}\t{pkg.get('provides') or pkg['name']}\t{npm}")
 PY
 }
 
@@ -251,6 +253,36 @@ for cat in data.get("categories", []) if isinstance(data, dict) else []:
 PY
 }
 
+# One "name<TAB>value" line per picked catalog entry (in the order given) that
+# sets <field>; a list field gives one line per item.
+optional_catalog_field() {
+    local field="$1"
+    shift
+    [ $# -gt 0 ] || return 0
+    local catalog
+    catalog="$(optional_catalog_file)"
+    [ -f "$catalog" ] || return 0
+    python3 -I - "$catalog" "$field" "$@" <<'PY' 2>/dev/null || true
+import json, sys
+try:
+    with open(sys.argv[1], encoding="utf-8") as fh:
+        data = json.load(fh)
+except (OSError, ValueError):
+    sys.exit(0)
+field, picked = sys.argv[2], sys.argv[3:]
+by_name = {}
+for cat in data.get("categories", []) if isinstance(data, dict) else []:
+    for pkg in cat.get("packages", []):
+        if isinstance(pkg, dict) and isinstance(pkg.get("name"), str):
+            by_name.setdefault(pkg["name"], pkg)
+for name in picked:
+    value = by_name.get(name, {}).get(field)
+    for item in value if isinstance(value, list) else [value]:
+        if isinstance(item, str) and item:
+            print(f"{name}\t{item}")
+PY
+}
+
 optional_catalog_names() {
     optional_catalog_entries | cut -f1
 }
@@ -259,36 +291,138 @@ optional_catalog_checks() {
     optional_catalog_entries | cut -f2
 }
 
+# Whether an optional app is installed: an npm app by its command, in the
+# PATH or in ~/.local/bin where the installer puts it; anything else by its
+# package.
+optional_entry_installed() {
+    local check="$1" npm="${2:-}"
+    if [ -n "$npm" ]; then
+        command -v "$check" >/dev/null 2>&1 || [ -x "$HOME/.local/bin/$check" ]
+    else
+        pm_is_installed "$check"
+    fi
+}
+
+# The check name of every catalog app that is not installed, for the package
+# overview.
+optional_missing_checks() {
+    local name check npm pm_checks=()
+    while IFS=$'\t' read -r name check npm; do
+        [ -n "$name" ] || continue
+        if [ -n "$npm" ]; then
+            optional_entry_installed "$check" "$npm" || printf '%s\n' "$check"
+        else
+            pm_checks+=("$check")
+        fi
+    done < <(optional_catalog_entries)
+    [ ${#pm_checks[@]} -eq 0 ] || pm_missing_pkgs "${pm_checks[@]}"
+    return 0
+}
+
 # Selected optional apps that are not installed yet. One whose provided name
 # is already present (e.g. CachyOS's pdfcraft for artcraft-pdfcraft-bin) is
-# left alone instead of clashing with it.
+# left alone instead of clashing with it. npm apps are left to
+# install_optional_npm_pkgs.
 optional_pkgs_to_install() {
     [ ${#OPTIONAL_PKGS[@]} -gt 0 ] || return 0
-    local -A check_of=() missing=()
-    local name check checks=()
-    while IFS=$'\t' read -r name check; do
-        [ -n "$name" ] && check_of["$name"]="$check"
+    local -A check_of=() npm_of=() missing=()
+    local name check npm checks=()
+    while IFS=$'\t' read -r name check npm; do
+        [ -n "$name" ] || continue
+        check_of["$name"]="$check"
+        npm_of["$name"]="$npm"
     done < <(optional_catalog_entries)
     for name in "${OPTIONAL_PKGS[@]}"; do
-        checks+=("${check_of[$name]:-$name}")
+        [ -z "${npm_of[$name]:-}" ] && checks+=("${check_of[$name]:-$name}")
     done
+    [ ${#checks[@]} -gt 0 ] || return 0
     while IFS= read -r check; do
         [ -n "$check" ] && missing["$check"]=1
     done < <(pm_missing_pkgs "${checks[@]}")
     for name in "${OPTIONAL_PKGS[@]}"; do
+        [ -z "${npm_of[$name]:-}" ] || continue
         [ -n "${missing[${check_of[$name]:-$name}]:-}" ] && printf '%s\n' "$name"
     done
     return 0
 }
 
+# "name<TAB>npm package<TAB>command" of each selected npm app that is not
+# installed yet.
+optional_npm_pkgs_to_install() {
+    [ ${#OPTIONAL_PKGS[@]} -gt 0 ] || return 0
+    local -A check_of=() npm_of=()
+    local name check npm
+    while IFS=$'\t' read -r name check npm; do
+        [ -n "$name" ] || continue
+        check_of["$name"]="$check"
+        npm_of["$name"]="$npm"
+    done < <(optional_catalog_entries)
+    for name in "${OPTIONAL_PKGS[@]}"; do
+        npm="${npm_of[$name]:-}"
+        [ -n "$npm" ] || continue
+        optional_entry_installed "${check_of[$name]}" "$npm" || printf '%s\t%s\t%s\n' "$name" "$npm" "${check_of[$name]}"
+    done
+    return 0
+}
+
+# "name<TAB>id" of each selected AI agent: the Engram integration that the
+# agents step runs for it (install/modules/agents.sh).
+optional_engram_ids() {
+    [ ${#OPTIONAL_PKGS[@]} -gt 0 ] || return 0
+    optional_catalog_field engram "${OPTIONAL_PKGS[@]}"
+}
+
+# Packages the selected apps need without being apps themselves: Engram for
+# the agents that use the system one (Gentle Shell brings its own), Node and
+# npm for npm apps.
+optional_support_pkgs() {
+    local name id need_engram=false
+    while IFS=$'\t' read -r name id; do
+        [ -n "$id" ] && [ "$id" != "gentle-shell" ] && need_engram=true
+    done < <(optional_engram_ids)
+    [ "$need_engram" = true ] && printf 'engram-bin\n'
+    [ -z "$(optional_npm_pkgs_to_install)" ] || printf 'nodejs\nnpm\n'
+    return 0
+}
+
+# Installs the selected npm apps into ~/.local, without sudo. A failure is
+# listed in the summary and never stops the install. The command is linked
+# into the system bin as well, like fluxsh: a session started by a display
+# manager may not have ~/.local/bin in its PATH, and Gentle Shell Desktop runs
+# gentle-shell.
+install_optional_npm_pkgs() {
+    local line name pkg cmd todo=()
+    local sys_bin="${FLUX_SYSTEM_PREFIX:-/usr/local}/bin"
+    mapfile -t todo < <(optional_npm_pkgs_to_install)
+    for line in "${todo[@]}"; do
+        IFS=$'\t' read -r name pkg cmd <<< "$line"
+        echo -e "\n\e[34m::\e[0m \e[1m$(t "installer.deps.installing_pkg" "pkg=$name")\e[0m"
+        if npm install -g --prefix "$HOME/.local" "$pkg"; then
+            if [ -x "$HOME/.local/bin/$cmd" ]; then
+                sudo mkdir -p "$sys_bin" 2>/dev/null || true
+                sudo ln -sfn "$HOME/.local/bin/$cmd" "$sys_bin/$cmd" 2>/dev/null || true
+            fi
+            echo -e "\n\e[32m[ OK ] $(t "installer.deps.install_ok" "pkg=$name")\e[0m"
+        else
+            echo -e "\n\e[31m[ FAILED ] $(t "installer.deps.install_failed" "pkg=$name")\e[0m"
+            FAILED_PKGS+=("$name")
+        fi
+    done
+}
+
+_optional_pkgs_add() {
+    [[ " ${OPTIONAL_PKGS[*]} " == *" $1 "* ]] || OPTIONAL_PKGS+=("$1")
+}
+
 # Sets OPTIONAL_PKGS to the given names that are in the catalog, without
-# duplicates. Anything else is skipped with a warning, so a typo never turns
-# into an arbitrary package install.
+# duplicates, each followed by the entries it requires (Gentle Shell Desktop
+# runs Gentle Shell). Anything else is skipped with a warning, so a typo never
+# turns into an arbitrary package install.
 set_optional_pkgs() {
     OPTIONAL_PKGS=()
     [ $# -gt 0 ] || return 0
-    local -A known=()
-    local name
+    local -A known=() requires=()
+    local name dep picked=()
     while IFS= read -r name; do
         [ -n "$name" ] && known["$name"]=1
     done < <(optional_catalog_names)
@@ -296,9 +430,19 @@ set_optional_pkgs() {
         [ -n "$name" ] || continue
         if [ -z "${known[$name]:-}" ]; then
             echo -e "\e[33m[ WARN ]\e[0m $(t_or "installer.deps.optional_unknown" "Skipping {pkg}: it is not in the optional package list." "pkg=$name")" >&2
-        elif [[ " ${OPTIONAL_PKGS[*]} " != *" $name "* ]]; then
-            OPTIONAL_PKGS+=("$name")
+        else
+            picked+=("$name")
         fi
+    done
+    [ ${#picked[@]} -gt 0 ] || return 0
+    while IFS=$'\t' read -r name dep; do
+        [ -n "${known[$dep]:-}" ] && requires["$name"]+="$dep "
+    done < <(optional_catalog_field requires "${picked[@]}")
+    for name in "${picked[@]}"; do
+        _optional_pkgs_add "$name"
+        for dep in ${requires[$name]:-}; do
+            _optional_pkgs_add "$dep"
+        done
     done
 }
 
@@ -322,7 +466,7 @@ install_dependencies() {
     fi
     target_list+=("${PM_EXTRA_PKGS[@]}")
     local optional_todo=()
-    mapfile -t optional_todo < <(optional_pkgs_to_install)
+    mapfile -t optional_todo < <(optional_pkgs_to_install; optional_support_pkgs)
     target_list+=("${optional_todo[@]}")
 
     if [[ ("$install_state" == "fresh" || "$install_state" == "legacy") && "$is_reinstall" != "true" ]]; then
@@ -370,6 +514,8 @@ install_dependencies() {
             fi
         done
     fi
+
+    install_optional_npm_pkgs
 
     ensure_quickshell_version
     install_fonts

@@ -2816,6 +2816,7 @@
       "optional_hint": "Apps extra, Flux no las necesita. Espacio para elegir.",
       "optional_count": "{count} opcionales",
       "optional_category": {
+        "ai_agents": "Agentes de IA",
         "browsers": "Navegadores",
         "communication": "Comunicación",
         "development": "Desarrollo",
@@ -2840,7 +2841,8 @@
       "uninstall_stop": "Detener Flux y demonios",
       "uninstall_reset": "Restablecer temas de apps y valores predeterminados de Qt",
       "uninstall_remove": "Eliminar archivos y configuraciones de Flux",
-      "todo": "Instalar Flux tareas"
+      "todo": "Instalar Flux tareas",
+      "agents": "Conectar agentes de IA a Engram"
     },
     "deps": {
       "syncing": "Sincronizando y actualizando paquetes del sistema (pacman -Syu)...",
@@ -2940,6 +2942,12 @@
       "download_failed": "No se pudo descargar Flux tareas, se omite. Puedes instalarlo después desde github.com/oarpy/flux-todo.",
       "checksum_failed": "La descarga de Flux tareas no pasó la verificación de checksum, se omite.",
       "unsupported_arch": "Solo hay paquetes precompilados de Flux tareas para x86_64, se omite."
+    },
+    "agents": {
+      "connecting": "Conectando {agent} a Engram...",
+      "connected": "{agent} recuerda entre sesiones con Engram.",
+      "failed": "No se pudo conectar {agent} a Engram. Vuelve a intentarlo más tarde o mira la documentación de Engram.",
+      "no_engram": "Engram no está instalado, así que {agent} quedó sin memoria."
     }
   },
   "datetime": {

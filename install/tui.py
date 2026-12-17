@@ -142,7 +142,9 @@ def load_optional_catalog(project_root):
     A missing or malformed catalog yields no optional packages rather than
     breaking the installer. "check" is the name whose presence means the app
     is already installed: the package's own name, or what it provides (so
-    artcraft-pdfcraft-bin counts as installed when any pdfcraft is).
+    artcraft-pdfcraft-bin counts as installed when any pdfcraft is). An AI agent
+    names its Engram integration in "engram"; "npm" marks an app installed with
+    npm, and "requires" lists entries picked along with it.
     """
     path = os.path.join(project_root, OPTIONAL_CATALOG_FILE)
     try:
@@ -158,6 +160,10 @@ def load_optional_catalog(project_root):
                 "label": str(p.get("label") or p["name"]),
                 "aur": bool(p.get("aur", False)),
                 "check": str(p.get("provides") or p["name"]),
+                "engram": p["engram"] if isinstance(p.get("engram"), str) else None,
+                "npm": p["npm"] if isinstance(p.get("npm"), str) else None,
+                "requires": [str(r) for r in p.get("requires", []) if isinstance(r, str)]
+                if isinstance(p.get("requires"), list) else [],
             }
             for p in cat.get("packages", [])
             if isinstance(p, dict) and p.get("name")
@@ -934,13 +940,36 @@ class InstallerState:
         for pkg in self.pm_extra_pkgs:
             if pkg not in pkgs:
                 pkgs.append(pkg)
-        for pkg in self.optional_selected:
+        for pkg in self.optional_selected + self.optional_support_packages():
             if pkg not in pkgs:
                 pkgs.append(pkg)
         return pkgs
 
     def optional_names(self):
         return [p["name"] for cat in self.optional_catalog for p in cat["packages"]]
+
+    def optional_entry(self, name):
+        return next((p for cat in self.optional_catalog for p in cat["packages"] if p["name"] == name), None)
+
+    def optional_requires(self, name):
+        entry = self.optional_entry(name)
+        return [r for r in entry["requires"] if self.optional_entry(r)] if entry else []
+
+    def agents_selected(self):
+        return any((self.optional_entry(n) or {}).get("engram") for n in self.optional_selected)
+
+    def optional_support_packages(self):
+        """What the picked apps need without being apps themselves, as
+        optional_support_pkgs in deps.sh: engram-bin for the agents that use
+        the system Engram (Gentle Shell brings its own), Node and npm for an npm
+        app that is not installed yet."""
+        entries = [e for e in map(self.optional_entry, self.optional_selected) if e]
+        support = []
+        if any(e["engram"] and e["engram"] != "gentle-shell" for e in entries):
+            support.append("engram-bin")
+        if any(e["npm"] and not self.package_installed.get(e["check"], False) for e in entries):
+            support.extend(["nodejs", "npm"])
+        return support
 
 
 def kernel_update_pending(root="/"):
@@ -1148,6 +1177,10 @@ class PreviewSimulator:
                 (0.20, "[ INFO ] Fetching flux-todo prebuilt release...", 0.45, "downloading"),
                 (0.18, "[ OK ] Installed Flux tasks 0.1.0", 1.0, ""),
             ],
+            "agents": [
+                (0.22, "[ INFO ] Connecting Claude Code to Engram...", 0.40, "Claude Code"),
+                (0.20, "[ OK ] Claude Code remembers across sessions with Engram.", 1.0, ""),
+            ],
             "deploy": [
                 (0.24, "[ INFO ] Deploying shell binaries and Quickshell modules...", 0.35, "shell"),
                 (0.28, f"[ INFO ] Deploying compositor configs ({comps})...", 0.75, comps),
@@ -1314,10 +1347,18 @@ class InstallerTUI:
         row = pkgs[self.pkg_cursor]
         if row["installed"]:
             return
+        selected = self.state.optional_selected
         if row["selected"]:
-            self.state.optional_selected.remove(row["name"])
+            # Dropping an app drops what can't run without it (Gentle Shell
+            # Desktop without Gentle Shell).
+            drop = {row["name"]} | {n for n in selected if row["name"] in self.state.optional_requires(n)}
+            selected[:] = [n for n in selected if n not in drop]
         else:
-            self.state.optional_selected.append(row["name"])
+            selected.append(row["name"])
+            for dep in self.state.optional_requires(row["name"]):
+                entry = self.state.optional_entry(dep)
+                if dep not in selected and not self.state.package_installed.get(entry["check"], False):
+                    selected.append(dep)
 
     def toggle_compositor(self, comp_id):
         if comp_id in self.state.selected_compositors:
@@ -2549,6 +2590,10 @@ class InstallerTUI:
             StepItem("gamma", self.t("installer.steps.gamma"), weight=1.0),
             StepItem("core", self.t("installer.steps.core"), weight=1.0),
             StepItem("todo", self.t("installer.steps.todo"), weight=0.6),
+        ])
+        if self.state.agents_selected():
+            steps.append(StepItem("agents", self.t("installer.steps.agents"), weight=0.8))
+        steps.extend([
             StepItem("deploy", self.t("installer.steps.deploy"), weight=1.5),
             StepItem(
                 "sddm",

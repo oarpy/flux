@@ -87,6 +87,7 @@ source "$MODULES_DIR/daemons.sh"
 source "$MODULES_DIR/audio.sh"
 source "$MODULES_DIR/gamma.sh"
 source "$MODULES_DIR/todo.sh"
+source "$MODULES_DIR/agents.sh"
 source "$MODULES_DIR/core.sh"
 source "$MODULES_DIR/state.sh"
 source "$MODULES_DIR/migrate.sh"
@@ -336,6 +337,10 @@ plain_step_begin core "$(t "installer.steps.core")"
 install_core_daemon
 plain_step_begin todo "$(t "installer.steps.todo")"
 install_todo_daemon
+if [ -n "$(optional_engram_ids)" ]; then
+    plain_step_begin agents "$(t "installer.steps.agents")"
+    connect_agents_to_engram
+fi
 
 plain_step_begin deploy "$(t "installer.steps.deploy")"
 deploy_package "$PROJECT_ROOT" "$OLD_COMMIT" "$TARGET_COMMIT" "$IS_REINSTALL" "$INSTALL_STATE" "${SELECTED_COMPOSITORS[@]}"

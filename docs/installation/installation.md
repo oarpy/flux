@@ -49,6 +49,27 @@ Only names from [`install/optional-packages.json`](https://github.com/oarpy/flux
 
 An optional app that Flux can theme has its theming turned on when you pick it. Zen Browser picked here follows your wallpaper colors without a trip to **Theme -> Apps**; its [live colors](../configure/AppTheming.md#live-colors-in-zen-browser) stay off until you turn them on. In the catalog, an entry's `theme` names its app theme in `src/assets/matugen/apps`.
 
+#### AI agents
+
+The **AI agents** category offers coding agents for the terminal and the desktop: Claude Code, Claude Desktop, OpenCode, OpenCode Desktop, Gentle Shell and Gentle Shell Desktop. Each one you pick is connected to [Engram](https://github.com/Gentleman-Programming/engram), so it remembers your work across sessions. They all share one memory in `~/.engram`.
+
+| Agent | How Engram is connected |
+|---|---|
+| Claude Code | `engram setup claude-code` (plugin and MCP server) |
+| Claude Desktop | an `engram` server in `~/.config/Claude/claude_desktop_config.json`, next to the ones already there |
+| OpenCode, OpenCode Desktop | `engram setup opencode`, shared by both |
+| Gentle Shell, Gentle Shell Desktop | `gentle-shell setup`, which installs Gentle Shell's own Engram |
+
+Picking Claude or OpenCode also installs `engram-bin` from the AUR. Gentle Shell isn't packaged for Arch, so it is installed with npm into `~/.local` (no sudo), and Node.js and npm come along with it; make sure `~/.local/bin` is in your `PATH`. Gentle Shell Desktop runs Gentle Shell, so picking it picks both.
+
+Engram is connected only to the agents installed here, not to ones you already had. Claude Code asks whether to add Engram's tools to its permission allowlist; the installer answers no, so your permissions stay as they were. If a connection fails, it is listed in the summary as `engram:<agent>` and the install goes on; run the command from the table to retry.
+
+```bash
+FLUX_OPTIONAL_PKGS="claude-code opencode gentle-shell-gpui-bin" bash install/install.sh --plain
+```
+
+In the catalog, an entry's `engram` names its integration (`install/modules/agents.sh`), `npm` marks an app installed with npm, and `requires` lists entries picked along with it.
+
 :::info[NOTE]
 Once installed, Flux updates automatically in the background and prompts you to restart when a new release is ready. You can also run `fluxsh update` in a terminal, or disable background downloads in **Settings -> General -> Automatic updates**. With automatic updates off, the shell only tells you when a new release is out, and you install it with `fluxsh update`.
 :::
