@@ -63,7 +63,7 @@ def resolve_from_cache(cache_dir, filename):
     return "", ""
 
 
-def download_attempt(url, out_path, referer):
+def download_attempt(url, out_path, referer, max_time=25):
     curl_bin = shutil.which("curl")
     if curl_bin:
         cmd = [
@@ -75,7 +75,7 @@ def download_attempt(url, out_path, referer):
             "--connect-timeout",
             "8",
             "--max-time",
-            "25",
+            str(max_time),
             "--retry",
             "1",
             "--retry-delay",
@@ -91,7 +91,7 @@ def download_attempt(url, out_path, referer):
             cmd.extend(["-e", referer])
         cmd.append(url)
         try:
-            proc = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
+            proc = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=max_time + 5)
             return proc.returncode == 0
         except Exception:
             return False
@@ -101,7 +101,7 @@ def download_attempt(url, out_path, referer):
         headers["Referer"] = referer
     req = urllib.request.Request(url, headers=headers)
     try:
-        with urllib.request.urlopen(req, timeout=25) as resp, open(out_path, "wb") as out:
+        with urllib.request.urlopen(req, timeout=max_time) as resp, open(out_path, "wb") as out:
             shutil.copyfileobj(resp, out)
         return True
     except Exception:
@@ -134,6 +134,7 @@ def main():
     parser.add_argument("--cache-dir", default="")
     parser.add_argument("--filename", default="")
     parser.add_argument("--dest", required=True)
+    parser.add_argument("--max-time", type=int, default=25)
     args = parser.parse_args()
 
     url = args.url.strip()
@@ -168,7 +169,7 @@ def main():
                 os.unlink(part_path)
             except OSError:
                 pass
-            if not download_attempt(url, part_path, ref):
+            if not download_attempt(url, part_path, ref, max(5, args.max_time)):
                 continue
             detected = sniff_image_type(part_path)
             if detected:

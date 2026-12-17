@@ -21,6 +21,7 @@ if SCRIPT_DIR not in sys.path:
 
 import get_bing_links
 import get_ddg_links
+import get_wallhalla_links
 
 USER_AGENT = get_ddg_links.USER_AGENT
 STOP_EVENT = threading.Event()
@@ -337,6 +338,26 @@ def clear_previous_cache(search_dir, cache_dir):
             pass
 
 
+def webp_to_jpeg(raw):
+    """Qt often ships without a WebP plugin, so WebP-only previews are re-encoded to JPEG."""
+    commands = []
+    magick = shutil.which("magick") or shutil.which("convert")
+    if magick:
+        commands.append([magick, "webp:-", "-quality", "90", "jpg:-"])
+    ffmpeg = shutil.which("ffmpeg")
+    if ffmpeg:
+        commands.append([ffmpeg, "-hide_banner", "-loglevel", "error", "-f", "webp_pipe", "-i", "pipe:0",
+                         "-q:v", "3", "-f", "image2", "-c:v", "mjpeg", "pipe:1"])
+    for cmd in commands:
+        try:
+            proc = subprocess.run(cmd, input=raw, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=20)
+        except Exception:
+            continue
+        if proc.returncode == 0 and detect_image_ext(proc.stdout) == "jpg":
+            return proc.stdout
+    return None
+
+
 def download_thumb_task(candidate):
     if STOP_EVENT.is_set():
         return None
@@ -344,7 +365,12 @@ def download_thumb_task(candidate):
     ext = detect_image_ext(raw)
     if not ext:
         return None
-    if not full_image_reachable(candidate["image"], referer=candidate.get("referer")):
+    if ext == "webp" and candidate.get("thumbToJpeg"):
+        raw = webp_to_jpeg(raw)
+        if raw is None:
+            return None
+        ext = "jpg"
+    if not candidate.get("skipReachCheck") and not full_image_reachable(candidate["image"], referer=candidate.get("referer")):
         return None
     return candidate, raw, ext
 
@@ -384,6 +410,8 @@ def run_search(args):
     status_out = {}
     if args.provider == "wallhaven":
         source_iter = iter_wallhaven_results(args.query, args.run_dir, status_out, max_results=0)
+    elif args.provider == "wallhalla":
+        source_iter = get_wallhalla_links.iter_wallhalla_results(args.query, stop_event=STOP_EVENT, status_out=status_out)
     else:
         source_iter = iter_web_results(args.query, args.width, args.height, args.max_pages, control_file, status_out)
 
@@ -447,6 +475,9 @@ def run_search(args):
                 "height": int(cand.get("height") or 0),
                 "title": cand.get("title") or "",
             }
+            for key in ("provider", "saveAs"):
+                if cand.get(key):
+                    record[key] = cand[key]
             saved_items.append(record)
             with STATE_LOCK:
                 demand_state["saved"] = len(saved_items)
@@ -558,7 +589,7 @@ def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument("--query", required=True)
     parser.add_argument("--session", type=int, default=0)
-    parser.add_argument("--provider", choices=("ddg", "wallhaven"), default="ddg")
+    parser.add_argument("--provider", choices=("ddg", "wallhaven", "wallhalla"), default="ddg")
     parser.add_argument("--search-dir", required=True)
     parser.add_argument("--cache-dir", required=True)
     parser.add_argument("--run-dir", required=True)

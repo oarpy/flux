@@ -32,6 +32,15 @@ HostedPanel {
     property string _lastFilter: "All"
     property string searchQuery: ""
     property bool isOnlineSearch: false
+    // "web" = DuckDuckGo/Wallhaven search box, "wallhalla" = Wallhalla catalogue tab.
+    // Both run through the "Search" pseudo-filter and the same search_worker pipeline.
+    property string searchSource: "web"
+    readonly property bool isWallhalla: window.currentFilter === "Search" && window.searchSource === "wallhalla"
+    readonly property string activeFilterName: window.isWallhalla ? "Wallhalla" : window.currentFilter
+
+    function isFilterActive(name) {
+        return window.activeFilterName === name;
+    }
     property bool isSearchPaused: false
     property bool hasSearched: false
     property var colorMap: ({})
@@ -292,6 +301,7 @@ HostedPanel {
         { name: "Favorites", hex: "", label: "", icon: "󰓎", iconSize: 16 },
         { name: "History", hex: "", label: I18n.t("wallpaper.filters.history"), icon: "󰦛", iconSize: 16 },
         { name: "Video", hex: "", label: I18n.t("wallpaper.filters.vid"), icon: "󰐊", iconSize: 14 },
+        { name: "Wallhalla", hex: "", label: I18n.t("wallpaper.filters.wallhalla", "Wallhalla"), icon: "", iconSize: 0 },
         { name: "Red", hex: "#FF4500", label: "", icon: "", iconSize: 0 },
         { name: "Orange", hex: "#FFA500", label: "", icon: "", iconSize: 0 },
         { name: "Yellow", hex: "#FFD700", label: "", icon: "", iconSize: 0 },
@@ -687,9 +697,14 @@ HostedPanel {
         wallpaperHistoryReader.reload();
 
         if (window.currentFilter === "Search" && window.hasSearched) {
-            let alreadyExists = window.isDownloaded(safeFileName);
-            let existingFile = window.srcDir + "/" + window.getOriginalFileName(safeFileName);
-            let targetSaveName = safeFileName.replace(/\.webp$/i, ".jpg");
+            let searchMeta = window.searchMetaLookup[safeFileName] || {};
+            // Providers that know the real file (Wallhalla) name the saved copy themselves,
+            // so picking the same wallpaper again reuses the download.
+            let saveAs = String(searchMeta.saveAs || "").replace(/[\/]/g, "");
+            let localName = saveAs !== "" ? saveAs : safeFileName;
+            let alreadyExists = window.isDownloaded(localName);
+            let existingFile = window.srcDir + "/" + window.getOriginalFileName(localName);
+            let targetSaveName = saveAs !== "" ? saveAs : safeFileName.replace(/\.webp$/i, ".jpg");
             let destFile = window.srcDir + "/" + targetSaveName;
             let cacheDir = window.searchRunDir;
 
@@ -715,7 +730,8 @@ HostedPanel {
                     "--referer", meta.referer || "",
                     "--cache-dir", cacheDir,
                     "--filename", safeFileName,
-                    "--dest", destFile
+                    "--dest", destFile,
+                    "--max-time", meta.provider === "wallhalla" ? "300" : "25"
                 ];
                 wallpaperDownloader.running = true;
             }
@@ -736,6 +752,7 @@ HostedPanel {
         property bool searched: false
         property string lastName: ""
         property int sessionId: 0
+        property string source: "web"
         property string _lastSavedJson: ""
         property bool _hasPersistedState: false
 
@@ -746,7 +763,8 @@ HostedPanel {
                 query: searchState.query,
                 searched: searchState.searched,
                 lastName: searchState.lastName,
-                sessionId: searchState.sessionId
+                sessionId: searchState.sessionId,
+                source: searchState.source
             });
         }
 
@@ -936,7 +954,7 @@ HostedPanel {
         if (window.currentFilter === "Search") {
             if (!window.hasSearched) return I18n.t("wallpaper.notifications.type_to_search");
             if (window.isSearchRunning) {
-                if (window.visibleItemCount === 0) return I18n.t("wallpaper.notifications.searching_ddg");
+                if (window.visibleItemCount === 0) return window.isWallhalla ? I18n.t("wallpaper.notifications.loading_wallhalla", "Loading Wallhalla...") : I18n.t("wallpaper.notifications.searching_ddg");
                 return I18n.t("wallpaper.notifications.generating_thumbnails");
             }
             if (window.searchStatus === "rate_limited") return I18n.t("wallpaper.notifications.search_rate_limited", "Search rate limited, try again soon");
@@ -982,10 +1000,75 @@ HostedPanel {
         window.visibleItemCount = displayModel.count;
     }
 
-    function triggerOnlineSearch() {
-        if (searchInput.text.trim() === "" || window.isApplying) return;
+    function resetSearchSession() {
+        wallhallaFilterTimer.stop();
+        if (searchProcess.running || window._searchSessionActive) {
+            window._searchSessionActive = false;
+            window.sendSearchCommand("stop");
+            searchProcess.running = false;
+            Quickshell.execDetached([window.scriptDir + "/search_control.sh", "stop", Caching.getRunDir("wallpaper")]);
+        }
+        window.isModelChanging = true;
+        view.setSettledIndex(-1, true);
+        searchProxyModel.clear();
+        if (window.currentFilter === "Search") displayModel.clear();
+        searchBatchTimer.stop();
+        window._pendingSearchItems = [];
+        window.searchSeenKeys = ({});
+        window.searchMetaLookup = ({});
+        window.searchMetaVersion++;
+        window.isModelChanging = false;
+        window.hasSearched = false;
+        window.searchStatus = "idle";
+        window.visibleItemCount = 0;
+        window.lastSearchName = "";
+        searchState.searched = false;
+        searchState.lastName = "";
+        searchState.source = "web";
+        searchState.save();
+    }
 
-        searchInput.focus = false;
+    function openWallhalla() {
+        if (window.isApplying || window.isWallhalla) return;
+        if (window.searchSource === "wallhalla" && window.hasSearched && searchProcess.running && searchProxyModel.count > 0) {
+            // Coming back to a catalogue that is still loaded: show it again.
+            window.setFilter("Search", true);
+            return;
+        }
+        window.searchSource = "wallhalla";
+        searchInput.text = "";
+        window.triggerOnlineSearch();
+        window._lastFilterApplied = "Search";
+    }
+
+    function openWebSearch() {
+        if (window.isApplying) return;
+        window.resetSearchSession();
+        window.searchSource = "web";
+        searchInput.text = "";
+        Qt.callLater(function() {
+            if (window._destroyed) return;
+            if (typeof searchInput.forceInputFocus === "function") searchInput.forceInputFocus();
+            else searchInput.forceActiveFocus();
+        });
+    }
+
+    Timer {
+        id: wallhallaFilterTimer
+        interval: 450
+        repeat: false
+        onTriggered: {
+            if (!window.isWallhalla || window.isApplying) return;
+            if (searchInput.text.trim() === window.searchQuery && window.hasSearched) return;
+            window.triggerOnlineSearch(true);
+        }
+    }
+
+    function triggerOnlineSearch(keepInputFocus) {
+        let wallhalla = window.searchSource === "wallhalla";
+        if ((!wallhalla && searchInput.text.trim() === "") || window.isApplying) return;
+
+        if (!keepInputFocus) searchInput.focus = false;
         window.allowAddAnimation = false;
         window.isModelChanging = true;
         window.searchSessionId++;
@@ -1012,6 +1095,7 @@ HostedPanel {
         window.visibleItemCount = 0;
         searchState.searched = true;
         searchState.query = searchInput.text.trim();
+        searchState.source = window.searchSource;
         searchState.save();
         window.isSearchPaused = false;
         window.searchQuery = searchInput.text.trim();
@@ -1020,7 +1104,7 @@ HostedPanel {
 
         let rawSearchDir = decodeURIComponent(window.searchDir.replace(/^file:\/\//, ""));
         let currentSession = window.searchSessionId;
-        let provider = Config.getSetting("wallpaperSearchProvider", "ddg") === "wallhaven" ? "wallhaven" : "ddg";
+        let provider = wallhalla ? "wallhalla" : (Config.getSetting("wallpaperSearchProvider", "ddg") === "wallhaven" ? "wallhaven" : "ddg");
         let dpr = (typeof Screen !== "undefined" && Screen.devicePixelRatio > 0) ? Screen.devicePixelRatio : 1;
         let screenW = Math.max(1, Math.round(((typeof Screen !== "undefined" && Screen.width > 0) ? Screen.width : 1920) * dpr));
         let screenH = Math.max(1, Math.round(((typeof Screen !== "undefined" && Screen.height > 0) ? Screen.height : 1080) * dpr));
@@ -1049,7 +1133,7 @@ HostedPanel {
         ];
         searchProcess.running = true;
         window._searchSessionActive = true;
-        view.forceActiveFocus();
+        if (!keepInputFocus) view.forceActiveFocus();
     }
 
     readonly property string homeDir: "file://" + Quickshell.env("HOME")
@@ -1290,6 +1374,7 @@ HostedPanel {
                     searchState.searched = !!data.searched;
                     searchState.lastName = data.lastName || "";
                     searchState.sessionId = data.sessionId || 0;
+                    searchState.source = data.source === "wallhalla" ? "wallhalla" : "web";
                     searchState._lastSavedJson = searchState.serialized();
                     searchState._hasPersistedState = true;
 
@@ -1300,6 +1385,7 @@ HostedPanel {
                         window.hasSearched = true;
                         window.lastSearchName = searchState.lastName;
                         window.searchSessionId = searchState.sessionId;
+                        window.searchSource = searchState.source;
                         window.searchStatus = "done";
                         window.isSearchPaused = true;
                         searchMetaReader.reload();
@@ -1327,7 +1413,9 @@ HostedPanel {
                             referer: it.referer || "",
                             width: Number(it.width || 0),
                             height: Number(it.height || 0),
-                            title: it.title || ""
+                            title: it.title || "",
+                            provider: it.provider || "",
+                            saveAs: it.saveAs || ""
                         };
                     }
                 }
@@ -1503,7 +1591,7 @@ HostedPanel {
         let currentIdx = -1;
         let allFilterNames = window.filterData.map(f => f.name).concat(["Search"]);
         for (let i = 0; i < allFilterNames.length; i++) {
-            if (allFilterNames[i] === window.currentFilter) { currentIdx = i; break; }
+            if (allFilterNames[i] === window.activeFilterName) { currentIdx = i; break; }
         }
         if (currentIdx !== -1) {
             let nextIdx = (currentIdx + direction + allFilterNames.length) % allFilterNames.length;
@@ -1524,9 +1612,22 @@ HostedPanel {
         }
     }
 
-    function setFilter(newFilter) {
+    function setFilter(newFilter, keepSearchSource) {
+        if (newFilter === "Wallhalla") {
+            window.openWallhalla();
+            return;
+        }
+        if (newFilter === "Search" && window.isWallhalla) {
+            window.openWebSearch();
+            return;
+        }
         if (window.isApplying || (window.currentFilter === newFilter && !window._silentFilterChange)) return;
         if (window._silentFilterChange) return;
+        if (newFilter === "Search" && window.searchSource !== "web" && !keepSearchSource) {
+            window.resetSearchSession();
+            window.searchSource = "web";
+            searchInput.text = "";
+        }
 
         let isAnchorSwitch = !!window.localModeMap[window.currentFilter] && !!window.localModeMap[newFilter];
 
@@ -1908,7 +2009,9 @@ HostedPanel {
                 referer: record.referer || "",
                 width: Number(record.width || 0),
                 height: Number(record.height || 0),
-                title: record.title || ""
+                title: record.title || "",
+                provider: record.provider || "",
+                saveAs: record.saveAs || ""
             };
             metaUpdated = true;
 
@@ -2770,7 +2873,7 @@ HostedPanel {
 
                     Loader {
                         id: filterBtnGlowLoader
-                        active: Festive.decorations && window.currentFilter === modelData.name && !filterDelegate.isColorFilter
+                        active: Festive.decorations && window.isFilterActive(modelData.name) && !filterDelegate.isColorFilter
                         readonly property real cu: Math.max(0.5, filterDelegate.height / 34)
                         readonly property real btnW: filterDelegate.isIconFilter ? window.s(34) : filterDelegate.width
                         width: btnW + 26 * cu
@@ -2812,11 +2915,11 @@ HostedPanel {
                             buttonIcon: modelData.icon
                             iconFontSize: window.s(modelData.iconSize)
                             accentColor: Festive.decorations
-                                ? (window.currentFilter === modelData.name ? Festive.green : Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.10)))
-                                : (window.currentFilter === modelData.name ? ThemeBackend.surface2 : ThemeBackend.surface0)
+                                ? (window.isFilterActive(modelData.name) ? Festive.green : Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.10)))
+                                : (window.isFilterActive(modelData.name) ? ThemeBackend.surface2 : ThemeBackend.surface0)
                             bgOpacity: ThemeBackend.elementOpacity
-                            textColor: window.currentFilter === modelData.name ? (Festive.decorations && !ThemeBackend.liquidGlass ? Festive.cream : ThemeBackend.text) : ThemeBackend.subtext0
-                            action_highlight: window.currentFilter === modelData.name
+                            textColor: window.isFilterActive(modelData.name) ? (Festive.decorations && !ThemeBackend.liquidGlass ? Festive.cream : ThemeBackend.text) : ThemeBackend.subtext0
+                            action_highlight: window.isFilterActive(modelData.name)
                             onClicked: window.setFilter(modelData.name)
                         }
                     }
@@ -2827,7 +2930,7 @@ HostedPanel {
                             anchors.fill: parent
                             radius: ThemeBackend.borderRadius
                             color: modelData.hex
-                            scale: window.currentFilter === modelData.name ? 1.05 : (colorMouse.containsMouse ? 1.03 : 1.0)
+                            scale: window.isFilterActive(modelData.name) ? 1.05 : (colorMouse.containsMouse ? 1.03 : 1.0)
                             Behavior on scale { NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
 
                             MouseArea {
@@ -2847,8 +2950,8 @@ HostedPanel {
                             anchors.fill: parent
                             implicitWidth: filterText.contentWidth + window.s(16)
                             radius: ThemeBackend.borderRadius
-                            color: Qt.alpha(window.currentFilter === modelData.name ? ThemeBackend.surface2 : (filterMouse.containsMouse ? ThemeBackend.surface1 : ThemeBackend.surface0), ThemeBackend.elementOpacity)
-                            scale: window.currentFilter === modelData.name ? 1.05 : (filterMouse.containsMouse ? 1.03 : 1.0)
+                            color: Qt.alpha(window.isFilterActive(modelData.name) ? ThemeBackend.surface2 : (filterMouse.containsMouse ? ThemeBackend.surface1 : ThemeBackend.surface0), ThemeBackend.elementOpacity)
+                            scale: window.isFilterActive(modelData.name) ? 1.05 : (filterMouse.containsMouse ? 1.03 : 1.0)
                             Behavior on scale { NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
                             Behavior on color { ColorAnimation { duration: 250 } }
 
@@ -2856,10 +2959,10 @@ HostedPanel {
                                 id: filterText
                                 text: modelData.label
                                 anchors.centerIn: parent
-                                color: window.currentFilter === modelData.name ? ThemeBackend.text : ThemeBackend.subtext0
+                                color: window.isFilterActive(modelData.name) ? ThemeBackend.text : ThemeBackend.subtext0
                                 font.family: ThemeBackend.fontFamily
                                 font.pixelSize: window.s(12)
-                                font.bold: window.currentFilter === modelData.name
+                                font.bold: window.isFilterActive(modelData.name)
                                 Behavior on color { ColorAnimation { duration: 250 } }
                             }
 
@@ -3005,6 +3108,7 @@ HostedPanel {
                 id: searchContainer
                 transform: Translate { x: window.arcShift(searchContainer, 0); y: window.arcShift(searchContainer, 1) }
                 property bool isSearchOpen: window.currentFilter === "Search"
+                property bool isWebSearch: isSearchOpen && !window.isWallhalla
                 property real openWidth: window.s(34) + window.s(6) + window.s(220) + window.s(6) + window.s(34)
                 property real closedWidth: window.s(34)
                 width: isSearchOpen ? openWidth : closedWidth
@@ -3015,7 +3119,7 @@ HostedPanel {
 
                 Loader {
                     id: searchToggleGlowLoader
-                    active: Festive.decorations && searchContainer.isSearchOpen
+                    active: Festive.decorations && searchContainer.isWebSearch
                     readonly property real cu: Math.max(0.5, searchToggleBtn.height / 34)
                     anchors.centerIn: searchToggleBtn
                     width: searchToggleBtn.width + 26 * cu
@@ -3043,11 +3147,11 @@ HostedPanel {
                     cornerRadius: window.s(10)
                     iconSize: window.s(14)
                     accentColor: Festive.decorations
-                        ? (searchContainer.isSearchOpen ? Festive.green : Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.10)))
-                        : (searchContainer.isSearchOpen ? ThemeBackend.surface2 : ThemeBackend.surface0)
+                        ? (searchContainer.isWebSearch ? Festive.green : Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.10)))
+                        : (searchContainer.isWebSearch ? ThemeBackend.surface2 : ThemeBackend.surface0)
                     bgOpacity: ThemeBackend.elementOpacity
-                    textColor: searchContainer.isSearchOpen ? (Festive.decorations && !ThemeBackend.liquidGlass ? Festive.cream : ThemeBackend.text) : ThemeBackend.subtext0
-                    action_highlight: searchContainer.isSearchOpen
+                    textColor: searchContainer.isWebSearch ? (Festive.decorations && !ThemeBackend.liquidGlass ? Festive.cream : ThemeBackend.text) : ThemeBackend.subtext0
+                    action_highlight: searchContainer.isWebSearch
                     paintCanvas: function(ctx, canvas) {
                         var s = window.s;
                         ctx.lineWidth = s(1.5);
@@ -3062,7 +3166,9 @@ HostedPanel {
                         ctx.stroke();
                     }
                     onClicked: {
-                        if (window.currentFilter === "Search") {
+                        if (window.isWallhalla) {
+                            window.openWebSearch();
+                        } else if (window.currentFilter === "Search") {
                             window.setFilter("All");
                         } else {
                             window.setFilter("Search");
@@ -3117,10 +3223,20 @@ HostedPanel {
                     accentColor: Festive.decorations ? Festive.gold : ThemeBackend.text
                     fontFamily: ThemeBackend.fontFamily
                     fontPixelSize: window.s(12)
-                    placeholderText: I18n.t("wallpaper.notifications.type_to_search")
+                    placeholderText: window.isWallhalla
+                        ? I18n.t("wallpaper.notifications.filter_wallhalla", "Filter Wallhalla...")
+                        : I18n.t("wallpaper.notifications.type_to_search")
                     showClearButton: true
 
+                    onCleared: {
+                        if (window.isWallhalla) wallhallaFilterTimer.restart();
+                    }
+
                     onTextEdited: function(newText) {
+                        if (window.isWallhalla) {
+                            wallhallaFilterTimer.restart();
+                            return;
+                        }
                         window.hasSearched = false;
                         window.searchStatus = "idle";
                         searchState.searched = false;
@@ -3129,6 +3245,7 @@ HostedPanel {
 
                     onAccepted: function(finalText) {
                         searchInput.focus = false;
+                        wallhallaFilterTimer.stop();
                         window.triggerOnlineSearch();
                         view.forceActiveFocus();
                     }
@@ -3183,6 +3300,7 @@ HostedPanel {
                     onClicked: {
                         if (!window.isApplying) {
                             searchInput.focus = false;
+                            wallhallaFilterTimer.stop();
                             window.triggerOnlineSearch();
                             view.forceActiveFocus();
                         }
@@ -3235,6 +3353,7 @@ HostedPanel {
         favoriteRemoveTimer.stop();
         downloadErrorTimer.stop();
         searchBatchTimer.stop();
+        wallhallaFilterTimer.stop();
         allowAddAnimationTimer.stop();
         scrollThrottle.stop();
         filterAnimationTimer.stop();

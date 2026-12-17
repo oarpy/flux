@@ -2256,7 +2256,9 @@
       "videos": "Videos",
       "history": "Recently applied",
       "favorites": "Favorites",
-      "recently_added": "Recently added"
+      "recently_added": "Recently added",
+      "loading_wallhalla": "Loading Wallhalla...",
+      "filter_wallhalla": "Filter Wallhalla..."
     },
     "filters": {
       "all": "All",
@@ -2268,7 +2270,8 @@
       "green": "Green",
       "blue": "Blue",
       "purple": "Purple",
-      "pink": "Pink"
+      "pink": "Pink",
+      "wallhalla": "Wallhalla"
     }
   },
   "weather": {
