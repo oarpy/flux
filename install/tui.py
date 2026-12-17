@@ -1155,7 +1155,7 @@ class PreviewSimulator:
             "fily": [
                 (0.28, "[ INFO ] Fetching latest Fily release archive...", 0.35, "downloading"),
                 (0.24, "[ INFO ] Verifying SHA256SUMS checksum...", 0.72, "verifying"),
-                (0.22, "[ OK ] Installed Fily 0.8.0", 1.0, ""),
+                (0.22, "[ OK ] Installed Fily 0.1.0", 1.0, ""),
             ],
             "audio": [
                 (0.26, "[ INFO ] Fetching serpantinum-audio prebuilt release...", 0.40, "downloading"),

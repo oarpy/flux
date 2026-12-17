@@ -31,7 +31,7 @@ optdepends=(
 conflicts=('quickshell-git')
 backup=('etc/pam.d/flux')
 install=flux.install
-_filyver=0.8.0
+_filyver=0.1.0
 _audiover=0.4.2
 _gammaver=0.7.1
 _corever=0.11.1
@@ -43,7 +43,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "serpantinum-core-$_corever-x86_64-linux.tar.gz::https://github.com/ilyamiro/serpantinum-core/releases/download/v$_corever/serpantinum-core-$_corever-x86_64-linux.tar.gz"
         "flux-todo-$_todover-x86_64-linux.tar.gz::https://github.com/oarpy/flux-todo/releases/download/v$_todover/flux-todo-$_todover-x86_64-linux.tar.gz")
 sha256sums=('63dde78567668c0882b6da28f5f310179f2ccb21991dbd136551c6ae473f08d6'
-            '53a8b0ab716137d87f4e4cfd9201ed1592b206328fae3bf04302d0dc7ad6d373'
+            '0c30e0716492e2714a855584c7650f5cd4d7b71ba49868a8964af2119dba7703'
             'f7088df94572338631697394c255360ac0e2b3254e984011c0627334ccc9bbd1'
             '55e52fcb891f26c33795d7c84a8f8cb3a609f78a2682fc0ccbc0c1d6ca6baf7f'
             'a09967176bd0ccc3394823c494ad64b94c619193099e9d825a7047a4a8ecba06'

@@ -1,6 +1,6 @@
 {
   "system_rev": 2,
-  "fily": "0.8.0",
+  "fily": "0.1.0",
   "daemons": {
     "core": "0.11.1",
     "audio": "0.4.2",
