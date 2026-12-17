@@ -16,7 +16,7 @@ depends=(
     'grim' 'playerctl' 'satty' 'xdg-desktop-portal-gtk' 'power-profiles-daemon'
     'qt6-wayland' 'qt6ct' 'adwaita-icon-theme' 'gpu-screen-recorder'
     'wf-recorder' 'adw-gtk-theme'
-    'ttf-iosevka-nerd' 'pambase' 'curl' 'pciutils'
+    'ttf-iosevka-nerd' 'noto-fonts-emoji' 'pambase' 'curl' 'pciutils'
 )
 optdepends=(
     'hyprland: Hyprland compositor'

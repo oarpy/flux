@@ -2872,6 +2872,7 @@ ShellOverlayWindow {
                                                 anchors.topMargin: launcherWindow.s(4)
                                                 anchors.bottomMargin: launcherWindow.s(1)
                                                 text: model.emoji
+                                                font.family: "Noto Color Emoji"
                                                 font.pixelSize: launcherWindow.s(22)
                                                 horizontalAlignment: Text.AlignHCenter
                                                 verticalAlignment: Text.AlignVCenter
