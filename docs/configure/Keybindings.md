@@ -47,7 +47,7 @@ A command that uses shell syntax (quotes, `;`, `|`, `$`…) is written as `fluxs
 fluxsh keybinds list
 fluxsh keybinds add --key Super+Alt+T --command "kitty -e btop" --label "System monitor"
 fluxsh keybinds add --key Super+Shift+K --action keybinds
-fluxsh keybinds add --key Super+space --action launcher --replace
+fluxsh keybinds add --key Super+Escape --action lock --replace
 fluxsh keybinds remove <id>
 ```
 

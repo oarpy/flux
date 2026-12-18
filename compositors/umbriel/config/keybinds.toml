@@ -1,6 +1,7 @@
 [keybinds]
 "Mod+Return" = { action = "spawn kitty", repeat = false }
 "Mod+F" = { action = "spawn firefox", repeat = false }
+"Mod+Shift+B" = { action = "spawn fluxsh browser", repeat = false }
 "Mod+E" = { action = "spawn fily", repeat = false }
 "Mod+BackSpace" = { action = "scratchpad-toggle", repeat = false }
 "Mod+Q" = { action = "window-close", repeat = false }
@@ -13,11 +14,11 @@
 "Shift+Print" = { action = "spawn fluxsh screenshot --edit", repeat = false }
 "Mod+Print" = { action = "spawn fluxsh screenshot --full", repeat = false }
 "Mod+Shift+Print" = { action = "spawn fluxsh screenshot --full --edit", repeat = false }
+"Mod+Shift+S" = { action = "spawn fluxsh screenshot", repeat = false }
 
 "XF86PowerOff" = { action = "spawn fluxsh lock", repeat = false }
 "Mod+L" = { action = "spawn fluxsh lock", repeat = false }
 
-"Mod+Space" = { action = "spawn playerctl play-pause", repeat = false }
 "XF86AudioPlay" = { action = "spawn playerctl play-pause", repeat = false }
 "XF86AudioPrev" = { action = "spawn playerctl previous", repeat = false }
 "XF86AudioNext" = { action = "spawn playerctl next", repeat = false }
@@ -28,9 +29,11 @@
 
 "Mod+R" = { action = "spawn fluxsh reload", repeat = false }
 "Mod+C" = { action = "spawn fluxsh msg toggle clipboard", repeat = false }
-"Mod+D" = { action = "spawn fluxsh msg toggle launcher", repeat = false }
+"Mod+Space" = { action = "spawn fluxsh msg toggle launcher", repeat = false }
+"Mod+Shift+P" = { action = "spawn fluxsh msg toggle launcher packages", repeat = false }
+"Mod+Shift+N" = { action = "spawn fluxsh msg toggle todo", repeat = false }
 "Mod+M" = { action = "spawn fluxsh msg toggle music", repeat = false }
-"Mod+B" = { action = "spawn fluxsh msg toggle system", repeat = false }
+"Mod+Escape" = { action = "spawn fluxsh msg toggle system", repeat = false }
 "Mod+W" = { action = "spawn fluxsh msg toggle wallpaper", repeat = false }
 "Mod+S" = { action = "spawn fluxsh msg toggle calendar", repeat = false }
 "Mod+N" = { action = "spawn fluxsh msg toggle network", repeat = false }

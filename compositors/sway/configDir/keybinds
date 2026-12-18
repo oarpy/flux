@@ -1,5 +1,6 @@
 bindsym $mod+Return exec $terminal
 bindsym $mod+F exec firefox
+bindsym $mod+Shift+B exec fluxsh browser
 bindsym $mod+E exec fily
 bindsym $mod+BackSpace scratchpad show
 bindsym $mod+Q kill
@@ -12,11 +13,11 @@ bindsym Print exec fluxsh screenshot
 bindsym Shift+Print exec fluxsh screenshot --edit
 bindsym $mod+Print exec fluxsh screenshot --full
 bindsym $mod+Shift+Print exec fluxsh screenshot --full --edit
+bindsym $mod+Shift+S exec fluxsh screenshot
 
 bindsym XF86PowerOff exec fluxsh lock
 bindsym $mod+L exec fluxsh lock
 
-bindsym $mod+space exec playerctl play-pause
 bindsym XF86AudioPause exec playerctl play-pause
 bindsym XF86AudioPlay exec playerctl play-pause
 bindsym XF86AudioPrev exec playerctl previous
@@ -28,9 +29,11 @@ bindsym XF86AudioRaiseVolume exec fluxsh volume raise
 
 bindsym $mod+R exec fluxsh reload
 bindsym $mod+C exec fluxsh msg toggle clipboard
-bindsym $mod+D exec fluxsh msg toggle launcher
+bindsym $mod+space exec fluxsh msg toggle launcher
+bindsym $mod+Shift+P exec fluxsh msg toggle launcher packages
+bindsym $mod+Shift+N exec fluxsh msg toggle todo
 bindsym $mod+M exec fluxsh msg toggle music
-bindsym $mod+B exec fluxsh msg toggle system
+bindsym $mod+Escape exec fluxsh msg toggle system
 bindsym $mod+W exec fluxsh msg toggle wallpaper
 bindsym $mod+S exec fluxsh msg toggle calendar
 bindsym $mod+N exec fluxsh msg toggle network

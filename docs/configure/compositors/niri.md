@@ -31,8 +31,9 @@ spawn-at-startup "fluxd" "start"
 
 Shell overlays and controls are bound in `config/keybinds.kdl` using `spawn "fluxsh" "msg" "toggle" "<module>"`:
 
-- `launcher` - application launcher (`Mod+D`)
-- `system` - system control panel (`Mod+B`)
+- `launcher` - application launcher (`Mod+Space`); `launcher packages` opens it on the Packages tab (`Mod+Shift+P`)
+- `system` - system control panel (`Mod+Escape`)
+- `todo` - tasks (`Mod+Shift+N`)
 - `clipboard` - clipboard history (`Mod+C`)
 - `music` - media player (`Mod+M`)
 - `wallpaper` - wallpaper selector (`Mod+W`)

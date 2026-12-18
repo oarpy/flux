@@ -39,8 +39,8 @@ Shell overlays and controls use `spawn fluxsh msg toggle <module>`, with the sam
 
 ```toml
 [keybinds]
-"Mod+D" = { action = "spawn fluxsh msg toggle launcher", repeat = false }
-"Mod+B" = { action = "spawn fluxsh msg toggle system", repeat = false }
+"Mod+Space" = { action = "spawn fluxsh msg toggle launcher", repeat = false }
+"Mod+Escape" = { action = "spawn fluxsh msg toggle system", repeat = false }
 ```
 
 Window and workspace controls use native Umbriel actions:

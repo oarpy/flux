@@ -32,8 +32,9 @@ exec fluxd start
 
 Shell overlays and controls are bound in `configDir/keybinds` using `exec fluxsh msg toggle <module>`:
 
-- `launcher` - application launcher (`$mod+D`)
-- `system` - system control panel (`$mod+B`)
+- `launcher` - application launcher (`$mod+space`); `launcher packages` opens it on the Packages tab (`$mod+Shift+P`)
+- `system` - system control panel (`$mod+Escape`)
+- `todo` - tasks (`$mod+Shift+N`)
 - `clipboard` - clipboard history (`$mod+C`)
 - `music` - media player (`$mod+M`)
 - `wallpaper` - wallpaper selector (`$mod+W`)

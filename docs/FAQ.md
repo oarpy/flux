@@ -43,13 +43,17 @@ These are the Hyprland defaults. Niri, Sway, Mango and Umbriel use the same keys
 | Keys | Action |
 |---|---|
 | Super + Enter | Terminal (kitty) |
-| Super + D | App launcher |
+| Super + Space | App launcher |
+| Super + Shift + P | Launcher on the Packages tab |
+| Super + Shift + N | Tasks |
+| Super + Shift + B | Default web browser |
+| Super + Shift + S | Screenshot of an area |
 | Super + H | Settings |
 | Super + / | Keybindings cheat sheet |
 | Super + Q | Close window |
 | Super + E / Super + F | Fily file manager / Firefox |
 | Super + W | Wallpaper picker |
-| Super + B | System / power menu |
+| Super + Escape | System panel: lock, sleep, reboot, power off |
 | Super + N | Network (Wi-Fi + Bluetooth) |
 | Super + V / Super + M | Volume / music and equalizer |
 | Super + S / Super + C | Calendar / clipboard history |

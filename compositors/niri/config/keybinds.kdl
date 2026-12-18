@@ -1,6 +1,7 @@
 binds {
     Mod+Return { spawn "kitty"; }
     Mod+F { spawn "firefox"; }
+    Mod+Shift+B { spawn "fluxsh" "browser"; }
     Mod+E { spawn "fily"; }
     Mod+Backspace { toggle-overview; }
     Mod+Q { close-window; }
@@ -14,11 +15,11 @@ binds {
     Shift+Print { spawn "fluxsh" "screenshot" "--edit"; }
     Super+Print { spawn "fluxsh" "screenshot" "--full"; }
     Super+Shift+Print { spawn "fluxsh" "screenshot" "--full" "--edit"; }
+    Mod+Shift+S { spawn "fluxsh" "screenshot"; }
 
     XF86PowerOff { spawn "fluxsh" "lock"; }
     Mod+L { spawn "fluxsh" "lock"; }
 
-    Mod+Space { spawn "playerctl" "play-pause"; }
     XF86AudioPause { spawn "playerctl" "play-pause"; }
     XF86AudioPlay { spawn "playerctl" "play-pause"; }
     XF86AudioPrev { spawn "playerctl" "previous"; }
@@ -30,9 +31,11 @@ binds {
 
     Mod+R { spawn "fluxsh" "reload"; }
     Mod+C { spawn "fluxsh" "msg" "toggle" "clipboard"; }
-    Mod+D { spawn "fluxsh" "msg" "toggle" "launcher"; }
+    Mod+Space { spawn "fluxsh" "msg" "toggle" "launcher"; }
+    Mod+Shift+P { spawn "fluxsh" "msg" "toggle" "launcher" "packages"; }
+    Mod+Shift+N { spawn "fluxsh" "msg" "toggle" "todo"; }
     Mod+M { spawn "fluxsh" "msg" "toggle" "music"; }
-    Mod+B { spawn "fluxsh" "msg" "toggle" "system"; }
+    Mod+Escape { spawn "fluxsh" "msg" "toggle" "system"; }
     Mod+W { spawn "fluxsh" "msg" "toggle" "wallpaper"; }
     Mod+S { spawn "fluxsh" "msg" "toggle" "calendar"; }
     Mod+N { spawn "fluxsh" "msg" "toggle" "network"; }
