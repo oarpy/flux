@@ -77,6 +77,8 @@ package() {
     mv "$share/config/sddm/themes/material-you" "$pkgdir/usr/share/sddm/themes/material-you"
     rmdir -p --ignore-fail-on-non-empty "$share/config/sddm/themes"
     chmod -R u=rwX,go=rX "$pkgdir/usr/share/sddm/themes/material-you"
+    # Flux writes its wallpaper and palette for the login screen into /var/lib/flux/sddm
+    ln -s /var/lib/flux/sddm/theme.conf.user "$pkgdir/usr/share/sddm/themes/material-you/theme.conf.user"
 
     install -Dm644 /dev/stdin "$pkgdir/etc/pam.d/flux" <<'EOF'
 -auth       sufficient   pam_fprintd.so

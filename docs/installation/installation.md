@@ -300,6 +300,15 @@ DisplayServer=wayland
 GreeterEnvironment=QT_WAYLAND_DISABLE_WINDOWDECORATION=1
 ```
 
+The login screen shows your Flux wallpaper and colors. The greeter cannot read your home folder, so Flux copies them into a folder you own; create it once:
+
+```bash
+sudo mkdir -p /var/lib/flux
+sudo install -d -m 755 -o "$USER" /var/lib/flux/sddm
+```
+
+Flux fills it the next time it sets a wallpaper or a theme. Until then, and without the folder, the login screen keeps its own photos and colors.
+
 If another display manager is enabled, disable it before enabling SDDM, for example `sudo systemctl disable gdm`. Then enable SDDM:
 
 ```bash
