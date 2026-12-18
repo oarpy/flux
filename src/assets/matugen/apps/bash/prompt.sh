@@ -12,8 +12,9 @@
 #   FLUX_PROMPT_DIRS=3        folders to keep before the path is shortened
 
 [[ $- == *i* ]] || return 0
-# Another prompt framework already owns the prompt.
-[[ -n ${STARSHIP_SHELL-}${OSH-}${BASH_IT-} ]] && return 0
+# Another prompt framework already owns the prompt. oh-my-bash only does
+# with a theme: OSH_THEME="" leaves the prompt to Flux.
+[[ -n ${STARSHIP_SHELL-}${OSH_THEME-}${BASH_IT-} ]] && return 0
 
 if [[ $TERM == linux ]]; then
   # The virtual console has no truecolor and no Nerd Font.

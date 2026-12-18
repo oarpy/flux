@@ -76,6 +76,7 @@ uninstall_reset_defaults() {
         gsettings reset org.gnome.desktop.interface color-scheme >/dev/null 2>&1 || true
     fi
     rm -f "$config_home/environment.d/flux-qt.conf"
+    declare -f bashrc_remove_flux_block >/dev/null && bashrc_remove_flux_block
 }
 
 uninstall_remove_files() {

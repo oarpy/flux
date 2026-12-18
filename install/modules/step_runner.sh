@@ -29,6 +29,7 @@ source "$MODULES_DIR/todo.sh"
 source "$MODULES_DIR/agents.sh"
 source "$MODULES_DIR/zen.sh"
 source "$MODULES_DIR/claude_desktop.sh"
+source "$MODULES_DIR/bash_shell.sh"
 source "$MODULES_DIR/state.sh"
 source "$MODULES_DIR/migrate.sh"
 source "$MODULES_DIR/deploy.sh"
@@ -122,6 +123,7 @@ case "$STEP" in
         setup_claude_desktop "$PROJECT_ROOT"
         link_agent_skills "$PROJECT_ROOT"
         configure_fily_defaults
+        setup_bash_shell
         setup_services
         start_audio_engine
         hand_over_from_cliphist
