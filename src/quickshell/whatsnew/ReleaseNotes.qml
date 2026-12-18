@@ -5,11 +5,9 @@ Item {
     id: root
 
     readonly property var notes: [
-        I18n.t("whatsnew.notes.keybindings", "Settings › Keybindings and a Super+/ cheat sheet: search every shortcut and add your own"),
-        I18n.t("whatsnew.notes.tasks", "Task list panel, also from fluxsh msg toggle todo"),
-        I18n.t("whatsnew.notes.display", "Monitor modes, VRR and HDR in Settings › Display, applied live with Keep or Revert"),
-        I18n.t("whatsnew.notes.packages", "Packages tab in the launcher to search and install from the official repositories and the AUR"),
-        I18n.t("whatsnew.notes.wallhalla", "Browse Wallhalla wallpapers from the picker")
+        I18n.t("whatsnew.notes.updates", "New Flux versions show up within minutes, with an Update button right in the notification"),
+        I18n.t("whatsnew.notes.app_themes", "OpenCode and Claude Desktop follow your wallpaper's colors"),
+        I18n.t("whatsnew.notes.zen_live", "Zen Browser picked in the installer recolors with every new wallpaper")
     ]
 
     implicitHeight: notesColumn.implicitHeight

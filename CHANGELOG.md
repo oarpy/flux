@@ -1,3 +1,11 @@
+### 0.1.2
+
+- chore(release): 0.1.2
+- feat(updater): tell every machine about a new release within minutes
+- feat(theme): OpenCode and Claude Desktop follow the wallpaper
+- feat(installer): Zen picked in the installer gets live colors
+- fix(aur): sha256 of the 0.1.1 source tarball
+
 ### 0.1.1
 
 - chore(release): 0.1.1

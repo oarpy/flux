@@ -3210,11 +3210,9 @@
     "title": "Novedades",
     "exit": "Salir",
     "notes": {
-      "keybindings": "Ajustes › Atajos de teclado y una chuleta con Super+/: busca cualquier atajo y añade los tuyos",
-      "tasks": "Panel de lista de tareas, también con fluxsh msg toggle todo",
-      "display": "Modos de monitor, VRR y HDR en Ajustes › Pantalla, aplicados al momento con Mantener o Revertir",
-      "packages": "Pestaña Paquetes en el lanzador para buscar e instalar desde los repositorios oficiales y AUR",
-      "wallhalla": "Explora fondos de Wallhalla desde el selector"
+      "updates": "Las nuevas versiones de Flux aparecen en minutos, con un botón Actualizar en el mismo aviso",
+      "app_themes": "OpenCode y Claude Desktop siguen los colores de tu fondo de pantalla",
+      "zen_live": "Zen Browser elegido en el instalador cambia de color con cada fondo nuevo"
     }
   },
   "todo": {

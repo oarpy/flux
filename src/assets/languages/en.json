@@ -3209,11 +3209,9 @@
     "title": "What's new",
     "exit": "Exit",
     "notes": {
-      "keybindings": "Settings › Keybindings and a Super+/ cheat sheet: search every shortcut and add your own",
-      "tasks": "Task list panel, also from fluxsh msg toggle todo",
-      "display": "Monitor modes, VRR and HDR in Settings › Display, applied live with Keep or Revert",
-      "packages": "Packages tab in the launcher to search and install from the official repositories and the AUR",
-      "wallhalla": "Browse Wallhalla wallpapers from the picker"
+      "updates": "New Flux versions show up within minutes, with an Update button right in the notification",
+      "app_themes": "OpenCode and Claude Desktop follow your wallpaper's colors",
+      "zen_live": "Zen Browser picked in the installer recolors with every new wallpaper"
     }
   },
   "todo": {
