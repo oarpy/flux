@@ -1,0 +1,8 @@
+# Written by Flux from the shell palette: a 2 px border around the active window.
+# Turn it off in Settings > Theme > App theming > Window borders.
+[appearance]
+border_width = 2
+
+[colors.border]
+focused = "{{colors.primary.default.hex}}"
+unfocused = "#00000000"

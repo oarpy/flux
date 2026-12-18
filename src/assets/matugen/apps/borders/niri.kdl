@@ -1,0 +1,10 @@
+// Written by Flux from the shell palette: a 2 px ring around the active window.
+// Turn it off in Settings > Theme > App theming > Window borders.
+layout {
+    focus-ring {
+        on
+        width 2
+        active-color "{{colors.primary.default.hex}}"
+        inactive-color "{{colors.outline_variant.default.hex}}"
+    }
+}

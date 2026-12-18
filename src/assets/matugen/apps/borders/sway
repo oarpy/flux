@@ -1,0 +1,8 @@
+# Written by Flux from the shell palette: a 2 px border around the active window.
+# Turn it off in Settings > Theme > App theming > Window borders.
+default_border pixel 2
+default_floating_border pixel 2
+# class                 border    background text indicator child_border
+client.focused          {{colors.primary.default.hex}} {{colors.primary.default.hex}} {{colors.on_primary.default.hex}} {{colors.primary.default.hex}} {{colors.primary.default.hex}}
+client.focused_inactive #00000000 #00000000 {{colors.on_surface.default.hex}} #00000000 #00000000
+client.unfocused        #00000000 #00000000 {{colors.on_surface.default.hex}} #00000000 #00000000

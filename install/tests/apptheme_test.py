@@ -19,6 +19,15 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 ENGINE = REPO / "src" / "scripts" / "theming" / "apptheme.py"
 BUILTIN = REPO / "src" / "assets" / "matugen" / "apps"
+COMPOSITORS = REPO / "compositors"
+# shipped folder, deployed folder, main config, generated theme, line that loads it, the user file's line
+BORDER_LAYOUTS = [
+    ("hyprland", "hypr", "hyprland.lua", "themes/flux.lua", 'require("themes/flux")', 'require("config/user")'),
+    ("niri", "niri", "config.kdl", "themes/flux.kdl", 'include "themes/flux.kdl"', 'include "config/user.kdl"'),
+    ("sway", "sway", "config", "themes/flux", "include themes/flux", "include configDir/user"),
+    ("mango", "mango", "config.conf", "themes/flux.conf", "source=./themes/flux.conf", "source=./config/user.conf"),
+    ("umbriel", "umbriel", "config.toml", "themes/flux.toml", '  "themes/flux.toml",', '  "config/user.toml",'),
+]
 MATUGEN_QML = REPO / "src" / "quickshell" / "singletons" / "theme" / "Matugen.qml"
 THEMES = REPO / "src" / "assets" / "themes"
 REAL_MATUGEN = shutil.which("matugen")
@@ -162,6 +171,10 @@ class Sandbox(unittest.TestCase):
     def apply(self, enabled, **kw):
         return apptheme.apply(self.ctx, enabled, **kw)
 
+    def install_compositors(self):
+        for shipped, deployed, *_ in BORDER_LAYOUTS:
+            shutil.copytree(COMPOSITORS / shipped, self.cfg(deployed), dirs_exist_ok=True)
+
     def calls(self):
         f = self.stub_state / "calls.log"
         time.sleep(0.4)
@@ -188,13 +201,54 @@ class CatalogTests(Sandbox):
             self.assertIsNone(app.error, app.id)
             self.assertIn(app.data.get("category"), apptheme.CATEGORIES, app.id)
         defaults = sorted(a.id for a in apps.values() if a.data.get("default"))
-        self.assertEqual(defaults, ["bash", "cava", "gtk", "kitty", "qt"])
+        self.assertEqual(defaults, ["bash", "borders", "cava", "gtk", "kitty", "qt"])
 
-    def test_no_compositor_templates(self):
+    def test_only_window_borders_touches_compositors(self):
         for name in ALL_BUILTIN:
+            if name == "borders":
+                continue
             text = (BUILTIN / name / "app.json").read_text()
-            for comp in ("hypr", "niri", "sway", "mango"):
+            for comp in ("hypr", "niri", "sway", "mango", "umbriel"):
                 self.assertNotIn("/" + comp, text.lower(), name)
+
+    def test_window_borders_follow_the_palette(self):
+        self.ctx.palette.write_bytes(generate_palette(self.tmp, "dark", "#c0392b"))
+        primary = json.loads(self.ctx.palette.read_text())["colors"]["primary"]["default"]["color"].lower()
+        self.install_compositors()
+        res = self.apply(["borders"])
+        self.assertTrue(res["apps"]["borders"]["ok"], res)
+        self.assertEqual(res["apps"]["borders"]["issues"], [])
+        for _, deployed, main, theme, line, user_line in BORDER_LAYOUTS:
+            lines = self.cfg(deployed + "/" + main).read_text().splitlines()
+            # The theme loads before the user's own file, so a border the user sets there still wins.
+            self.assertLess(lines.index(line), lines.index(user_line), deployed)
+            text = self.cfg(deployed + "/" + theme).read_text().lower()
+            self.assertIn(primary.lstrip("#"), text, deployed)
+            self.assertIn("2", text, deployed)
+        tomllib.loads(self.cfg("umbriel/config.toml").read_text())
+        self.assertEqual(tomllib.loads(self.cfg("umbriel/themes/flux.toml").read_text())["appearance"]["border_width"], 2)
+        self.apply([])
+        for shipped, deployed, main, theme, *_ in BORDER_LAYOUTS:
+            self.assertEqual(self.cfg(deployed + "/" + main).read_text(), (COMPOSITORS / shipped / main).read_text(), deployed)
+            self.assertFalse(self.cfg(deployed + "/" + theme).exists(), deployed)
+
+    def test_window_borders_skip_compositors_not_set_up(self):
+        self.ctx.palette.write_bytes(generate_palette(self.tmp, "dark"))
+        shutil.copytree(COMPOSITORS / "niri", self.cfg("niri"))
+        res = self.apply(["borders"])
+        self.assertTrue(res["apps"]["borders"]["ok"], res)
+        self.assertTrue(self.cfg("niri/themes/flux.kdl").exists())
+        for deployed in ("hypr", "sway", "mango", "umbriel"):
+            self.assertFalse(self.cfg(deployed).exists(), deployed)
+
+    def test_window_borders_without_user_file_ask_for_the_line(self):
+        self.ctx.palette.write_bytes(generate_palette(self.tmp, "dark"))
+        self.write(self.cfg("hypr/hyprland.lua"), 'require("config/settings")\n')
+        res = self.apply(["borders"])
+        issues = res["apps"]["borders"]["issues"]
+        self.assertEqual([i["code"] for i in issues], ["manual"])
+        self.assertEqual(issues[0]["line"], 'require("themes/flux")')
+        self.assertEqual(self.cfg("hypr/hyprland.lua").read_text(), 'require("config/settings")\n')
 
     def render_everything(self, palette_bytes):
         self.ctx.palette.write_bytes(palette_bytes)
@@ -206,6 +260,7 @@ class CatalogTests(Sandbox):
         for profile in [".zen/b.default", ".mozilla/firefox/c.default-release"]:
             self.write(self.home / profile / "prefs.js", "")
         (self.home / "Notes/.obsidian").mkdir(parents=True, exist_ok=True)
+        self.install_compositors()
         self.write(self.cfg("obsidian/obsidian.json"), json.dumps({"vaults": {"x": {"path": str(self.home / "Notes")}}}))
         result = self.apply(ALL_BUILTIN, force=True)
         for app_id in ALL_BUILTIN:
@@ -223,6 +278,8 @@ class CatalogTests(Sandbox):
         tomllib.loads(self.cfg("wezterm/colors/flux.toml").read_text())
         tomllib.loads(self.cfg("alacritty/alacritty.toml").read_text())
         tomllib.loads(self.cfg("rio/themes/flux.toml").read_text())
+        tomllib.loads(self.cfg("umbriel/config.toml").read_text())
+        tomllib.loads(self.cfg("umbriel/themes/flux.toml").read_text())
         self.assertEqual(tomllib.loads(self.cfg("rio/config.toml").read_text())["theme"], "flux")
         json.loads(self.cfg("sublime-text/Packages/User/Flux.sublime-color-scheme").read_text())
         plistlib.loads(self.cfg("bat/themes/flux.tmTheme").read_bytes())
@@ -899,7 +956,7 @@ class RobustnessTests(Sandbox):
 
     def test_defaults_when_settings_absent(self):
         self.install("kitty", "cava")
-        self.assertEqual(apptheme.enabled_ids(self.ctx, apptheme.load_apps(self.ctx)), {"bash", "kitty", "cava", "gtk", "qt"})
+        self.assertEqual(apptheme.enabled_ids(self.ctx, apptheme.load_apps(self.ctx)), {"bash", "borders", "kitty", "cava", "gtk", "qt"})
         self.write(self.ctx.settings, json.dumps({"theme": {"apps": ["alacritty"]}}))
         self.assertEqual(apptheme.enabled_ids(self.ctx, apptheme.load_apps(self.ctx)), {"alacritty"})
         res = apptheme.apply(self.ctx, None)

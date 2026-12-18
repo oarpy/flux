@@ -11,7 +11,7 @@ Flux can recolor other apps with the same palette as the shell, whether it comes
 
 **Add app** only offers apps that are installed. Nothing is installed for you, and an app that is switched on but not installed is skipped.
 
-On by default: **Kitty**, **Cava**, **GTK**, **Qt** and **Bash prompt**. Everything else is opt-in.
+On by default: **Window borders**, **Kitty**, **Cava**, **GTK**, **Qt** and **Bash prompt**. Everything else is opt-in.
 
 ## How it works
 
@@ -37,6 +37,7 @@ Apps are only reloaded when their colors actually changed. A broken template onl
 
 | App | Theme file | Config change |
 | :--- | :--- | :--- |
+| Window borders (Hyprland, Niri, Sway, Mango, Umbriel) | `themes/flux.*` in the compositor's config folder, such as `~/.config/hypr/themes/flux.lua` | A line that loads it, just before the line that loads your own file (`config/user.lua`, `config/user.kdl`, ...). See [Window borders](#window-borders) |
 | GTK 3 / 4 | `~/.config/gtk-{3,4}.0/flux.css` | `@import` at the top of `gtk.css`; sets `color-scheme` and, if [adw-gtk3](https://github.com/lassekongo83/adw-gtk3) is installed, `gtk-theme` |
 | Qt | `~/.config/qt{5,6}ct/colors/flux.conf` | `color_scheme_path` and `custom_palette` in `qt5ct.conf` / `qt6ct.conf`. Needs qt6ct (or qt5ct) and `QT_QPA_PLATFORMTHEME=qt6ct` |
 | KDE apps | `~/.local/share/color-schemes/Flux.colors` | Color groups and `ColorScheme` in `kdeglobals` |
@@ -87,7 +88,13 @@ Apps are only reloaded when their colors actually changed. A broken template onl
 | aerc | `~/.config/aerc/stylesets/flux` | `styleset-name` under `[ui]` in `aerc.conf` |
 | spotify-player | A `[[themes]]` entry in `theme.toml` | `theme` in `app.toml` |
 
-Compositor borders are never themed. They stay in your compositor config.
+## Window borders
+
+**Window borders** draws a 2 px border around the active window in the palette's primary color, and follows it every time the wallpaper or preset changes. Other windows get a transparent border (Niri draws its focus ring only around the active window). It sets up every compositor whose Flux config is in `~/.config`, so switching sessions keeps the same border.
+
+The theme file is loaded before your own file (`config/user.lua` on Hyprland, `config/user.kdl` on Niri, `configDir/user` on Sway, `config/user.conf` on Mango, `config/user.toml` on Umbriel), so a width or color you set there wins. If your main config has no line that loads that file, nothing is changed and the tile shows the line to add yourself.
+
+Hyprland and Sway are reloaded when the color changes, and Niri and Umbriel reload by themselves. Mango shows the new color the next time it reloads its config. Switch the app off to go back to no borders.
 
 ## Bash prompt
 

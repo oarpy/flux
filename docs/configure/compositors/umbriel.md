@@ -70,7 +70,7 @@ Workspaces belong to each output and are dynamic: Umbriel keeps one empty worksp
 
 ## Layout
 
-New windows open in Umbriel's default scrolling layout. The bundled config only sets a 4 px gap and removes window borders. Change the layout mode with `layout.mode` in `config/layout.toml`.
+New windows open in Umbriel's default scrolling layout. The bundled config only sets a 4 px gap and removes window borders. [Window borders](/configure/app-theming#window-borders), on by default, adds a 2 px border around the active window in the palette's primary color. Change the layout mode with `layout.mode` in `config/layout.toml`.
 
 ## Your own settings
 

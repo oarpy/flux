@@ -1,0 +1,85 @@
+{
+  "name": "Window borders",
+  "category": "system",
+  "icon": "󰖯",
+  "default": true,
+  "detect": {
+    "path": [
+      "$XDG_CONFIG_HOME/hypr/hyprland.lua",
+      "$XDG_CONFIG_HOME/niri/config.kdl",
+      "$XDG_CONFIG_HOME/sway/config",
+      "$XDG_CONFIG_HOME/mango/config.conf",
+      "$XDG_CONFIG_HOME/umbriel/config.toml"
+    ]
+  },
+  "templates": [
+    {
+      "input": "hyprland.lua",
+      "output": "$XDG_CONFIG_HOME/hypr/themes/flux.lua",
+      "when": { "path": ["$XDG_CONFIG_HOME/hypr/hyprland.lua"] }
+    },
+    {
+      "input": "niri.kdl",
+      "output": "$XDG_CONFIG_HOME/niri/themes/flux.kdl",
+      "when": { "path": ["$XDG_CONFIG_HOME/niri/config.kdl"] }
+    },
+    {
+      "input": "sway",
+      "output": "$XDG_CONFIG_HOME/sway/themes/flux",
+      "when": { "path": ["$XDG_CONFIG_HOME/sway/config"] }
+    },
+    {
+      "input": "mango.conf",
+      "output": "$XDG_CONFIG_HOME/mango/themes/flux.conf",
+      "when": { "path": ["$XDG_CONFIG_HOME/mango/config.conf"] }
+    },
+    {
+      "input": "umbriel.toml",
+      "output": "$XDG_CONFIG_HOME/umbriel/themes/flux.toml",
+      "when": { "path": ["$XDG_CONFIG_HOME/umbriel/config.toml"] }
+    }
+  ],
+  "integrate": [
+    {
+      "type": "line",
+      "file": "$XDG_CONFIG_HOME/hypr/hyprland.lua",
+      "line": "require(\"themes/flux\")",
+      "comment": "--",
+      "position": { "before": "^\\s*require\\(\"config/user\"\\)" },
+      "when": { "path": ["$XDG_CONFIG_HOME/hypr/hyprland.lua"] }
+    },
+    {
+      "type": "line",
+      "file": "$XDG_CONFIG_HOME/niri/config.kdl",
+      "line": "include \"themes/flux.kdl\"",
+      "comment": "//",
+      "position": { "before": "^\\s*include \"config/user\\.kdl\"" },
+      "when": { "path": ["$XDG_CONFIG_HOME/niri/config.kdl"] }
+    },
+    {
+      "type": "line",
+      "file": "$XDG_CONFIG_HOME/sway/config",
+      "line": "include themes/flux",
+      "position": { "before": "^\\s*include configDir/user\\s*$" },
+      "when": { "path": ["$XDG_CONFIG_HOME/sway/config"] }
+    },
+    {
+      "type": "line",
+      "file": "$XDG_CONFIG_HOME/mango/config.conf",
+      "line": "source=./themes/flux.conf",
+      "position": { "before": "^\\s*source=\\./config/user\\.conf" },
+      "when": { "path": ["$XDG_CONFIG_HOME/mango/config.conf"] }
+    },
+    {
+      "type": "line",
+      "file": "$XDG_CONFIG_HOME/umbriel/config.toml",
+      "line": "  \"themes/flux.toml\",",
+      "position": { "before": "^\\s*\"config/user\\.toml\"," },
+      "when": { "path": ["$XDG_CONFIG_HOME/umbriel/config.toml"] }
+    }
+  ],
+  "reload": [
+    "[ -n \"$HYPRLAND_INSTANCE_SIGNATURE\" ] && hyprctl reload >/dev/null; true",
+    "[ -n \"$SWAYSOCK\" ] && swaymsg reload >/dev/null; true"
+  ]
+}
