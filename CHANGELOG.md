@@ -1,3 +1,24 @@
+### 0.1.3
+
+- chore(release): 0.1.3
+- feat(keybinds): new defaults for the launcher, tasks, browser and screenshots
+- feat(cli): open the launcher on a tab, and the default browser
+- feat(installer): Bash comes with oh-my-bash and zsh-style autosuggestions
+- feat(theme): a 2 px border around the active window in the wallpaper's color
+- feat(agents): AI agents learn Flux through a flux-shell skill
+- fix(sddm): presets carry new wallpapers to the login screen; keep /var/lib/flux readable
+- feat(sddm): bring existing installs onto the synced login screen
+- feat(installer): login screen matches the first wallpaper from the first boot
+- feat(sddm): keep the login screen in step with the shell theme
+- feat(sddm): theme takes the wallpaper and palette from Flux
+- feat(sddm): sync script for the login screen wallpaper and palette
+- feat(update): give older installs the user config file
+- feat(compositors): a config file of your own that a reinstall keeps
+- feat(keybinds): a shortcut of your own can replace one of flux's
+- chore(git): commit-msg hook that rejects AI attribution
+- feat(kitty): thin beam cursor and default cell height
+- fix(aur): sha256 of the 0.1.2 source tarball
+
 ### 0.1.2
 
 - chore(release): 0.1.2

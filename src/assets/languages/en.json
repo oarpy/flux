@@ -3212,9 +3212,11 @@
     "title": "What's new",
     "exit": "Exit",
     "notes": {
-      "updates": "New Flux versions show up within minutes, with an Update button right in the notification",
-      "app_themes": "OpenCode and Claude Desktop follow your wallpaper's colors",
-      "zen_live": "Zen Browser picked in the installer recolors with every new wallpaper"
+      "login_screen": "The login screen shows your wallpaper and colors, from the very first boot",
+      "shortcuts": "New shortcuts: Super+Space for the launcher, Super+Shift+B for the browser, Super+Escape for the system panel",
+      "borders": "A thin border in your wallpaper's color marks the active window",
+      "user_config": "A config file of your own in every compositor, kept when you reinstall",
+      "bash": "Bash comes with oh-my-bash and suggestions as you type"
     }
   },
   "todo": {

@@ -3213,9 +3213,11 @@
     "title": "Novedades",
     "exit": "Salir",
     "notes": {
-      "updates": "Las nuevas versiones de Flux aparecen en minutos, con un botón Actualizar en el mismo aviso",
-      "app_themes": "OpenCode y Claude Desktop siguen los colores de tu fondo de pantalla",
-      "zen_live": "Zen Browser elegido en el instalador cambia de color con cada fondo nuevo"
+      "login_screen": "La pantalla de inicio de sesión muestra tu fondo y tus colores, desde el primer arranque",
+      "shortcuts": "Atajos nuevos: Super+Espacio para el lanzador, Super+Shift+B para el navegador, Super+Escape para el panel del sistema",
+      "borders": "Un borde fino del color de tu fondo marca la ventana activa",
+      "user_config": "Un archivo de configuración propio en cada compositor, que se conserva al reinstalar",
+      "bash": "Bash viene con oh-my-bash y sugerencias mientras escribes"
     }
   },
   "todo": {
