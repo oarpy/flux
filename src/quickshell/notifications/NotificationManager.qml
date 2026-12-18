@@ -32,11 +32,11 @@ Item {
     })
 
     readonly property var notificationTypes: [
-        { id: "weather", file: "Weather.qml", minTimeoutMs: 0, appNames: ["weather"], imagePattern: /weather-kind-/ },
-        { id: "battery", file: "Battery.qml", minTimeoutMs: 10000, appNames: [], imagePattern: /battery-kind-/ },
-        { id: "screenshot", file: "Screenshot.qml", minTimeoutMs: 0, appNames: ["screenshot", "screen recorder"], imagePattern: null },
-        { id: "update", file: "Update.qml", minTimeoutMs: 0, appNames: ["update", "updater", "flux updater"], imagePattern: null },
-        { id: "bluetooth", file: "Bluetooth.qml", minTimeoutMs: 0, appNames: ["bluetooth"], imagePattern: null }
+        { id: "weather", file: "Weather.qml", minTimeoutMs: 0, persistent: false, appNames: ["weather"], imagePattern: /weather-kind-/ },
+        { id: "battery", file: "Battery.qml", minTimeoutMs: 10000, persistent: false, appNames: [], imagePattern: /battery-kind-/ },
+        { id: "screenshot", file: "Screenshot.qml", minTimeoutMs: 0, persistent: false, appNames: ["screenshot", "screen recorder"], imagePattern: null },
+        { id: "update", file: "Update.qml", minTimeoutMs: 0, persistent: true, persistentImagePattern: /software-update-available/, appNames: ["update", "updater", "flux updater"], appNameKey: "updater.notification.app_name", imagePattern: null },
+        { id: "bluetooth", file: "Bluetooth.qml", minTimeoutMs: 0, persistent: false, appNames: ["bluetooth"], imagePattern: null }
     ]
 
     function resolveType(notif, basePrefix) {
@@ -45,21 +45,30 @@ Item {
         let img = notif ? String(notif.image || notif.imagePath || "") : "";
         for (let i = 0; i < root.notificationTypes.length; i++) {
             let desc = root.notificationTypes[i];
-            let appMatch = desc.appNames.indexOf(app) !== -1;
+            let appMatch = desc.appNames.indexOf(app) !== -1
+                || (desc.appNameKey !== undefined && app !== "" && app === root.translatedAppName(desc.appNameKey));
             let imgMatch = desc.imagePattern ? desc.imagePattern.test(img) : false;
             if (appMatch || imgMatch) {
                 return {
                     id: desc.id,
                     componentUrl: prefix + desc.file,
-                    minTimeoutMs: desc.minTimeoutMs
+                    minTimeoutMs: desc.minTimeoutMs,
+                    persistent: desc.persistent === true && (!desc.persistentImagePattern || desc.persistentImagePattern.test(img))
                 };
             }
         }
         return {
             id: "default",
             componentUrl: prefix + "Default.qml",
-            minTimeoutMs: 0
+            minTimeoutMs: 0,
+            persistent: false
         };
+    }
+
+    function translatedAppName(key) {
+        if (typeof I18n === "undefined") return "";
+        let name = I18n.t(key);
+        return name && name !== key ? String(name).toLowerCase().trim() : "";
     }
 
     signal popupAdded(int uid, var notif)
@@ -610,6 +619,13 @@ Item {
                     "urgency":       n.urgency,
                     "timestamp":     now
                 };
+                let newType = root.resolveType(newPopup);
+                if (newType.persistent) {
+                    for (let i = popupsModel.count - 1; i >= 0; i--) {
+                        let old = popupsModel.get(i);
+                        if (old && root.resolveType(old).id === newType.id) root.removePopup(old.uid);
+                    }
+                }
                 popupsModel.insert(0, newPopup);
                 root.popupAdded(currentUid, n);
             }

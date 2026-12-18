@@ -3,6 +3,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import "../../"
+import "UpdateTriggers.js" as Triggers
 
 Singleton {
     id: root
@@ -34,6 +35,10 @@ Singleton {
 
     property bool _started: false
     property string _lastNotifiedKey: ""
+    property real _lastCheckMs: 0
+    property bool _lastCheckOnline: false
+    property real _heartbeatMs: 0
+    property string _netState: ""
 
     readonly property string engineScript: (typeof Caching !== "undefined" && Caching.fluxDir)
         ? (Caching.fluxDir + "/scripts/update/engine.py")
@@ -49,8 +54,8 @@ Singleton {
         : ""
     readonly property int checkIntervalMs: {
         let raw = Quickshell.env("FLUX_UPDATE_CHECK_INTERVAL");
-        let secs = raw ? parseFloat(raw) : 3600;
-        if (isNaN(secs) || secs < 5) secs = 3600;
+        let secs = raw ? parseFloat(raw) : 900;
+        if (isNaN(secs) || secs < 5) secs = 900;
         return Math.round(secs * 1000);
     }
     readonly property int confirmDelayMs: {
@@ -73,7 +78,21 @@ Singleton {
             confirmTimer.interval = root.confirmDelayMs;
             confirmTimer.restart();
             startupTimer.restart();
+            root._heartbeatMs = Date.now();
+            heartbeatTimer.running = true;
+            netWatch.active = true;
         }
+    }
+
+    function _eventCheckDue() {
+        return Triggers.dueForEventCheck(Date.now(), root._lastCheckMs, 120000, root._lastCheckOnline);
+    }
+
+    function requestEventCheck(delayMs) {
+        if (!root.engineScript || root.kind === "dev") return;
+        if (!root._eventCheckDue()) return;
+        eventCheckTimer.interval = delayMs;
+        eventCheckTimer.restart();
     }
 
     function syncLocalVersion() {
@@ -133,8 +152,10 @@ Singleton {
                 title: I18n.t("updater.notification.update_available_title") || "Update available",
                 body: I18n.t("updater.notification.available_body", { version: ver }) || ("Flux " + ver + " is available. Run fluxsh update to install it."),
                 icon: "software-update-available",
-                onAction: function() {
-                    root._openAboutTab();
+                action: "update=" + (I18n.t("updater.notification.action_update") || "Update"),
+                onAction: function(act) {
+                    if (act === "update") root.openTerminalUpdate();
+                    else root._openAboutTab();
                 }
             });
         } else if (st === "ready") {
@@ -269,6 +290,9 @@ Singleton {
     function checkUpdate() {
         if (!root.engineScript) return;
         if (checkProc.running || stageProc.running) return;
+        root._lastCheckMs = Date.now();
+        root._lastCheckOnline = root._netState === "full";
+        if (periodicTimer.running) periodicTimer.restart();
         root.isChecking = true;
         if (root.state === "idle") root.state = "checking";
         checkProc.running = true;
@@ -476,6 +500,41 @@ Singleton {
         repeat: true
         running: false
         onTriggered: root.checkUpdate()
+    }
+
+    Timer {
+        id: eventCheckTimer
+        interval: 10000
+        repeat: false
+        running: false
+        onTriggered: {
+            if (root._eventCheckDue()) root.checkUpdate();
+        }
+    }
+
+    Timer {
+        id: heartbeatTimer
+        interval: 60000
+        repeat: true
+        running: false
+        onTriggered: {
+            let now = Date.now();
+            if (Triggers.sleptBetween(root._heartbeatMs, now, 180000)) root.requestEventCheck(30000);
+            root._heartbeatMs = now;
+        }
+    }
+
+    JsonStreamProcess {
+        id: netWatch
+        active: false
+        restartInterval: 10000
+        command: ["flux-core", "watch", "network"]
+        messageHandler: function(st) {
+            let next = st && st.connectivity ? String(st.connectivity) : "unknown";
+            let prev = root._netState;
+            root._netState = next;
+            if (Triggers.cameOnline(prev, next)) root.requestEventCheck(10000);
+        }
     }
 
     Process {

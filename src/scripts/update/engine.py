@@ -106,7 +106,7 @@ def cmd_status(args: argparse.Namespace) -> int:
 def cmd_check(args: argparse.Namespace) -> int:
     paths = UpdatePaths.resolve(base=args.base, state_dir=args.state, tree_root=args.tree_root)
     if args.delay:
-        interval = 3600.0
+        interval = 900.0
         raw_iv = os.environ.get("FLUX_UPDATE_CHECK_INTERVAL", "").strip()
         if raw_iv:
             try:

@@ -13,6 +13,8 @@ Notification {
     fullSummary: model ? (model.summary || "Update Available") : "Update Available"
     fullBody: model && model.body !== "" ? model.body : "A new version of Flux is available."
     accentColor: ThemeBackend.green
+    // Open from the start when it has buttons, so Update or Restart now is one click away.
+    expanded: !!(delegateWrapper && delegateWrapper.actionArray && delegateWrapper.actionArray.length > 0)
     overrideClick: true
 
     onCardClicked: {

@@ -204,6 +204,7 @@ PanelWindow {
                     readonly property var resolvedType: NotificationManager.resolveType(model, "types/")
 
                     property int effectiveTimeout: {
+                        if (delegateWrapper.resolvedType.persistent) return 0;
                         var cfg = popupWindow.notifSettings;
                         var key = model.urgency === 2 ? "timeoutCritical" : (model.urgency === 0 ? "timeoutLow" : "timeoutNormal");
                         var secs = cfg && typeof cfg[key] === "number" ? cfg[key] : (model.urgency === 2 ? 15 : 5);

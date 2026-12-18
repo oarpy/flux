@@ -37,7 +37,7 @@ These environment variables are read only by the update engine and shell integra
 |---|---|---|
 | `FLUX_UPDATE_URL` | Override manifest URL | `https://github.com/oarpy/flux/releases/latest/download/manifest.json` |
 | `FLUX_TELEMETRY_URL` | Override telemetry endpoint | Production Cloudflare worker URL |
-| `FLUX_UPDATE_CHECK_INTERVAL` | Seconds between background checks | `3600` |
+| `FLUX_UPDATE_CHECK_INTERVAL` | Seconds between background checks | `900` |
 | `FLUX_UPDATE_CONFIRM_DELAY` | Seconds after shell load before `confirm` | `20` |
 | `FLUX_UPDATE_CRASH_WINDOW` | Crash-guard window in seconds | `30` |
 | `FLUX_SYSTEM_PREFIX` | Override `/usr/local` link prefix in host tests | `/usr/local` |
