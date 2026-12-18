@@ -981,7 +981,15 @@ def kernel_update_pending(root="/"):
     mods = os.path.join(root, "usr", "lib", "modules")
     if not os.path.isdir(mods):
         return False
-    return not os.path.isdir(os.path.join(mods, os.uname().release))
+    # FLUX_KERNEL_RELEASE names the kernel of a system that is not running yet
+    # (flux-iso installs Flux in a chroot), as in modules/service.sh.
+    release = os.environ.get("FLUX_KERNEL_RELEASE") or os.uname().release
+    return not os.path.isdir(os.path.join(mods, release))
+
+
+def chroot_install():
+    """True when flux-iso runs the installer inside the new system, before its first boot."""
+    return os.environ.get("FLUX_CHROOT") == "1"
 
 
 def build_preview_state(project_root, state_mode, auth_demo):
@@ -2364,7 +2372,8 @@ class InstallerTUI:
     # ------------------------------------------------------------------
 
     def complete_buttons(self):
-        if self.run_mode == "uninstall":
+        # In a chroot the computer is restarted by flux-iso, not from here.
+        if self.run_mode == "uninstall" or chroot_install():
             btns = [("exit", self.t("installer.ui.btn_exit"), "primary")]
         else:
             btns = [
@@ -3369,7 +3378,7 @@ class InstallerTUI:
         if key in ("ESC", "q", "Q", "CTRL_C", "n", "N"):
             self.state.action_result = "exit"
             return False
-        if key in ("y", "Y") and self.run_mode != "uninstall":
+        if key in ("y", "Y") and self.run_mode != "uninstall" and not chroot_install():
             if self.state.preview:
                 self.set_toast(self.t("installer.ui.preview_reboot_notice"), kind="warn", duration=3.0)
                 return True

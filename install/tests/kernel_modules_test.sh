@@ -105,6 +105,16 @@ check "uhid is loaded" contains "modprobe uhid" "$CALLS"
 check "the restore is reported" contains "modules were restored" "$OUT"
 check "the restore is flagged for the bluetooth setup" contains "restored=true" "$OUT"
 
+# --- In a chroot (flux-iso) the running kernel is the live system's ----------
+
+SB="$(setup_sandbox chroot)"
+add_cached_kernel "$SB"
+OUT="$(run_upgrade "$SB" MOCK_UPGRADE_KERNEL=1 FLUX_CHROOT=1)"
+CALLS="$(cat "$SB/calls.log")"
+check "a chroot install restores no kernel modules" test ! -e "$SB/modules/$OLD"
+check "a chroot install loads no module" lacks "modprobe" "$CALLS"
+check "a chroot install reports no restore" contains "restored=false" "$OUT"
+
 # --- The upgrade replaced the kernel, nothing cached ------------------------
 
 SB="$(setup_sandbox no_cache)"

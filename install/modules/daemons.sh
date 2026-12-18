@@ -21,6 +21,8 @@ restart_daemon_if_running() {
     local name="$1" pattern="$2" pids pid count
     shift 2
     [ "${FLUX_SKIP_DAEMON_RESTART:-0}" = "1" ] && return 0
+    # A chroot install has no session of its own: never touch other processes.
+    [ "${FLUX_CHROOT:-0}" = "1" ] && return 0
     command -v "$name" >/dev/null 2>&1 || return 0
     pids="$(pgrep -u "$(id -u)" -f "$pattern" 2>/dev/null)" || return 0
     "$name" "$@" >/dev/null 2>&1 || true

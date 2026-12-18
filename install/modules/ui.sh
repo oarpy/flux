@@ -545,7 +545,7 @@ with open(os.environ["CTX_FILE"], "w", encoding="utf-8") as fh:
         exit "$tui_status"
     fi
 
-    if [ "$action" = "reboot" ]; then
+    if [ "$action" = "reboot" ] && [ "${FLUX_CHROOT:-0}" != 1 ]; then
         # SDDM is already enabled for the boot that follows.
         clear_display_manager_pending
         sudo reboot now

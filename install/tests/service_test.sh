@@ -301,6 +301,15 @@ assert_contains "systemd enables bluetooth" "systemctl enable bluetooth.service"
 assert_contains "the first setup lifts a soft block" "rfkill unblock bluetooth" "$CALLS"
 assert_not_contains "systemd bluetooth emits no warning" "[ WARN ]" "$OUT"
 
+SB="$(setup_sandbox chroot)"
+FLUX_CHROOT=1 run_setup_services "$SB" systemd >/dev/null
+CALLS="$(cat "$SB/calls.log")"
+assert_contains "a chroot install still enables bluetooth" "systemctl enable bluetooth.service" "$CALLS"
+assert_contains "a chroot install still enables power-profiles-daemon" "systemctl enable power-profiles-daemon.service" "$CALLS"
+assert_not_contains "a chroot install starts nothing" "systemctl start" "$CALLS"
+assert_not_contains "a chroot install has no user manager to call" "systemctl --user" "$CALLS"
+assert_not_contains "a chroot install leaves the live radios alone" "rfkill" "$CALLS"
+
 SB="$(setup_sandbox bt_kernel_pending)"
 mkdir -p "$SB/root/usr/lib/modules/7.3.8-1"
 OUT="$(FLUX_KERNEL_RELEASE=7.3.7-2 run_setup_services "$SB" systemd)"

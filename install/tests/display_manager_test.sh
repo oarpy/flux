@@ -108,6 +108,13 @@ out="$(EXTRA_ENV="WAYLAND_DISPLAY=wayland-1" run_dm "$SB" 'enable_display_manage
 assert_not_contains "no start inside a graphical session" "systemctl start" "$(cat "$SB/calls.log")"
 assert_contains "user is told SDDM comes up after a reboot" "after a reboot" "$out"
 
+# --- in a chroot (flux-iso) SDDM starts on the first boot -------------------
+SB="$(sandbox chroot)"
+out="$(EXTRA_ENV="FLUX_CHROOT=1" run_dm "$SB" 'enable_display_manager_at_boot sddm systemd; finish_display_manager_setup systemd')"
+calls="$(cat "$SB/calls.log")"
+assert_contains "a chroot install enables sddm" "systemctl enable sddm.service" "$calls"
+assert_not_contains "a chroot install starts no display manager" "systemctl start" "$calls"
+
 # --- another display manager still running: leave it alone -----------------
 SB="$(sandbox otherdm)"
 echo gdm > "$SB/running"

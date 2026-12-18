@@ -462,6 +462,26 @@ class FluxDesignTests(unittest.TestCase):
             (mods / release).mkdir()
             self.assertFalse(tui.kernel_update_pending(root))
 
+    def test_kernel_update_pending_honors_the_target_kernel(self):
+        with tempfile.TemporaryDirectory() as root:
+            (Path(root, "usr", "lib", "modules") / "7.0.0-target").mkdir(parents=True)
+            with mock.patch.dict(os.environ, {"FLUX_KERNEL_RELEASE": "7.0.0-target"}):
+                self.assertFalse(tui.kernel_update_pending(root))
+            with mock.patch.dict(os.environ, {"FLUX_KERNEL_RELEASE": "6.0.0-gone"}):
+                self.assertTrue(tui.kernel_update_pending(root))
+
+    def test_chroot_install_offers_no_reboot(self):
+        for chroot, expected in (("1", ["exit"]), ("0", ["exit", "reboot"])):
+            app = self.make_app(cols=120, rows=36)
+            self.start_run(app, mode="install", running=len(app.build_steps("install")))
+            app.screen = "complete"
+            app.state.preview = False
+            with mock.patch.dict(os.environ, {"FLUX_CHROOT": chroot}):
+                self.assertEqual([b[0] for b in app.complete_buttons()], expected)
+                if chroot == "1":
+                    self.assertTrue(app.handle_complete_key("y"))
+                    self.assertNotEqual(app.state.action_result, "reboot")
+
     def test_missing_translation_uses_default(self):
         i18n = tui.I18n(str(I18N_DIR), lang_override="en")
         self.assertEqual(i18n.t("installer.ui.__missing__", default="Fallback {n}", n=3), "Fallback 3")

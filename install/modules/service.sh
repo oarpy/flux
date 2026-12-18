@@ -27,7 +27,7 @@ enable_system_service() {
             # power-profiles-daemon) would wait for the installer forever.
             # Queue the start instead; it runs as soon as the boot allows it.
             sudo systemctl enable "$svc.service" 2>/dev/null || sudo systemctl enable -f "$svc.service" 2>/dev/null || true
-            sudo systemctl start --no-block "$svc.service" 2>/dev/null || true
+            in_chroot_install || sudo systemctl start --no-block "$svc.service" 2>/dev/null || true
             ;;
         openrc)
             sudo rc-update add "$svc" default 2>/dev/null || true
@@ -148,8 +148,15 @@ display_manager_running() {
 # Starting SDDM is only safe from a text console with no display manager
 # running: in a graphical session it would grab the screen or fight the
 # manager that owns it.
+# FLUX_CHROOT=1: the installer runs inside a system that is not booted (flux-iso
+# installs Flux before the first boot). Nothing may start: services only get
+# enabled, and they start on the boot that follows.
+in_chroot_install() {
+    [ "${FLUX_CHROOT:-0}" = 1 ]
+}
+
 display_manager_can_start_now() {
-    [ -z "${WAYLAND_DISPLAY:-}" ] && [ -z "${DISPLAY:-}" ] && ! display_manager_running
+    ! in_chroot_install && [ -z "${WAYLAND_DISPLAY:-}" ] && [ -z "${DISPLAY:-}" ] && ! display_manager_running
 }
 
 start_display_manager_now() {
@@ -723,7 +730,7 @@ setup_bluetooth() {
     # A soft block (an earlier rfkill, a laptop's radio switch) keeps the
     # adapter off. Lift it only the first time: once Bluetooth was set up,
     # a block (airplane mode) is the user's choice and an update keeps it.
-    if [ "$first" -eq 1 ] && command -v rfkill &>/dev/null; then
+    if [ "$first" -eq 1 ] && ! in_chroot_install && command -v rfkill &>/dev/null; then
         sudo rfkill unblock bluetooth 2>/dev/null || true
     fi
 }
@@ -732,7 +739,9 @@ setup_services() {
     local init_sys
     init_sys=$(detect_init_system)
 
-    if [[ "$init_sys" == "systemd" ]]; then
+    # In a chroot there is no user manager to talk to; the pipewire packages
+    # already enable their sockets for every user.
+    if [[ "$init_sys" == "systemd" ]] && ! in_chroot_install; then
         systemctl --user enable pipewire.socket pipewire-pulse.socket wireplumber.service 2>/dev/null || true
         systemctl --user start pipewire.socket pipewire-pulse.socket wireplumber.service 2>/dev/null || true
     fi

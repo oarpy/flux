@@ -153,8 +153,9 @@ pm_restore_running_kernel_modules() {
 }
 
 pm_full_upgrade() {
-    local kernel
-    kernel="$(pm_running_kernel || true)"
+    local kernel=""
+    # In a chroot (flux-iso) the running kernel is the live system's: nothing to keep.
+    [ "${FLUX_CHROOT:-0}" = 1 ] || kernel="$(pm_running_kernel || true)"
     echo -e "\n\e[36m[ INFO ]\e[0m $(t "installer.deps.syncing")"
     sudo pacman -Syu --noconfirm
     PM_PACMAN_NEEDS_SYNC=false
