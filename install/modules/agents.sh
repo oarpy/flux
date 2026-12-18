@@ -73,6 +73,13 @@ engram_connect_gentle_shell() {
     "$bin" setup </dev/null
 }
 
+# Links Flux's agent skills (src/agents/skills) into the skills folders of the
+# agents installed on this machine; fluxd repeats it on every start. Never
+# stops the install.
+link_agent_skills() {
+    bash "$1/src/scripts/agents/link_skills.sh" >/dev/null 2>&1 || true
+}
+
 # Runs the integration of each picked agent that is installed, once per
 # integration (OpenCode and OpenCode Desktop share one). An agent whose
 # package failed was reported already and is skipped. A failed integration is

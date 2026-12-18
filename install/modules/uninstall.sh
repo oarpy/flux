@@ -129,6 +129,7 @@ uninstall_remove_files() {
     fi
 
     remove_settings_desktop_entry
+    bash "$project_root/src/scripts/agents/link_skills.sh" --remove >/dev/null 2>&1 || true
 
     rm -rf "$target_base" "$HOME/.local/share/flux" \
         "$HOME/.config/flux" "$config_home/flux" \

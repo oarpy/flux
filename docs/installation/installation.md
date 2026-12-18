@@ -70,6 +70,15 @@ Picking Claude or OpenCode also installs `engram-bin` from the AUR. Gentle Shell
 
 Engram is connected only to the agents installed here, not to ones you already had. Claude Code asks whether to add Engram's tools to its permission allowlist; the installer answers no, so your permissions stay as they were. If a connection fails, it is listed in the summary as `engram:<agent>` and the install goes on; run the command from the table to retry.
 
+Flux also gives every agent on the system, including ones you already had or install later, its own [skills](https://agentskills.io): instructions that teach the agent how Flux works, so asking it to "move the bar to the bottom" or "add a shortcut" uses `fluxsh` and the files Flux keeps across a reinstall. The skills ship in `src/agents/skills` and are linked, at install and on every login, into the folders the agents read:
+
+| Folder | Read by |
+| :--- | :--- |
+| `~/.claude/skills` (or `$CLAUDE_CONFIG_DIR/skills`) | Claude Code, and the Code tab of Claude Desktop |
+| `~/.agents/skills` | OpenCode, OpenCode Desktop, Gentle Shell, Codex, Gemini CLI |
+
+A folder is only filled when one of its agents is installed. The links follow updates on their own. A skill folder of your own with the same name is never touched, and a link you delete is not put back. The uninstaller removes the links.
+
 ```bash
 FLUX_OPTIONAL_PKGS="claude-code opencode gentle-shell-gpui-bin" bash install/install.sh --plain
 ```

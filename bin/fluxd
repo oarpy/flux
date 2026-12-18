@@ -441,6 +441,7 @@ if [ "$COMMAND" == "start" ]; then
     (
         [ -f "$STATE_DIR_ROOT/niri-overview-migrated" ] || bash "$FLUX_DIR/scripts/migrate_niri_overview.sh"
         [ -f "$STATE_DIR_ROOT/cliphist-migrated" ] || bash "$FLUX_DIR/scripts/migrate_cliphist.sh"
+        bash "$FLUX_DIR/scripts/agents/link_skills.sh"
         command -v flux-audio >/dev/null 2>&1 && flux-audio start
     ) 8>&- 9>&- >/dev/null 2>&1 &
 
