@@ -88,6 +88,7 @@ source "$MODULES_DIR/audio.sh"
 source "$MODULES_DIR/gamma.sh"
 source "$MODULES_DIR/todo.sh"
 source "$MODULES_DIR/agents.sh"
+source "$MODULES_DIR/zen.sh"
 source "$MODULES_DIR/core.sh"
 source "$MODULES_DIR/state.sh"
 source "$MODULES_DIR/migrate.sh"
@@ -357,6 +358,7 @@ plain_step_begin config "$(t "installer.steps.config")"
 WALLPAPER_DIR=$(get_wallpaper_dir)
 init_flux_config "$PROJECT_ROOT" "$WALLPAPER_DIR" "$INSTALL_STATE" "$IS_REINSTALL"
 enable_optional_app_themes "$PROJECT_ROOT"
+setup_zen_browser "$PROJECT_ROOT"
 configure_fily_defaults
 
 setup_services

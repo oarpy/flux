@@ -260,6 +260,8 @@ case "${1:-}" in
     status) status ;;
     enable) enable ;;
     disable) disable ;;
+    # for the installer (install/modules/zen.sh): Zen's install folder
+    dir) program_dir ;;
     *)
         echo "usage: live.sh status|enable|disable" >&2
         exit 64

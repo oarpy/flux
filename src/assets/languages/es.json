@@ -3023,6 +3023,13 @@
       "connected": "{agent} recuerda entre sesiones con Engram.",
       "failed": "No se pudo conectar {agent} a Engram. Vuelve a intentarlo más tarde o mira la documentación de Engram.",
       "no_engram": "Engram no está instalado, así que {agent} quedó sin memoria."
+    },
+    "zen": {
+      "setting_up": "Preparando Zen Browser...",
+      "bitwarden": "Zen instala Bitwarden al iniciar.",
+      "bitwarden_failed": "No se pudo agregar Bitwarden a Zen. Instálalo desde addons.mozilla.org.",
+      "profile": "Zen abre con los colores del fondo de pantalla, sin la pantalla de bienvenida.",
+      "profile_failed": "No se pudo preparar el perfil de Zen. Sus colores se aplican cuando Zen inicia y cambia el fondo de pantalla."
     }
   },
   "datetime": {

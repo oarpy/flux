@@ -3022,6 +3022,13 @@
       "connected": "{agent} remembers across sessions with Engram.",
       "failed": "Could not connect {agent} to Engram. Run the command again later or see the Engram docs.",
       "no_engram": "Engram is not installed, so {agent} was left without memory."
+    },
+    "zen": {
+      "setting_up": "Setting up Zen Browser...",
+      "bitwarden": "Zen installs Bitwarden when it starts.",
+      "bitwarden_failed": "Could not add Bitwarden to Zen. Install it from addons.mozilla.org.",
+      "profile": "Zen opens in the wallpaper's colors, without the welcome screen.",
+      "profile_failed": "Could not prepare Zen's profile. Its colors apply after Zen starts and the wallpaper changes."
     }
   },
   "datetime": {
