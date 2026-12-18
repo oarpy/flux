@@ -1,0 +1,3 @@
+# Your own umbriel settings.
+# flux loads this file last and never replaces it, not even on a reinstall.
+# Shortcuts go in Settings > Keybindings instead.

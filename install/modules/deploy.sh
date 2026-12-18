@@ -404,6 +404,10 @@ deploy_extra_config() {
     fi
 }
 
+# The user's own file in each compositor config, loaded last by its main
+# config. flux ships an empty one and never replaces it once it is there.
+USER_CONFIG_FILES=(config/user.lua config/user.kdl configDir/user config/user.conf config/user.toml)
+
 deploy_compositor_config() {
     local src_dir="${1%/}"
     local target_dir="${2%/}"
@@ -434,6 +438,17 @@ deploy_compositor_config() {
         mkdir -p "$target_dir"
     fi
 
+    # Set the user's own files aside: the copy below would write the shipped
+    # empty ones over them, also through a linked config/ folder.
+    local kept_dir user_rel
+    kept_dir="$(mktemp -d)"
+    for user_rel in "${USER_CONFIG_FILES[@]}"; do
+        if [ -e "$src_dir/$user_rel" ] && { [ -f "$target_dir/$user_rel" ] || [ -L "$target_dir/$user_rel" ]; }; then
+            mkdir -p "$kept_dir/$(dirname "$user_rel")"
+            cp -P "$target_dir/$user_rel" "$kept_dir/$user_rel"
+        fi
+    done
+
     copy_config_tree "$src_dir" "$target_dir"
 
     if [ "$is_symlink_root" != true ]; then
@@ -447,6 +462,13 @@ deploy_compositor_config() {
 
         find "$target_dir" -mindepth 1 -depth -type d -empty -delete 2>/dev/null || true
     fi
+
+    for user_rel in "${USER_CONFIG_FILES[@]}"; do
+        if [ -f "$kept_dir/$user_rel" ] || [ -L "$kept_dir/$user_rel" ]; then
+            cp -P --remove-destination "$kept_dir/$user_rel" "$target_dir/$user_rel"
+        fi
+    done
+    rm -rf "$kept_dir"
 }
 
 deploy_package() {

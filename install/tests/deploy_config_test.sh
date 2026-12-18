@@ -217,6 +217,7 @@ assert_eq "ro_per_file: ro_store file untouched" "RO_ORIG" "$(cat "$C/ro_store/h
 C="$TMP_ROOT/case_subdir_symlink"
 mkdir -p "$C/dotfiles/hypr_config" "$C/dotfiles/custom_dir" "$C/home/.config/hypr"
 printf 'keep_in_config' > "$C/dotfiles/hypr_config/user_extra.lua"
+printf 'my_rules' > "$C/dotfiles/hypr_config/user.lua"
 printf 'keep_in_custom' > "$C/dotfiles/custom_dir/important.txt"
 ln -s "$C/dotfiles/hypr_config" "$C/home/.config/hypr/config"
 ln -s "$C/dotfiles/custom_dir" "$C/home/.config/hypr/custom_dir"
@@ -224,6 +225,7 @@ run_deploy "$C" fresh false hyprland
 assert_true "subdir_symlink: writable config subdir link survives" test -L "$C/home/.config/hypr/config"
 assert_true "subdir_symlink: keybinds.lua deployed through subdir link" test -f "$C/dotfiles/hypr_config/keybinds.lua"
 assert_true "subdir_symlink: extra file in config subdir preserved" test -f "$C/dotfiles/hypr_config/user_extra.lua"
+assert_eq "subdir_symlink: user.lua kept through subdir link" "my_rules" "$(cat "$C/dotfiles/hypr_config/user.lua")"
 assert_true "subdir_symlink: unrelated subdir link unlinked" test ! -L "$C/home/.config/hypr/custom_dir"
 assert_true "subdir_symlink: unrelated subdir target untouched" test -f "$C/dotfiles/custom_dir/important.txt"
 
@@ -320,6 +322,33 @@ ln -s "$C/dotfiles/kitty/kitty.conf" "$C/home/.config/kitty/kitty.conf"
 run_deploy "$C" fresh false
 assert_eq "kitty_per_file: dotfiles kitty.conf not overwritten" "USER_KITTY" "$(cat "$C/dotfiles/kitty/kitty.conf")"
 assert_true "kitty_per_file: deployed kitty.conf is regular file" test -f "$C/home/.config/kitty/kitty.conf" -a ! -L "$C/home/.config/kitty/kitty.conf"
+
+# Each compositor ships a user file that its main config loads last, and a
+# reinstall keeps the one the user wrote.
+C="$TMP_ROOT/case_user_file"
+run_deploy "$C" fresh false hyprland niri sway mango umbriel
+H="$C/home/.config"
+assert_true "user_file: hypr user.lua shipped" test -f "$H/hypr/config/user.lua"
+assert_true "user_file: niri user.kdl shipped" test -f "$H/niri/config/user.kdl"
+assert_true "user_file: sway user shipped" test -f "$H/sway/configDir/user"
+assert_true "user_file: mango user.conf shipped" test -f "$H/mango/config/user.conf"
+assert_true "user_file: umbriel user.toml shipped" test -f "$H/umbriel/config/user.toml"
+assert_eq "user_file: hypr loads it last" 'require("config/user")' "$(grep -v '^\s*$' "$H/hypr/hyprland.lua" | tail -n 1)"
+assert_eq "user_file: niri loads it last" 'include "config/user.kdl"' "$(grep -v '^\s*$' "$H/niri/config.kdl" | tail -n 1)"
+assert_eq "user_file: sway loads it last" 'include configDir/user' "$(grep -v '^\s*$' "$H/sway/config" | tail -n 1)"
+assert_eq "user_file: mango loads it last" 'source=./config/user.conf' "$(grep -v '^\s*$' "$H/mango/config.conf" | tail -n 1)"
+assert_eq "user_file: umbriel loads it last" '  "config/user.toml",' "$(grep -v '^\s*$' "$H/umbriel/config.toml" | tail -n 2 | head -n 1)"
+
+printf 'hl.window_rule({ name = "mine" })\n' > "$H/hypr/config/user.lua"
+printf '// mine\n' > "$H/niri/config/user.kdl"
+printf '# mine\n' > "$H/sway/configDir/user"
+printf 'hl.bind("X")\n' > "$H/hypr/config/keybinds.lua"
+run_deploy "$C" current true hyprland niri sway
+assert_eq "user_file: reinstall keeps user.lua" 'hl.window_rule({ name = "mine" })' "$(cat "$H/hypr/config/user.lua")"
+assert_eq "user_file: reinstall keeps user.kdl" '// mine' "$(cat "$H/niri/config/user.kdl")"
+assert_eq "user_file: reinstall keeps sway user" '# mine' "$(cat "$H/sway/configDir/user")"
+assert_true "user_file: reinstall still replaces shipped files" \
+    cmp -s "$H/hypr/config/keybinds.lua" "$REPO_ROOT/compositors/hyprland/config/keybinds.lua"
 
 echo "Passed: $PASS, Failed: $FAIL"
 [ "$FAIL" -eq 0 ]

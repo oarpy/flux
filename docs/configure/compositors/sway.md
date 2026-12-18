@@ -16,6 +16,7 @@ Configuration is stored in `~/.config/sway`. The main file is `config`, which in
 - `autostart` - startup processes
 - `window-rules` - floating window rules and assignments
 - `keybinds` - keybindings for compositor actions and shell controls
+- `user` - your own settings, loaded last (see below)
 
 ## Autostart
 
@@ -57,3 +58,13 @@ Quick utility actions:
 - Screenshots: `Print exec fluxsh screenshot` (add `--edit` or `--full`)
 - Brightness: `XF86MonBrightnessDown` and `XF86MonBrightnessUp`
 - Volume: `XF86AudioLowerVolume`, `XF86AudioRaiseVolume`, and `XF86AudioMute`
+
+## Your own settings
+
+`configDir/user` is yours: Flux ships it empty, loads it after everything else, and never replaces it, not even on **Reinstall**. Put window rules, apps to start at login and any other setting of your own there instead of editing Flux's files, which a reinstall resets. Shortcuts go in [Settings → Keybindings](/configure/keybindings).
+
+```
+for_window [app_id="^kitty$"] floating enable, resize set 1344 972, move position center
+
+exec teams-for-linux
+```

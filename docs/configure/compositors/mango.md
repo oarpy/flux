@@ -13,6 +13,7 @@ Configuration is stored in `~/.config/mango`. The main file is `config.conf`, wh
 - `layout` - tag count, window borders, and gaps
 - `autostart` - startup processes
 - `keybinds` - keybindings for compositor actions and shell controls
+- `user.conf` - your own settings, loaded last (see below)
 
 The bundled files use the option names of Mango 0.18. Older releases used different names (for example `gappih` and `exec-once`), so update to 0.18 or later. Validate a config without starting the compositor using `mango -c ~/.config/mango/config.conf -p`.
 
@@ -50,3 +51,11 @@ Mango uses tags instead of workspaces. The bar shows the lowest active tag of ea
 
 - The UI scale setting is hidden because output scale cannot be changed at runtime. Set it with `monitor_rule` in the config.
 - The output toggle in display settings puts the monitor to sleep instead of removing it.
+
+## Your own settings
+
+`config/user.conf` is yours: Flux ships it empty, loads it after everything else, and never replaces it, not even on **Reinstall**. Put window rules, apps to start at login and any other setting of your own there instead of editing Flux's files, which a reinstall resets. Shortcuts go in [Settings → Keybindings](/configure/keybindings).
+
+```
+exec_once=teams-for-linux
+```

@@ -6,3 +6,4 @@ include configDir/autostart
 include configDir/window-rules
 include configDir/keybinds
 include configDir/user-keybinds
+include configDir/user

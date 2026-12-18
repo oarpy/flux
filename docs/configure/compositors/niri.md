@@ -15,6 +15,7 @@ Configuration is stored in `~/.config/niri`. The main file is `config.kdl`, whic
 - `layout.kdl` - gaps, column width, and border settings
 - `autostart.kdl` - startup processes
 - `keybinds.kdl` - keybindings for compositor actions and shell controls
+- `user.kdl` - your own settings, loaded last (see below)
 
 ## Autostart
 
@@ -57,3 +58,16 @@ Quick utility actions:
 - Screenshots: `Print { spawn "fluxsh" "screenshot"; }` (add `--edit` or `--full`)
 - Brightness: `XF86MonBrightnessDown` and `XF86MonBrightnessUp`
 - Volume: `XF86AudioLowerVolume`, `XF86AudioRaiseVolume`, and `XF86AudioMute`
+
+## Your own settings
+
+`config/user.kdl` is yours: Flux ships it empty, loads it after everything else, and never replaces it, not even on **Reinstall**. Put window rules, apps to start at login and any other setting of your own there instead of editing Flux's files, which a reinstall resets. Shortcuts go in [Settings → Keybindings](/configure/keybindings).
+
+```kdl
+window-rule {
+    match app-id="^kitty$"
+    open-floating true
+}
+
+spawn-at-startup "teams-for-linux"
+```

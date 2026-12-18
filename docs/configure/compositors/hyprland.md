@@ -15,6 +15,7 @@ Configuration is stored in `~/.config/hypr`. The main file is `hyprland.lua`, wh
 - `monitors.lua` - display and resolution setup
 - `settings.lua` - window decorations, blur, animations, and input
 - `keybinds.lua` - keybindings for compositor actions and shell controls
+- `user.lua` - your own settings, loaded last (see below)
 
 ## Autostart
 
@@ -59,3 +60,23 @@ Quick utility actions:
 - Screenshots: `fluxsh screenshot` (add `--edit`, `--full`, or `--full --edit`)
 - Brightness: `fluxsh brightness lower` and `fluxsh brightness raise`
 - Volume: `fluxsh volume lower`, `fluxsh volume raise`, and `fluxsh volume mute-toggle`
+
+## Your own settings
+
+`config/user.lua` is yours: Flux ships it empty, loads it after everything else, and never replaces it, not even on **Reinstall**. Put window rules, apps to start at login and any other setting of your own there instead of editing Flux's files, which a reinstall resets. Shortcuts go in [Settings → Keybindings](/configure/keybindings).
+
+```lua
+-- kitty opens floating and centered. Give sizes in pixels: a size in % is ignored.
+hl.window_rule({
+    name   = "kitty-float-center",
+    match  = { class = "^kitty$" },
+    float  = true,
+    center = true,
+    size   = "1344 972",
+})
+
+-- Runs next to Flux's own hyprland.start handler, not instead of it.
+hl.on("hyprland.start", function()
+    hl.exec_cmd("teams-for-linux")
+end)
+```

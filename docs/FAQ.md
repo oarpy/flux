@@ -72,14 +72,16 @@ Older installs used Alt + F4 to close windows. **Reinstall** resets your binds t
 ### 6. Where are the keybinds? How do I add my own?
 Open **Settings → Keybindings**, or press **Super + /** for a cheat sheet. It lists every shortcut of your compositor and lets you add your own: pick a Flux action or type any command. Your shortcuts live in `~/.config/flux/keybinds.json` and are written to a separate `user-keybinds` file next to the compositor's own, so they survive updates **and** "Reinstall". See [Keybindings](/configure/keybindings).
 
-To change or remove one of the default binds, edit the compositor's file directly:
-- Hyprland: `~/.config/hypr/config/keybinds.lua`
-- Niri: `~/.config/niri/config/keybinds.kdl`
-- Sway: `~/.config/sway/configDir/keybinds`
-- Mango: `~/.config/mango/config/keybinds.conf`
-- Umbriel: `~/.config/umbriel/config/keybinds.toml`
+To put something else on a key Flux already uses, add your shortcut on that key: it replaces Flux's bind (on Hyprland, Sway and Niri), and the change survives "Reinstall" too.
 
-Edits to those files survive updates. They do **not** survive "Reinstall".
+For anything else of your own (window rules, apps to start at login), use the compositor's user file: Flux loads it last and never replaces it, not even on "Reinstall".
+- Hyprland: `~/.config/hypr/config/user.lua`
+- Niri: `~/.config/niri/config/user.kdl`
+- Sway: `~/.config/sway/configDir/user`
+- Mango: `~/.config/mango/config/user.conf`
+- Umbriel: `~/.config/umbriel/config/user.toml`
+
+Edits to Flux's own files (`keybinds.lua`, `rules.lua`, `autostart.lua`…) survive updates but **not** "Reinstall".
 
 ### 7. How do I add a Russian (or any other) keyboard layout?
 Hyprland: open `~/.config/hypr/config/settings.lua` and change the input block:

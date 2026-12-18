@@ -1,0 +1,10 @@
+// Your own niri settings: window rules, apps to start at login, anything else.
+// flux loads this file last and never replaces it, not even on a reinstall.
+// Shortcuts go in Settings > Keybindings instead.
+//
+// window-rule {
+//     match app-id="^kitty$"
+//     open-floating true
+// }
+//
+// spawn-at-startup "teams-for-linux"

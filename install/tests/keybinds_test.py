@@ -183,7 +183,9 @@ class AddRemoveTest(Env):
             f.write(text)
         self.assertTrue(kb.ensure_include("umbriel"))
         files = tomllib.loads(self.read("umbriel", "config.toml"))["include"]["files"]
-        self.assertEqual(files[-1], "config/user-keybinds.toml")
+        at = files.index("config/keybinds.toml")
+        self.assertEqual(files[at + 1], "config/user-keybinds.toml")
+        self.assertEqual(files[-1], "config/user.toml")
 
     def test_taken_key_is_refused(self):
         proc = self.run_cli("add", "--key", "Super+D", "--command", "kitty")

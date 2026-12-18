@@ -13,6 +13,7 @@ Configuration is stored in `~/.config/umbriel`. The main file is `config.toml`, 
 - `layout` - window gaps and borders
 - `autostart` - startup processes
 - `keybinds` - keybindings for compositor actions and shell controls
+- `user.toml` - your own settings, loaded last (see below)
 
 The bundled files use the current action syntax, where an action and its arguments are separated by spaces (`workspace-switch --index 3`, `spawn kitty`). Older Umbriel builds used a colon (`spawn:kitty`) and reject these files, so use a current build. Validate a config without starting the compositor using `umbriel config validate -c ~/.config/umbriel/config.toml`.
 
@@ -70,3 +71,7 @@ Workspaces belong to each output and are dynamic: Umbriel keeps one empty worksp
 ## Layout
 
 New windows open in Umbriel's default scrolling layout. The bundled config only sets a 4 px gap and removes window borders. Change the layout mode with `layout.mode` in `config/layout.toml`.
+
+## Your own settings
+
+`config/user.toml` is yours: Flux ships it empty, loads it after everything else, and never replaces it, not even on **Reinstall**. Put window rules, apps to start at login and any other setting of your own there instead of editing Flux's files, which a reinstall resets. Shortcuts go in [Settings → Keybindings](/configure/keybindings).

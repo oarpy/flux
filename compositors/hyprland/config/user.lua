@@ -1,0 +1,17 @@
+-- Your own Hyprland settings: window rules, apps to start at login, anything else.
+-- flux loads this file last and never replaces it, not even on a reinstall.
+-- Shortcuts go in Settings > Keybindings instead.
+--
+-- A window rule (sizes in pixels: a size in % is ignored here):
+-- hl.window_rule({
+--     name   = "kitty-float-center",
+--     match  = { class = "^kitty$" },
+--     float  = true,
+--     center = true,
+--     size   = "1344 972",
+-- })
+--
+-- An app to start at login:
+-- hl.on("hyprland.start", function()
+--     hl.exec_cmd("teams-for-linux")
+-- end)
