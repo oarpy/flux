@@ -12,3 +12,11 @@ layer-rule {
     match namespace="^wallpaper-overview$"
     place-within-backdrop true
 }
+
+// The terminal opens floating in the middle of the screen, at half its width and height.
+window-rule {
+    match app-id="^kitty$"
+    open-floating true
+    default-column-width { proportion 0.5; }
+    default-window-height { proportion 0.5; }
+}

@@ -1,0 +1,2 @@
+# The terminal opens floating in the middle of the screen, at half its width and height.
+for_window [app_id="^kitty$"] floating enable, resize set width 50 ppt height 50 ppt, move position center

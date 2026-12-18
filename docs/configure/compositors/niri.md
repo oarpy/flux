@@ -66,7 +66,7 @@ Quick utility actions:
 
 ```kdl
 window-rule {
-    match app-id="^kitty$"
+    match app-id="^mpv$"
     open-floating true
 }
 

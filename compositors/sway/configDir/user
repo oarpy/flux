@@ -2,6 +2,6 @@
 # flux loads this file last and never replaces it, not even on a reinstall.
 # Shortcuts go in Settings > Keybindings instead.
 #
-# for_window [app_id="^kitty$"] floating enable, resize set 1344 972, move position center
+# for_window [app_id="^mpv$"] floating enable, resize set width 60 ppt height 60 ppt, move position center
 #
 # exec teams-for-linux

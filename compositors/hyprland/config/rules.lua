@@ -10,3 +10,13 @@ hl.window_rule({
     size              = "480 270",
     move              = "monitor_w-500 monitor_h-290",
 })
+
+-- The terminal opens floating in the middle of the screen, at half its width and height.
+hl.window_rule({
+    name  = "kitty-float",
+    match = { class = "^kitty$" },
+
+    float  = true,
+    center = true,
+    size   = "monitor_w*0.5 monitor_h*0.5",
+})

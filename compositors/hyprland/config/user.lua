@@ -2,13 +2,13 @@
 -- flux loads this file last and never replaces it, not even on a reinstall.
 -- Shortcuts go in Settings > Keybindings instead.
 --
--- A window rule (sizes in pixels: a size in % is ignored here):
+-- A window rule (a size in % is ignored: give pixels, or monitor_w and monitor_h):
 -- hl.window_rule({
---     name   = "kitty-float-center",
---     match  = { class = "^kitty$" },
+--     name   = "mpv-float-center",
+--     match  = { class = "^mpv$" },
 --     float  = true,
 --     center = true,
---     size   = "1344 972",
+--     size   = "monitor_w*0.6 monitor_h*0.6",
 -- })
 --
 -- An app to start at login:
