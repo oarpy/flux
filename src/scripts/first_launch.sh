@@ -9,6 +9,7 @@ source "$SCRIPT_DIR/config.sh" 2>/dev/null || true
 STATE_DIR="${QS_STATE_DIR:-$HOME/.local/state/flux}"
 FLAG_FILE="$STATE_DIR/first_launch.done"
 CHECKED_FILE="$STATE_DIR/first-launch-checked"
+FIRST_WP_FILE="$STATE_DIR/first_wallpaper"
 
 check_status() {
     mkdir -p "$STATE_DIR"
@@ -25,8 +26,15 @@ check_status() {
         [ -z "$WP_DIR" ] && WP_DIR="$(get_setting "wallpaper_dir" "")"
     fi
 
+    # The installer records the wallpaper the login screen already shows, so
+    # the first session starts on that one instead of a random pick.
     RANDOM_WP=""
-    if [ -n "$WP_DIR" ] && [ -d "$WP_DIR" ]; then
+    if [ -f "$FIRST_WP_FILE" ]; then
+        RANDOM_WP="$(head -n 1 "$FIRST_WP_FILE" 2>/dev/null)"
+        rm -f "$FIRST_WP_FILE"
+        [ -f "$RANDOM_WP" ] || RANDOM_WP=""
+    fi
+    if [ -z "$RANDOM_WP" ] && [ -n "$WP_DIR" ] && [ -d "$WP_DIR" ]; then
         RANDOM_WP="$(find "$WP_DIR" -maxdepth 1 -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" -o -iname "*.mp4" -o -iname "*.mkv" -o -iname "*.mov" -o -iname "*.webm" \) 2>/dev/null | shuf -n 1)"
     fi
 

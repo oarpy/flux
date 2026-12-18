@@ -243,6 +243,16 @@ setup_sddm() {
         fi
     fi
 
+    # The greeter cannot read the user's home, so Flux copies its wallpaper and
+    # palette into a folder the user owns and everyone can read (sddm_sync.py).
+    # SDDM reads theme.conf.user over theme.conf, and that file lives there.
+    local sddm_sync_dir="/var/lib/flux/sddm"
+    sudo mkdir -p "${sddm_sync_dir%/*}"
+    sudo install -d -m 755 -o "$(id -un)" "$sddm_sync_dir"
+    if [ -d "$sddm_theme_dest" ]; then
+        sudo ln -sfn "$sddm_sync_dir/theme.conf.user" "$sddm_theme_dest/theme.conf.user"
+    fi
+
     sudo mkdir -p /etc/sddm.conf.d
 
     if [ "$sddm_display_server" = "wayland" ]; then
@@ -276,6 +286,46 @@ EOF
     enable_display_manager_at_boot "sddm" "$init_sys"
 
     echo -e "  \e[32m$(t "installer.deploy.sddm_success")\e[0m"
+}
+
+# seed_sddm_login <project_root>: on a new install the login screen shows the
+# wallpaper Flux will start on from the very first boot. Picks the newest
+# image in the wallpaper folder (the one install_wallpapers just downloaded),
+# derives the palette the way the shell does, hands both to the login screen
+# and records the image so the first session starts on it too.
+seed_sddm_login() {
+    local project_root="$1"
+    [ "${OPT_SDDM:-false}" = true ] || return 0
+    if [[ "${INSTALL_STATE:-}" == "current" && "${IS_REINSTALL:-false}" != "true" ]]; then
+        return 0
+    fi
+
+    local wallpaper_dir image
+    wallpaper_dir="$(get_wallpaper_dir)"
+    image="$(find "$wallpaper_dir" -maxdepth 1 -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) -printf '%T@ %p\n' 2>/dev/null \
+        | sort -rn | head -n 1 | cut -d' ' -f2-)"
+    [ -n "$image" ] || return 0
+
+    local src="${XDG_DATA_HOME:-$HOME/.local/share}/flux/current/src"
+    [ -f "$src/scripts/theming/sddm_sync.py" ] || src="$project_root/src"
+    local state_dir="${QS_STATE_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/flux}"
+    local palette="$state_dir/matugen/palette.json"
+    local settings="${XDG_CONFIG_HOME:-$HOME/.config}/flux/settings.json"
+    local mode="dark" scheme="scheme-tonal-spot" use_matugen="true"
+    if [ -s "$settings" ] && command -v jq >/dev/null 2>&1; then
+        mode="$(jq -r '.theme.mode // "dark"' "$settings" 2>/dev/null || echo dark)"
+        scheme="$(jq -r '.theme.schemeType // "scheme-tonal-spot"' "$settings" 2>/dev/null || echo scheme-tonal-spot)"
+        use_matugen="$(jq -r 'if .theme.matugen == false then "false" else "true" end' "$settings" 2>/dev/null || echo true)"
+    fi
+    case "$mode" in dark|light) ;; *) mode="dark" ;; esac
+
+    mkdir -p "$state_dir/matugen"
+    if [ "$use_matugen" = true ]; then
+        QS_STATE_DIR="$state_dir" python3 "$src/scripts/theming/matugen_generate.py" \
+            "$image" "$mode" "$scheme" "$src/assets/matugen/config.toml" "$palette" "$state_dir" >/dev/null 2>&1 || true
+    fi
+    python3 "$src/scripts/theming/sddm_sync.py" "$image" "$palette" "$mode" >/dev/null 2>&1 || true
+    printf '%s' "$image" > "$state_dir/first_wallpaper"
 }
 
 setup_pam_service() {

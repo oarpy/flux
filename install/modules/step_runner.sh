@@ -116,6 +116,7 @@ case "$STEP" in
     config)
         WALLPAPER_DIR="$(get_wallpaper_dir)"
         init_flux_config "$PROJECT_ROOT" "$WALLPAPER_DIR" "$INSTALL_STATE" "$IS_REINSTALL"
+        seed_sddm_login "$PROJECT_ROOT"
         enable_optional_app_themes "$PROJECT_ROOT"
         setup_zen_browser "$PROJECT_ROOT"
         setup_claude_desktop "$PROJECT_ROOT"

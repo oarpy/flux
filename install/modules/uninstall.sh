@@ -117,6 +117,8 @@ uninstall_remove_files() {
             fi
         fi
         sudo rm -rf /usr/share/sddm/themes/material-you /usr/local/share/flux || true
+        sudo rm -rf /var/lib/flux/sddm || true
+        sudo rmdir /var/lib/flux 2>/dev/null || true
         for font in "$project_root/config/sddm/themes/material-you/font/"*.ttf; do
             name="${font##*/}"
             if [ -f "/usr/share/fonts/TTF/$name" ]; then
