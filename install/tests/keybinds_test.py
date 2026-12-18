@@ -193,6 +193,62 @@ class AddRemoveTest(Env):
         proc = self.run_cli("add", "--key", "super+alt+k", "--command", "b")
         self.assertEqual(proc.returncode, 1)
 
+    def test_replace_takes_a_flux_key(self):
+        proc = self.run_cli("add", "--key", "Super+space", "--action", "launcher", "--replace")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        out = json.loads(proc.stdout)
+        self.assertEqual(set(out["applied"].values()), {"ok"})
+        saved = json.loads(self.read("flux", "keybinds.json"))["binds"]
+        self.assertTrue(saved[0]["replace"])
+
+        lua = self.read("hypr", "config", "user-keybinds.lua")
+        unbind = lua.index('hl.unbind("SUPER + space")')
+        self.assertLess(unbind, lua.index('hl.bind("SUPER + space", hl.dsp.exec_cmd("fluxsh msg toggle launcher"))'))
+        sway = self.read("sway", "configDir", "user-keybinds")
+        self.assertLess(sway.index("unbindsym Mod4+space"),
+                        sway.index("bindsym Mod4+space exec fluxsh msg toggle launcher"))
+        # niri lets a bind in a later file win; mango and umbriel cannot drop
+        # flux's bind, so theirs stays and the user's is left out.
+        self.assertIn('Super+space { spawn "sh" "-c" "fluxsh msg toggle launcher"; }',
+                      self.read("niri", "config", "user-keybinds.kdl"))
+        self.assertNotIn("bind=SUPER,space", self.read("mango", "config", "user-keybinds.conf"))
+        umbriel = tomllib.loads(self.read("umbriel", "config", "user-keybinds.toml"))
+        self.assertNotIn("Mod+space", umbriel.get("keybinds", {}))
+
+    def test_replaced_flux_bind_leaves_the_list(self):
+        self.run_cli("add", "--key", "Super+space", "--action", "launcher", "--replace")
+        binds = json.loads(self.run_cli("list").stdout)["binds"]
+        on_key = [b for b in binds if b["key"] == "Super+space"]
+        self.assertEqual([b["source"] for b in on_key], ["user"])
+        self.assertEqual(on_key[0]["replaces"], "Play or pause media")
+        self.assertNotIn("conflict", on_key[0])
+
+        binds = json.loads(self.run_cli("list", comp="mango").stdout)["binds"]
+        on_key = [b for b in binds if b["key"] == "Super+space"]
+        self.assertEqual(sorted(b["source"] for b in on_key), ["system", "user"])
+        mine = [b for b in on_key if b["source"] == "user"][0]
+        self.assertEqual(mine["conflict"], "Play or pause media")
+        self.assertNotIn("replaces", mine)
+
+    def test_removing_the_replacement_brings_flux_back(self):
+        bid = json.loads(self.run_cli("add", "--key", "Super+space", "--action", "launcher",
+                                      "--replace").stdout)["added"]["id"]
+        self.assertEqual(self.run_cli("remove", bid).returncode, 0)
+        self.assertNotIn("unbind", self.read("hypr", "config", "user-keybinds.lua"))
+        self.assertNotIn("unbindsym", self.read("sway", "configDir", "user-keybinds"))
+
+    def test_replace_never_takes_a_key_of_your_own(self):
+        self.assertEqual(self.run_cli("add", "--key", "Super+Alt+K", "--command", "a").returncode, 0)
+        proc = self.run_cli("add", "--key", "Super+Alt+K", "--command", "b", "--replace")
+        self.assertEqual(proc.returncode, 1)
+        self.assertIn("already bound", proc.stderr)
+
+    def test_replace_on_a_free_key_is_a_plain_bind(self):
+        proc = self.run_cli("add", "--key", "Super+Alt+J", "--command", "kitty", "--replace")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertNotIn("replace", json.loads(self.read("flux", "keybinds.json"))["binds"][0])
+        self.assertNotIn("unbind", self.read("hypr", "config", "user-keybinds.lua"))
+
     def test_bad_input_is_refused(self):
         cases = [
             ("--key", "Hyper+K", "--command", "kitty"),

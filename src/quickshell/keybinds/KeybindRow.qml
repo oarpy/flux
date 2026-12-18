@@ -100,6 +100,24 @@ Rectangle {
         }
 
         Rectangle {
+            visible: !!root.bind.replaces
+            Layout.alignment: Qt.AlignVCenter
+            Layout.preferredHeight: root.s(22)
+            Layout.preferredWidth: replacesText.implicitWidth + root.s(16)
+            radius: height / 2
+            color: Qt.alpha(ThemeBackend.blue, 0.16)
+
+            Text {
+                id: replacesText
+                anchors.centerIn: parent
+                text: I18n.t("guide.keybinds.replaces", "Replaces {ACTION}").replace("{ACTION}", root.bind.replaces || "")
+                font.family: ThemeBackend.fontFamily
+                font.pixelSize: root.s(10)
+                color: ThemeBackend.blue
+            }
+        }
+
+        Rectangle {
             visible: !!root.bind.conflict
             Layout.alignment: Qt.AlignVCenter
             Layout.preferredHeight: root.s(22)

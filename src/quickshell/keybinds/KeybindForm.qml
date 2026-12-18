@@ -28,7 +28,10 @@ Rectangle {
         return out;
     }
     readonly property var clash: root.combo !== "" ? Keybinds.bindOn(root.combo) : null
-    readonly property bool canSave: !root.saving && root.combo !== "" && !root.clash
+    // A key of flux's own can be taken over; a key of the user's cannot.
+    readonly property bool replacesFlux: !!root.clash && root.clash.source !== "user"
+    readonly property bool canSave: !root.saving && root.combo !== ""
+        && (!root.clash || root.replacesFlux)
         && (!root.isCustom || root.command.trim() !== "")
 
     signal cancelled()
@@ -57,9 +60,9 @@ Rectangle {
         root.error = "";
         root.saving = true;
         if (root.isCustom) {
-            Keybinds.add(root.combo, "", root.command.trim(), root.label.trim());
+            Keybinds.add(root.combo, "", root.command.trim(), root.label.trim(), root.replacesFlux);
         } else {
-            Keybinds.add(root.combo, root.catalog[root.actionIndex].id, "", "");
+            Keybinds.add(root.combo, root.catalog[root.actionIndex].id, "", "", root.replacesFlux);
         }
     }
 
@@ -107,9 +110,10 @@ Rectangle {
             Layout.leftMargin: root.s(122)
             horizontalAlignment: I18n.textAlignment
             wrapMode: Text.Wrap
-            text: root.clash
-                ? I18n.t("guide.keybinds.form.taken", "Already used: {ACTION}").replace("{ACTION}", Keybinds.labelOf(root.clash))
-                : ""
+            text: !root.clash ? ""
+                : root.replacesFlux
+                ? I18n.t("guide.keybinds.form.replaces", "Used by flux for {ACTION}. Yours will replace it.").replace("{ACTION}", Keybinds.labelOf(root.clash))
+                : I18n.t("guide.keybinds.form.taken", "Already used: {ACTION}").replace("{ACTION}", Keybinds.labelOf(root.clash))
             font.family: ThemeBackend.fontFamily
             font.pixelSize: root.s(11)
             color: ThemeBackend.peach

@@ -38,12 +38,13 @@ Item {
     property bool _refreshAgain: false
     property var _queue: []
 
-    // action: a catalog id, or "" with a command.
-    function add(key, action, command, label) {
+    // action: a catalog id, or "" with a command. replace: take a key flux binds.
+    function add(key, action, command, label, replace) {
         let args = ["add", "--key", key];
         if (action) args.push("--action", action);
         else args.push("--command", command);
         if (label) args.push("--label", label);
+        if (replace) args.push("--replace");
         root._run(args);
     }
 
