@@ -22,7 +22,12 @@ enable_system_service() {
 
     case "$init_sys" in
         systemd)
-            sudo systemctl enable --now "$svc.service" 2>/dev/null || sudo systemctl enable -f "$svc.service" 2>/dev/null || sudo systemctl enable "$svc.service" 2>/dev/null || true
+            # Never --now: on flux-iso's first boot the installer runs before
+            # multi-user.target is reached, and units ordered after it (such as
+            # power-profiles-daemon) would wait for the installer forever.
+            # Queue the start instead; it runs as soon as the boot allows it.
+            sudo systemctl enable "$svc.service" 2>/dev/null || sudo systemctl enable -f "$svc.service" 2>/dev/null || true
+            sudo systemctl start --no-block "$svc.service" 2>/dev/null || true
             ;;
         openrc)
             sudo rc-update add "$svc" default 2>/dev/null || true
@@ -150,7 +155,7 @@ display_manager_can_start_now() {
 start_display_manager_now() {
     local svc="$1" init_sys="$2"
     case "$init_sys" in
-        systemd) sudo systemctl start "$svc.service" 2>/dev/null || true ;;
+        systemd) sudo systemctl start --no-block "$svc.service" 2>/dev/null || true ;;
         openrc) sudo rc-service "$svc" start 2>/dev/null || true ;;
         dinit) sudo dinitctl start "$svc" 2>/dev/null || true ;;
         s6) sudo s6-rc -u change "$svc" 2>/dev/null || true ;;

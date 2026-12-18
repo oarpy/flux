@@ -94,7 +94,7 @@ assert_not_contains "systemd never stops during install" "systemctl stop" "$call
 
 # Finishing from a TTY with no display manager running starts SDDM.
 run_dm "$SB" 'finish_display_manager_setup systemd' >/dev/null
-assert_contains "systemd starts sddm at the end from a tty" "systemctl start sddm.service" "$(cat "$SB/calls.log")"
+assert_contains "systemd starts sddm at the end from a tty" "systemctl start --no-block sddm.service" "$(cat "$SB/calls.log")"
 [ ! -e "$SB/pending" ] && PASS=$((PASS + 1)) || { echo "FAIL: pending list is cleared"; FAIL=$((FAIL + 1)); }
 
 # Finishing again does nothing: the work was done.
