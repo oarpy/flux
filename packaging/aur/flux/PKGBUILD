@@ -42,7 +42,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "flux-gamma-$_gammaver-x86_64-linux.tar.gz::https://github.com/oarpy/flux-gamma/releases/download/v$_gammaver/flux-gamma-$_gammaver-x86_64-linux.tar.gz"
         "flux-core-$_corever-x86_64-linux.tar.gz::https://github.com/oarpy/flux-core/releases/download/v$_corever/flux-core-$_corever-x86_64-linux.tar.gz"
         "flux-todo-$_todover-x86_64-linux.tar.gz::https://github.com/oarpy/flux-todo/releases/download/v$_todover/flux-todo-$_todover-x86_64-linux.tar.gz")
-sha256sums=('1dd749446fe47567060f0b17b13d1cdbf1d3f57c8882dfc74aaf66049a96eb65'
+sha256sums=('c36ee622b7cf4b22c6036148e98b805b0a0dbbb3448d09d96e85f8d9c2899091'
             '0c30e0716492e2714a855584c7650f5cd4d7b71ba49868a8964af2119dba7703'
             'c33ba1c2b20d8bc1f0605e60b22843001944da3f7f7a981222b3c5a36b4d320e'
             'ea908c5aa6bd98aa4dae69e01b695584dca742be8da87259fc89e81e74e44025'
