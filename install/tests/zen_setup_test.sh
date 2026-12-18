@@ -46,6 +46,7 @@ run() {
     local snippet="$1"
     shift
     HOME="$SB/home" XDG_CONFIG_HOME="$SB/home/.config" XDG_STATE_HOME="$SB/home/.local/state" \
+        XDG_CACHE_HOME="$SB/home/.cache" \
         PATH="$SB/bin:$PATH" FLUX_ZEN_PROGRAM_DIR="$SB/zen" FLUX_ZEN_POLICIES="$SB/etc/zen/policies.json" \
         FLUX_SUDO="" FLUX_DIR="" PROJECT_ROOT="$REPO_ROOT" REPO_ROOT="$REPO_ROOT" bash -c '
         set -uo pipefail
@@ -83,6 +84,11 @@ check "bitwarden is pinned to the toolbar" \
 check "the package's policies carry over" [ "$(POL '.policies.DisableAppUpdate')" = true ]
 check "a profile was made" [ -f "$(PROFILE)/prefs.js" ]
 check "the welcome is marked seen" grep -qxF 'user_pref("zen.welcome-screen.seen", true);' "$(PROFILE)/user.js"
+check "live colors: the loader is in the install folder" \
+    cmp -s "$REPO_ROOT/src/assets/matugen/apps/zen-browser/live/fx-autoconfig/program/config.js" "$SB/zen/config.js"
+check "live colors: the profile loads each new flux.css" [ -f "$(PROFILE)/chrome/JS/flux-zen.sys.mjs" ]
+check "live colors: the profile has the loader's utils" [ -f "$(PROFILE)/chrome/utils/boot.sys.mjs" ]
+check "live colors are on" [ "$(run 'bash "$(zen_app_dir "$PROJECT_ROOT")/live.sh" status' zen-browser-bin | head -1)" = on ]
 
 # --- a second run changes nothing ---------------------------------------------
 before="$(cat "$SB/etc/zen/policies.json" "$(PROFILE)/user.js")"
@@ -120,6 +126,15 @@ setup flatpak
 out="$(run 'FLUX_ZEN_PROGRAM_DIR="$HOME/nowhere" setup_zen_browser "$PROJECT_ROOT"' zen-browser-bin 2>&1)"
 check "no install folder writes no policies" [ ! -e "$SB/etc/zen/policies.json" ]
 check "no install folder is not a failure" [ "$(grep '^FAILED=' <<< "$out")" = "FAILED=" ]
+check "no install folder: no live colors in the profile" [ ! -e "$(PROFILE)/chrome/JS/flux-zen.sys.mjs" ]
+
+# --- another autoconfig script in the install folder is left alone ----------------
+setup foreign
+printf '// someone else\n' > "$SB/zen/config.js"
+out="$(run 'setup_zen_browser "$PROJECT_ROOT"' zen-browser-bin 2>&1)"
+check "foreign config.js stays" [ "$(cat "$SB/zen/config.js")" = '// someone else' ]
+check "foreign config.js is not a failure" [ "$(grep '^FAILED=' <<< "$out")" = "FAILED=" ]
+check "foreign config.js: no live colors in the profile" [ ! -e "$(PROFILE)/chrome/JS/flux-zen.sys.mjs" ]
 
 # --- a profile Zen already uses keeps its welcome state -------------------------------
 setup used

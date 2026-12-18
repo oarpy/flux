@@ -120,7 +120,7 @@ To recolor Zen while it runs, press the lightning button on its tile, or run `fl
 - [fx-autoconfig](https://github.com/MrOtherGuy/fx-autoconfig)'s loader (MPL-2.0) goes into Zen's install folder, such as `/opt/zen-browser-bin`. This needs `sudo`.
 - Every profile gets `chrome/JS/flux-zen.sys.mjs`, which loads each new `flux.css` within a second, and the loader's `chrome/utils/`. A `chrome/utils/` from your own fx-autoconfig setup is left alone.
 
-The loader runs any script in a profile's `chrome/JS/` folder with the browser's full rights, which is why this is off until you turn it on. Restart Zen once afterwards.
+The loader runs any script in a profile's `chrome/JS/` folder with the browser's full rights, which is why this is off until you turn it on. Picking Zen in the installer turns it on for you, with the installer's `sudo`. Restart Zen once afterwards.
 
 `fluxsh set theme live zen-browser off` removes it again. The loader stays in the install folder while another profile still uses its own fx-autoconfig scripts. A Flatpak Zen can't load scripts, and an install folder that already holds another autoconfig script is left untouched; the lightning button doesn't show in either case. Profiles created later are covered the next time you turn it on.
 

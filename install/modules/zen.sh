@@ -9,6 +9,8 @@
 #     profile to write flux.css into before Zen is ever opened, and the
 #     profile is told the welcome screen was seen: Zen opens straight into
 #     the wallpaper's colors.
+#   - Live colors are turned on (live.sh enable), so each new wallpaper
+#     recolors Zen while it runs, not only at its next start.
 #
 # Nothing here stops the install; a step that fails is listed in the summary
 # as zen:<step>.
@@ -143,6 +145,22 @@ zen_apply_theme() {
     python3 "$project_root/src/scripts/theming/apptheme.py" apply --only zen-browser >/dev/null 2>&1 || true
 }
 
+# Turns on live colors (live.sh): fx-autoconfig's loader in Zen's install
+# folder and flux-zen.sys.mjs in every profile, so a new wallpaper recolors
+# Zen while it runs instead of at its next start. Picking Zen in the installer
+# is the consent live.sh would otherwise ask for. Returns 3 when Zen can't
+# load scripts (a Flatpak) or another autoconfig script owns its folder.
+zen_enable_live() {
+    local project_root="$1" code
+    FLUX_ZEN_YES=1 bash "$(zen_app_dir "$project_root")/live.sh" enable </dev/null >/dev/null 2>&1
+    code=$?
+    case "$code" in
+        0) return 0 ;;
+        2|3) return 3 ;;
+    esac
+    return 1
+}
+
 setup_zen_browser() {
     local project_root="$1" code
     zen_picked || return 0
@@ -164,6 +182,16 @@ setup_zen_browser() {
     else
         echo -e "\e[33m[ WARN ]\e[0m $(t_or "installer.zen.profile_failed" "Could not prepare Zen's profile. Its colors apply after Zen starts and the wallpaper changes.")"
         FAILED_PKGS+=("zen:profile")
+        return 0
+    fi
+
+    zen_enable_live "$project_root"
+    code=$?
+    if [ "$code" -eq 0 ]; then
+        echo -e "\e[32m[ OK ] $(t_or "installer.zen.live" "Zen changes colors with the wallpaper while it runs.")\e[0m"
+    elif [ "$code" -ne 3 ]; then
+        echo -e "\e[33m[ WARN ]\e[0m $(t_or "installer.zen.live_failed" "Could not turn on Zen's live colors. Run: fluxsh set theme live zen-browser on")"
+        FAILED_PKGS+=("zen:live")
     fi
     return 0
 }

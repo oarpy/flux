@@ -3029,7 +3029,9 @@
       "bitwarden": "Zen instala Bitwarden al iniciar.",
       "bitwarden_failed": "No se pudo agregar Bitwarden a Zen. Instálalo desde addons.mozilla.org.",
       "profile": "Zen abre con los colores del fondo de pantalla, sin la pantalla de bienvenida.",
-      "profile_failed": "No se pudo preparar el perfil de Zen. Sus colores se aplican cuando Zen inicia y cambia el fondo de pantalla."
+      "profile_failed": "No se pudo preparar el perfil de Zen. Sus colores se aplican cuando Zen inicia y cambia el fondo de pantalla.",
+      "live": "Zen cambia de colores con el fondo de pantalla mientras está abierto.",
+      "live_failed": "No se pudieron activar los colores en vivo de Zen. Ejecuta: fluxsh set theme live zen-browser on"
     }
   },
   "datetime": {
