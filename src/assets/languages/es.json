@@ -3191,10 +3191,11 @@
     "title": "Novedades",
     "exit": "Salir",
     "notes": {
-      "identity": "Nueva identidad de Flux: un logotipo escrito con un único trazo",
-      "flow_widget": "Widget Flow: líneas animadas que recorren tu escritorio",
-      "installer": "Nuevo instalador para Arch Linux y sus derivadas",
-      "cli": "El cliente de línea de comandos ahora es fluxsh"
+      "keybindings": "Ajustes › Atajos de teclado y una chuleta con Super+/: busca cualquier atajo y añade los tuyos",
+      "tasks": "Panel de lista de tareas, también con fluxsh msg toggle todo",
+      "display": "Modos de monitor, VRR y HDR en Ajustes › Pantalla, aplicados al momento con Mantener o Revertir",
+      "packages": "Pestaña Paquetes en el lanzador para buscar e instalar desde los repositorios oficiales y AUR",
+      "wallhalla": "Explora fondos de Wallhalla desde el selector"
     }
   },
   "todo": {

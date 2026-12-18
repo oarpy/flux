@@ -3190,10 +3190,11 @@
     "title": "What's new",
     "exit": "Exit",
     "notes": {
-      "identity": "New Flux identity: a wordmark written in one continuous stroke",
-      "flow_widget": "Flow widget: animated lines that drift across your desktop",
-      "installer": "New installer for Arch Linux and its derivatives",
-      "cli": "The command-line client is now fluxsh"
+      "keybindings": "Settings › Keybindings and a Super+/ cheat sheet: search every shortcut and add your own",
+      "tasks": "Task list panel, also from fluxsh msg toggle todo",
+      "display": "Monitor modes, VRR and HDR in Settings › Display, applied live with Keep or Revert",
+      "packages": "Packages tab in the launcher to search and install from the official repositories and the AUR",
+      "wallhalla": "Browse Wallhalla wallpapers from the picker"
     }
   },
   "todo": {

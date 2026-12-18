@@ -5,10 +5,11 @@ Item {
     id: root
 
     readonly property var notes: [
-        I18n.t("whatsnew.notes.identity", "New Flux identity: a wordmark written in one continuous stroke"),
-        I18n.t("whatsnew.notes.flow_widget", "Flow widget: animated lines that drift across your desktop"),
-        I18n.t("whatsnew.notes.installer", "New installer for Arch Linux and its derivatives"),
-        I18n.t("whatsnew.notes.cli", "The command-line client is now fluxsh")
+        I18n.t("whatsnew.notes.keybindings", "Settings › Keybindings and a Super+/ cheat sheet: search every shortcut and add your own"),
+        I18n.t("whatsnew.notes.tasks", "Task list panel, also from fluxsh msg toggle todo"),
+        I18n.t("whatsnew.notes.display", "Monitor modes, VRR and HDR in Settings › Display, applied live with Keep or Revert"),
+        I18n.t("whatsnew.notes.packages", "Packages tab in the launcher to search and install from the official repositories and the AUR"),
+        I18n.t("whatsnew.notes.wallhalla", "Browse Wallhalla wallpapers from the picker")
     ]
 
     implicitHeight: notesColumn.implicitHeight

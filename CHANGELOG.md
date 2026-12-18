@@ -1,3 +1,44 @@
+### 0.1.1
+
+- chore(release): 0.1.1
+- fix(keybinds): declare the keybinds components in a qmldir
+- feat(installer): run inside a chroot before the first boot
+- feat(installer): Zen comes with Bitwarden and opens in the wallpaper's colors
+- fix(installer): never wait for a system service to start
+- fix(installer): no glob expansion in FLUX_COMPOSITORS; isolate its test
+- test(installer): FLUX_OPTIONAL_PKGS preselects apps in the TUI
+- feat(installer): choose the compositor with FLUX_COMPOSITORS
+- fix(sway): include the modular files from configDir/
+- feat(keybinds): list, search and add keybindings
+- feat: run on flux-core, flux-audio and flux-gamma
+- chore(installer): pin fily 0.1.0
+- feat(installer): install fily instead of Ski
+- feat(installer): download one Wallhalla wallpaper instead of a pack
+- feat(wallpaper): browse Wallhalla wallpapers from the picker
+- feat(installer): offer AI coding agents with Engram memory
+- feat(theme): turn the Bash prompt on by default
+- feat(theme): add a Bash prompt in the palette's colors
+- feat(hyprland): keep Zen's picture-in-picture floating on every workspace
+- fix(launcher): show emojis in the emoji tab
+- fix(notifications): focus the sender's window when a notification is clicked
+- fix(todo): open the panel from fluxsh msg toggle todo
+- fix(installer): run the flux-todo step from the TUI
+- feat(todo): add a task list panel backed by flux-todo
+- feat(settings): monitor modes, VRR and HDR in Display, applied live with Keep or Revert
+- feat(launcher): add a Packages tab to search and install packages
+- fix(installer): restore the running kernel's modules after an upgrade
+- fix(installer): ask for a reboot when the upgrade replaced the kernel
+- feat(installer): turn on Zen's theming when Zen is picked
+- fix(installer): download the external components from ilyamiro
+- feat(site): serve the site and installer from flux.oarpy.com
+- fix(installer): enable Bluetooth, not just install it
+- feat(theme): match Zen Browser to the palette, with optional live colors
+- fix(installer): start SDDM after the install, not in the middle of it
+- fix(installer): size columns to their content
+- feat(installer): use the prebuilt Artcraft packages
+- feat(installer): offer the Artcraft office apps instead of LibreOffice
+- feat(installer): optional apps in the package overview
+
 ### 0.1.0
 
 - chore(release): 0.1.0
