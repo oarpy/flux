@@ -33,6 +33,16 @@ Item {
         }
         return resolved;
     }
+    readonly property string sddmSyncScriptPath: {
+        if (typeof Caching !== "undefined" && Caching.fluxDir) {
+            return Caching.fluxDir + "/scripts/theming/sddm_sync.py";
+        }
+        let resolved = Qt.resolvedUrl("../../../scripts/theming/sddm_sync.py").toString();
+        if (resolved.indexOf("file://") === 0) {
+            resolved = resolved.substring(7);
+        }
+        return resolved;
+    }
     readonly property string stateDir: Caching.stateDir
     readonly property string palettePath: stateDir + "/matugen/palette.json"
 
@@ -336,6 +346,34 @@ Item {
         matugenProcess.running = true;
     }
 
+    // The login screen shows the same wallpaper and palette: sddm_sync.py copies
+    // them where the SDDM greeter can read them, and does nothing when that
+    // folder was never set up.
+    property var _pendingSddmSync: null
+
+    function sddmSync(imagePath, mode) {
+        if (!imagePath) return;
+        let req = { image: imagePath, mode: mode || "dark" };
+        if (sddmSyncProcess.running) {
+            root._pendingSddmSync = req;
+            return;
+        }
+        sddmSyncProcess.command = ["python3", root.sddmSyncScriptPath, req.image, root.palettePath, req.mode];
+        sddmSyncProcess.running = true;
+    }
+
+    Process {
+        id: sddmSyncProcess
+        running: false
+        onExited: {
+            if (root._pendingSddmSync) {
+                let req = root._pendingSddmSync;
+                root._pendingSddmSync = null;
+                root.sddmSync(req.image, req.mode);
+            }
+        }
+    }
+
     Process {
         id: matugenProcess
         running: false
@@ -353,6 +391,9 @@ Item {
                 root._lastGeneratedStaticJson = root._currentStaticJson;
 
                 AppTheming.apply();
+                root.sddmSync(root._currentReqType === "image"
+                    ? root.lastWallpaper
+                    : Caching.getCacheDir("wallpaper") + "/current_wallpaper.png", root._currentMode);
             }
 
             root._currentReqType = "";

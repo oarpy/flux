@@ -41,7 +41,7 @@ class MatugenHookTest(unittest.TestCase):
         qml = MATUGEN_QML.read_text(encoding="utf-8")
         self.assertIn("sddm_sync.py", qml)
         self.assertIn("sddmSyncProcess", qml)
-        self.assertRegex(qml, r"sddmSync\w*\(\)")
+        self.assertIn("root.sddmSync(", qml)
 
 
 if __name__ == "__main__":
