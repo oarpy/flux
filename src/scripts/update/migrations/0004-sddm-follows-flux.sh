@@ -18,7 +18,7 @@ theme_src="$tree/config/sddm/themes/material-you"
 
 sudo cp -r "$theme_src/." "$theme/" || exit 1
 sudo chmod -R 755 "$theme" || exit 1
-sudo mkdir -p "${sync_dir%/*}" || exit 1
+sudo install -d -m 755 "${sync_dir%/*}" || exit 1
 sudo install -d -m 755 -o "$(id -un)" "$sync_dir" || exit 1
 sudo ln -sfn "$sync_dir/theme.conf.user" "$theme/theme.conf.user" || exit 1
 

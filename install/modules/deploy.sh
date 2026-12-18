@@ -247,7 +247,7 @@ setup_sddm() {
     # palette into a folder the user owns and everyone can read (sddm_sync.py).
     # SDDM reads theme.conf.user over theme.conf, and that file lives there.
     local sddm_sync_dir="/var/lib/flux/sddm"
-    sudo mkdir -p "${sddm_sync_dir%/*}"
+    sudo install -d -m 755 "${sddm_sync_dir%/*}"
     sudo install -d -m 755 -o "$(id -un)" "$sddm_sync_dir"
     if [ -d "$sddm_theme_dest" ]; then
         sudo ln -sfn "$sddm_sync_dir/theme.conf.user" "$sddm_theme_dest/theme.conf.user"

@@ -218,16 +218,20 @@ Item {
         if (!imagePath || imagePath.trim() === "") {
             return false;
         }
-        if (!root.isMatugenTheme()) {
-            return false;
-        }
 
         let cleanPath = imagePath.startsWith("file://") ? imagePath.substring(7) : imagePath;
         if (/\.(mp4|mkv|mov|webm)$/i.test(cleanPath)) {
             cleanPath = Caching.getCacheDir("wallpaper") + "/current_wallpaper.png";
         }
-        let dedupKey = (sourceKey && String(sourceKey).trim() !== "") ? String(sourceKey).trim() : cleanPath;
         let themeConfig = Config.peekSetting("theme", {});
+
+        if (!root.isMatugenTheme()) {
+            // A preset keeps its palette, but the login screen still takes the new wallpaper.
+            root.sddmSync(cleanPath, root._lastGeneratedMode || themeConfig.mode || "dark");
+            return false;
+        }
+
+        let dedupKey = (sourceKey && String(sourceKey).trim() !== "") ? String(sourceKey).trim() : cleanPath;
         let selectedMode = mode || themeConfig.mode || "dark";
         let selectedType = schemeType || themeConfig.schemeType || "scheme-tonal-spot";
 

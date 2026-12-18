@@ -43,6 +43,25 @@ class MatugenHookTest(unittest.TestCase):
         self.assertIn("sddmSyncProcess", qml)
         self.assertIn("root.sddmSync(", qml)
 
+    def test_static_preset_syncs_on_wallpaper_change(self):
+        # On a static preset generate() returns before running matugen, so no
+        # palette run would carry the new wallpaper to the login screen.
+        qml = MATUGEN_QML.read_text(encoding="utf-8")
+        body = qml[qml.index("    function generate(imagePath"):qml.index("    function _startImageGenerate")]
+        guard = body.index("if (!root.isMatugenTheme())")
+        branch = body[guard:body.index("}", guard)]
+        self.assertIn("root.sddmSync(cleanPath", branch)
+        self.assertLess(body.index("let cleanPath"), guard)
+
+
+class SharedFolderTest(unittest.TestCase):
+    def test_parent_folder_is_readable_whatever_the_umask(self):
+        for rel in ("install/modules/deploy.sh", "src/scripts/update/migrations/0004-sddm-follows-flux.sh"):
+            text = (REPO / rel).read_text(encoding="utf-8")
+            self.assertIn('sudo install -d -m 755 "${sddm_sync_dir%/*}"' if "deploy" in rel else 'sudo install -d -m 755 "${sync_dir%/*}"', text, rel)
+        docs = (REPO / "docs/installation/installation.md").read_text(encoding="utf-8")
+        self.assertIn("sudo install -d -m 755 /var/lib/flux\n", docs)
+
 
 if __name__ == "__main__":
     unittest.main()

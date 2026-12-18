@@ -303,7 +303,7 @@ GreeterEnvironment=QT_WAYLAND_DISABLE_WINDOWDECORATION=1
 The login screen shows your Flux wallpaper and colors. The greeter cannot read your home folder, so Flux copies them into a folder you own; create it once:
 
 ```bash
-sudo mkdir -p /var/lib/flux
+sudo install -d -m 755 /var/lib/flux
 sudo install -d -m 755 -o "$USER" /var/lib/flux/sddm
 ```
 
