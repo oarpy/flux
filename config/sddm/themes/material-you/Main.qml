@@ -337,20 +337,37 @@ Rectangle {
         themeBusy = false;
     }
 
-    readonly property color cText: isDark ? "#EEE3FD" : "#3A2656"
-    readonly property color cDark: isDark ? "#CBA6F7" : "#4A2C72"
-    readonly property color cMid: isDark ? "#B392E6" : "#6B4A99"
-    readonly property color cSurface: isDark ? Qt.rgba(0.125, 0.082, 0.2, 0.9) : Qt.rgba(0.953, 0.922, 0.988, 0.92)
-    readonly property color cSurfaceHover: isDark ? "#33214F" : "#E4D4F9"
-    readonly property color cField: isDark ? "#33214F" : "#E4D4F9"
-    readonly property color cFieldBox: isDark ? "#46306C" : "#D6BFF8"
-    readonly property color cSurfaceSolid: isDark ? "#241636" : "#F3EBFC"
-    readonly property color cOnAccent: isDark ? "#1E1233" : "#F3EBFC"
-    readonly property color cRed: isDark ? "#ff6b7a" : "#ea1821"
-    readonly property color cBusy: isDark ? "#CBA6F7" : "#8A67BD"
-    readonly property color cMenu1: isDark ? "#B392E6" : "#6B4A99"
-    readonly property color cMenu2: isDark ? "#CBA6F7" : "#8A67BD"
-    readonly property color cMenuDanger: isDark ? "#ff6b7a" : "#ea1821"
+    // Flux writes its palette for both modes into theme.conf.user (sddm_sync.py),
+    // as darkAccent, lightAccent and so on. Anything missing or not a hex colour
+    // keeps the theme's own palette.
+    function themeColor(key, fallback) {
+        let v = typeof config !== "undefined" ? config[(isDark ? "dark" : "light") + key] : undefined;
+        v = v === undefined || v === null ? "" : String(v).trim();
+        return /^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(v) ? v : fallback;
+    }
+
+    readonly property color cText: themeColor("Text", isDark ? "#EEE3FD" : "#3A2656")
+    readonly property color cDark: themeColor("Accent", isDark ? "#CBA6F7" : "#4A2C72")
+    readonly property color cMid: themeColor("AccentSoft", isDark ? "#B392E6" : "#6B4A99")
+    readonly property color cSurface: themeColor("SurfaceGlass", isDark ? "#E6201533" : "#EBF3EBFC")
+    readonly property color cSurfaceHover: themeColor("SurfaceHigh", isDark ? "#33214F" : "#E4D4F9")
+    readonly property color cField: themeColor("SurfaceHigh", isDark ? "#33214F" : "#E4D4F9")
+    readonly property color cFieldBox: themeColor("SurfaceHighest", isDark ? "#46306C" : "#D6BFF8")
+    readonly property color cSurfaceSolid: themeColor("Surface", isDark ? "#241636" : "#F3EBFC")
+    readonly property color cOnAccent: themeColor("OnAccent", isDark ? "#1E1233" : "#F3EBFC")
+    readonly property color cRed: themeColor("Error", isDark ? "#ff6b7a" : "#ea1821")
+    readonly property color cBusy: themeColor("Accent", isDark ? "#CBA6F7" : "#8A67BD")
+    readonly property color cMenu1: themeColor("AccentSoft", isDark ? "#B392E6" : "#6B4A99")
+    readonly property color cMenu2: themeColor("Accent", isDark ? "#CBA6F7" : "#8A67BD")
+    readonly property color cMenuDanger: themeColor("Error", isDark ? "#ff6b7a" : "#ea1821")
+
+    // The wallpaper Flux shows, copied by sddm_sync.py. If it cannot be loaded
+    // the theme's own photos are used.
+    readonly property string fluxBackground: {
+        let v = typeof config !== "undefined" && config.background ? String(config.background).trim() : "";
+        return v.charAt(0) === "/" ? v : "";
+    }
+    property bool fluxBackgroundFailed: false
 
     property real ui1: 0
     property bool powerMenuOpen: false
@@ -472,8 +489,14 @@ Rectangle {
 
     Image {
         anchors.fill: parent
-        source: root.isDark ? "bg_dark.jpg" : "bg.jpg"
+        source: root.fluxBackground !== "" && !root.fluxBackgroundFailed
+            ? "file://" + root.fluxBackground
+            : (root.isDark ? "bg_dark.jpg" : "bg.jpg")
         fillMode: Image.PreserveAspectCrop
+        onStatusChanged: {
+            if (status === Image.Error && root.fluxBackground !== "" && !root.fluxBackgroundFailed)
+                root.fluxBackgroundFailed = true;
+        }
     }
 
     MouseArea {
