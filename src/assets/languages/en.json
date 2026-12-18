@@ -1751,6 +1751,7 @@
       },
       "catalog": {
         "launcher": "Open the app launcher",
+        "launcher_packages": "Search packages",
         "clipboard": "Open the clipboard history",
         "settings": "Open settings",
         "keybinds": "Show keybindings",
@@ -1770,6 +1771,7 @@
         "screenshot_full": "Take a screenshot of the screen",
         "screenshot_full_edit": "Screenshot the screen and edit it",
         "colorpicker": "Pick a color",
+        "browser": "Open the web browser",
         "volume_raise": "Raise the volume",
         "volume_lower": "Lower the volume",
         "volume_mute": "Mute the sound",
@@ -2638,7 +2640,8 @@
       "poweroff": "Power off the system",
       "redactor": "Open or toggle the desktop widget layout editor",
       "lock_redactor": "Toggle, open or close the lock screen layout editor",
-      "colorpicker": "Pick a color from the screen and copy it to the clipboard"
+      "colorpicker": "Pick a color from the screen and copy it to the clipboard",
+      "browser": "Open the default web browser"
     },
     "usage_label": "Usage:",
     "config_desc": "Read and change settings (get, set, dump, path, edit)",

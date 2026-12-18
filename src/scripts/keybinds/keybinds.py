@@ -80,6 +80,7 @@ MAX_LABEL = 80
 # guide.keybinds.catalog.<id> and falls back to the label.
 CATALOG = [
     {"id": "launcher", "label": "Open the app launcher", "command": "fluxsh msg toggle launcher", "category": "shell"},
+    {"id": "launcher_packages", "label": "Search packages", "command": "fluxsh msg toggle launcher packages", "category": "shell"},
     {"id": "clipboard", "label": "Open the clipboard history", "command": "fluxsh msg toggle clipboard", "category": "shell"},
     {"id": "settings", "label": "Open settings", "command": "fluxsh msg toggle settings", "category": "shell"},
     {"id": "keybinds", "label": "Show keybindings", "command": "fluxsh msg toggle keybinds", "category": "shell"},
@@ -92,6 +93,7 @@ CATALOG = [
     {"id": "notifications", "label": "Open notifications", "command": "fluxsh msg toggle notifications", "category": "shell"},
     {"id": "todo", "label": "Open tasks", "command": "fluxsh msg toggle todo", "category": "shell"},
     {"id": "bar_autohide", "label": "Toggle bar autohide", "command": "fluxsh msg bar autohide", "category": "shell"},
+    {"id": "browser", "label": "Open the web browser", "command": "fluxsh browser", "category": "apps"},
     {"id": "reload", "label": "Reload the shell", "command": "fluxsh reload", "category": "system"},
     {"id": "lock", "label": "Lock the screen", "command": "fluxsh lock", "category": "system"},
     {"id": "screenshot", "label": "Take a screenshot of an area", "command": "fluxsh screenshot", "category": "system"},

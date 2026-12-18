@@ -132,6 +132,7 @@ QtObject {
                 else if (typeof ctrl.open === "function") ctrl.open(scr);
                 return;
             }
+            if (surface.id === "launcher" && effectiveArg !== "") ctrl.requestedTab = effectiveArg;
             if (typeof ctrl.show === "function") {
                 if (scr !== null) ctrl.show(scr);
                 else ctrl.show();
@@ -184,6 +185,13 @@ QtObject {
                 if (effectiveArg !== "" && typeof ctrl.showTab === "function") ctrl.showTab(effectiveArg, scr);
                 else if (typeof ctrl.toggle === "function") ctrl.toggle(scr);
                 return;
+            }
+            if (surface.id === "launcher" && effectiveArg !== "") {
+                // An open launcher on another tab switches to the requested
+                // tab; on that tab already, the toggle closes it as usual.
+                let switchTab = ctrl.isVisible && ctrl.currentTab !== effectiveArg;
+                ctrl.requestedTab = effectiveArg;
+                if (switchTab) return;
             }
             let wasOpen = _isStandaloneOpen(surface.id);
             if (!wasOpen && surface.exclusiveGroup && surface.exclusiveGroup !== "none") {

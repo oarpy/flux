@@ -97,6 +97,42 @@ ShellOverlayWindow {
         }
     }
 
+    // Switch to the tab `fluxsh msg toggle launcher <tab>` asked for. It is
+    // not saved as the last tab, so the plain launcher keeps opening on the
+    // tab the user picked. Returns true when the tab changed.
+    function applyRequestedTab() {
+        let wanted = LauncherController.requestedTab;
+        if (wanted === "") return false;
+        LauncherController.requestedTab = "";
+        let idx = tabs.findIndex(t => t.id === wanted);
+        if (idx < 0) {
+            console.warn("launcher: no tab named '" + wanted + "'");
+            return false;
+        }
+        if (idx === currentTabIndex) return false;
+        _applyingSavedTab = true;
+        currentTabIndex = idx;
+        _applyingSavedTab = false;
+        return true;
+    }
+
+    Connections {
+        target: LauncherController
+        function onRequestedTabChanged() {
+            if (!launcherWindow.mountedReady || !launcherWindow.isVisible) return;
+            if (launcherWindow.applyRequestedTab()) {
+                launcherWindow.runCurrentTabFilter(searchInput.text);
+                launcherWindow.grabInputFocus();
+            }
+        }
+    }
+
+    Binding {
+        target: LauncherController
+        property: "currentTab"
+        value: launcherWindow.activeTab.id
+    }
+
     onCurrentTabIndexChanged: {
         if (tabSwitch.currentIndex !== currentTabIndex) {
             tabSwitch.currentIndex = currentTabIndex;
@@ -507,6 +543,7 @@ ShellOverlayWindow {
                 launcherWindow.currentTabIndex = launcherWindow.packagesTabIndex;
                 launcherWindow._applyingSavedTab = false;
             }
+            launcherWindow.applyRequestedTab();
             tabSwitch.currentIndex = launcherWindow.currentTabIndex;
             restartItemsIntro();
             if (!launcherWindow.appsLoaded || launcherWindow.ranksDirty) {

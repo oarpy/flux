@@ -51,6 +51,7 @@ Dispatches layout, workspace, and overlay actions to the shell:
 #### Targets
 
 - `launcher`: Application search and launcher overlay.
+  - `launcher packages`: Open it on the Packages tab (also `apps`, `files`, `emojis`, `windows`). The launcher still reopens on the tab you used last.
 - `clipboard` (alias: `clip`): Clipboard history manager.
 - `network`: Network manager popup.
   - `network wifi`: Open directly on WiFi tab.
@@ -229,6 +230,10 @@ Opens the screen color picker directly on the focused monitor:
 
 - `fluxsh colorpicker`: Pick a pixel color and copy it to the clipboard.
 - `fluxsh colorpicker --monitor <name>`: Open the color picker on a specific monitor output.
+
+### `browser`
+
+- `fluxsh browser [url...]`: Open the default web browser (`xdg-settings get default-web-browser`), with any URLs given.
 
 ### `volume`
 

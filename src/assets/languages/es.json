@@ -1752,6 +1752,7 @@
       },
       "catalog": {
         "launcher": "Abrir el lanzador de apps",
+        "launcher_packages": "Buscar paquetes",
         "clipboard": "Abrir el historial del portapapeles",
         "settings": "Abrir ajustes",
         "keybinds": "Mostrar atajos de teclado",
@@ -1771,6 +1772,7 @@
         "screenshot_full": "Capturar la pantalla",
         "screenshot_full_edit": "Capturar la pantalla y editarla",
         "colorpicker": "Elegir un color",
+        "browser": "Abrir el navegador web",
         "volume_raise": "Subir el volumen",
         "volume_lower": "Bajar el volumen",
         "volume_mute": "Silenciar el sonido",
@@ -2639,7 +2641,8 @@
       "poweroff": "Apagar el sistema",
       "redactor": "Abrir o alternar el editor de diseño de widgets del escritorio",
       "lock_redactor": "Alternar, abrir o cerrar el editor de diseño de la pantalla de bloqueo",
-      "colorpicker": "Seleccionar un color de la pantalla y copiarlo al portapapeles"
+      "colorpicker": "Seleccionar un color de la pantalla y copiarlo al portapapeles",
+      "browser": "Abrir el navegador web predeterminado"
     },
     "usage_label": "Uso:",
     "config_desc": "Leer y cambiar la configuración (get, set, dump, path, edit)",

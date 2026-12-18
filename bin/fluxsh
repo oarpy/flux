@@ -119,7 +119,7 @@ case "$1" in
             exit $?
         fi
         ;;
-    redactor|weather|location|screenshot|location_manual|gamma|settings)
+    redactor|weather|location|screenshot|location_manual|gamma|settings|browser)
         if [ -f "$FLUX_DIR/scripts/$1.sh" ]; then
             _cmd="$1"
             shift
@@ -256,6 +256,7 @@ show_help() {
     echo "  location                     $(t "cli.scripts.location")"
     echo "  screenshot                   $(t "cli.scripts.screenshot")"
     echo "  colorpicker                  $(t "cli.scripts.colorpicker")"
+    echo "  browser [url...]             $(t "cli.scripts.browser")"
     echo "  brightness                   $(t "cli.scripts.brightness")"
     echo "  location_manual              $(t "cli.scripts.location_manual")"
     echo "  gamma                        $(t "cli.scripts.gamma")"
