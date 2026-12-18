@@ -1,0 +1,143 @@
+/* Flux colors for Claude Desktop, inserted into its windows by the hook that
+   live.sh adds (see live/patch.py). The selectors are claude.ai's own token
+   rules; theirs reach specificity (0,5,0), hence !important. Both modes are
+   here because Claude picks dark, light or system on its own. */
+
+[data-mode=dark] .cds-root:not([data-mode=light]):not([data-mode=system]),
+.cds-root[data-mode=dark],
+.cds-dark-scope[data-mode=dark] {
+    --cds-surface-0: {{colors.surface_container_lowest.dark.hex}} !important;
+    --cds-surface-1: {{colors.surface.dark.hex}} !important;
+    --cds-surface-2: {{colors.surface_container_low.dark.hex}} !important;
+    --cds-surface-3: {{colors.surface_container.dark.hex}} !important;
+    --cds-surface-sidebar: {{colors.surface_container_low.dark.hex}} !important;
+    --cds-surface-panel: {{colors.surface_container_low.dark.hex}} !important;
+    --cds-surface-popover: {{colors.surface_container_high.dark.hex}} !important;
+    --cds-wash-ink: {{colors.on_surface.dark.hex}} !important;
+    --cds-text-primary: {{colors.on_surface.dark.hex}} !important;
+    --cds-text-secondary: {{colors.on_surface_variant.dark.hex}} !important;
+    --cds-text-muted: {{colors.outline.dark.hex}} !important;
+    --cds-text-placeholder: {{colors.outline.dark.hex}} !important;
+    --cds-border: rgba({{colors.outline_variant.dark.red}}, {{colors.outline_variant.dark.green}}, {{colors.outline_variant.dark.blue}}, 0.6) !important;
+    --cds-fill-primary: {{colors.primary.dark.hex}} !important;
+    --cds-fill-primary-hover: {{colors.primary_fixed.dark.hex}} !important;
+    --cds-on-primary: {{colors.on_primary.dark.hex}} !important;
+    --cds-fill-ghost-hover: rgba({{colors.primary.dark.red}}, {{colors.primary.dark.green}}, {{colors.primary.dark.blue}}, 0.10) !important;
+    --cds-fill-ghost-hover--mix: {{colors.primary.dark.hex}} 10% !important;
+    --cds-fill-ghost-selected: rgba({{colors.primary.dark.red}}, {{colors.primary.dark.green}}, {{colors.primary.dark.blue}}, 0.18) !important;
+    --cds-fill-ghost-selected--mix: {{colors.primary.dark.hex}} 18% !important;
+    --cds-bg-neutral: rgba({{colors.primary.dark.red}}, {{colors.primary.dark.green}}, {{colors.primary.dark.blue}}, 0.06) !important;
+    --cds-bg-neutral-hover: rgba({{colors.primary.dark.red}}, {{colors.primary.dark.green}}, {{colors.primary.dark.blue}}, 0.10) !important;
+    --cds-bg-user-message: rgba({{colors.primary.dark.red}}, {{colors.primary.dark.green}}, {{colors.primary.dark.blue}}, 0.12) !important;
+    --cds-role-accent-300: {{colors.primary_fixed_dim.dark.hex}} !important;
+    --cds-role-accent-400: {{colors.primary.dark.hex}} !important;
+    --cds-role-accent-450: {{colors.primary.dark.hex}} !important;
+    --cds-role-accent-600: {{colors.inverse_primary.dark.hex}} !important;
+    --cds-text-accent: {{colors.primary.dark.hex}} !important;
+    accent-color: {{colors.primary.dark.hex}} !important;
+}
+
+[data-mode=light] .cds-root:not([data-mode=dark]):not([data-mode=system]),
+.cds-root[data-mode=light] {
+    --cds-surface-0: {{colors.surface_container_lowest.light.hex}} !important;
+    --cds-surface-1: {{colors.surface.light.hex}} !important;
+    --cds-surface-2: {{colors.surface_container_low.light.hex}} !important;
+    --cds-surface-3: {{colors.surface_container.light.hex}} !important;
+    --cds-surface-sidebar: {{colors.surface_container_low.light.hex}} !important;
+    --cds-surface-panel: {{colors.surface_container_low.light.hex}} !important;
+    --cds-surface-popover: {{colors.surface_container_high.light.hex}} !important;
+    --cds-wash-ink: {{colors.on_surface.light.hex}} !important;
+    --cds-text-primary: {{colors.on_surface.light.hex}} !important;
+    --cds-text-secondary: {{colors.on_surface_variant.light.hex}} !important;
+    --cds-text-muted: {{colors.outline.light.hex}} !important;
+    --cds-text-placeholder: {{colors.outline.light.hex}} !important;
+    --cds-border: rgba({{colors.outline_variant.light.red}}, {{colors.outline_variant.light.green}}, {{colors.outline_variant.light.blue}}, 0.6) !important;
+    --cds-fill-primary: {{colors.primary.light.hex}} !important;
+    --cds-fill-primary-hover: {{colors.on_primary_fixed_variant.light.hex}} !important;
+    --cds-on-primary: {{colors.on_primary.light.hex}} !important;
+    --cds-fill-ghost-hover: rgba({{colors.primary.light.red}}, {{colors.primary.light.green}}, {{colors.primary.light.blue}}, 0.10) !important;
+    --cds-fill-ghost-hover--mix: {{colors.primary.light.hex}} 10% !important;
+    --cds-fill-ghost-selected: rgba({{colors.primary.light.red}}, {{colors.primary.light.green}}, {{colors.primary.light.blue}}, 0.18) !important;
+    --cds-fill-ghost-selected--mix: {{colors.primary.light.hex}} 18% !important;
+    --cds-bg-neutral: rgba({{colors.primary.light.red}}, {{colors.primary.light.green}}, {{colors.primary.light.blue}}, 0.06) !important;
+    --cds-bg-neutral-hover: rgba({{colors.primary.light.red}}, {{colors.primary.light.green}}, {{colors.primary.light.blue}}, 0.10) !important;
+    --cds-bg-user-message: rgba({{colors.primary.light.red}}, {{colors.primary.light.green}}, {{colors.primary.light.blue}}, 0.12) !important;
+    --cds-role-accent-300: {{colors.primary.light.hex}} !important;
+    --cds-role-accent-400: {{colors.primary.light.hex}} !important;
+    --cds-role-accent-450: {{colors.primary.light.hex}} !important;
+    --cds-role-accent-600: {{colors.on_primary_fixed_variant.light.hex}} !important;
+    --cds-text-accent: {{colors.primary.light.hex}} !important;
+    accent-color: {{colors.primary.light.hex}} !important;
+}
+
+@media (prefers-color-scheme: dark) {
+    [data-mode=system] .cds-root:not([data-mode=light]):not([data-mode=dark]),
+    .cds-root[data-mode=system],
+    .cds-root:not([data-mode]):not([data-mode] *) {
+        --cds-surface-0: {{colors.surface_container_lowest.dark.hex}} !important;
+        --cds-surface-1: {{colors.surface.dark.hex}} !important;
+        --cds-surface-2: {{colors.surface_container_low.dark.hex}} !important;
+        --cds-surface-3: {{colors.surface_container.dark.hex}} !important;
+        --cds-surface-sidebar: {{colors.surface_container_low.dark.hex}} !important;
+        --cds-surface-panel: {{colors.surface_container_low.dark.hex}} !important;
+        --cds-surface-popover: {{colors.surface_container_high.dark.hex}} !important;
+        --cds-wash-ink: {{colors.on_surface.dark.hex}} !important;
+        --cds-text-primary: {{colors.on_surface.dark.hex}} !important;
+        --cds-text-secondary: {{colors.on_surface_variant.dark.hex}} !important;
+        --cds-text-muted: {{colors.outline.dark.hex}} !important;
+        --cds-text-placeholder: {{colors.outline.dark.hex}} !important;
+        --cds-border: rgba({{colors.outline_variant.dark.red}}, {{colors.outline_variant.dark.green}}, {{colors.outline_variant.dark.blue}}, 0.6) !important;
+        --cds-fill-primary: {{colors.primary.dark.hex}} !important;
+        --cds-fill-primary-hover: {{colors.primary_fixed.dark.hex}} !important;
+        --cds-on-primary: {{colors.on_primary.dark.hex}} !important;
+        --cds-fill-ghost-hover: rgba({{colors.primary.dark.red}}, {{colors.primary.dark.green}}, {{colors.primary.dark.blue}}, 0.10) !important;
+        --cds-fill-ghost-hover--mix: {{colors.primary.dark.hex}} 10% !important;
+        --cds-fill-ghost-selected: rgba({{colors.primary.dark.red}}, {{colors.primary.dark.green}}, {{colors.primary.dark.blue}}, 0.18) !important;
+        --cds-fill-ghost-selected--mix: {{colors.primary.dark.hex}} 18% !important;
+        --cds-bg-neutral: rgba({{colors.primary.dark.red}}, {{colors.primary.dark.green}}, {{colors.primary.dark.blue}}, 0.06) !important;
+        --cds-bg-neutral-hover: rgba({{colors.primary.dark.red}}, {{colors.primary.dark.green}}, {{colors.primary.dark.blue}}, 0.10) !important;
+        --cds-bg-user-message: rgba({{colors.primary.dark.red}}, {{colors.primary.dark.green}}, {{colors.primary.dark.blue}}, 0.12) !important;
+        --cds-role-accent-300: {{colors.primary_fixed_dim.dark.hex}} !important;
+        --cds-role-accent-400: {{colors.primary.dark.hex}} !important;
+        --cds-role-accent-450: {{colors.primary.dark.hex}} !important;
+        --cds-role-accent-600: {{colors.inverse_primary.dark.hex}} !important;
+        --cds-text-accent: {{colors.primary.dark.hex}} !important;
+        accent-color: {{colors.primary.dark.hex}} !important;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    [data-mode=system] .cds-root:not([data-mode=light]):not([data-mode=dark]),
+    .cds-root[data-mode=system],
+    .cds-root:not([data-mode]):not([data-mode] *) {
+        --cds-surface-0: {{colors.surface_container_lowest.light.hex}} !important;
+        --cds-surface-1: {{colors.surface.light.hex}} !important;
+        --cds-surface-2: {{colors.surface_container_low.light.hex}} !important;
+        --cds-surface-3: {{colors.surface_container.light.hex}} !important;
+        --cds-surface-sidebar: {{colors.surface_container_low.light.hex}} !important;
+        --cds-surface-panel: {{colors.surface_container_low.light.hex}} !important;
+        --cds-surface-popover: {{colors.surface_container_high.light.hex}} !important;
+        --cds-wash-ink: {{colors.on_surface.light.hex}} !important;
+        --cds-text-primary: {{colors.on_surface.light.hex}} !important;
+        --cds-text-secondary: {{colors.on_surface_variant.light.hex}} !important;
+        --cds-text-muted: {{colors.outline.light.hex}} !important;
+        --cds-text-placeholder: {{colors.outline.light.hex}} !important;
+        --cds-border: rgba({{colors.outline_variant.light.red}}, {{colors.outline_variant.light.green}}, {{colors.outline_variant.light.blue}}, 0.6) !important;
+        --cds-fill-primary: {{colors.primary.light.hex}} !important;
+        --cds-fill-primary-hover: {{colors.on_primary_fixed_variant.light.hex}} !important;
+        --cds-on-primary: {{colors.on_primary.light.hex}} !important;
+        --cds-fill-ghost-hover: rgba({{colors.primary.light.red}}, {{colors.primary.light.green}}, {{colors.primary.light.blue}}, 0.10) !important;
+        --cds-fill-ghost-hover--mix: {{colors.primary.light.hex}} 10% !important;
+        --cds-fill-ghost-selected: rgba({{colors.primary.light.red}}, {{colors.primary.light.green}}, {{colors.primary.light.blue}}, 0.18) !important;
+        --cds-fill-ghost-selected--mix: {{colors.primary.light.hex}} 18% !important;
+        --cds-bg-neutral: rgba({{colors.primary.light.red}}, {{colors.primary.light.green}}, {{colors.primary.light.blue}}, 0.06) !important;
+        --cds-bg-neutral-hover: rgba({{colors.primary.light.red}}, {{colors.primary.light.green}}, {{colors.primary.light.blue}}, 0.10) !important;
+        --cds-bg-user-message: rgba({{colors.primary.light.red}}, {{colors.primary.light.green}}, {{colors.primary.light.blue}}, 0.12) !important;
+        --cds-role-accent-300: {{colors.primary.light.hex}} !important;
+        --cds-role-accent-400: {{colors.primary.light.hex}} !important;
+        --cds-role-accent-450: {{colors.primary.light.hex}} !important;
+        --cds-role-accent-600: {{colors.on_primary_fixed_variant.light.hex}} !important;
+        --cds-text-accent: {{colors.primary.light.hex}} !important;
+        accent-color: {{colors.primary.light.hex}} !important;
+    }
+}

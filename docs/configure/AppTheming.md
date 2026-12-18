@@ -72,6 +72,8 @@ Apps are only reloaded when their colors actually changed. A broken template onl
 | Atuin | `~/.config/atuin/themes/flux.toml` | `name` under `[theme]` in `config.toml` |
 | k9s | `~/.config/k9s/skins/flux.yaml` | None, set `skin: flux` in your k9s config |
 | Claude Code | `~/.claude/themes/flux.json` | None, pick it with `/theme` |
+| Claude Desktop | `~/.config/Claude/flux-theme.css` | None. The app can't load it by itself, see [Claude Desktop](#claude-desktop) |
+| OpenCode (also OpenCode Desktop) | `~/.config/opencode/themes/flux.json` and a `plugins/flux-theme` plugin | `theme` in `cli.json`. In OpenCode Desktop, pick **Flux** in the settings once |
 | tmux | `~/.config/tmux/flux.conf` | `source-file` in `tmux.conf` |
 | Zellij | `~/.config/zellij/themes/flux.kdl` | `theme "flux"` |
 | Zathura | `~/.config/zathura/flux` | `include flux` |
@@ -124,6 +126,18 @@ The loader runs any script in a profile's `chrome/JS/` folder with the browser's
 
 `fluxsh set theme live zen-browser off` removes it again. The loader stays in the install folder while another profile still uses its own fx-autoconfig scripts. A Flatpak Zen can't load scripts, and an install folder that already holds another autoconfig script is left untouched; the lightning button doesn't show in either case. Profiles created later are covered the next time you turn it on.
 
+## Claude Desktop
+
+Claude Desktop is a window around claude.ai and has no setting for a theme or a style sheet of your own, so `flux-theme.css` does nothing until Claude can load it. Press the lightning button on its tile, or run `fluxsh set theme live claude-desktop on`. A terminal opens and asks before it changes anything:
+
+- A small loader goes at the top of the app's main script, inside `/usr/lib/claude-desktop/resources/app.asar`. It reads `~/.config/Claude/flux-theme.css`, inserts it into every Claude window, and swaps in each new version within a second, so a new wallpaper recolors Claude while it runs. It writes what it does to `~/.config/Claude/logs/flux-theme-hook.log`.
+- The app's bundle integrity check (Electron's `EnableEmbeddedAsarIntegrityValidation` fuse) is turned off, otherwise Claude refuses to start with a changed `app.asar`.
+- On Arch, a pacman hook (`/etc/pacman.d/hooks/flux-claude-desktop.hook`) puts the loader back after every `claude-desktop` upgrade, which replaces both files.
+
+This needs `sudo`, which is why it is off until you turn it on. Picking Claude Desktop in the installer turns it on for you, with the installer's `sudo`. Restart Claude once afterwards. The theme sets claude.ai's color tokens (backgrounds, sidebar, menus, text and accent) for Claude's dark, light and system modes.
+
+`fluxsh set theme live claude-desktop off` puts `app.asar` and the fuse back exactly as the package shipped them and removes the pacman hook. A Flatpak Claude can't be changed, so the lightning button doesn't show for it.
+
 ## Customizing a built-in app
 
 Press the edit button on an app's tile. Its files are copied to `${XDG_CONFIG_HOME:-~/.config}/flux/matugen/apps/<app>/` and the folder opens. The folder button at the top of the page opens the parent folder.
@@ -140,4 +154,5 @@ Only built-in apps can be customized this way. Folders with other names are igno
 fluxsh info theme apps
 fluxsh set theme app <id> [on|off|toggle]
 fluxsh set theme live zen-browser [on|off|status]
+fluxsh set theme live claude-desktop [on|off|status]
 ```

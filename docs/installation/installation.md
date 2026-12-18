@@ -53,7 +53,7 @@ Only names from [`install/optional-packages.json`](https://github.com/oarpy/flux
 FLUX_COMPOSITORS="niri" bash install/install.sh
 ```
 
-An optional app that Flux can theme has its theming turned on when you pick it. Zen Browser picked here follows your wallpaper colors without a trip to **Theme -> Apps**; its [live colors](../configure/AppTheming.md#live-colors-in-zen-browser) are turned on too, so a new wallpaper recolors Zen while it runs. In the catalog, an entry's `theme` names its app theme in `src/assets/matugen/apps`.
+An optional app that Flux can theme has its theming turned on when you pick it. Zen Browser picked here follows your wallpaper colors without a trip to **Theme -> Apps**; its [live colors](../configure/AppTheming.md#live-colors-in-zen-browser) are turned on too, so a new wallpaper recolors Zen while it runs. OpenCode gets a Flux theme for its terminal app and for OpenCode Desktop, and Claude Desktop gets the [loader](../configure/AppTheming.md#claude-desktop) that lets it follow the wallpaper. In the catalog, an entry's `theme` names its app theme in `src/assets/matugen/apps`.
 
 #### AI agents
 

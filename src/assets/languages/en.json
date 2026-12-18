@@ -2716,6 +2716,18 @@
       "kept": "The loader in {DIR} stays: a profile still uses its own scripts.",
       "failed": "Could not change {DIR}."
     },
+    "claude_live": {
+      "title": "Colors for Claude Desktop",
+      "patch": "Flux will add a small loader to Claude Desktop's app and turn off its bundle integrity check. This needs sudo.",
+      "warning": "The loader only reads ~/.config/Claude/flux-theme.css and inserts it into Claude's windows. An upgrade of the package is patched again by a pacman hook.",
+      "confirm": "Continue? [y/N]",
+      "cancelled": "Nothing was changed.",
+      "unsupported": "Claude Desktop's install folder was not found. A Flatpak Claude can't be patched.",
+      "enabled": "Claude Desktop follows Flux's colors.",
+      "disabled": "Claude Desktop is back to its own colors.",
+      "restart": "Restart Claude Desktop if it is open.",
+      "failed": "Could not change Claude Desktop's app."
+    },
     "keybinds_desc": "List, add and remove keybindings"
   },
   "daemon": {
@@ -3031,6 +3043,11 @@
       "profile_failed": "Could not prepare Zen's profile. Its colors apply after Zen starts and the wallpaper changes.",
       "live": "Zen changes colors with the wallpaper while it runs.",
       "live_failed": "Could not turn on Zen's live colors. Run: fluxsh set theme live zen-browser on"
+    },
+    "claude_desktop": {
+      "setting_up": "Setting up Claude Desktop...",
+      "live": "Claude Desktop changes colors with the wallpaper.",
+      "live_failed": "Could not give Claude Desktop Flux's colors. Run: fluxsh set theme live claude-desktop on"
     }
   },
   "datetime": {

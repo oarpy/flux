@@ -1,0 +1,243 @@
+{
+  "$schema": "https://opencode.ai/theme.json",
+  "defs": {
+    "darkStep1": "{{colors.surface_container_lowest.dark.hex}}",
+    "darkStep2": "{{colors.surface_container_low.dark.hex}}",
+    "darkStep3": "{{colors.surface_container.dark.hex}}",
+    "darkStep4": "{{colors.surface_container_high.dark.hex}}",
+    "darkStep5": "{{colors.surface_container_highest.dark.hex}}",
+    "darkStep6": "{{colors.outline_variant.dark.hex}}",
+    "darkStep7": "{{colors.outline.dark.hex}}",
+    "darkStep8": "{{colors.on_surface_variant.dark.hex}}",
+    "darkStep9": "{{colors.primary.dark.hex}}",
+    "darkStep10": "{{colors.primary_fixed_dim.dark.hex}}",
+    "darkStep11": "{{colors.on_surface_variant.dark.hex}}",
+    "darkStep12": "{{colors.on_surface.dark.hex}}",
+    "darkRed": "{{colors.error.dark.hex}}",
+    "darkOrange": "{{colors.error.dark.hex}}",
+    "darkYellow": "{{colors.tertiary_fixed_dim.dark.hex}}",
+    "darkGreen": "{{colors.secondary.dark.hex}}",
+    "darkCyan": "{{colors.primary.dark.hex}}",
+    "darkPurple": "{{colors.tertiary.dark.hex}}",
+    "lightStep1": "{{colors.surface.light.hex}}",
+    "lightStep2": "{{colors.surface_container.light.hex}}",
+    "lightStep3": "{{colors.surface_container_high.light.hex}}",
+    "lightStep4": "{{colors.surface_container_highest.light.hex}}",
+    "lightStep5": "{{colors.outline_variant.light.hex}}",
+    "lightStep6": "{{colors.outline.light.hex}}",
+    "lightStep7": "{{colors.on_surface_variant.light.hex}}",
+    "lightStep8": "{{colors.primary.light.hex}}",
+    "lightStep9": "{{colors.primary.light.hex}}",
+    "lightStep10": "{{colors.primary.light.hex}}",
+    "lightStep11": "{{colors.on_surface_variant.light.hex}}",
+    "lightStep12": "{{colors.on_surface.light.hex}}",
+    "lightRed": "{{colors.error.light.hex}}",
+    "lightOrange": "{{colors.error.light.hex}}",
+    "lightYellow": "{{colors.tertiary.light.hex}}",
+    "lightGreen": "{{colors.secondary.light.hex}}",
+    "lightCyan": "{{colors.primary.light.hex}}",
+    "lightPurple": "{{colors.tertiary.light.hex}}"
+  },
+  "theme": {
+    "primary": {
+      "dark": "darkStep9",
+      "light": "lightStep9"
+    },
+    "secondary": {
+      "dark": "darkPurple",
+      "light": "lightPurple"
+    },
+    "accent": {
+      "dark": "darkOrange",
+      "light": "lightOrange"
+    },
+    "error": {
+      "dark": "darkRed",
+      "light": "lightRed"
+    },
+    "warning": {
+      "dark": "darkOrange",
+      "light": "lightOrange"
+    },
+    "success": {
+      "dark": "darkGreen",
+      "light": "lightGreen"
+    },
+    "info": {
+      "dark": "darkStep9",
+      "light": "lightStep9"
+    },
+    "text": {
+      "dark": "darkStep12",
+      "light": "lightStep12"
+    },
+    "textMuted": {
+      "dark": "darkStep11",
+      "light": "lightStep11"
+    },
+    "background": {
+      "dark": "darkStep1",
+      "light": "lightStep1"
+    },
+    "backgroundPanel": {
+      "dark": "darkStep2",
+      "light": "lightStep2"
+    },
+    "backgroundElement": {
+      "dark": "darkStep3",
+      "light": "lightStep3"
+    },
+    "border": {
+      "dark": "darkStep7",
+      "light": "lightStep7"
+    },
+    "borderActive": {
+      "dark": "darkStep8",
+      "light": "lightStep8"
+    },
+    "borderSubtle": {
+      "dark": "darkStep6",
+      "light": "lightStep6"
+    },
+    "diffAdded": {
+      "dark": "{{colors.secondary_fixed_dim.dark.hex}}",
+      "light": "{{colors.secondary.light.hex}}"
+    },
+    "diffRemoved": {
+      "dark": "{{colors.error.dark.hex}}",
+      "light": "{{colors.error.light.hex}}"
+    },
+    "diffContext": {
+      "dark": "{{colors.on_surface_variant.dark.hex}}",
+      "light": "{{colors.on_surface_variant.light.hex}}"
+    },
+    "diffHunkHeader": {
+      "dark": "{{colors.on_surface_variant.dark.hex}}",
+      "light": "{{colors.on_surface_variant.light.hex}}"
+    },
+    "diffHighlightAdded": {
+      "dark": "{{colors.secondary_fixed.dark.hex}}",
+      "light": "{{colors.secondary.light.hex}}"
+    },
+    "diffHighlightRemoved": {
+      "dark": "{{colors.error.dark.hex}}",
+      "light": "{{colors.error.light.hex}}"
+    },
+    "diffAddedBg": {
+      "dark": "{{colors.surface_container_high.dark.hex}}",
+      "light": "{{colors.surface_container_high.light.hex}}"
+    },
+    "diffRemovedBg": {
+      "dark": "{{colors.error_container.dark.hex}}",
+      "light": "{{colors.error_container.light.hex}}"
+    },
+    "diffContextBg": {
+      "dark": "darkStep2",
+      "light": "lightStep2"
+    },
+    "diffLineNumber": {
+      "dark": "{{colors.outline.dark.hex}}",
+      "light": "{{colors.outline.light.hex}}"
+    },
+    "diffAddedLineNumberBg": {
+      "dark": "{{colors.surface_container_high.dark.hex}}",
+      "light": "{{colors.surface_container_high.light.hex}}"
+    },
+    "diffRemovedLineNumberBg": {
+      "dark": "{{colors.error_container.dark.hex}}",
+      "light": "{{colors.error_container.light.hex}}"
+    },
+    "markdownText": {
+      "dark": "darkStep12",
+      "light": "lightStep12"
+    },
+    "markdownHeading": {
+      "dark": "darkPurple",
+      "light": "lightPurple"
+    },
+    "markdownLink": {
+      "dark": "darkStep9",
+      "light": "lightStep9"
+    },
+    "markdownLinkText": {
+      "dark": "darkCyan",
+      "light": "lightCyan"
+    },
+    "markdownCode": {
+      "dark": "darkGreen",
+      "light": "lightGreen"
+    },
+    "markdownBlockQuote": {
+      "dark": "darkYellow",
+      "light": "lightYellow"
+    },
+    "markdownEmph": {
+      "dark": "darkYellow",
+      "light": "lightYellow"
+    },
+    "markdownStrong": {
+      "dark": "darkOrange",
+      "light": "lightOrange"
+    },
+    "markdownHorizontalRule": {
+      "dark": "darkStep11",
+      "light": "lightStep11"
+    },
+    "markdownListItem": {
+      "dark": "darkStep9",
+      "light": "lightStep9"
+    },
+    "markdownListEnumeration": {
+      "dark": "darkCyan",
+      "light": "lightCyan"
+    },
+    "markdownImage": {
+      "dark": "darkStep9",
+      "light": "lightStep9"
+    },
+    "markdownImageText": {
+      "dark": "darkCyan",
+      "light": "lightCyan"
+    },
+    "markdownCodeBlock": {
+      "dark": "darkStep12",
+      "light": "lightStep12"
+    },
+    "syntaxComment": {
+      "dark": "darkStep11",
+      "light": "lightStep11"
+    },
+    "syntaxKeyword": {
+      "dark": "darkPurple",
+      "light": "lightPurple"
+    },
+    "syntaxFunction": {
+      "dark": "darkStep9",
+      "light": "lightStep9"
+    },
+    "syntaxVariable": {
+      "dark": "darkRed",
+      "light": "lightRed"
+    },
+    "syntaxString": {
+      "dark": "darkGreen",
+      "light": "lightGreen"
+    },
+    "syntaxNumber": {
+      "dark": "darkOrange",
+      "light": "lightOrange"
+    },
+    "syntaxType": {
+      "dark": "darkYellow",
+      "light": "lightYellow"
+    },
+    "syntaxOperator": {
+      "dark": "darkCyan",
+      "light": "lightCyan"
+    },
+    "syntaxPunctuation": {
+      "dark": "darkStep12",
+      "light": "lightStep12"
+    }
+  }
+}

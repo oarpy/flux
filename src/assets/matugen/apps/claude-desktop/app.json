@@ -1,0 +1,18 @@
+{
+  "name": "Claude Desktop",
+  "category": "apps",
+  "icon": "󰚩",
+  "hint": "restart",
+  "live": "live.sh",
+  "detect": {
+    "bin": [
+      "claude-desktop"
+    ]
+  },
+  "templates": [
+    {
+      "input": "flux.css",
+      "output": "$XDG_CONFIG_HOME/Claude/flux-theme.css"
+    }
+  ]
+}

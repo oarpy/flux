@@ -1,0 +1,51 @@
+{
+  "name": "OpenCode",
+  "category": "tools",
+  "icon": "󰅩",
+  "hint": "select_in_app",
+  "detect": {
+    "bin": [
+      "opencode",
+      "opencode-desktop"
+    ]
+  },
+  "templates": [
+    {
+      "input": "flux.json",
+      "output": "$XDG_CONFIG_HOME/opencode/themes/flux.json"
+    },
+    {
+      "input": "package.json",
+      "output": "$XDG_CONFIG_HOME/opencode/plugins/flux-theme/package.json"
+    },
+    {
+      "input": "server.mjs",
+      "output": "$XDG_CONFIG_HOME/opencode/plugins/flux-theme/server.mjs"
+    },
+    {
+      "input": "gui.cjs",
+      "output": "$XDG_CONFIG_HOME/opencode/plugins/flux-theme/gui.cjs"
+    }
+  ],
+  "integrate": [
+    {
+      "type": "json",
+      "file": "$XDG_CONFIG_HOME/opencode/cli.json",
+      "values_by_mode": {
+        "dark": {
+          "theme": {
+            "name": "flux",
+            "mode": "dark"
+          }
+        },
+        "light": {
+          "theme": {
+            "name": "flux",
+            "mode": "light"
+          }
+        }
+      },
+      "create": true
+    }
+  ]
+}

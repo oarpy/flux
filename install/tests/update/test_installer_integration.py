@@ -56,6 +56,7 @@ def make_installer_repo(root: Path, version: str = "2.7.0", system_rev: int = 1)
         "todo.sh",
         "agents.sh",
         "zen.sh",
+        "claude_desktop.sh",
         "fily.sh",
         "deps.sh",
         "state.sh",

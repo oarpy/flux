@@ -38,7 +38,8 @@ FAKE_BINS = ["kitty", "cava", "qt6ct", "qt5ct", "dolphin", "alacritty", "foot", 
              "vim", "kak", "micro", "subl", "gnome-text-editor", "rio", "tilix", "xfce4-terminal", "warp-terminal",
              "fish", "bat", "wofi", "yazi", "lazygit", "starship", "fzf", "lsd", "spf", "glow", "fcitx5", "vicinae",
              "walker", "opencode", "claude", "codex", "halloy", "code", "obs", "telegram-desktop", "emacs", "obsidian",
-             "thunderbird", "zen-browser", "prismlauncher", "speedcrunch", "atuin", "aerc", "k9s", "spotify_player", "firefox"]
+             "thunderbird", "zen-browser", "prismlauncher", "speedcrunch", "atuin", "aerc", "k9s", "spotify_player", "firefox",
+             "claude-desktop"]
 
 GSETTINGS_STUB = """#!/usr/bin/env bash
 db="$STUB_STATE/gsettings"
@@ -258,6 +259,19 @@ class CatalogTests(Sandbox):
             if "[" in line:
                 self.assertRegex(line, r": \[\d{1,3}, \d{1,3}, \d{1,3}\]$")
         self.assertIn("gui:\n  theme:", self.cfg("lazygit/config.yml").read_text())
+        oc = json.loads(self.cfg("opencode/themes/flux.json").read_text())
+        self.assertTrue(all(hexre.match(v) for v in oc["defs"].values()), oc["defs"])
+        for key, value in oc["theme"].items():
+            for ref in value.values():
+                self.assertTrue(ref in oc["defs"] or hexre.match(ref), (key, ref))
+        self.assertEqual(json.loads(self.cfg("opencode/cli.json").read_text())["theme"], {"name": "flux", "mode": mode})
+        plugin = json.loads(self.cfg("opencode/plugins/flux-theme/package.json").read_text())
+        self.assertEqual(plugin["exports"], {".": "./server.mjs", "./gui-experimental": "./gui.cjs"})
+        css = self.cfg("Claude/flux-theme.css").read_text()
+        self.assertEqual(css.count("{"), css.count("}"))
+        for line in css.splitlines():
+            if ": " in line and line.strip().startswith(("--cds-", "accent-color")):
+                self.assertRegex(line.strip(), r"^[a-z0-9-]+: (#[0-9a-f]{6}( \d+%)?|rgba\(\d{1,3}, \d{1,3}, \d{1,3}, [0-9.]+\)) !important;$")
         el = self.cfg("emacs/flux-theme.el").read_text()
         self.assertEqual(el.count("("), el.count(")"))
         hexre = re.compile(r"^#[0-9a-f]{6}$")
@@ -286,6 +300,25 @@ class CatalogTests(Sandbox):
                     self.assertRegex(line, r"^@define-color [a-z_]+ (#[0-9a-f]{6}|alpha\(#[0-9a-f]{6}, [0-9.]+\));$")
 
     def validate_with_real_apps(self):
+        node = shutil.which("node", path=self.saved_env.get("PATH"))
+        if node:
+            # gui.cjs runs in OpenCode Desktop, which provides the SDK: a stub stands in
+            sdk = self.tmp / "node_modules/@opencode/plugin/gui"
+            sdk.mkdir(parents=True, exist_ok=True)
+            (sdk / "index.js").write_text("exports.Theme = 'Theme'; exports.Plugin = {define: p => p};")
+            probe = ("const p = require(process.argv[1]).default; const out = [];"
+                     "p.setup({add: (kind, theme) => out.push([kind, theme])});"
+                     "process.stdout.write(JSON.stringify(out));")
+            res = subprocess.run([node, "-e", probe, str(self.cfg("opencode/plugins/flux-theme/gui.cjs"))],
+                                 capture_output=True, text=True, timeout=30, env=dict(self.saved_env, NODE_PATH=str(self.tmp / "node_modules")))
+            self.assertEqual(res.returncode, 0, res.stderr)
+            [[kind, theme]] = json.loads(res.stdout)
+            self.assertEqual((kind, theme["id"]), ("Theme", "flux"))
+            for mode in ("dark", "light"):
+                self.assertTrue(all(re.match(r"^#[0-9a-f]{6}$", v) for v in theme[mode]["palette"].values()), theme)
+            res = subprocess.run([node, "--check", str(self.cfg("opencode/plugins/flux-theme/server.mjs"))],
+                                 capture_output=True, text=True, timeout=30)
+            self.assertEqual(res.returncode, 0, res.stderr)
         nvim = shutil.which("nvim", path=self.saved_env.get("PATH"))
         if nvim:
             res = subprocess.run([nvim, "--clean", "--headless", "-c", "luafile " + str(self.cfg("nvim/colors/flux.lua")), "-c", "qa!"],

@@ -2717,6 +2717,18 @@
       "kept": "El cargador de {DIR} se queda: un perfil todavía usa sus propios scripts.",
       "failed": "No se pudo cambiar {DIR}."
     },
+    "claude_live": {
+      "title": "Colores para Claude Desktop",
+      "patch": "Flux añadirá un pequeño cargador a la app de Claude Desktop y desactivará su comprobación de integridad del paquete. Hace falta sudo.",
+      "warning": "El cargador solo lee ~/.config/Claude/flux-theme.css y lo inserta en las ventanas de Claude. Un hook de pacman lo vuelve a aplicar cuando se actualiza el paquete.",
+      "confirm": "¿Continuar? [s/N]",
+      "cancelled": "No se ha cambiado nada.",
+      "unsupported": "No se encontró la carpeta de instalación de Claude Desktop. Un Claude de Flatpak no se puede modificar.",
+      "enabled": "Claude Desktop sigue los colores de Flux.",
+      "disabled": "Claude Desktop vuelve a sus propios colores.",
+      "restart": "Reinicia Claude Desktop si está abierto.",
+      "failed": "No se pudo cambiar la app de Claude Desktop."
+    },
     "keybinds_desc": "Listar, añadir y quitar atajos de teclado"
   },
   "daemon": {
@@ -3032,6 +3044,11 @@
       "profile_failed": "No se pudo preparar el perfil de Zen. Sus colores se aplican cuando Zen inicia y cambia el fondo de pantalla.",
       "live": "Zen cambia de colores con el fondo de pantalla mientras está abierto.",
       "live_failed": "No se pudieron activar los colores en vivo de Zen. Ejecuta: fluxsh set theme live zen-browser on"
+    },
+    "claude_desktop": {
+      "setting_up": "Configurando Claude Desktop...",
+      "live": "Claude Desktop cambia de colores con el fondo de pantalla.",
+      "live_failed": "No se pudieron aplicar los colores de Flux a Claude Desktop. Ejecuta: fluxsh set theme live claude-desktop on"
     }
   },
   "datetime": {
