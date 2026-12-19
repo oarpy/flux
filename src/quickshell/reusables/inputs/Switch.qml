@@ -217,7 +217,15 @@ Item {
                     required property string modelData
                     required property int index
 
-                    readonly property real fitWidth: Math.max(28, Math.ceil(optMetrics.width) + root.horizontalPadding * 2)
+                    // An option like "<icon> Label" draws the icon apart, with a real gap:
+                    // the icon comes from a fallback symbol font whose glyph eats the space.
+                    readonly property var iconSplit: {
+                        let m = /^([-]|[\uDB80-\uDBFF][\uDC00-\uDFFF])\s+(\S.*)$/.exec(optionItem.modelData || "");
+                        return m ? { icon: m[1], label: m[2] } : null;
+                    }
+                    readonly property real iconGap: Math.round(root.fontPixelSize * 0.45)
+
+                    readonly property real fitWidth: Math.max(28, Math.ceil(optMetrics.width) + (iconSplit ? iconGap : 0) + root.horizontalPadding * 2)
 
                     width: (root.allocatedWidths && root.allocatedWidths.length > optionItem.index)
                         ? root.allocatedWidths[optionItem.index]
@@ -259,7 +267,36 @@ Item {
                         }
                     }
 
+                    Row {
+                        visible: optionItem.iconSplit !== null
+                        anchors.centerIn: parent
+                        spacing: optionItem.iconGap
+
+                        Text {
+                            id: optionIcon
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: optionItem.iconSplit ? optionItem.iconSplit.icon : ""
+                            font.family: ThemeBackend.fontFamily
+                            font.pixelSize: root.fontPixelSize
+                            color: optionLabel.color
+                        }
+
+                        Text {
+                            id: optionLabel
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: Math.min(implicitWidth, Math.max(0, optionItem.width - root.horizontalPadding * 2 - optionIcon.implicitWidth - optionItem.iconGap))
+                            text: optionItem.iconSplit ? optionItem.iconSplit.label : ""
+                            elide: Text.ElideRight
+                            font.family: ThemeBackend.fontFamily
+                            font.weight: Font.Normal
+                            font.pixelSize: root.fontPixelSize
+                            color: (root.currentIndex === optionItem.index && !ThemeBackend.liquidGlass) ? root.activeTextColor : root.textColor
+                            Behavior on color { ColorAnimation { duration: 250 } }
+                        }
+                    }
+
                     Text {
+                        visible: optionItem.iconSplit === null
                         anchors.fill: parent
                         anchors.leftMargin: root.horizontalPadding
                         anchors.rightMargin: root.horizontalPadding
