@@ -1,3 +1,23 @@
+### 0.2.0
+
+- chore(release): 0.2.0
+- feat(update): bring the Bento login theme to existing installs
+- feat(guide): Bento hides the bar and launcher options it overrides
+- feat(theme): inputs take a fill that stands out on a Bento tile
+- feat(theme): Bento clipboard, tasks, quick actions, OSD, keybinds and screenshot
+- feat(theme): Bento network, sound, music, calendar and notifications
+- feat(theme): Bento Settings
+- feat(theme): Bento dock, desktop widgets and wallpaper selector
+- feat(theme): Bento lock screen and login screen
+- feat(theme): Bento's launcher side column and system panel header
+- feat(syspanel): Bento shows CPU, RAM, GPU and temperature tiles
+- feat(theme): Bento lays out the bar, launcher and system panel as tiles
+- fix(syspanel): the selected power profile uses the theme accent
+- fix(switch): a gap between the icon and the label of each option
+- feat(theme): a Bento interface style to choose in Settings
+- feat(compositors): the terminal opens floating in the middle of the screen
+- fix(aur): sha256 of the 0.1.3 source tarball
+
 ### 0.1.3
 
 - chore(release): 0.1.3

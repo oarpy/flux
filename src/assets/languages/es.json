@@ -3286,11 +3286,11 @@
     "title": "Novedades",
     "exit": "Salir",
     "notes": {
-      "login_screen": "La pantalla de inicio de sesión muestra tu fondo y tus colores, desde el primer arranque",
-      "shortcuts": "Atajos nuevos: Super+Espacio para el lanzador, Super+Shift+B para el navegador, Super+Escape para el panel del sistema",
-      "borders": "Un borde fino del color de tu fondo marca la ventana activa",
-      "user_config": "Un archivo de configuración propio en cada compositor, que se conserva al reinstalar",
-      "bash": "Bash viene con oh-my-bash y sugerencias mientras escribes"
+      "bento": "Bento, un estilo de interfaz nuevo: tiles planos, tipografía grande y un solo acento. Elígelo en Ajustes › Tema",
+      "bento_everywhere": "En Bento la barra, el lanzador, los paneles, el dock, los widgets y los Ajustes se arman con tiles",
+      "system_usage": "Con Bento, el panel del sistema muestra CPU, RAM, GPU y temperatura de un vistazo",
+      "lock_login": "La pantalla de bloqueo y la de inicio de sesión siguen el estilo que elijas",
+      "terminal": "La terminal se abre flotando en el centro de la pantalla"
     }
   },
   "todo": {

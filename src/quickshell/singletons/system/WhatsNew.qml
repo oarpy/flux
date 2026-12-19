@@ -7,7 +7,7 @@ import "../../"
 Item {
     id: root
 
-    readonly property string release: "0.1.3"
+    readonly property string release: "0.2.0"
 
     readonly property string helperScript: Caching.fluxDir + "/scripts/whats_new.sh"
 

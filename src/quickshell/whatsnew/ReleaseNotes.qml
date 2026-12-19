@@ -5,11 +5,11 @@ Item {
     id: root
 
     readonly property var notes: [
-        I18n.t("whatsnew.notes.login_screen", "The login screen shows your wallpaper and colors, from the very first boot"),
-        I18n.t("whatsnew.notes.shortcuts", "New shortcuts: Super+Space for the launcher, Super+Shift+B for the browser, Super+Escape for the system panel"),
-        I18n.t("whatsnew.notes.borders", "A thin border in your wallpaper's color marks the active window"),
-        I18n.t("whatsnew.notes.user_config", "A config file of your own in every compositor, kept when you reinstall"),
-        I18n.t("whatsnew.notes.bash", "Bash comes with oh-my-bash and suggestions as you type")
+        I18n.t("whatsnew.notes.bento", "Bento, a new interface style: flat tiles, big type and one accent. Choose it in Settings › Theme"),
+        I18n.t("whatsnew.notes.bento_everywhere", "In Bento the bar, launcher, panels, dock, widgets and Settings are laid out as tiles"),
+        I18n.t("whatsnew.notes.system_usage", "With Bento, the system panel shows CPU, RAM, GPU and temperature at a glance"),
+        I18n.t("whatsnew.notes.lock_login", "The lock screen and the login screen follow the style you choose"),
+        I18n.t("whatsnew.notes.terminal", "The terminal opens floating in the middle of the screen")
     ]
 
     implicitHeight: notesColumn.implicitHeight

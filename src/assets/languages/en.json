@@ -3285,11 +3285,11 @@
     "title": "What's new",
     "exit": "Exit",
     "notes": {
-      "login_screen": "The login screen shows your wallpaper and colors, from the very first boot",
-      "shortcuts": "New shortcuts: Super+Space for the launcher, Super+Shift+B for the browser, Super+Escape for the system panel",
-      "borders": "A thin border in your wallpaper's color marks the active window",
-      "user_config": "A config file of your own in every compositor, kept when you reinstall",
-      "bash": "Bash comes with oh-my-bash and suggestions as you type"
+      "bento": "Bento, a new interface style: flat tiles, big type and one accent. Choose it in Settings › Theme",
+      "bento_everywhere": "In Bento the bar, launcher, panels, dock, widgets and Settings are laid out as tiles",
+      "system_usage": "With Bento, the system panel shows CPU, RAM, GPU and temperature at a glance",
+      "lock_login": "The lock screen and the login screen follow the style you choose",
+      "terminal": "The terminal opens floating in the middle of the screen"
     }
   },
   "todo": {
