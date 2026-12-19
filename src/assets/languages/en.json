@@ -1250,6 +1250,12 @@
           "turn_off": "Turn off live colors (opens a terminal)"
         }
       },
+      "style": {
+        "title": "Interface style",
+        "desc": "Bento lays flat, opaque tiles on a darker ground, with its own font and corner radius",
+        "classic": "Classic",
+        "bento": "Bento"
+      },
       "mode": {
         "title": "Color mode",
         "desc": "Switch the shell, GTK, Qt and other themed apps between light and dark",

@@ -48,6 +48,7 @@ GuideTab {
     readonly property int currentBorderRadius: themeSettings.borderRadius !== undefined ? Number(themeSettings.borderRadius) : ThemeBackend.borderRadius
     readonly property int currentElementOpacity: themeSettings.elementOpacity !== undefined ? Number(themeSettings.elementOpacity) : 100
     readonly property string currentBlurStyle: themeSettings.blurStyle === "liquid" ? "liquid" : "blur"
+    readonly property string currentStyle: themeSettings.style === "bento" ? "bento" : "classic"
     readonly property bool currentBlurBackground: themeSettings.blurBackground !== undefined ? Boolean(themeSettings.blurBackground) : false
     readonly property bool currentChristmasDecorations: themeSettings.christmasDecorations === true
     readonly property string currentPreset: themeSettings.activePreset !== undefined ? String(themeSettings.activePreset) : "Matugen"
@@ -347,6 +348,10 @@ GuideTab {
 
     function updateBlurStyleSetting(val) {
         themeCfg.set("blurStyle", val);
+    }
+
+    function updateStyleSetting(val) {
+        themeCfg.set("style", val === "bento" ? "bento" : "classic");
     }
 
     function updateChristmasDecorationsSetting(val) {

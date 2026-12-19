@@ -1250,6 +1250,12 @@
           "turn_off": "Desactivar colores en vivo (abre una terminal)"
         }
       },
+      "style": {
+        "title": "Estilo de la interfaz",
+        "desc": "Bento pone tiles planos y opacos sobre un fondo más oscuro, con su propia fuente y radio",
+        "classic": "Clásico",
+        "bento": "Bento"
+      },
       "mode": {
         "title": "Modo de color",
         "desc": "Cambia la shell, GTK, Qt y otras aplicaciones con tema entre claro y oscuro",

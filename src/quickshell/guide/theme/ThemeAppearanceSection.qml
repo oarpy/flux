@@ -13,6 +13,44 @@ SettingsBlob {
 
     SettingsRow {
         rootObj: section.tab.rootObj
+        settingId: "ui_style"
+        icon: "󰕰"
+        title: I18n.t("guide.theme.style.title", "Interface style")
+        description: I18n.t("guide.theme.style.desc", "Bento lays flat, opaque tiles on a darker ground, with its own font and corner radius")
+        searchKeywords: "interface style bento classic tiles flat look design"
+
+        Switch {
+            id: styleSwitch
+            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+            implicitWidth: rootObj.s(200)
+            implicitHeight: rootObj.s(32)
+            cornerRadius: ThemeBackend.borderRadius
+            fontPixelSize: rootObj.s(11)
+            options: [
+                I18n.t("guide.theme.style.classic", "Classic"),
+                I18n.t("guide.theme.style.bento", "Bento")
+            ]
+            currentIndex: section.tab.currentStyle === "bento" ? 1 : 0
+            Binding {
+                target: styleSwitch
+                property: "currentIndex"
+                value: section.tab.currentStyle === "bento" ? 1 : 0
+            }
+            accentColor: ThemeBackend.mauve
+            baseColor: ThemeBackend.surface1
+            textColor: ThemeBackend.text
+            activeTextColor: ThemeBackend.crust
+            onValueChanged: function(index, value) {
+                let style = index === 1 ? "bento" : "classic";
+                if (style !== section.tab.currentStyle) {
+                    section.tab.updateStyleSetting(style);
+                }
+            }
+        }
+    }
+
+    SettingsRow {
+        rootObj: section.tab.rootObj
         settingId: "color_mode"
         icon: "󰔎"
         title: I18n.t("guide.theme.mode.title", "Color mode")
@@ -55,6 +93,7 @@ SettingsBlob {
     SettingsRow {
         rootObj: section.tab.rootObj
         settingId: "font"
+        visible: !ThemeBackend.bento
         icon: "󰛖"
         title: I18n.t("guide.theme.font.title")
         description: I18n.t("guide.theme.font.desc")
@@ -119,6 +158,7 @@ SettingsBlob {
     SettingsRow {
         rootObj: section.tab.rootObj
         settingId: "border_radius"
+        visible: !ThemeBackend.bento
         icon: "󰞁"
         title: I18n.t("guide.theme.radius.title")
         description: I18n.t("guide.theme.radius.desc")
@@ -163,7 +203,7 @@ SettingsBlob {
     SettingsRow {
         rootObj: section.tab.rootObj
         settingId: "element_opacity"
-        visible: !(section.tab.currentBlurBackground && section.tab.currentBlurStyle === "liquid")
+        visible: !ThemeBackend.bento && !(section.tab.currentBlurBackground && section.tab.currentBlurStyle === "liquid")
         icon: "󰃟"
         title: I18n.t("guide.theme.element_opacity.title", "Element opacity")
         description: I18n.t("guide.theme.element_opacity.desc", "Opacity of the bar, dock, widgets and every other shell element")
@@ -201,6 +241,7 @@ SettingsBlob {
     SettingsRow {
         rootObj: section.tab.rootObj
         settingId: "blur_background"
+        visible: !ThemeBackend.bento
         icon: "󰂵"
         title: I18n.t("guide.theme.blur_background.title", "Add a blurred wallpaper background")
         description: I18n.t("guide.theme.blur_background.desc", "Blur the wallpaper behind every element that uses transparency")
