@@ -71,9 +71,9 @@ HostedPanel {
 
             Rectangle {
                 anchors.fill: parent
-                radius: ThemeBackend.borderRadius
-                color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
-                border.width: 1
+                radius: ThemeBackend.bento ? window.s(28) : ThemeBackend.borderRadius
+                color: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
+                border.width: ThemeBackend.bento ? 0 : 1
                 border.color: Qt.alpha(ThemeBackend.surface1, 0.6)
                 clip: true
 
@@ -89,8 +89,8 @@ HostedPanel {
 
                 ColumnLayout {
                     anchors.fill: parent
-                    anchors.margins: window.s(20)
-                    spacing: window.s(14)
+                    anchors.margins: window.s(ThemeBackend.bento ? 24 : 20)
+                    spacing: window.s(ThemeBackend.bento ? 16 : 14)
 
                     RowLayout {
                         layoutDirection: I18n.layoutDirection
@@ -98,10 +98,28 @@ HostedPanel {
                         spacing: window.s(12)
 
                         Text {
+                            visible: !ThemeBackend.bento
                             text: "󰌌"
                             font.family: ThemeBackend.iconFont
                             font.pixelSize: window.s(22)
                             color: ThemeBackend.mauve
+                        }
+
+                        // Bento: the icon in a chip.
+                        Rectangle {
+                            visible: ThemeBackend.bento
+                            Layout.preferredWidth: window.s(40)
+                            Layout.preferredHeight: window.s(40)
+                            radius: window.s(13)
+                            color: ThemeBackend.accentBlock
+
+                            Text {
+                                anchors.centerIn: parent
+                                text: "󰌌"
+                                font.family: ThemeBackend.iconFont
+                                font.pixelSize: window.s(20)
+                                color: ThemeBackend.text
+                            }
                         }
 
                         Text {
@@ -109,33 +127,34 @@ HostedPanel {
                             horizontalAlignment: I18n.textAlignment
                             text: I18n.t("guide.tabs.keybinds", "Keybindings")
                             font.family: ThemeBackend.fontFamily
-                            font.pixelSize: window.s(17)
-                            font.bold: true
+                            font.pixelSize: window.s(ThemeBackend.bento ? 26 : 17)
+                            font.bold: !ThemeBackend.bento
+                            font.weight: ThemeBackend.bento ? Font.DemiBold : Font.Bold
                             color: ThemeBackend.text
                         }
 
                         IconButton {
-                            size: window.s(32)
-                            Layout.preferredWidth: window.s(32)
-                            Layout.preferredHeight: window.s(32)
-                            cornerRadius: ThemeBackend.borderRadius
+                            size: window.s(ThemeBackend.bento ? 40 : 32)
+                            Layout.preferredWidth: window.s(ThemeBackend.bento ? 40 : 32)
+                            Layout.preferredHeight: window.s(ThemeBackend.bento ? 40 : 32)
+                            cornerRadius: ThemeBackend.bento ? window.s(13) : ThemeBackend.borderRadius
                             buttonIcon: "󰒓"
                             iconFontSize: window.s(15)
                             glassShadow: 0
-                            accentColor: Qt.alpha(ThemeBackend.surface0, 0.7)
+                            accentColor: ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.7)
                             textColor: ThemeBackend.text
                             onClicked: ShellRouter.open("settings", "keybinds")
                         }
 
                         IconButton {
-                            size: window.s(32)
-                            Layout.preferredWidth: window.s(32)
-                            Layout.preferredHeight: window.s(32)
-                            cornerRadius: ThemeBackend.borderRadius
+                            size: window.s(ThemeBackend.bento ? 40 : 32)
+                            Layout.preferredWidth: window.s(ThemeBackend.bento ? 40 : 32)
+                            Layout.preferredHeight: window.s(ThemeBackend.bento ? 40 : 32)
+                            cornerRadius: ThemeBackend.bento ? window.s(13) : ThemeBackend.borderRadius
                             buttonIcon: "󰅖"
                             iconFontSize: window.s(15)
                             glassShadow: 0
-                            accentColor: Qt.alpha(ThemeBackend.surface0, 0.7)
+                            accentColor: ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.7)
                             textColor: ThemeBackend.text
                             onClicked: window.dismissRequested()
                         }

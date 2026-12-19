@@ -3304,6 +3304,7 @@
     "empty": "Nada pendiente",
     "empty_done_hidden": "Las tareas completadas están ocultas",
     "edit": "Editar",
-    "delete": "Eliminar"
+    "delete": "Eliminar",
+    "add": "Agregar tarea"
   }
 }

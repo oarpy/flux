@@ -3303,6 +3303,7 @@
     "empty": "Nothing to do",
     "empty_done_hidden": "Completed tasks are hidden",
     "edit": "Edit",
-    "delete": "Delete"
+    "delete": "Delete",
+    "add": "Add task"
   }
 }

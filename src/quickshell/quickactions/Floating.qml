@@ -692,7 +692,9 @@ Variants {
                 }
             }
 
-            property real containerRadius: s(16)
+            readonly property bool bento: ThemeBackend.bento
+            property real containerRadius: bento ? s(24) : s(16)
+            readonly property real blockInset: bento ? s(8) : s(4)
             property real outerCornerRadius: s(24)
             property real edgeBleed: Math.max(2, Math.ceil(s(2)))
 
@@ -1526,12 +1528,13 @@ Variants {
                         clip: true
 
                         component EmptyBlock : Rectangle {
-                            radius: Math.min(floatingWidget.s(10), Math.min(width, height) / 2)
+                            radius: Math.min(floatingWidget.s(floatingWidget.bento ? 20 : 10), Math.min(width, height) / 2)
+                            // Bento: the modules lay their own tiles straight on the panel's ground.
                             color: blockGlass.active
                                 ? "transparent"
                                 : (Festive.decorations
                                     ? Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.08)
-                                    : Qt.rgba(ThemeBackend.text.r, ThemeBackend.text.g, ThemeBackend.text.b, 0.05))
+                                    : (floatingWidget.bento ? "transparent" : Qt.rgba(ThemeBackend.text.r, ThemeBackend.text.g, ThemeBackend.text.b, 0.05)))
                             clip: true
 
                             GlassFill {
@@ -1583,10 +1586,10 @@ Variants {
                                 id: contentLoader
                                 z: 10
                                 anchors.fill: parent
-                                anchors.topMargin: floatingWidget.s(4)
-                                anchors.bottomMargin: floatingWidget.s(4)
-                                anchors.leftMargin: floatingWidget.s(4)
-                                anchors.rightMargin: floatingWidget.s(4)
+                                anchors.topMargin: floatingWidget.blockInset
+                                anchors.bottomMargin: floatingWidget.blockInset
+                                anchors.leftMargin: floatingWidget.blockInset
+                                anchors.rightMargin: floatingWidget.blockInset
 
                                 readonly property bool isEager: Boolean(modelData.eager)
 
@@ -1925,7 +1928,7 @@ Variants {
                                 x: 0
                                 width: parent.width
                                 z: 0
-                                radius: width / 2
+                                radius: floatingWidget.bento ? floatingWidget.s(10) : width / 2
                                 color: highlightGlass.active ? "transparent" : (Festive.decorations ? Festive.green : ThemeBackend.mauve)
 
                                 Loader {
@@ -2009,7 +2012,7 @@ Variants {
 
                                     x: 0
                                     width: parent.width
-                                    radius: width / 2
+                                    radius: floatingWidget.bento ? floatingWidget.s(10) : width / 2
                                     z: 1
 
                                     y: floatingWidget.barOffsetY + floatingWidget.getTargetY(index, floatingWidget.activeIndex)
@@ -2026,11 +2029,13 @@ Variants {
                                                 : (isHovered
                                                     ? Qt.rgba(Festive.red.r, Festive.red.g, Festive.red.b, 0.24)
                                                     : Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.14)))
-                                            : (isPressed
-                                                ? Qt.rgba(ThemeBackend.mauve.r, ThemeBackend.mauve.g, ThemeBackend.mauve.b, 0.4)
-                                                : (isHovered
-                                                    ? Qt.rgba(ThemeBackend.mauve.r, ThemeBackend.mauve.g, ThemeBackend.mauve.b, 0.25)
-                                                    : Qt.rgba(ThemeBackend.text.r, ThemeBackend.text.g, ThemeBackend.text.b, 0.15))))
+                                            : (floatingWidget.bento
+                                                ? (isPressed ? ThemeBackend.surface2 : (isHovered ? ThemeBackend.surface1 : ThemeBackend.tile))
+                                                : (isPressed
+                                                    ? Qt.rgba(ThemeBackend.mauve.r, ThemeBackend.mauve.g, ThemeBackend.mauve.b, 0.4)
+                                                    : (isHovered
+                                                        ? Qt.rgba(ThemeBackend.mauve.r, ThemeBackend.mauve.g, ThemeBackend.mauve.b, 0.25)
+                                                        : Qt.rgba(ThemeBackend.text.r, ThemeBackend.text.g, ThemeBackend.text.b, 0.15)))))
                                     Behavior on color { ColorAnimation { duration: 250 } }
 
                                     scale: isActive ? 1.0 : (isPressed ? 0.95 : (isHovered ? 1.05 : 1.0))
@@ -2050,7 +2055,7 @@ Variants {
                                             font.family: ThemeBackend.iconFont
                                             font.pixelSize: floatingWidget.s(14)
                                             font.bold: true
-                                            color: barPill.isHovered ? ThemeBackend.text : ThemeBackend.subtext0
+                                            color: barPill.isHovered || floatingWidget.bento ? ThemeBackend.text : ThemeBackend.subtext0
                                             text: floatingWidget.getTabIcon(index)
                                             rotation: floatingWidget.activeEdge === "right" ? 180 : (floatingWidget.activeEdge === "bottom" ? 90 : (floatingWidget.activeEdge === "top" ? -90 : 0))
                                         }
@@ -2072,7 +2077,7 @@ Variants {
                                             font.family: ThemeBackend.fontFamily
                                             font.pixelSize: floatingWidget.s(10)
                                             font.weight: Font.Bold
-                                            color: highlightGlass.active ? ThemeBackend.text : (Festive.decorations ? Festive.cream : ThemeBackend.crust)
+                                            color: highlightGlass.active ? ThemeBackend.text : (Festive.decorations ? Festive.cream : (floatingWidget.bento ? ThemeBackend.onActive : ThemeBackend.crust))
                                             rotation: (floatingWidget.activeEdge === "right" || floatingWidget.activeEdge === "bottom") ? 90 : -90
                                         }
                                     }

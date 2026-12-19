@@ -51,7 +51,9 @@ ShellOverlayWindow {
         return out;
     }
 
-    readonly property string attachEdge: TodoController.position
+    // Bento shows the panel as a floating card in the middle of the screen.
+    readonly property bool bento: ThemeBackend.bento
+    readonly property string attachEdge: bento ? "center" : TodoController.position
     readonly property bool isSideAttached: attachEdge === "left" || attachEdge === "right"
 
     readonly property string barPosition: SurfaceRegistry.barPosition
@@ -69,27 +71,43 @@ ShellOverlayWindow {
     property int editingId: -1
 
     readonly property real cornerRadius: ThemeBackend.borderRadius <= 16 ? ThemeBackend.borderRadius * 2 : Math.min(32, 32 - 16 * Math.exp(-(ThemeBackend.borderRadius - 16) / 12))
-    readonly property real innerRadius: Math.min(ThemeBackend.borderRadius, s(10))
-    readonly property real pad: s(16)
-    readonly property real rowHeight: s(44)
+    readonly property real innerRadius: bento ? s(16) : Math.min(ThemeBackend.borderRadius, s(10))
+    readonly property real pad: bento ? s(18) : s(16)
+    readonly property real rowHeight: bento ? s(56) : s(44)
+    readonly property real rowGap: bento ? s(6) : s(4)
 
-    readonly property real panelWidth: isSideAttached
-        ? s(380)
-        : Math.min(Math.round(width * 0.6), s(620))
+    readonly property real panelWidth: bento
+        ? s(480)
+        : (isSideAttached ? s(380) : Math.min(Math.round(width * 0.6), s(620)))
 
-    readonly property real headerHeight: s(44)
-    readonly property real inputHeight: s(38)
-    readonly property real listGap: s(10)
+    readonly property real headerHeight: bento ? s(54) : s(44)
+    readonly property real progressHeight: bento ? s(10) : 0
+    readonly property real inputHeight: bento ? s(48) : s(38)
+    readonly property real listGap: bento ? s(12) : s(10)
+
+    readonly property int percentDone: TodoController.total > 0 ? Math.round(TodoController.done * 100 / TodoController.total) : 0
 
     readonly property real contentHeight: {
         let rows = Math.max(1, TodoController.visibleItems.length);
-        let listH = TodoController.visibleItems.length === 0 ? s(120) : rows * (rowHeight + s(4));
+        let listH = TodoController.visibleItems.length === 0 ? s(120) : rows * (rowHeight + rowGap);
+        if (bento) return pad * 2 + headerHeight + progressHeight + inputHeight + listGap * 3 + listH - rowGap;
         return pad * 2 + headerHeight + inputHeight + listGap * 2 + listH;
     }
 
-    readonly property real panelHeight: isSideAttached
-        ? Math.min(Math.round(height * 0.8), Math.max(s(420), contentHeight))
-        : Math.min(Math.round(height * 0.6), Math.max(s(260), contentHeight))
+    readonly property real panelHeight: bento
+        ? Math.min(Math.round(height * 0.8), Math.max(s(300), contentHeight))
+        : (isSideAttached
+            ? Math.min(Math.round(height * 0.8), Math.max(s(420), contentHeight))
+            : Math.min(Math.round(height * 0.6), Math.max(s(260), contentHeight)))
+
+    function submitNew(finalText) {
+        if (TodoController.add(finalText)) {
+            addInput.clear();
+            taskList.positionViewAtEnd();
+        } else {
+            addInput.triggerShake();
+        }
+    }
 
     property real animatedHeight: panelHeight
     Behavior on animatedHeight {
@@ -112,10 +130,10 @@ ShellOverlayWindow {
         visible: container.animProgress > 0.001 && container.width > 0 && container.height > 0
         opacity: container.opacity
         rects: [{ x: container.x, y: container.y, w: container.width, h: container.height, r: [bgCard.topLeftRadius, bgCard.topRightRadius, bgCard.bottomRightRadius, bgCard.bottomLeftRadius] }]
-        filletRadius: container.dynamicCornerRadius
+        filletRadius: todoWindow.bento ? 0 : container.dynamicCornerRadius
         attachTo: todoWindow.barMatchesPanel ? ["bar"] : []
         publishShape: todoWindow.barMatchesPanel
-        edges: todoWindow.barMatchesPanel ? [] : [todoWindow.attachEdge]
+        edges: (todoWindow.barMatchesPanel || todoWindow.bento) ? [] : [todoWindow.attachEdge]
     }
 
     Item {
@@ -184,6 +202,7 @@ ShellOverlayWindow {
                         spacing: todoWindow.s(10)
 
                         Rectangle {
+                            visible: !todoWindow.bento
                             Layout.preferredWidth: todoWindow.s(36)
                             Layout.preferredHeight: todoWindow.s(36)
                             radius: todoWindow.innerRadius
@@ -206,7 +225,7 @@ ShellOverlayWindow {
                                 Layout.fillWidth: true
                                 text: I18n.t("todo.title", "Tasks")
                                 font.family: ThemeBackend.fontFamily
-                                font.pixelSize: todoWindow.s(15)
+                                font.pixelSize: todoWindow.s(todoWindow.bento ? 24 : 15)
                                 font.weight: Font.DemiBold
                                 color: ThemeBackend.text
                                 elide: Text.ElideRight
@@ -221,7 +240,7 @@ ShellOverlayWindow {
                                     return todoWindow.tr("todo.summary_pending", "{count} pending", { count: TodoController.pending });
                                 }
                                 font.family: ThemeBackend.fontFamily
-                                font.pixelSize: todoWindow.s(11)
+                                font.pixelSize: todoWindow.s(todoWindow.bento ? 12 : 11)
                                 color: ThemeBackend.subtext0
                                 elide: Text.ElideRight
                             }
@@ -235,32 +254,102 @@ ShellOverlayWindow {
                             radius: todoWindow.innerRadius
                             onActivated: TodoController.clearDone()
                         }
+
+                        // Bento: the share of tasks done, in big type.
+                        Row {
+                            visible: todoWindow.bento && TodoController.total > 0
+                            Layout.alignment: Qt.AlignVCenter
+
+                            Text {
+                                id: pctText
+                                text: todoWindow.percentDone
+                                font.family: ThemeBackend.fontFamily
+                                font.pixelSize: todoWindow.s(40)
+                                font.weight: Font.DemiBold
+                                color: ThemeBackend.text
+                            }
+                            Text {
+                                anchors.baseline: pctText.baseline
+                                text: "%"
+                                font.family: ThemeBackend.fontFamily
+                                font.pixelSize: todoWindow.s(18)
+                                font.weight: Font.DemiBold
+                                color: ThemeBackend.text
+                            }
+                        }
                     }
 
-                    Input {
-                        id: addInput
-                        focus: true
-                        isWidgetVisible: todoWindow.visible
+                    // Bento: how much of the list is done.
+                    Rectangle {
+                        visible: todoWindow.bento
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: todoWindow.progressHeight
+                        radius: height / 2
+                        color: ThemeBackend.tile
+
+                        Rectangle {
+                            width: parent.width * todoWindow.percentDone / 100
+                            height: parent.height
+                            radius: parent.radius
+                            color: ThemeBackend.active
+                            Behavior on width { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+                        }
+                    }
+
+                    RowLayout {
                         Layout.fillWidth: true
                         Layout.preferredHeight: todoWindow.inputHeight
-                        baseColor: ThemeBackend.surface0
-                        bgOpacity: ThemeBackend.glassActive ? 0.0 : 1.0
-                        accentColor: ThemeBackend.mauve
-                        textColor: ThemeBackend.text
-                        subTextColor: ThemeBackend.subtext0
-                        borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)
-                        cornerRadius: todoWindow.innerRadius
-                        fontPixelSize: todoWindow.s(12)
-                        maximumLength: 1000
-                        leadingIcon: todoWindow.icon(0xF0415)
-                        placeholderText: I18n.t("todo.add_placeholder", "Add a task and press Enter")
+                        spacing: todoWindow.s(8)
 
-                        onAccepted: function(finalText) {
-                            if (TodoController.add(finalText)) {
-                                addInput.clear();
-                                taskList.positionViewAtEnd();
-                            } else {
-                                addInput.triggerShake();
+                        Input {
+                            id: addInput
+                            focus: true
+                            isWidgetVisible: todoWindow.visible
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: todoWindow.inputHeight
+                            baseColor: todoWindow.bento ? ThemeBackend.tile : ThemeBackend.surface0
+                            bgOpacity: ThemeBackend.glassActive ? 0.0 : 1.0
+                            accentColor: ThemeBackend.mauve
+                            textColor: ThemeBackend.text
+                            subTextColor: ThemeBackend.subtext0
+                            borderColor: todoWindow.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface2, 0.6)
+                            cornerRadius: todoWindow.innerRadius
+                            fontPixelSize: todoWindow.s(todoWindow.bento ? 14 : 12)
+                            maximumLength: 1000
+                            leadingIcon: todoWindow.bento ? "" : todoWindow.icon(0xF0415)
+                            placeholderText: I18n.t("todo.add_placeholder", "Add a task and press Enter")
+
+                            onAccepted: function(finalText) { todoWindow.submitNew(finalText); }
+                        }
+
+                        // Bento: a filled button next to the field adds the task too.
+                        Rectangle {
+                            visible: todoWindow.bento
+                            Layout.preferredWidth: todoWindow.inputHeight
+                            Layout.preferredHeight: todoWindow.inputHeight
+                            radius: todoWindow.innerRadius
+                            color: addMa.containsMouse ? Qt.lighter(ThemeBackend.active, 1.08) : ThemeBackend.active
+
+                            Accessible.role: Accessible.Button
+                            Accessible.name: I18n.t("todo.add", "Add task")
+
+                            Text {
+                                anchors.centerIn: parent
+                                text: todoWindow.icon(0xF0415)
+                                font.family: ThemeBackend.iconFont
+                                font.pixelSize: todoWindow.s(20)
+                                color: ThemeBackend.onActive
+                            }
+
+                            MouseArea {
+                                id: addMa
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: {
+                                    todoWindow.submitNew(addInput.text);
+                                    todoWindow.grabInputFocus();
+                                }
                             }
                         }
                     }
@@ -273,7 +362,7 @@ ShellOverlayWindow {
                             id: taskList
                             anchors.fill: parent
                             clip: true
-                            spacing: todoWindow.s(4)
+                            spacing: todoWindow.rowGap
                             boundsBehavior: Flickable.StopAtBounds
                             model: TodoController.visibleItems
                             visible: count > 0
