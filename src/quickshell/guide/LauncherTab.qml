@@ -52,6 +52,8 @@ GuideTab {
 
         SettingsBlob {
             SettingsRow {
+                // Bento opens the launcher in the middle of the screen.
+                visible: !ThemeBackend.bento
                 rootObj: launcherTabRoot.rootObj
                 settingId: "launcher_position"
                 searchKeywords: "launcher position edge side top bottom left right center placement"
@@ -183,6 +185,8 @@ GuideTab {
 
         SettingsBlob {
             SettingsGroup {
+                // Bento lays the apps out as a grid of tiles.
+                visible: !ThemeBackend.bento
                 rootObj: launcherTabRoot.rootObj
                 settingId: "launcher_app_layout"
                 searchKeywords: "launcher apps layout list grid view style icons tiles"

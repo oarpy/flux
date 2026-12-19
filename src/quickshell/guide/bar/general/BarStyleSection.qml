@@ -7,6 +7,8 @@ import "../../../reusables/guide"
 SettingsBlob {
     id: section
     required property var tab
+    // Bento always draws the bar as separate pills.
+    visible: !ThemeBackend.bento
     readonly property var rootObj: tab.rootObj
 
     SettingsGroup {

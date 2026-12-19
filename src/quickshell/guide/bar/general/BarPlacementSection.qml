@@ -79,6 +79,8 @@ SettingsBlob {
 
     SettingsRow {
         id: widthInnerBox
+        // Bento spreads the bar over the whole edge.
+        visible: !ThemeBackend.bento
         rootObj: section.tab.rootObj
         settingId: "bar_width"
         searchKeywords: "bar width height length size percentage span"
