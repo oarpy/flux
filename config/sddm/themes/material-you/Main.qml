@@ -266,7 +266,12 @@ Rectangle {
     }
 
     readonly property real s: Screen.height / 768
-    readonly property real radius: 10 * s
+    // Bento sizes follow the 1440x900 design artboard.
+    readonly property real d: Screen.height / 900
+    // style="bento" in theme.conf.user (sddm_sync.py) lays the greeter out as tiles;
+    // anything else, or no key, keeps the classic layout.
+    readonly property bool bento: typeof config !== "undefined" && String(config.style || "").trim().toLowerCase() === "bento"
+    readonly property real radius: bento ? 16 * d : 10 * s
     property bool isQuickshell: typeof sddm === "undefined" || sddm.hostName === undefined
     property int sessionIndex: (typeof sessionModel !== "undefined" && sessionModel.lastIndex >= 0) ? sessionModel.lastIndex : 0
     property int userIndex: (typeof userModel !== "undefined" && userModel.lastIndex >= 0) ? userModel.lastIndex : 0
@@ -309,7 +314,8 @@ Rectangle {
         }
         if (themeGrabPending) return;
         themeGrabPending = true;
-        let p = themeButton.mapToItem(root, themeButton.width / 2, themeButton.height / 2);
+        let btn = root.bento ? bentoThemeButton : themeButton;
+        let p = btn.mapToItem(root, btn.width / 2, btn.height / 2);
         scene.grabToImage(function(result) {
             root.snapResult = result;
             themeOverlay.source = result.url;
@@ -347,19 +353,29 @@ Rectangle {
     }
 
     readonly property color cText: themeColor("Text", isDark ? "#EEE3FD" : "#3A2656")
-    readonly property color cDark: themeColor("Accent", isDark ? "#CBA6F7" : "#4A2C72")
+    readonly property color cDark: bento ? cBentoActive : themeColor("Accent", isDark ? "#CBA6F7" : "#4A2C72")
     readonly property color cMid: themeColor("AccentSoft", isDark ? "#B392E6" : "#6B4A99")
     readonly property color cSurface: themeColor("SurfaceGlass", isDark ? "#E6201533" : "#EBF3EBFC")
     readonly property color cSurfaceHover: themeColor("SurfaceHigh", isDark ? "#33214F" : "#E4D4F9")
-    readonly property color cField: themeColor("SurfaceHigh", isDark ? "#33214F" : "#E4D4F9")
-    readonly property color cFieldBox: themeColor("SurfaceHighest", isDark ? "#46306C" : "#D6BFF8")
-    readonly property color cSurfaceSolid: themeColor("Surface", isDark ? "#241636" : "#F3EBFC")
+    readonly property color cField: bento ? cBentoGround : themeColor("SurfaceHigh", isDark ? "#33214F" : "#E4D4F9")
+    readonly property color cFieldBox: bento ? cBentoTile : themeColor("SurfaceHighest", isDark ? "#46306C" : "#D6BFF8")
+    readonly property color cSurfaceSolid: bento ? cBentoGround : themeColor("Surface", isDark ? "#241636" : "#F3EBFC")
     readonly property color cOnAccent: themeColor("OnAccent", isDark ? "#1E1233" : "#F3EBFC")
     readonly property color cRed: themeColor("Error", isDark ? "#ff6b7a" : "#ea1821")
     readonly property color cBusy: themeColor("Accent", isDark ? "#CBA6F7" : "#8A67BD")
-    readonly property color cMenu1: themeColor("AccentSoft", isDark ? "#B392E6" : "#6B4A99")
-    readonly property color cMenu2: themeColor("Accent", isDark ? "#CBA6F7" : "#8A67BD")
+    readonly property color cMenu1: bento ? cBentoActive : themeColor("AccentSoft", isDark ? "#B392E6" : "#6B4A99")
+    readonly property color cMenu2: bento ? cBentoActive : themeColor("Accent", isDark ? "#CBA6F7" : "#8A67BD")
     readonly property color cMenuDanger: themeColor("Error", isDark ? "#ff6b7a" : "#ea1821")
+
+    // Bento roles (darkBentoGround, lightBentoTile...), written by sddm_sync.py. Without them they
+    // are derived from the roles above.
+    readonly property color cBentoGround: themeColor("BentoGround", Qt.darker(themeColor("Surface", isDark ? "#241636" : "#F3EBFC"), isDark ? 1.35 : 1.05))
+    readonly property color cBentoTile: themeColor("BentoTile", themeColor("Surface", isDark ? "#241636" : "#F3EBFC"))
+    readonly property color cBentoActive: themeColor("BentoActive", isDark ? themeColor("Accent", "#CBA6F7") : themeColor("Text", "#3A2656"))
+    readonly property color cBentoOnActive: themeColor("BentoOnActive", isDark ? themeColor("OnAccent", "#1E1233") : themeColor("Surface", "#F3EBFC"))
+    readonly property color cBentoSubtext: themeColor("BentoSubtext", Qt.alpha(themeColor("Text", isDark ? "#EEE3FD" : "#3A2656"), 0.7))
+    readonly property color cBentoAccentBlock: themeColor("BentoAccentBlock", themeColor("SurfaceHighest", isDark ? "#46306C" : "#D6BFF8"))
+    readonly property color cBentoBlock2: themeColor("BentoBlock2", themeColor("SurfaceHigh", isDark ? "#33214F" : "#E4D4F9"))
 
     // The wallpaper Flux shows, copied by sddm_sync.py. If it cannot be loaded
     // the theme's own photos are used.
@@ -397,6 +413,8 @@ Rectangle {
     })
 
     function iconSource(name) {
+        if (name === "flux")
+            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='26 3 240 240'><g fill='none' stroke='black' stroke-width='26' stroke-linecap='round' stroke-linejoin='round'><path d='M138 56 H100 C74 56 56 74 56 100 V206'/><path d='M56 142 H118 C160 142 202 118 220 84 C232 60 226 38 208 38 C190 38 182 62 182 100 V176 C182 198 194 208 210 208 C222 208 230 204 236 196'/></g></svg>";
         return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'>" + icons[name] + "</svg>";
     }
 
@@ -473,6 +491,11 @@ Rectangle {
     }
 
     Component.onCompleted: {
+        // Bento moves the password field into the login tile.
+        if (root.bento) {
+            pw.parent = bentoPwSlot;
+            pw.y = 0;
+        }
         fadeAnim.start();
         if (typeof keyboard !== "undefined") keyboard.numLock = true;
     }
@@ -519,6 +542,7 @@ Rectangle {
 
     Column {
         id: mainLayout
+        visible: !root.bento
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.verticalCenter: parent.verticalCenter
         anchors.verticalCenterOffset: -15 * s
@@ -648,8 +672,8 @@ Rectangle {
         Item {
             id: pw
             anchors.horizontalCenter: parent.horizontalCenter
-            width: 380 * s
-            height: 40 * s
+            width: root.bento ? bentoPwSlot.width : 380 * s
+            height: root.bento ? 52 * root.d : 40 * s
 
             property string text: ""
             property bool isRevealed: false
@@ -1277,6 +1301,7 @@ Rectangle {
 
     Item {
         id: powerDock
+        visible: !root.bento
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         anchors.rightMargin: 20 * s
@@ -1398,6 +1423,419 @@ Rectangle {
                 onClicked: {
                     root.powerMenuOpen = !root.powerMenuOpen;
                     if (!root.powerMenuOpen) pw.forceInputFocus();
+                }
+            }
+        }
+    }
+
+    // Bento: a header of tiles, the login tile in the middle and the users at the bottom.
+    Item {
+        id: bentoLayer
+        anchors.fill: parent
+        visible: root.bento
+        opacity: root.ui1
+
+        Rectangle {
+            id: bentoBrand
+            x: 24 * root.d
+            y: 24 * root.d
+            width: brandRow.implicitWidth + 32 * root.d
+            height: 44 * root.d
+            radius: 16 * root.d
+            color: root.cBentoTile
+
+            Row {
+                id: brandRow
+                anchors.centerIn: parent
+                spacing: 10 * root.d
+                Ico {
+                    anchors.verticalCenter: parent.verticalCenter
+                    name: "flux"
+                    tint: root.cText
+                    size: 20 * root.d
+                }
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: "flux"
+                    font.family: root.flexName
+                    font.pixelSize: 15 * root.d
+                    font.weight: Font.DemiBold
+                    color: root.cText
+                }
+            }
+        }
+
+        Rectangle {
+            anchors.horizontalCenter: parent.horizontalCenter
+            y: 24 * root.d
+            width: clockRow.implicitWidth + 36 * root.d
+            height: 44 * root.d
+            radius: 16 * root.d
+            color: root.cBentoTile
+
+            Row {
+                id: clockRow
+                anchors.centerIn: parent
+                spacing: 10 * root.d
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: Qt.formatTime(root.now, "hh:mm")
+                    font.family: root.flexName
+                    font.pixelSize: 15 * root.d
+                    font.weight: Font.DemiBold
+                    color: root.cText
+                }
+                Rectangle {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 4 * root.d
+                    height: width
+                    radius: width / 2
+                    color: root.cText
+                }
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: Qt.formatDate(root.now, "ddd d MMM")
+                    font.family: root.flexName
+                    font.pixelSize: 15 * root.d
+                    font.weight: Font.Medium
+                    color: root.cBentoSubtext
+                }
+            }
+        }
+
+        Row {
+            id: bentoActions
+            anchors.right: parent.right
+            anchors.rightMargin: 24 * root.d
+            y: 24 * root.d
+            spacing: 8 * root.d
+
+            Rectangle {
+                id: bentoThemeButton
+                width: 44 * root.d
+                height: 44 * root.d
+                radius: 14 * root.d
+                color: bentoThemeMa.containsMouse ? root.cSurfaceHover : root.cBentoTile
+                scale: bentoThemeMa.pressed ? 0.94 : 1.0
+                Behavior on color { enabled: !root.themeSwitching; ColorAnimation { duration: 150 } }
+                Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
+
+                Ico {
+                    anchors.centerIn: parent
+                    name: root.isDark ? "sun" : "moon"
+                    tint: root.cText
+                    size: 18 * root.d
+                }
+
+                MouseArea {
+                    id: bentoThemeMa
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: root.toggleTheme()
+                }
+            }
+
+            Rectangle {
+                id: bentoPowerButton
+                width: 44 * root.d
+                height: 44 * root.d
+                radius: 14 * root.d
+                color: root.powerMenuOpen ? root.cBentoActive : (bentoPowerMa.containsMouse ? root.cSurfaceHover : root.cBentoTile)
+                scale: bentoPowerMa.pressed ? 0.94 : 1.0
+                Behavior on color { enabled: !root.themeSwitching; ColorAnimation { duration: 150 } }
+                Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
+
+                Ico {
+                    anchors.centerIn: parent
+                    name: root.powerMenuOpen ? "close" : "power"
+                    tint: root.powerMenuOpen ? root.cBentoOnActive : root.cRed
+                    size: 18 * root.d
+                }
+
+                MouseArea {
+                    id: bentoPowerMa
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        root.powerMenuOpen = !root.powerMenuOpen;
+                        if (!root.powerMenuOpen) pw.forceInputFocus();
+                    }
+                }
+            }
+        }
+
+        Rectangle {
+            id: bentoMenu
+            anchors.right: bentoActions.right
+            anchors.top: bentoActions.bottom
+            anchors.topMargin: 8 * root.d
+            width: 280 * root.d
+            height: root.powerMenuOpen ? bentoMenuCol.implicitHeight + 32 * root.d : 0
+            radius: 24 * root.d
+            clip: true
+            visible: height > 0 || opacity > 0
+            opacity: root.powerMenuOpen ? 1.0 : 0.0
+            color: root.cBentoTile
+            z: 10
+            Behavior on height { NumberAnimation { duration: 340; easing.type: Easing.OutBack; easing.overshoot: 1.15 } }
+            Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+
+            Column {
+                id: bentoMenuCol
+                x: 16 * root.d
+                y: 16 * root.d
+                width: parent.width - 32 * root.d
+                spacing: 8 * root.d
+
+                MenuButton {
+                    width: parent.width
+                    iconName: "sleep"
+                    label: "Suspend"
+                    accent: root.cMenu1
+                    onTriggered: {
+                        root.powerMenuOpen = false;
+                        if (!root.isQuickshell) sddm.suspend();
+                    }
+                }
+                MenuButton {
+                    width: parent.width
+                    iconName: "reboot"
+                    label: "Reboot"
+                    accent: root.cMenu2
+                    onTriggered: {
+                        root.powerMenuOpen = false;
+                        if (!root.isQuickshell) sddm.reboot();
+                    }
+                }
+                MenuButton {
+                    width: parent.width
+                    iconName: "power"
+                    label: "Power off"
+                    accent: root.cMenuDanger
+                    onTriggered: {
+                        root.powerMenuOpen = false;
+                        if (!root.isQuickshell) sddm.powerOff();
+                    }
+                }
+                Text {
+                    width: parent.width
+                    horizontalAlignment: Text.AlignHCenter
+                    text: "Hold a button to confirm"
+                    font.family: root.flexName
+                    font.pixelSize: 12 * root.d
+                    color: root.cBentoSubtext
+                }
+            }
+        }
+
+        Rectangle {
+            id: bentoCard
+            anchors.centerIn: parent
+            width: 440 * root.d
+            height: bentoCardCol.implicitHeight + 64 * root.d
+            radius: 32 * root.d
+            color: root.cBentoTile
+            scale: 0.96 + (0.04 * root.ui1)
+            transform: Translate { y: (1 - root.ui1) * 30 * root.d }
+
+            Column {
+                id: bentoCardCol
+                x: 32 * root.d
+                y: 32 * root.d
+                width: parent.width - 64 * root.d
+                spacing: 20 * root.d
+
+                Column {
+                    width: parent.width
+                    spacing: 12 * root.d
+
+                    Rectangle {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        width: 88 * root.d
+                        height: width
+                        radius: 28 * root.d
+                        color: root.cBentoAccentBlock
+
+                        Text {
+                            anchors.centerIn: parent
+                            text: root.userName().charAt(0).toUpperCase()
+                            font.family: root.flexName
+                            font.pixelSize: 36 * root.d
+                            font.weight: Font.DemiBold
+                            color: root.cText
+                        }
+                    }
+
+                    Column {
+                        width: parent.width
+                        spacing: 2 * root.d
+                        Text {
+                            width: parent.width
+                            horizontalAlignment: Text.AlignHCenter
+                            elide: Text.ElideRight
+                            text: root.userName()
+                            font.family: root.flexName
+                            font.pixelSize: 26 * root.d
+                            font.weight: Font.DemiBold
+                            color: root.cText
+                        }
+                        Text {
+                            width: parent.width
+                            horizontalAlignment: Text.AlignHCenter
+                            elide: Text.ElideRight
+                            readonly property string login: userHelper.currentItem ? userHelper.currentItem.uLogin : ""
+                            visible: login !== "" && login !== root.userName()
+                            text: "@" + login
+                            font.family: root.flexName
+                            font.pixelSize: 13 * root.d
+                            color: root.cBentoSubtext
+                        }
+                    }
+                }
+
+                Column {
+                    width: parent.width
+                    spacing: 6 * root.d
+                    Text {
+                        text: "Password"
+                        font.family: root.flexName
+                        font.pixelSize: 12 * root.d
+                        color: root.cBentoSubtext
+                    }
+                    Item {
+                        id: bentoPwSlot
+                        width: parent.width
+                        height: 52 * root.d
+                    }
+                }
+
+                Column {
+                    width: parent.width
+                    spacing: 6 * root.d
+                    visible: bentoSessions.count > 1
+                    Text {
+                        text: "Session"
+                        font.family: root.flexName
+                        font.pixelSize: 12 * root.d
+                        color: root.cBentoSubtext
+                    }
+                    Rectangle {
+                        width: parent.width
+                        height: bentoSessionGrid.implicitHeight + 8 * root.d
+                        radius: 16 * root.d
+                        color: root.cBentoGround
+
+                        Grid {
+                            id: bentoSessionGrid
+                            x: 4 * root.d
+                            y: 4 * root.d
+                            width: parent.width - 8 * root.d
+                            columns: Math.max(1, Math.min(3, bentoSessions.count))
+                            spacing: 4 * root.d
+
+                            Repeater {
+                                id: bentoSessions
+                                model: typeof sessionModel !== "undefined" ? sessionModel : null
+
+                                Rectangle {
+                                    required property int index
+                                    required property string name
+                                    readonly property bool selected: index === root.sessionIndex
+                                    width: (bentoSessionGrid.width - (bentoSessionGrid.columns - 1) * bentoSessionGrid.spacing) / bentoSessionGrid.columns
+                                    height: 40 * root.d
+                                    radius: 12 * root.d
+                                    color: selected ? root.cBentoActive : (sessionPickMa.containsMouse ? root.cSurfaceHover : "transparent")
+                                    Behavior on color { enabled: !root.themeSwitching; ColorAnimation { duration: 150 } }
+
+                                    Text {
+                                        anchors.fill: parent
+                                        anchors.leftMargin: 8 * root.d
+                                        anchors.rightMargin: 8 * root.d
+                                        horizontalAlignment: Text.AlignHCenter
+                                        verticalAlignment: Text.AlignVCenter
+                                        elide: Text.ElideRight
+                                        text: parent.name
+                                        font.family: root.flexName
+                                        font.pixelSize: 13 * root.d
+                                        font.weight: parent.selected ? Font.DemiBold : Font.Medium
+                                        color: parent.selected ? root.cBentoOnActive : root.cText
+                                    }
+
+                                    MouseArea {
+                                        id: sessionPickMa
+                                        anchors.fill: parent
+                                        hoverEnabled: true
+                                        cursorShape: Qt.PointingHandCursor
+                                        onClicked: {
+                                            root.sessionIndex = parent.index;
+                                            pw.forceInputFocus();
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        Row {
+            anchors.left: parent.left
+            anchors.leftMargin: 24 * root.d
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: 24 * root.d
+            spacing: 8 * root.d
+            visible: bentoUsers.count > 1
+
+            Repeater {
+                id: bentoUsers
+                model: typeof userModel !== "undefined" ? userModel : null
+
+                Rectangle {
+                    id: userPick
+                    required property int index
+                    required property string name
+                    required property string realName
+                    readonly property bool selected: index === root.userIndex
+                    width: userPickRow.implicitWidth + 28 * root.d
+                    height: 44 * root.d
+                    radius: 14 * root.d
+                    color: selected ? root.cBentoTile : (userPickMa.containsMouse ? Qt.alpha(root.cBentoTile, 0.6) : "transparent")
+                    Behavior on color { enabled: !root.themeSwitching; ColorAnimation { duration: 150 } }
+
+                    Row {
+                        id: userPickRow
+                        anchors.centerIn: parent
+                        spacing: 8 * root.d
+                        Rectangle {
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: 26 * root.d
+                            height: width
+                            radius: 9 * root.d
+                            color: userPick.selected ? root.cBentoAccentBlock : root.cBentoBlock2
+                        }
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: userPick.realName !== "" ? userPick.realName : userPick.name
+                            font.family: root.flexName
+                            font.pixelSize: 13 * root.d
+                            font.weight: Font.Medium
+                            color: root.cText
+                        }
+                    }
+
+                    MouseArea {
+                        id: userPickMa
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: {
+                            root.userIndex = userPick.index;
+                            pw.forceInputFocus();
+                        }
+                    }
                 }
             }
         }

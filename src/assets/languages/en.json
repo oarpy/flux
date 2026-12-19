@@ -1958,7 +1958,8 @@
     "power": {
       "suspend": "Suspend",
       "reboot": "Reboot",
-      "power_off": "Power off"
+      "power_off": "Power off",
+      "hold_hint": "Hold a button to confirm"
     },
     "default_user": "User",
     "unknown": "Unknown",

@@ -1959,7 +1959,8 @@
     "power": {
       "suspend": "Suspender",
       "reboot": "Reiniciar",
-      "power_off": "Apagar"
+      "power_off": "Apagar",
+      "hold_hint": "Mantené apretado un botón para confirmar"
     },
     "default_user": "Usuario",
     "unknown": "Desconocido",

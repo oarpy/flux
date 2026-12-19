@@ -351,7 +351,9 @@ GuideTab {
     }
 
     function updateStyleSetting(val) {
-        themeCfg.set("style", val === "bento" ? "bento" : "classic");
+        let style = val === "bento" ? "bento" : "classic";
+        themeCfg.set("style", style);
+        Matugen.sddmSyncStyle(style);
     }
 
     function updateChristmasDecorationsSetting(val) {

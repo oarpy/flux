@@ -10,3 +10,4 @@ LockKeyboardElement 1.0 LockKeyboardElement.qml
 LockBatteryElement 1.0 LockBatteryElement.qml
 LockNotificationsElement 1.0 LockNotificationsElement.qml
 LockNotificationsChristmasDecor 1.0 LockNotificationsChristmasDecor.qml
+LockBentoChip 1.0 LockBentoChip.qml

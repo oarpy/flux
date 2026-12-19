@@ -30,6 +30,7 @@ Item {
 
     ClickButton {
         anchors.fill: parent
+        visible: !ThemeBackend.bento
         cornerRadius: ThemeBackend.borderRadius
         horizontalPadding: Scaler.s(16)
         buttonIcon: "󰌾"
@@ -44,6 +45,18 @@ Item {
                     : Qt.rgba(Festive.red.r, Festive.red.g, Festive.red.b, 0.16))
                 : Qt.lighter(ThemeBackend.surface0, 1.28))
         textColor: el.failed ? (Festive.decorations ? Festive.red : ThemeBackend.red) : ThemeBackend.text
+        onClicked: if (el.ctx) el.ctx.restoreFocus()
+    }
+
+    LockBentoChip {
+        anchors.fill: parent
+        visible: ThemeBackend.bento
+        plain: el.plain
+        icon: "󰌾"
+        label: el.statusText
+        chipColor: el.failed ? ThemeBackend.red : ThemeBackend.block2
+        iconColor: el.failed ? ThemeBackend.onActive : ThemeBackend.text
+        textColor: el.failed ? ThemeBackend.red : ThemeBackend.text
         onClicked: if (el.ctx) el.ctx.restoreFocus()
     }
 

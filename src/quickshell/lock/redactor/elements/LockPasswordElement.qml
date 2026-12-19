@@ -15,8 +15,9 @@ Item {
     readonly property bool christmasRunning: Festive.decorations && el.visible
     readonly property color baseSurface: Festive.decorations
         ? Qt.tint(Qt.lighter(ThemeBackend.surface0, 1.28), Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.16))
-        : Qt.lighter(ThemeBackend.surface0, 1.28)
-    readonly property color fieldColor: el.glass
+        : (ThemeBackend.bento ? ThemeBackend.tile : Qt.lighter(ThemeBackend.surface0, 1.28))
+    // Bento has no glass: both variants are an opaque tile.
+    readonly property color fieldColor: el.glass && !ThemeBackend.bento
         ? Qt.alpha(el.baseSurface, 0.45)
         : el.baseSurface
 
@@ -39,7 +40,7 @@ Item {
         anchors.fill: parent
         lockBoxColor: Festive.decorations
             ? Qt.tint(Qt.lighter(ThemeBackend.surface0, 1.55), Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.2))
-            : Qt.lighter(ThemeBackend.surface0, 1.55)
+            : (ThemeBackend.bento ? ThemeBackend.ground : Qt.lighter(ThemeBackend.surface0, 1.55))
         baseColor: el.fieldColor
         hoverColor: el.fieldColor
         focusColor: el.fieldColor

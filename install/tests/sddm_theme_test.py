@@ -29,6 +29,12 @@ class ThemeTest(unittest.TestCase):
     def test_colours_are_validated(self):
         self.assertIn("^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$", self.qml)
 
+    def test_bento_follows_the_style_key(self):
+        self.assertIn('String(config.style || "").trim().toLowerCase() === "bento"', self.qml)
+        for role in ("BentoGround", "BentoTile", "BentoActive", "BentoOnActive", "BentoSubtext",
+                     "BentoAccentBlock", "BentoBlock2"):
+            self.assertIn(f'themeColor("{role}"', self.qml, role)
+
     def test_background_comes_from_config_with_fallback(self):
         self.assertIn("config.background", self.qml)
         self.assertIn('"bg_dark.jpg"', self.qml)

@@ -34,7 +34,7 @@ Item {
             color: Qt.rgba(0, 0, 0, 0.14 * LockLayoutStore.panelOpacity)
             opacity: mainDashboardShell.opacity
             scale: mainDashboardShell.scale
-            visible: mainDashboardShell.visible
+            visible: mainDashboardShell.visible && !ThemeBackend.bento
             transform: Scale {
                 origin.x: mainDashboardShell.width / 2
                 origin.y: mainDashboardShell.height / 2
@@ -49,8 +49,9 @@ Item {
             y: dashboard.panelTop + (screenRoot.inputActive ? 0 : screenRoot.s(90))
             width: dashboard.shellWidth
             height: LockLayoutStore.panelH
-            radius: ThemeBackend.borderRadius * 1.5
-            color: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * LockLayoutStore.panelOpacity)
+            // Bento: the panel is the ground, so the widgets' own tiles stand out on it.
+            radius: ThemeBackend.bento ? screenRoot.s(32) : ThemeBackend.borderRadius * 1.5
+            color: Qt.alpha(ThemeBackend.bento ? ThemeBackend.ground : ThemeBackend.surface0, ThemeBackend.elementOpacity * LockLayoutStore.panelOpacity)
             clip: true
 
             opacity: screenRoot.centerReveal

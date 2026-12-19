@@ -95,8 +95,8 @@ Item {
         height: LockLayoutStore.panelH
         x: stage.panelLeft
         y: stage.panelTop
-        radius: ThemeBackend.borderRadius * 1.5
-        color: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * LockLayoutStore.panelOpacity)
+        radius: ThemeBackend.bento ? Scaler.s(32) : ThemeBackend.borderRadius * 1.5
+        color: Qt.alpha(ThemeBackend.bento ? ThemeBackend.ground : ThemeBackend.surface0, ThemeBackend.elementOpacity * LockLayoutStore.panelOpacity)
 
         MouseArea {
             id: moveMa

@@ -355,14 +355,22 @@ Item {
     // folder was never set up.
     property var _pendingSddmSync: null
 
-    function sddmSync(imagePath, mode) {
+    // A new interface style changes no palette: send the current wallpaper again with it.
+    function sddmSyncStyle(style) {
+        let themeConfig = Config.peekSetting("theme", {});
+        root.sddmSync(Caching.getCacheDir("wallpaper") + "/current_wallpaper.png",
+            root._lastGeneratedMode || themeConfig.mode || "dark", style);
+    }
+
+    // The interface style goes along, so the greeter draws Bento or Classic like the shell.
+    function sddmSync(imagePath, mode, style) {
         if (!imagePath) return;
-        let req = { image: imagePath, mode: mode || "dark" };
+        let req = { image: imagePath, mode: mode || "dark", style: style || ThemeBackend.uiStyle };
         if (sddmSyncProcess.running) {
             root._pendingSddmSync = req;
             return;
         }
-        sddmSyncProcess.command = ["python3", root.sddmSyncScriptPath, req.image, root.palettePath, req.mode];
+        sddmSyncProcess.command = ["python3", root.sddmSyncScriptPath, req.image, root.palettePath, req.mode, req.style];
         sddmSyncProcess.running = true;
     }
 
@@ -373,7 +381,7 @@ Item {
             if (root._pendingSddmSync) {
                 let req = root._pendingSddmSync;
                 root._pendingSddmSync = null;
-                root.sddmSync(req.image, req.mode);
+                root.sddmSync(req.image, req.mode, req.style);
             }
         }
     }

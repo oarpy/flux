@@ -44,6 +44,11 @@ def matugen_palette():
             "surface_container_highest": entry("#36343b", "#e6e0e9"),
             "on_primary": entry("#381e72", "#ffffff"),
             "error": entry("#f2b8b5", "#b3261e"),
+            "surface_container_lowest": entry("#0f0d13", "#ffffff"),
+            "surface": entry("#141218", "#fef7ff"),
+            "on_surface_variant": entry("#cac4d0", "#49454f"),
+            "primary_container": entry("#4f378b", "#eaddff"),
+            "secondary_container": entry("#4a4458", "#e8def8"),
         },
     }
 
@@ -109,6 +114,34 @@ class RolesTest(Base):
         self.assertIsNone(self.mod.palette_roles(pal, "dark"))
 
 
+class StyleTest(Base):
+    def test_bento_roles_follow_theme_backend(self):
+        dark = self.mod.bento_roles(matugen_palette(), "dark")
+        light = self.mod.bento_roles(matugen_palette(), "light")
+        # The darker surface is the ground; dark mode marks active things with the primary, light with ink.
+        self.assertEqual(dark["Ground"], "#0f0d13")
+        self.assertEqual(dark["Tile"], "#211f26")
+        self.assertEqual(dark["Active"], "#d0bcff")
+        self.assertEqual(light["Ground"], "#f3edf7")
+        self.assertEqual(light["Tile"], "#ffffff")
+        self.assertEqual(light["Active"], "#1d1a22")
+        self.assertEqual(light["OnActive"], "#fef7ff")
+
+    def test_bento_roles_are_optional(self):
+        self.assertIsNone(self.mod.bento_roles(static_palette(), "dark"))
+        self.assertIsNotNone(self.mod.palette_roles(static_palette(), "dark"))
+
+    def test_read_style(self):
+        settings = self.tmp / "settings.json"
+        self.assertEqual(self.mod.read_style(settings), "classic")
+        settings.write_text(json.dumps({"theme": {"style": "bento"}}))
+        self.assertEqual(self.mod.read_style(settings), "bento")
+        settings.write_text(json.dumps({"theme": {"style": "fancy"}}))
+        self.assertEqual(self.mod.read_style(settings), "classic")
+        settings.write_text("{not json")
+        self.assertEqual(self.mod.read_style(settings), "classic")
+
+
 class SyncTest(Base):
     def test_sync_writes_conf_and_background(self):
         self.assertTrue(self.mod.sync(self.image, self.palette, "light", self.target))
@@ -119,10 +152,26 @@ class SyncTest(Base):
         self.assertIn('darkAccent="#d0bcff"\n', conf)
         self.assertIn('lightAccent="#6750a4"\n', conf)
         self.assertIn('darkSurfaceGlass="#E6211f26"\n', conf)
+        self.assertIn('style="classic"\n', conf)
+        self.assertIn('darkBentoGround="#0f0d13"\n', conf)
+        self.assertIn('lightBentoActive="#1d1a22"\n', conf)
         bg = self.target / "background.jpg"
         self.assertTrue(bg.is_file() and bg.stat().st_size > 0)
         self.assertEqual(oct(bg.stat().st_mode & 0o777), "0o644")
         self.assertEqual(oct((self.target / "theme.conf.user").stat().st_mode & 0o777), "0o644")
+
+    def test_sync_writes_style(self):
+        self.mod.sync(self.image, self.palette, "dark", self.target, "bento")
+        self.assertIn('style="bento"\n', (self.target / "theme.conf.user").read_text())
+        self.mod.sync(self.image, self.palette, "dark", self.target, "other")
+        self.assertIn('style="classic"\n', (self.target / "theme.conf.user").read_text())
+
+    def test_static_palette_syncs_without_bento_roles(self):
+        self.palette.write_text(json.dumps(static_palette()))
+        self.assertTrue(self.mod.sync(self.image, self.palette, "dark", self.target, "bento"))
+        conf = (self.target / "theme.conf.user").read_text()
+        self.assertIn('style="bento"\n', conf)
+        self.assertNotIn("Bento", conf)
 
     def test_unknown_mode_is_dark(self):
         self.mod.sync(self.image, self.palette, "auto", self.target)
@@ -171,7 +220,7 @@ class SyncTest(Base):
 
 class CliTest(Base):
     def run_cli(self, *args):
-        env = dict(os.environ, FLUX_SDDM_DIR=str(self.target))
+        env = dict(os.environ, FLUX_SDDM_DIR=str(self.target), QS_SETTINGS=str(self.tmp / "settings.json"))
         return subprocess.run([sys.executable, str(SCRIPT), *args], env=env, capture_output=True, text=True)
 
     def test_cli_syncs_into_flux_sddm_dir(self):
@@ -184,6 +233,16 @@ class CliTest(Base):
         proc = self.run_cli(str(self.image), str(self.palette), "dark")
         self.assertEqual(proc.returncode, 0)
         self.assertFalse((self.target / "theme.conf.user").exists())
+
+    def test_cli_reads_style_from_settings(self):
+        (self.tmp / "settings.json").write_text(json.dumps({"theme": {"style": "bento"}}))
+        self.run_cli(str(self.image), str(self.palette), "dark")
+        self.assertIn('style="bento"\n', (self.target / "theme.conf.user").read_text())
+
+    def test_cli_style_argument_wins(self):
+        (self.tmp / "settings.json").write_text(json.dumps({"theme": {"style": "bento"}}))
+        self.run_cli(str(self.image), str(self.palette), "dark", "classic")
+        self.assertIn('style="classic"\n', (self.target / "theme.conf.user").read_text())
 
     def test_cli_usage(self):
         self.assertEqual(self.run_cli("only-one").returncode, 2)
