@@ -2314,6 +2314,22 @@
       "system_name": "Sistema",
       "hibernate_error_title": "Hibernación no disponible",
       "hibernate_error_body": "La hibernación no está disponible en este sistema. Revisa la configuración de swap."
+    },
+    "quick": {
+      "nightlight": "Luz nocturna",
+      "caffeine": "Cafeína",
+      "wifi": "Wi-Fi",
+      "bluetooth": "Bluetooth",
+      "airplane": "Modo avión",
+      "on": "Encendido",
+      "off": "Apagado"
+    },
+    "power": {
+      "lock": "Bloquear",
+      "sleep": "Suspender",
+      "hibernate": "Hibernar",
+      "reboot": "Reiniciar",
+      "poweroff": "Apagar"
     }
   },
   "volumepopup": {

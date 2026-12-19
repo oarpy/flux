@@ -9,8 +9,9 @@ RowLayout {
     required property var panel
 
     Layout.fillWidth: true
-    Layout.preferredHeight: panel.s(73)
-    Layout.maximumHeight: panel.s(73)
+    // Bento adds a label under each icon.
+    Layout.preferredHeight: panel.s(ThemeBackend.bento ? 76 : 73)
+    Layout.maximumHeight: panel.s(ThemeBackend.bento ? 76 : 73)
     spacing: panel.s(6)
 
     Repeater {
@@ -30,6 +31,8 @@ RowLayout {
             clip: !capsuleGlass.active
 
             property bool isHibernate: cmd === "hibernate"
+            readonly property bool bentoPowerOff: ThemeBackend.bento && cmd === "poweroff"
+            readonly property real iconShift: ThemeBackend.bento ? -panel.s(9) : 0
             property bool isDisabled: isHibernate && !panel.canHibernate
             property bool isDanger: danger
             property bool showError: false
@@ -41,7 +44,9 @@ RowLayout {
                 Translate { x: (panel.isLeftAnchored ? -panel.rowSlideDistance : panel.rowSlideDistance) * (1.0 - panel.introActions) }
             ]
 
-            color: capsuleGlass.active ? "transparent" : ThemeBackend.faded((actionMa.containsMouse && !isDisabled) ? ThemeBackend.surface1 : Qt.darker(ThemeBackend.surface0, 1.04))
+            color: capsuleGlass.active ? "transparent"
+                : (bentoPowerOff ? (actionMa.containsMouse ? Qt.lighter(ThemeBackend.red, 1.1) : ThemeBackend.red)
+                : ThemeBackend.faded((actionMa.containsMouse && !isDisabled) ? ThemeBackend.surface1 : Qt.darker(ThemeBackend.surface0, 1.04)))
 
             GlassFill {
                 id: capsuleGlass
@@ -193,14 +198,30 @@ RowLayout {
 
             Text {
                 anchors.centerIn: parent
+                anchors.verticalCenterOffset: actionCapsule.iconShift
                 font.family: ThemeBackend.iconFont
                 font.pixelSize: panel.s(19)
-                color: isDisabled ? ThemeBackend.surface2 : (actionMa.containsMouse ? ThemeBackend.text : ThemeBackend.subtext0)
+                color: actionCapsule.bentoPowerOff ? ThemeBackend.crust : (isDisabled ? ThemeBackend.surface2 : (actionMa.containsMouse ? ThemeBackend.text : ThemeBackend.subtext0))
                 text: icon
                 Behavior on color {
                     enabled: panel.visible
                     ColorAnimation { duration: 150 }
                 }
+            }
+
+            Text {
+                visible: ThemeBackend.bento
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.top: parent.verticalCenter
+                anchors.topMargin: panel.s(6)
+                width: parent.width - panel.s(8)
+                horizontalAlignment: Text.AlignHCenter
+                elide: Text.ElideRight
+                text: I18n.t("syspanel.power." + cmd, cmd)
+                font.family: ThemeBackend.fontFamily
+                font.pixelSize: panel.s(11)
+                font.weight: Font.DemiBold
+                color: actionCapsule.bentoPowerOff ? ThemeBackend.crust : (isDisabled ? ThemeBackend.surface2 : ThemeBackend.text)
             }
 
             Loader {
@@ -217,6 +238,7 @@ RowLayout {
 
                         Text {
                             anchors.centerIn: parent
+                            anchors.verticalCenterOffset: actionCapsule.iconShift
                             font.family: ThemeBackend.iconFont
                             font.pixelSize: panel.s(19)
                             color: capsuleGlass.active ? ThemeBackend.text : ThemeBackend.crust

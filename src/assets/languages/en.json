@@ -2313,6 +2313,22 @@
       "system_name": "System",
       "hibernate_error_title": "Hibernation unavailable",
       "hibernate_error_body": "Hibernation is unavailable on this system. Please check your swap configuration."
+    },
+    "quick": {
+      "nightlight": "Night light",
+      "caffeine": "Caffeine",
+      "wifi": "Wi-Fi",
+      "bluetooth": "Bluetooth",
+      "airplane": "Airplane mode",
+      "on": "On",
+      "off": "Off"
+    },
+    "power": {
+      "lock": "Lock",
+      "sleep": "Sleep",
+      "hibernate": "Hibernate",
+      "reboot": "Restart",
+      "poweroff": "Power off"
     }
   },
   "volumepopup": {

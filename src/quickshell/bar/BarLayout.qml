@@ -267,7 +267,7 @@ Item {
         return w.effectiveTargetLength || 0;
     }
 
-    property real gap: barWindow ? barWindow.s(2) : 2
+    property real gap: barWindow ? barWindow.s(ThemeBackend.bento ? 8 : 2) : 2
     property real groupGap: barWindow ? -barWindow.s(4) : -4
     property real gap8: barWindow ? barWindow.s(10) : 10
     property real groupPad: (!isSolid || distinctPills) ? (barWindow ? barWindow.s(4) : 4) : 0
@@ -664,7 +664,7 @@ Item {
 
             color: (groupGlass.active || (ThemeBackend.liquidGlass && groupBlur.active)) ? "transparent" : ((contentWrapper.isSolid && contentWrapper.distinctPills)
                 ? Qt.alpha(Qt.darker(ThemeBackend.surface0, 1.15), (barWindow && barWindow.barOpacity !== undefined) ? barWindow.barOpacity : 1.0)
-                : Qt.alpha(ThemeBackend.base, (barWindow && barWindow.barOpacity !== undefined) ? barWindow.barOpacity : 1.0))
+                : (ThemeBackend.bento ? ThemeBackend.accentBlock : Qt.alpha(ThemeBackend.base, (barWindow && barWindow.barOpacity !== undefined) ? barWindow.barOpacity : 1.0)))
             radius: ThemeBackend.borderRadius
             property Item blurSurface: groupBlur
 
