@@ -26,7 +26,7 @@ Item {
             opacity: root.audioIntroBalance
             transform: Translate { y: root.s(14) * (1 - root.audioIntroBalance) }
             radius: ThemeBackend.borderRadius
-            color: balanceCardGlass.active ? "transparent" : Qt.alpha(ThemeBackend.surface0 || "#313244", ThemeBackend.elementOpacity)
+            color: balanceCardGlass.active ? "transparent" : Qt.alpha(ThemeBackend.bento ? ThemeBackend.ground : (ThemeBackend.surface0 || "#313244"), ThemeBackend.elementOpacity)
 
             GlassFill {
                 id: balanceCardGlass
@@ -244,7 +244,7 @@ Item {
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
                     rootObj: root
-                    baseColor: Qt.alpha(ThemeBackend.surface0 || "#313244", ThemeBackend.elementOpacity)
+                    baseColor: Qt.alpha(ThemeBackend.bento ? ThemeBackend.ground : (ThemeBackend.surface0 || "#313244"), ThemeBackend.elementOpacity)
                     title: modelData.label
                     titlePixelSize: 12
                     titleBold: true
@@ -263,7 +263,7 @@ Item {
                         baseColor: Festive.decorations
                             ? Qt.alpha(Qt.darker(Festive.red, 1.7), ThemeBackend.elementOpacity)
                             : Qt.alpha(ThemeBackend.surface2 || "#585b70", ThemeBackend.elementOpacity)
-                        handleColor: Festive.decorations ? Festive.cream : (ThemeBackend.base || "#1e1e2e")
+                        handleColor: Festive.decorations ? Festive.cream : (ThemeBackend.bento ? ThemeBackend.onActive : (ThemeBackend.base || "#1e1e2e"))
                         handleOffColor: Festive.decorations ? Festive.cream : (ThemeBackend.text || "#cdd6f4")
                         onToggled: checked => root.setAudioFlag(modelData.key, checked)
 
@@ -283,7 +283,7 @@ Item {
             rootObj: root
             opacity: root.audioIntroDynamics
             transform: Translate { y: root.s(14) * (1 - root.audioIntroDynamics) }
-            baseColor: Qt.alpha(ThemeBackend.surface0 || "#313244", ThemeBackend.elementOpacity)
+            baseColor: Qt.alpha(ThemeBackend.bento ? ThemeBackend.ground : (ThemeBackend.surface0 || "#313244"), ThemeBackend.elementOpacity)
             title: typeof I18n !== "undefined" ? I18n.t("music.audio.dynamic_range", "Dynamic range") : "Dynamic range"
             titlePixelSize: 12
             titleBold: true
@@ -305,7 +305,7 @@ Item {
                 accentColor: Festive.decorations ? Festive.green : (ThemeBackend.mauve || "#cba6f7")
                 baseColor: Qt.alpha(ThemeBackend.surface2 || "#585b70", ThemeBackend.elementOpacity)
                 textColor: ThemeBackend.subtext0 || "#a6adc8"
-                activeTextColor: Festive.decorations ? Festive.cream : (ThemeBackend.base || "#1e1e2e")
+                activeTextColor: Festive.decorations ? Festive.cream : (ThemeBackend.bento ? ThemeBackend.onActive : (ThemeBackend.base || "#1e1e2e"))
                 cornerRadius: ThemeBackend.borderRadius
                 fontPixelSize: root.s(10.5)
                 minFontPixelSize: root.s(7)

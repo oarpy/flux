@@ -108,7 +108,7 @@ BarModuleCard {
         rootObj: card.rootObj
         settingId: "bar_timedate_show_date"
         searchKeywords: "bar clock time date calendar day month show"
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
         icon: "󰃭"
         title: I18n.t("guide.bar.timedate.show_date.title", "Show date")
         description: I18n.t("guide.bar.timedate.show_date.desc", "Display the date text alongside the clock")

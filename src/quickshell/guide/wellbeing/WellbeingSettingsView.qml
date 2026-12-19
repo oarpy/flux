@@ -80,7 +80,7 @@ GuideScrollView {
         stepSize: 15
         decimals: 0
         suffix: " min"
-        baseColor: ThemeBackend.surface0
+        baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
         accentColor: ThemeBackend.mauve
         buttonColor: ThemeBackend.surface1
         buttonTextColor: ThemeBackend.text

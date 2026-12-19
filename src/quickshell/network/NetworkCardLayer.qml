@@ -221,48 +221,12 @@ Item {
                     }
                 } else if (currentIsInfoNode && currentCmd) {
                     if (currentCmd.indexOf("BT_FORGET_") === 0) {
-                        let macToForget = currentCmd.substring(10);
-                        window.withBtOpLock(macToForget, function() {
-                            let devList = window.getBtDevicesList();
-                            let devToForget = null;
-                            for (let i = 0; i < devList.length; i++) {
-                                if (devList[i] && devList[i].address === macToForget) { devToForget = devList[i]; break; }
-                            }
-                            if (!devToForget) return;
-
-                            let map = Object.assign({}, window.btDeviceMap);
-                            delete map[macToForget];
-                            window.btDeviceMap = map;
-
-                            let bt = window.busyTasks; delete bt[macToForget]; window.busyTasks = Object.assign({}, bt);
-                            let dd = window.disconnectingDevices; delete dd[macToForget]; window.disconnectingDevices = Object.assign({}, dd);
-                            if (window.connectingId === macToForget) window.connectingId = "";
-                            if (window.failedId === macToForget) window.failedId = "";
-
-                            devToForget.forget();
-                            window.requestBtRebuild();
-                        });
+                        window.forgetBtDevice(currentCmd.substring(10));
                     } else {
                         AppMatcher.execDetached(["sh", "-c", currentCmd]);
                     }
                 } else {
-                    let sec = typeof security !== "undefined" && security ? security.trim().toLowerCase() : "";
-                    let isSecure = sec !== "" && sec !== "open" && sec !== "owe" && sec !== "--" && sec !== "none";
-                    let isSaved = false;
-                    if (window.wifiDevice && window.wifiDevice.networks) {
-                        let nets = window.wifiDevice.networks.values;
-                        for (let i = 0; i < nets.length; i++) {
-                            let n = nets[i];
-                            if (n && n.name === currentSsid && n.known) { isSaved = true; break; }
-                        }
-                    }
-
-                    if (window.activeMode === "wifi" && isSecure && !isSaved) {
-                        window.pendingWifiSsid = currentSsid;
-                        window.pendingWifiId = itemId;
-                    } else {
-                        window.connectDevice(window.activeMode, itemId, window.activeMode === "wifi" ? currentSsid : (window.activeMode === "eth" ? itemId : currentMac), "");
-                    }
+                    window.activateNetwork(itemId, currentSsid, currentMac, typeof security !== "undefined" ? security : "");
                 }
             }
 

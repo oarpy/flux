@@ -9,6 +9,7 @@ import "../../../reusables"
 import "../../../reusables/inputs"
 import "../../../"
 import "../christmas"
+import "../bento"
 import "../../../bar/faces/christmas"
 
 Item {
@@ -87,8 +88,8 @@ Item {
     Rectangle {
         id: bgContainer
         anchors.fill: parent
-        color: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * root.surfaceOpacity)
-        radius: ThemeBackend.borderRadius
+        color: ThemeBackend.bento ? BentoWidget.fill("tile", root.surfaceOpacity) : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * root.surfaceOpacity)
+        radius: ThemeBackend.bento ? BentoWidget.radius(width, height) : ThemeBackend.borderRadius
 
         WallpaperBlur {
             z: -1
@@ -158,8 +159,9 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 width: root.showArt ? Math.min(200, root.height - root.dynMargin * 2) : 0
                 height: width
-                radius: ThemeBackend.borderRadius
-                color: Qt.alpha(ThemeBackend.surface1, ThemeBackend.elementOpacity)
+                // Bento: the cover sits on a colored chip.
+                radius: ThemeBackend.bento ? Math.max(8, width * 0.17) : ThemeBackend.borderRadius
+                color: ThemeBackend.bento ? ThemeBackend.block3 : Qt.alpha(ThemeBackend.surface1, ThemeBackend.elementOpacity)
                 visible: root.showArt
 
                 Text {
@@ -167,7 +169,7 @@ Item {
                     text: "󰎈"
                     font.family: ThemeBackend.fontFamily
                     font.pixelSize: parent.width * 0.35
-                    color: ThemeBackend.subtext0
+                    color: ThemeBackend.bento ? ThemeBackend.text : ThemeBackend.subtext0
                     visible: !root.isMediaActive || !MprisController.artUrl
                 }
 
@@ -314,9 +316,9 @@ Item {
                             cornerRadius: Math.max(4, root.btnSize * 0.2)
                             buttonIcon: (root.isMediaActive && MprisController.isPlaying) ? "󰏤" : "󰐊"
                             iconFontSize: root.iconSize
-                            accentColor: Festive.decorations ? Qt.tint(ThemeBackend.surface1, Qt.rgba(Festive.red.r, Festive.red.g, Festive.red.b, 0.35)) : ThemeBackend.surface1
+                            accentColor: Festive.decorations ? Qt.tint(ThemeBackend.surface1, Qt.rgba(Festive.red.r, Festive.red.g, Festive.red.b, 0.35)) : (ThemeBackend.bento ? ThemeBackend.active : ThemeBackend.surface1)
                             bgOpacity: ThemeBackend.liquidGlass ? 1.0 : ThemeBackend.elementOpacity
-                            textColor: Festive.decorations ? (isHoveredOrHighlighted ? Festive.gold : ((root.isMediaActive && MprisController.isPlaying) ? Festive.gold : Festive.snow)) : (isHoveredOrHighlighted ? ThemeBackend.green : ThemeBackend.text)
+                            textColor: Festive.decorations ? (isHoveredOrHighlighted ? Festive.gold : ((root.isMediaActive && MprisController.isPlaying) ? Festive.gold : Festive.snow)) : (ThemeBackend.bento ? ThemeBackend.onActive : (isHoveredOrHighlighted ? ThemeBackend.green : ThemeBackend.text))
                             onClicked: if (root.player && root.player.canTogglePlaying) root.player.togglePlaying()
                         }
 

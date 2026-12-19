@@ -143,7 +143,7 @@ GuideTab {
         anchors.rightMargin: rootObj.s(8)
         implicitHeight: typeChips.implicitHeight + rootObj.s(16)
         radius: ThemeBackend.borderRadius
-        color: ThemeBackend.liquidGlass ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.4)
+        color: ThemeBackend.liquidGlass ? "transparent" : (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4))
         clip: true
 
         GlassFill {

@@ -65,7 +65,7 @@ Quick utility actions:
 `configDir/user` is yours: Flux ships it empty, loads it after everything else, and never replaces it, not even on **Reinstall**. Put window rules, apps to start at login and any other setting of your own there instead of editing Flux's files, which a reinstall resets. Shortcuts go in [Settings → Keybindings](/configure/keybindings). Installs from before this file get it, and the line that loads it, with their next update; a main config that is a link to your dotfiles is left alone, so add the line there yourself.
 
 ```
-for_window [app_id="^kitty$"] floating enable, resize set 1344 972, move position center
+for_window [app_id="^mpv$"] floating enable, resize set width 60 ppt height 60 ppt, move position center
 
 exec teams-for-linux
 ```

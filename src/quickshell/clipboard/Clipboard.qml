@@ -57,7 +57,10 @@ ShellOverlayWindow {
 
     readonly property string barPosition: SurfaceRegistry.barPosition
 
+    // Bento shows the clipboard as a floating card in the middle of the screen.
+    readonly property bool bento: ThemeBackend.bento
     readonly property string attachEdge: {
+        if (bento) return "center";
         if (barPosition === "bottom") return "top";
         if (barPosition === "left") return "right";
         if (barPosition === "right") return "left";
@@ -73,13 +76,20 @@ ShellOverlayWindow {
     property real cornerRadius: ThemeBackend.borderRadius <= 16 ? ThemeBackend.borderRadius * 2 : Math.min(32, 32 - 16 * Math.exp(-(ThemeBackend.borderRadius - 16) / 12))
     property real outerCornerRadius: cornerRadius
 
-    property real baseLauncherWidth: isSideAttached ? Math.round(s(460) / 1.1) : Math.round(s(680) / 1.15)
+    property real baseLauncherWidth: bento ? s(500) : (isSideAttached ? Math.round(s(460) / 1.1) : Math.round(s(680) / 1.15))
     property int maxVisibleClips: isSideAttached ? 7 : 6
+
+    readonly property real contentPad: bento ? s(18) : s(14)
+    readonly property real headerHeight: bento ? s(40) : 0
+    readonly property real searchHeight: bento ? s(48) : s(36)
+    readonly property real listTopGap: bento ? s(12) : s(10)
+    readonly property real rowBaseHeight: bento ? s(60) : s(52)
+    readonly property real rowGap: bento ? s(6) : s(4)
 
     property real targetLauncherHeight: {
         let count = Math.min(clipBoxModel.count, maxVisibleClips);
         if (count <= 0) {
-            return s(64);
+            return bento ? contentPad * 2 + headerHeight + searchHeight : s(64);
         }
         let hasPinned = false;
         let hasUnpinned = false;
@@ -92,6 +102,7 @@ ShellOverlayWindow {
         }
         let sectionCount = (hasPinned ? 1 : 0) + (hasUnpinned ? 1 : 0);
         let sectionH = sectionCount === 2 ? s(48) : (sectionCount === 1 ? s(22) : 0);
+        if (bento) return contentPad * 2 + headerHeight + searchHeight + listTopGap + sectionCount * s(22) + count * (rowBaseHeight + rowGap) - rowGap;
         return s(70) + sectionH + (count * s(56));
     }
 
@@ -518,8 +529,8 @@ ShellOverlayWindow {
         visible: container.animProgress > 0.001 && container.width > 0 && container.height > 0
         opacity: container.opacity
         rects: [{ x: container.x, y: container.y, w: container.width, h: container.height, r: [bgCard.topLeftRadius, bgCard.topRightRadius, bgCard.bottomRightRadius, bgCard.bottomLeftRadius] }]
-        filletRadius: container.dynamicCornerRadius
-        edges: [clipboardWindow.attachEdge]
+        filletRadius: clipboardWindow.bento ? 0 : container.dynamicCornerRadius
+        edges: clipboardWindow.bento ? [] : [clipboardWindow.attachEdge]
     }
 
     Item {
@@ -641,20 +652,35 @@ ShellOverlayWindow {
             Item {
                 id: contentContainer
                 z: 2
-                x: clipboardWindow.attachEdge === "right" ? (parent.width - width - clipboardWindow.s(14)) : clipboardWindow.s(14)
-                y: clipboardWindow.s(14)
-                width: clipboardWindow.baseLauncherWidth - (clipboardWindow.s(14) * 2)
-                height: Math.max(0, parent.height - (clipboardWindow.s(14) * 2))
+                x: clipboardWindow.attachEdge === "right" ? (parent.width - width - clipboardWindow.contentPad) : clipboardWindow.contentPad
+                y: clipboardWindow.contentPad
+                width: clipboardWindow.baseLauncherWidth - (clipboardWindow.contentPad * 2)
+                height: Math.max(0, parent.height - (clipboardWindow.contentPad * 2))
 
                 readonly property bool isSearchAtBottom: clipboardWindow.attachEdge === "bottom"
+
+                Text {
+                    visible: clipboardWindow.bento
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    height: clipboardWindow.headerHeight
+                    verticalAlignment: Text.AlignVCenter
+                    horizontalAlignment: I18n.textAlignment
+                    text: I18n.t("clipboard.title", "Clipboard")
+                    font.family: ThemeBackend.fontFamily
+                    font.pixelSize: clipboardWindow.s(22)
+                    font.weight: Font.DemiBold
+                    color: ThemeBackend.text
+                    elide: Text.ElideRight
+                }
 
                 RowLayout {
                     id: searchRow
                     z: 10
                     anchors.left: parent.left
                     anchors.right: parent.right
-                    y: contentContainer.isSearchAtBottom ? (parent.height - height) : 0
-                    height: clipboardWindow.s(36)
+                    y: contentContainer.isSearchAtBottom ? (parent.height - height) : clipboardWindow.headerHeight
+                    height: clipboardWindow.searchHeight
                     spacing: clipboardWindow.s(8)
 
                     Input {
@@ -663,16 +689,17 @@ ShellOverlayWindow {
                         isWidgetVisible: clipboardWindow.visible
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
-                        Layout.preferredHeight: clipboardWindow.s(36)
+                        Layout.preferredHeight: clipboardWindow.searchHeight
 
-                        baseColor: Festive.decorations ? Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.16)) : ThemeBackend.surface0
+                        baseColor: Festive.decorations ? Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.16)) : (clipboardWindow.bento ? ThemeBackend.tile : ThemeBackend.surface0)
                         bgOpacity: ThemeBackend.glassActive ? 0.0 : 1.0
                         accentColor: Festive.decorations ? Festive.gold : ThemeBackend.mauve
                         textColor: ThemeBackend.text
                         subTextColor: ThemeBackend.subtext0
-                        borderColor: Festive.decorations ? Qt.alpha(Festive.gold, 0.45) : Qt.alpha(ThemeBackend.surface2, 0.6)
-                        cornerRadius: Math.min(ThemeBackend.borderRadius, clipboardWindow.s(10))
-                        fontPixelSize: clipboardWindow.s(12)
+                        borderColor: Festive.decorations ? Qt.alpha(Festive.gold, 0.45) : (clipboardWindow.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface2, 0.6))
+                        cornerRadius: clipboardWindow.bento ? clipboardWindow.s(16) : Math.min(ThemeBackend.borderRadius, clipboardWindow.s(10))
+                        fontPixelSize: clipboardWindow.s(clipboardWindow.bento ? 14 : 12)
+                        leadingIcon: clipboardWindow.bento ? "󰍉" : ""
                         charSpacing: 1
 
                         placeholderText: typeof I18n !== "undefined" ? I18n.t("clipboard.search", "Search clipboard") : "Search clipboard"
@@ -735,15 +762,15 @@ ShellOverlayWindow {
                     ClickButton {
                         id: clearBtn
                         enabled: !clipboardWindow.isClearingClips && clipBoxModel.count > 0
-                        Layout.preferredWidth: clipboardWindow.s(80)
-                        Layout.preferredHeight: clipboardWindow.s(36)
+                        Layout.preferredWidth: clipboardWindow.s(clipboardWindow.bento ? 96 : 80)
+                        Layout.preferredHeight: clipboardWindow.searchHeight
                         horizontalPadding: clipboardWindow.s(10)
-                        cornerRadius: Math.min(ThemeBackend.borderRadius, clipboardWindow.s(10))
+                        cornerRadius: clipboardWindow.bento ? clipboardWindow.s(16) : Math.min(ThemeBackend.borderRadius, clipboardWindow.s(10))
                         buttonText: typeof I18n !== "undefined" ? (I18n.t("clipboard.clear") || "Clear") : "Clear"
                         textFontSize: clipboardWindow.s(11)
                         buttonIcon: "󰆴"
                         iconFontSize: clipboardWindow.s(14)
-                        accentColor: Festive.decorations ? Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.red.r, Festive.red.g, Festive.red.b, clearBtn.enabled ? 0.22 : 0.08)) : ThemeBackend.surface0
+                        accentColor: Festive.decorations ? Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.red.r, Festive.red.g, Festive.red.b, clearBtn.enabled ? 0.22 : 0.08)) : (clipboardWindow.bento ? ThemeBackend.tile : ThemeBackend.surface0)
                         bgOpacity: ThemeBackend.glassActive ? 0.0 : 1.0
                         textColor: ThemeBackend.text
                         visible: true
@@ -759,8 +786,8 @@ ShellOverlayWindow {
                     z: 1
                     anchors.left: parent.left
                     anchors.right: parent.right
-                    y: contentContainer.isSearchAtBottom ? 0 : (searchRow.height + clipboardWindow.s(10))
-                    height: Math.max(0, parent.height - searchRow.height - clipboardWindow.s(10))
+                    y: contentContainer.isSearchAtBottom ? 0 : (searchRow.y + searchRow.height + clipboardWindow.listTopGap)
+                    height: Math.max(0, parent.height - clipboardWindow.headerHeight - searchRow.height - clipboardWindow.listTopGap)
                     clip: true
 
                     NumberAnimation {
@@ -863,7 +890,10 @@ ShellOverlayWindow {
                         Rectangle {
                             anchors.fill: parent
                             radius: parent ? parent.cardRadius : 0
-                            color: (parent && parent.selected) ? Qt.alpha(Qt.tint(Festive.decorations ? Festive.green : ThemeBackend.mauve, Qt.alpha(ThemeBackend.text, 0.22)), 0.10) : "transparent"
+                            color: (parent && parent.selected && !clipboardWindow.bento) ? Qt.alpha(Qt.tint(Festive.decorations ? Festive.green : ThemeBackend.mauve, Qt.alpha(ThemeBackend.text, 0.22)), 0.10) : "transparent"
+                            // Bento marks the selected image with an active outline.
+                            border.width: (parent && parent.selected && clipboardWindow.bento) ? clipboardWindow.s(3) : 0
+                            border.color: ThemeBackend.active
                             Behavior on color { enabled: clipboardWindow.visible; ColorAnimation { duration: 150 } }
                         }
                     }
@@ -886,8 +916,8 @@ ShellOverlayWindow {
                             readonly property var hostLoader: parent
                             size: hostLoader ? hostLoader.iconSize : clipboardWindow.s(26.4)
                             cornerRadius: clipboardWindow.s(6.6)
-                            accentColor: ThemeBackend.surface2
-                            iconColor: isHoveredOrHighlighted ? ThemeBackend.text : ThemeBackend.subtext1
+                            accentColor: clipboardWindow.bento ? ((hostLoader && hostLoader.onActive) ? ThemeBackend.tile : ThemeBackend.ground) : ThemeBackend.surface2
+                            iconColor: isHoveredOrHighlighted || clipboardWindow.bento ? ThemeBackend.text : ThemeBackend.subtext1
                             autoToggle: false
                             glassAllowed: hostLoader ? hostLoader.allowGlass : false
                             flipped: hostLoader ? hostLoader.isFlipped : false
@@ -904,9 +934,9 @@ ShellOverlayWindow {
                             anchors.verticalCenter: parent.verticalCenter
                             text: parent ? parent.summaryText : ""
                             font.family: ThemeBackend.fontFamily
-                            font.pixelSize: clipboardWindow.s(12)
-                            font.weight: (parent && parent.selected) ? Font.Bold : Font.Normal
-                            color: ThemeBackend.text
+                            font.pixelSize: clipboardWindow.s(clipboardWindow.bento ? 13 : 12)
+                            font.weight: (parent && parent.selected) ? (clipboardWindow.bento ? Font.DemiBold : Font.Bold) : Font.Normal
+                            color: (parent && parent.onActive) ? ThemeBackend.onActive : ThemeBackend.text
                             horizontalAlignment: I18n.textAlignment
                             elide: Text.ElideRight
                             maximumLineCount: 2
@@ -959,7 +989,7 @@ ShellOverlayWindow {
                                 font.family: ThemeBackend.fontFamily
                                 font.pixelSize: clipboardWindow.s(12)
                                 font.weight: Font.Normal
-                                color: ThemeBackend.text
+                                color: (clipFlickable.hostLoader && clipFlickable.hostLoader.onActive) ? ThemeBackend.onActive : ThemeBackend.text
                                 wrapMode: Text.Wrap
                                 textFormat: Text.PlainText
                             }
@@ -971,7 +1001,7 @@ ShellOverlayWindow {
                         anchors.fill: parent
                         clip: true
                         model: (clipboardWindow.visible || clipboardWindow.isVisible) ? clipBoxModel : null
-                        spacing: clipboardWindow.s(4)
+                        spacing: clipboardWindow.rowGap
                         currentIndex: 0
                         boundsBehavior: Flickable.StopAtBounds
                         cacheBuffer: clipboardWindow.s(260)
@@ -1006,7 +1036,7 @@ ShellOverlayWindow {
                         function getItemBounds(idx) {
                             if (idx < 0 || idx >= clipBoxModel.count) return null;
                             let secH = clipboardWindow.s(22);
-                            let defaultH = clipboardWindow.s(52);
+                            let defaultH = clipboardWindow.rowBaseHeight;
                             let itemObj = itemAtIndex(idx);
                             let isFirstInSection = false;
                             let curItem = clipBoxModel.get(idx);
@@ -1294,17 +1324,23 @@ ShellOverlayWindow {
                                     let c = (model && model.content) ? model.content : "";
                                     return listContainer.textNeedsExpand(c);
                                 }
-                                readonly property real baseH: clipboardWindow.s(52)
+                                readonly property real baseH: clipboardWindow.rowBaseHeight
                                 readonly property real expandedH: isImage ? clipboardWindow.s(250) : clipboardWindow.s(172)
                                 height: baseH + (expandedH - baseH) * clipDelegateWrapper.itemExpandProgress
 
                                 transform: Translate { x: clipDelegateWrapper.dragX }
                                 opacity: Math.max(0.0, 1.0 - (Math.abs(clipDelegateWrapper.dragX) / (clipDelegateCard.width * 0.75)))
 
-                                radius: Math.min(ThemeBackend.borderRadius, clipboardWindow.s(12))
+                                radius: clipboardWindow.bento ? clipboardWindow.s(18) : Math.min(ThemeBackend.borderRadius, clipboardWindow.s(12))
                                 readonly property bool glassRow: !isImage && ThemeBackend.liquidGlass
+                                // Bento: rows are tiles and the selected one is filled with the active color.
+                                readonly property bool bentoActive: clipboardWindow.bento && clipDelegateWrapper.isSelected && !isImage
                                 color: {
                                     if (glassRow) return "transparent";
+                                    if (clipboardWindow.bento && !isImage) {
+                                        if (clipDelegateWrapper.isSelected) return ThemeBackend.active;
+                                        return clipCardMa.containsMouse ? ThemeBackend.surface1 : ThemeBackend.tile;
+                                    }
                                     if (clipDelegateWrapper.isSelected) {
                                         let accent = Festive.decorations ? Festive.green : ThemeBackend.mauve;
                                         return isImage ? ThemeBackend.surface0 : Qt.tint(ThemeBackend.surface1, Qt.alpha(Qt.tint(accent, Qt.alpha(ThemeBackend.text, 0.22)), 0.15));
@@ -1464,12 +1500,13 @@ ShellOverlayWindow {
 
                                 Rectangle {
                                     id: clipTypeIcon
-                                    x: I18n.rtl ? (parent.width - width - clipboardWindow.s(8)) : clipboardWindow.s(8)
-                                    y: clipboardWindow.s(11)
-                                    width: clipboardWindow.s(30)
-                                    height: clipboardWindow.s(30)
-                                    radius: clipboardWindow.s(8)
-                                    color: clipDelegateCard.glassRow ? "transparent" : ThemeBackend.surface2
+                                    readonly property real inset: clipboardWindow.bento ? clipboardWindow.s(12) : clipboardWindow.s(8)
+                                    x: I18n.rtl ? (parent.width - width - inset) : inset
+                                    y: clipboardWindow.bento ? clipboardWindow.s(12) : clipboardWindow.s(11)
+                                    width: clipboardWindow.s(clipboardWindow.bento ? 36 : 30)
+                                    height: width
+                                    radius: clipboardWindow.s(clipboardWindow.bento ? 12 : 8)
+                                    color: clipDelegateCard.glassRow ? "transparent" : (clipboardWindow.bento ? (clipDelegateCard.bentoActive ? ThemeBackend.tile : ThemeBackend.ground) : ThemeBackend.surface2)
                                     clip: true
                                     z: 3
                                     visible: (clipDelegateCard.isImage || clipDelegateWrapper.itemExpandProgress < 0.99) && opacity > 0.001
@@ -1491,7 +1528,7 @@ ShellOverlayWindow {
                                         anchors.centerIn: parent
                                         font.family: ThemeBackend.iconFont
                                         font.pixelSize: clipboardWindow.s(14)
-                                        color: (!clipDelegateCard.isImage && clipDelegateWrapper.isSelected) || ThemeBackend.liquidGlass ? ThemeBackend.text : ThemeBackend.subtext0
+                                        color: (!clipDelegateCard.isImage && clipDelegateWrapper.isSelected) || ThemeBackend.liquidGlass || clipboardWindow.bento ? ThemeBackend.text : ThemeBackend.subtext0
                                         text: model.type === "image" ? "󰋩" : "󰈙"
 
                                         Behavior on color { enabled: clipboardWindow.visible && clipDelegateWrapper.inViewport; ColorAnimation { duration: 150; easing.type: Easing.OutCubic } }
@@ -1512,8 +1549,10 @@ ShellOverlayWindow {
                                     z: 4
                                     active: clipDelegateCard.canExpand
                                     readonly property int iconSize: clipboardWindow.s(26.4)
-                                    x: I18n.rtl ? clipboardWindow.s(8) : (parent.width - iconSize - clipboardWindow.s(8))
-                                    y: clipboardWindow.s(12.8)
+                                    readonly property real inset: clipboardWindow.bento ? clipboardWindow.s(12) : clipboardWindow.s(8)
+                                    readonly property bool onActive: clipDelegateCard.bentoActive
+                                    x: I18n.rtl ? inset : (parent.width - iconSize - inset)
+                                    y: clipboardWindow.bento ? (clipboardWindow.rowBaseHeight - iconSize) / 2 : clipboardWindow.s(12.8)
                                     readonly property bool allowGlass: clipDelegateWrapper.inViewport && (!clipDelegateCard.glassRow || rowGlassLoader.item !== null)
                                     readonly property bool isFlipped: clipDelegateWrapper.itemExpandProgress > 0.5
                                     function triggerExpand() {
@@ -1526,16 +1565,19 @@ ShellOverlayWindow {
                                 Loader {
                                     id: clipSummaryLoader
                                     z: 2
-                                    x: !I18n.rtl ? (clipTypeIcon.x + clipTypeIcon.width + clipboardWindow.s(8)) : (clipDelegateCard.canExpand ? clipboardWindow.s(38) : clipboardWindow.s(12))
-                                    width: Math.max(0, parent.width - x - (!I18n.rtl ? (clipDelegateCard.canExpand ? clipboardWindow.s(38) : clipboardWindow.s(12)) : (clipTypeIcon.width + clipboardWindow.s(16))))
-                                    y: clipboardWindow.s(10)
-                                    height: clipboardWindow.s(32)
+                                    readonly property real gap: clipboardWindow.bento ? clipboardWindow.s(12) : clipboardWindow.s(8)
+                                    readonly property real endSpace: clipDelegateCard.canExpand ? clipboardWindow.s(clipboardWindow.bento ? 46 : 38) : clipboardWindow.s(clipboardWindow.bento ? 16 : 12)
+                                    x: !I18n.rtl ? (clipTypeIcon.x + clipTypeIcon.width + gap) : endSpace
+                                    width: Math.max(0, parent.width - x - (!I18n.rtl ? endSpace : (clipTypeIcon.inset + clipTypeIcon.width + gap)))
+                                    y: clipboardWindow.bento ? clipboardWindow.s(12) : clipboardWindow.s(10)
+                                    height: clipboardWindow.s(clipboardWindow.bento ? 36 : 32)
                                     active: !clipDelegateCard.isImage
                                     visible: active && clipDelegateWrapper.itemExpandProgress < 0.99 && opacity > 0.001
                                     opacity: Math.max(0.0, 1.0 - clipDelegateWrapper.itemExpandProgress * 2.0)
                                     clip: true
                                     readonly property string summaryText: model.content || ""
                                     readonly property bool selected: clipDelegateWrapper.isSelected
+                                    readonly property bool onActive: clipDelegateCard.bentoActive
                                     sourceComponent: clipSummaryComp
                                 }
 
@@ -1557,6 +1599,7 @@ ShellOverlayWindow {
                                     readonly property int delegateIndex: index
                                     readonly property string clipId: clipDelegateWrapper.clipIdString
                                     readonly property string fallbackContent: (model && model.content) ? model.content : ""
+                                    readonly property bool onActive: clipDelegateCard.bentoActive
                                     sourceComponent: clipExpandAreaComp
                                 }
                             }

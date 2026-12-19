@@ -264,7 +264,7 @@ GuideTab {
                     cornerRadius: rootObj.s(6)
                     buttonIcon: "󰉋"
                     iconFontSize: rootObj.s(14)
-                    accentColor: ThemeBackend.surface0
+                    accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                     textColor: isHoveredOrHighlighted ? ThemeBackend.text : ThemeBackend.overlay2
                     onClicked: {
                         if (screenshotTabRoot.currentScreenshotDir !== "") {
@@ -284,7 +284,7 @@ GuideTab {
                     placeholderText: I18n.t("guide.screenshot.directory.select_dir", "Select directory...")
                     fontFamily: ThemeBackend.fontFamily
                     accentColor: ThemeBackend.mauve
-                    baseColor: ThemeBackend.surface0
+                    baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                     hoverColor: ThemeBackend.surface1
                     dropdownColor: ThemeBackend.surface0
                     borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)
@@ -315,7 +315,7 @@ GuideTab {
                     text: screenshotTabRoot.search
                     placeholderText: I18n.t("guide.screenshot.ocr.search", "Search languages...")
                     showClearButton: true
-                    baseColor: ThemeBackend.surface0
+                    baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                     accentColor: ThemeBackend.mauve
                     textColor: ThemeBackend.text
                     subTextColor: ThemeBackend.subtext0
@@ -347,7 +347,7 @@ GuideTab {
             Layout.fillWidth: true
             Layout.fillHeight: true
             radius: ThemeBackend.borderRadius
-            color: Qt.alpha(ThemeBackend.surface0, 0.4)
+            color: (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4))
             clip: true
 
             ListView {

@@ -9,8 +9,11 @@ Rectangle {
 
     readonly property bool isSettingsBlob: true
 
-    property real cornerRadius: ThemeBackend.borderRadius
-    property color baseColor: Qt.alpha(ThemeBackend.surface0, 0.4)
+    // Bento: a section is an opaque tile with a bigger radius and some inner padding.
+    readonly property real bentoPad: ThemeBackend.bento ? Scaler.s(6) : 0
+
+    property real cornerRadius: ThemeBackend.bento ? Scaler.s(24) : ThemeBackend.borderRadius
+    property color baseColor: ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4)
 
     default property alias content: blobCol.data
 
@@ -18,7 +21,7 @@ Rectangle {
     color: blobGlass.active ? "transparent" : root.baseColor
     clip: true
 
-    implicitHeight: blobCol.implicitHeight
+    implicitHeight: blobCol.implicitHeight + root.bentoPad * 2
     Layout.preferredHeight: implicitHeight
 
     GlassFill {
@@ -35,6 +38,7 @@ Rectangle {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
+        anchors.topMargin: root.bentoPad
         spacing: 0
     }
 }

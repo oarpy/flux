@@ -36,7 +36,7 @@ SettingsGroup {
             rootObj: section.tab.rootObj
             settingId: "wallpaper_carousel_interval"
             searchKeywords: "wallpaper carousel interval frequency how often seconds period delay timer"
-            baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+            baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
             icon: "󰔛"
             title: I18n.t("guide.theme.wallpaper.carousel.interval.title", "Change interval")
             description: I18n.t("guide.theme.wallpaper.carousel.interval.desc", "Seconds between wallpaper changes, from 10 seconds up to a week")
@@ -52,7 +52,7 @@ SettingsGroup {
                 decimals: 0
                 suffix: "s"
                 value: section.carouselInterval
-                baseColor: ThemeBackend.surface0
+                baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                 accentColor: ThemeBackend.mauve
                 buttonColor: ThemeBackend.surface1
                 buttonTextColor: ThemeBackend.text

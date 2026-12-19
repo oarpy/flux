@@ -65,7 +65,7 @@ BarModuleCard {
             rootObj: card.rootObj
             settingId: modelData.settingId || ""
             searchKeywords: modelData.keywords || ""
-            baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+            baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
             icon: modelData.icon || "󰒓"
             title: modelData.title || ""
             description: modelData.desc || ""

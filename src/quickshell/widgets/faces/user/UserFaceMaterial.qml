@@ -5,6 +5,7 @@ import Quickshell
 import "../../../reusables"
 import "../../../"
 import "../christmas"
+import "../bento"
 import "../../../bar/faces/christmas"
 
 Item {
@@ -54,8 +55,8 @@ Item {
     Rectangle {
         id: panel
         anchors.fill: parent
-        radius: ThemeBackend.clampedBorderRadius
-        color: Qt.alpha(ThemeBackend.base, root.surfaceOpacity)
+        radius: ThemeBackend.bento ? BentoWidget.radius(width, height) : ThemeBackend.clampedBorderRadius
+        color: ThemeBackend.bento ? BentoWidget.fill("tile", root.surfaceOpacity) : Qt.alpha(ThemeBackend.base, root.surfaceOpacity)
 
         Item {
             id: hero

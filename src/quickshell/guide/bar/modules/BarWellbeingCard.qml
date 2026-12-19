@@ -32,7 +32,7 @@ BarModuleCard {
         rootObj: card.rootObj
         settingId: "bar_wellbeing_show_time"
         searchKeywords: "wellbeing screen time show hide text hours minutes label"
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
         icon: "󰔛"
         title: I18n.t("guide.bar.wellbeing.show_time.title", "Show time")
         description: I18n.t("guide.bar.wellbeing.show_time.desc", "Display today's screen time next to the icon")
@@ -56,7 +56,7 @@ BarModuleCard {
         rootObj: card.rootObj
         settingId: "bar_wellbeing_line_thickness"
         searchKeywords: "wellbeing screen time ring circle wave line thickness width stroke"
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
         icon: "󰝦"
         title: I18n.t("guide.bar.ring_thickness.title", "Ring thickness")
         description: I18n.t("guide.bar.ring_thickness.desc", "Width of the progress ring line")
@@ -74,7 +74,7 @@ BarModuleCard {
             stepSize: 0.5
             decimals: 1
             value: card.tab.wellbeingLineThickness
-            baseColor: ThemeBackend.surface0
+            baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             accentColor: ThemeBackend.mauve
             buttonColor: ThemeBackend.surface1
             buttonTextColor: ThemeBackend.text

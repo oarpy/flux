@@ -544,11 +544,12 @@ Item {
                         Rectangle {
                             id: noteItemCard
                             anchors.fill: parent
-                            radius: ThemeBackend.borderRadius
+                            radius: ThemeBackend.bento ? root.s(16) : ThemeBackend.borderRadius
                             readonly property color legacyColor: {
                                 if (noteDelegateWrapper.isSelected) {
                                     return ThemeBackend.mauve;
                                 }
+                                if (ThemeBackend.bento) return itemMouseArea.containsMouse ? ThemeBackend.surface1 : ThemeBackend.tile;
                                 return Qt.alpha(itemMouseArea.containsMouse ? Qt.lighter(ThemeBackend.surface1, 1.04) : ThemeBackend.surface1, ThemeBackend.elementOpacity);
                             }
                             color: noteGlass.active ? "transparent" : legacyColor
@@ -784,7 +785,7 @@ Item {
                     id: editorCard
                     anchors.fill: parent
                     anchors.margins: root.s(8)
-                    color: editorGlass.active ? "transparent" : Qt.alpha(ThemeBackend.surface1, ThemeBackend.elementOpacity)
+                    color: editorGlass.active ? "transparent" : (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface1, ThemeBackend.elementOpacity))
                     radius: root.editorRadius
                     clip: true
 

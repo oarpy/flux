@@ -1,6 +1,7 @@
 import QtQuick
 import "../../../reusables"
 import "../../../"
+import "../bento"
 
 Item {
     id: root
@@ -84,6 +85,7 @@ Item {
     }
 
     SystemUsageCard {
+        visible: !ThemeBackend.bento
         anchors.fill: parent
         blurred: true
         bgOpacity: ThemeBackend.elementOpacity
@@ -98,6 +100,74 @@ Item {
         isLive: root.visible && !root.previewMode
         compact: root.compactMode
         scaleFunc: Scaler.s
+    }
+
+    // Bento: a tile with the name, the value in large type and a flat bar.
+    Rectangle {
+        id: bentoTile
+        visible: ThemeBackend.bento
+        anchors.fill: parent
+        radius: BentoWidget.radius(width, height)
+        color: BentoWidget.fill("tile", root.surfaceOpacity)
+        readonly property real side: Math.min(width, height)
+        readonly property real pad: Math.max(10, Math.min(22, side * 0.12))
+
+        Row {
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.top: parent.top
+            anchors.margins: bentoTile.pad
+            spacing: Math.max(4, bentoTile.side * 0.04)
+
+            Text {
+                text: root.metricIcon
+                font.family: ThemeBackend.iconFont
+                font.pixelSize: Math.max(12, bentoTile.side * 0.12)
+                color: ThemeBackend.subtext0
+                anchors.verticalCenter: parent.verticalCenter
+            }
+
+            Text {
+                text: root.metricTitle
+                font.family: ThemeBackend.fontFamily
+                font.pixelSize: Math.max(10, Math.min(16, bentoTile.side * 0.1))
+                color: ThemeBackend.subtext0
+                anchors.verticalCenter: parent.verticalCenter
+            }
+        }
+
+        Text {
+            visible: root.metricSubText !== ""
+            anchors.right: parent.right
+            anchors.top: parent.top
+            anchors.margins: bentoTile.pad
+            text: root.metricSubText
+            font.family: ThemeBackend.fontFamily
+            font.pixelSize: Math.max(10, Math.min(16, bentoTile.side * 0.1))
+            color: ThemeBackend.subtext0
+        }
+
+        Column {
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            anchors.margins: bentoTile.pad
+            spacing: Math.max(4, bentoTile.side * 0.05)
+
+            Text {
+                text: root.metricValueText
+                font.family: ThemeBackend.fontFamily
+                font.pixelSize: Math.max(16, Math.min(56, bentoTile.side * 0.3))
+                font.weight: Font.DemiBold
+                color: ThemeBackend.text
+            }
+
+            BentoMeter {
+                width: parent.width
+                height: Math.max(5, Math.min(10, bentoTile.side * 0.06))
+                value: root.animValue
+            }
+        }
     }
 
     Loader {

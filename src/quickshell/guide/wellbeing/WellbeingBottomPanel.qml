@@ -48,7 +48,7 @@ Item {
                 width: appList.width
                 height: rootObj.s(52)
                 radius: ThemeBackend.borderRadius
-                color: gfRow.active ? "transparent" : (rowMa.containsMouse ? Qt.alpha(ThemeBackend.surface1, 0.45) : Qt.alpha(ThemeBackend.surface0, 0.4))
+                color: gfRow.active ? "transparent" : (rowMa.containsMouse ? Qt.alpha(ThemeBackend.surface1, 0.45) : (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4)))
 
                 Behavior on color { ColorAnimation { duration: 150 } }
 
@@ -223,7 +223,7 @@ Item {
             id: appChartCard
             anchors.fill: parent
             radius: ThemeBackend.borderRadius
-            color: gf7.active ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.4)
+            color: gf7.active ? "transparent" : (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4))
 
             GlassFill {
                 id: gf7
@@ -255,7 +255,7 @@ Item {
                         cornerRadius: ThemeBackend.borderRadius
                         buttonIcon: "󰘖"
                         iconFontSize: rootObj.s(13)
-                        accentColor: ThemeBackend.surface0
+                        accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                         textColor: bottomPanel.tab.textAccent
                     }
 

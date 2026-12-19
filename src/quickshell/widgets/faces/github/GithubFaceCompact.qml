@@ -4,6 +4,7 @@ import Quickshell
 import "../../../reusables"
 import "../../../"
 import "../christmas"
+import "../bento"
 
 Item {
     id: root
@@ -165,8 +166,8 @@ Item {
     Rectangle {
         id: cardBg
         anchors.fill: parent
-        color: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * root.surfaceOpacity)
-        radius: ThemeBackend.clampedBorderRadius !== undefined ? ThemeBackend.clampedBorderRadius : ThemeBackend.borderRadius
+        color: ThemeBackend.bento ? BentoWidget.fill("tile", root.surfaceOpacity) : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * root.surfaceOpacity)
+        radius: ThemeBackend.bento ? BentoWidget.radius(width, height) : ThemeBackend.clampedBorderRadius !== undefined ? ThemeBackend.clampedBorderRadius : ThemeBackend.borderRadius
         clip: true
 
         WallpaperBlur {

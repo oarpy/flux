@@ -52,7 +52,7 @@ SettingsBlob {
             showValueBubble: true
             valueFormatter: function(v) { return Math.round(v) + "%" }
             value: section.tab.sfxVolume
-            backgroundColor: ThemeBackend.surface0
+            backgroundColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             accentColor: ThemeBackend.mauve
             handleColor: ThemeBackend.text
             handleBorderColor: ThemeBackend.mantle

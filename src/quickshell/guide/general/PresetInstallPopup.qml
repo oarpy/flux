@@ -523,7 +523,7 @@ ShellOverlayWindow {
                         ClickButton {
                             implicitHeight: popup.s(34)
                             buttonText: I18n.t("guide.general.presets.confirm.cancel", "Cancel")
-                            accentColor: ThemeBackend.surface0
+                            accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                             textColor: ThemeBackend.text
                             cornerRadius: ThemeBackend.clampedBorderRadius
                             horizontalPadding: popup.s(16)

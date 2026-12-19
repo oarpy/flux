@@ -34,7 +34,7 @@ Item {
             width: ListView.view.width
             height: rootObj.s(52)
             radius: ThemeBackend.borderRadius
-            color: gfWeekRow.active ? "transparent" : (weekRowMa.containsMouse ? Qt.alpha(ThemeBackend.surface1, 0.45) : Qt.alpha(ThemeBackend.surface0, 0.4))
+            color: gfWeekRow.active ? "transparent" : (weekRowMa.containsMouse ? Qt.alpha(ThemeBackend.surface1, 0.45) : (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4)))
 
             Behavior on color { ColorAnimation { duration: 150 } }
 

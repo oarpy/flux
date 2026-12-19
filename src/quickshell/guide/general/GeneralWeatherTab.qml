@@ -131,7 +131,7 @@ GuideTab {
                         decimals: 0
                         suffix: " min"
                         value: weatherTabRoot.weatherInterval
-                        baseColor: ThemeBackend.surface0
+                        baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                         accentColor: ThemeBackend.mauve
                         buttonColor: ThemeBackend.surface1
                         buttonTextColor: ThemeBackend.text
@@ -172,7 +172,7 @@ GuideTab {
                             return idx !== -1 ? idx : 0;
                         }
                         accentColor: ThemeBackend.mauve
-                        baseColor: ThemeBackend.surface0
+                        baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                         hoverColor: ThemeBackend.surface1
                         dropdownColor: ThemeBackend.surface0
                         borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)

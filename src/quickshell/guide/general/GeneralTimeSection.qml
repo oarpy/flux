@@ -45,7 +45,7 @@ SettingsBlob {
             implicitHeight: rootObj.s(32)
             text: section.timeFormat
             placeholderText: "HH:mm:ss"
-            baseColor: ThemeBackend.surface0
+            baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             accentColor: ThemeBackend.mauve
             textColor: ThemeBackend.text
             subTextColor: ThemeBackend.subtext0

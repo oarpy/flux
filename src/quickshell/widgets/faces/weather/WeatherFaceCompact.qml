@@ -4,6 +4,7 @@ import Quickshell
 import "../../../reusables"
 import "../../../"
 import "../christmas"
+import "../bento"
 import "../../../bar/faces/christmas"
 
 Item {
@@ -31,16 +32,25 @@ Item {
     readonly property bool christmasRunning: Festive.decorations && root.visible && !root.previewMode
     readonly property real christmasU: Math.max(0.5, Math.min(root.width, root.height) / 140)
 
+    // Bento: the weather on an accent tile.
+    readonly property real cardRadius: ThemeBackend.bento ? BentoWidget.radius(root.width, root.height) : ThemeBackend.borderRadius * 2
+    readonly property string bentoDesc: {
+        let d = Weather.data && Weather.data.forecast && Weather.data.forecast[0] && Weather.data.forecast[0].desc
+            ? Weather.data.forecast[0].desc : (Weather.data && Weather.data.desc ? Weather.data.desc : "");
+        let city = root.previewMode ? "" : Location.city;
+        return [city, d].filter(s => s && s !== "").join(" · ");
+    }
+
     Rectangle {
         anchors.fill: parent
-        color: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * root.surfaceOpacity)
-        radius: ThemeBackend.borderRadius * 2
+        color: ThemeBackend.bento ? BentoWidget.fill("accent", root.surfaceOpacity) : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * root.surfaceOpacity)
+        radius: root.cardRadius
 
         WallpaperBlur {
             z: -1
             opacity: root.surfaceOpacity
             anchors.fill: parent
-            radius: ThemeBackend.borderRadius * 2
+            radius: root.cardRadius
         }
 
         Loader {
@@ -51,7 +61,7 @@ Item {
             sourceComponent: Component {
                 Rectangle {
                     anchors.fill: parent
-                    radius: ThemeBackend.borderRadius * 2
+                    radius: root.cardRadius
                     gradient: Gradient {
                         orientation: Gradient.Vertical
                         GradientStop { position: 0.0; color: Qt.rgba(Festive.blue.r, Festive.blue.g, Festive.blue.b, 0.06) }
@@ -82,7 +92,7 @@ Item {
         rows: isHorizontal ? 1 : 2
         columnSpacing: root.dynSpacing
         rowSpacing: root.dynSpacing
-        visible: !root.isLoading
+        visible: !root.isLoading && !ThemeBackend.bento
 
         Item {
             Layout.fillWidth: true
@@ -121,6 +131,50 @@ Item {
         }
     }
 
+    Item {
+        id: bentoLayout
+        visible: ThemeBackend.bento && !root.isLoading
+        anchors.fill: parent
+        anchors.margins: Math.max(10, Math.min(24, Math.min(root.width, root.height) * 0.13))
+        readonly property real side: Math.min(root.width, root.height)
+
+        Text {
+            anchors.left: parent.left
+            anchors.top: parent.top
+            text: Weather.currentIcon
+            font.family: ThemeBackend.fontFamily
+            font.pixelSize: Math.max(16, bentoLayout.side * 0.22)
+            color: ThemeBackend.text
+        }
+
+        Column {
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            spacing: 0
+
+            Text {
+                width: parent.width
+                text: Weather.currentTemp !== "" ? Math.round(parseFloat(Weather.currentTemp)) + "°" : "--°"
+                font.family: ThemeBackend.fontFamily
+                font.pixelSize: Math.max(18, bentoLayout.side * 0.26)
+                font.weight: Font.DemiBold
+                color: ThemeBackend.text
+                elide: Text.ElideRight
+            }
+
+            Text {
+                width: parent.width
+                visible: root.bentoDesc !== "" && root.height >= 100
+                text: root.bentoDesc
+                font.family: ThemeBackend.fontFamily
+                font.pixelSize: Math.max(10, Math.min(15, bentoLayout.side * 0.09))
+                color: ThemeBackend.text
+                elide: Text.ElideRight
+            }
+        }
+    }
+
     Loader {
         active: Festive.decorations
         anchors.fill: parent
@@ -133,7 +187,7 @@ Item {
 
                 WidgetSnowCap {
                     u: root.christmasU
-                    radius: ThemeBackend.borderRadius * 2
+                    radius: root.cardRadius
                     seed: 701
                     thickness: 0.9
                     showIcicles: root.width >= 110

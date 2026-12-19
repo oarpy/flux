@@ -177,7 +177,7 @@ GuideTab {
                             return -1;
                         }
                         accentColor: ThemeBackend.mauve
-                        baseColor: ThemeBackend.surface0
+                        baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                         hoverColor: ThemeBackend.surface1
                         dropdownColor: ThemeBackend.surface0
                         borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)
@@ -300,7 +300,7 @@ GuideTab {
                                                 options: [I18n.t("guide.osd.orientation.horizontal", "Horizontal"), I18n.t("guide.osd.orientation.vertical", "Vertical")]
                                                 currentIndex: osdTabRoot.orientation === "vertical" ? 1 : 0
                                                 accentColor: ThemeBackend.mauve
-                                                baseColor: Qt.alpha(ThemeBackend.surface0, 0.4)
+                                                baseColor: (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4))
                                                 textColor: ThemeBackend.text
                                                 activeTextColor: ThemeBackend.crust
                                                 onValueChanged: function(index, value) {
@@ -521,7 +521,7 @@ GuideTab {
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
                     Layout.alignment: Qt.AlignTop
-                    baseColor: osdTabRoot.isVertical ? Qt.alpha(ThemeBackend.surface0, 0.18) : Qt.alpha(ThemeBackend.surface0, 0.4)
+                    baseColor: osdTabRoot.isVertical ? Qt.alpha(ThemeBackend.surface0, 0.18) : (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4))
 
                     SettingsRow {
                         rootObj: osdTabRoot.rootObj
@@ -567,7 +567,7 @@ GuideTab {
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
                     Layout.alignment: Qt.AlignTop
-                    baseColor: osdTabRoot.isVertical ? Qt.alpha(ThemeBackend.surface0, 0.18) : Qt.alpha(ThemeBackend.surface0, 0.4)
+                    baseColor: osdTabRoot.isVertical ? Qt.alpha(ThemeBackend.surface0, 0.18) : (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4))
 
                     SettingsRow {
                         rootObj: osdTabRoot.rootObj
@@ -613,7 +613,7 @@ GuideTab {
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
                     Layout.alignment: Qt.AlignTop
-                    baseColor: osdTabRoot.isVertical ? Qt.alpha(ThemeBackend.surface0, 0.18) : Qt.alpha(ThemeBackend.surface0, 0.4)
+                    baseColor: osdTabRoot.isVertical ? Qt.alpha(ThemeBackend.surface0, 0.18) : (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4))
 
                     SettingsRow {
                         rootObj: osdTabRoot.rootObj
@@ -659,7 +659,7 @@ GuideTab {
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
                     Layout.alignment: Qt.AlignTop
-                    baseColor: osdTabRoot.isVertical ? Qt.alpha(ThemeBackend.surface0, 0.18) : Qt.alpha(ThemeBackend.surface0, 0.4)
+                    baseColor: osdTabRoot.isVertical ? Qt.alpha(ThemeBackend.surface0, 0.18) : (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4))
 
                     SettingsRow {
                         rootObj: osdTabRoot.rootObj

@@ -38,6 +38,8 @@ ClickButton {
         }
         if (key.kind === "primary") return ThemeBackend.blue;
         if (key.alt) return Qt.tint(ThemeBackend.surface0, Qt.alpha(ThemeBackend.blue, 0.24));
+        // Bento: keys are small tiles, operators take the accent tile.
+        if (ThemeBackend.bento) return key.kind === "operator" ? ThemeBackend.accentBlock : ThemeBackend.tile;
         return key.kind === "operator" ? ThemeBackend.surface1 : ThemeBackend.surface0;
     }
     textColor: {
@@ -47,7 +49,8 @@ ClickButton {
             if (key.kind === "danger") return Festive.red;
             return ThemeBackend.text;
         }
-        if (key.kind === "primary") return ThemeBackend.mantle;
+        if (key.kind === "primary") return ThemeBackend.bento ? ThemeBackend.onActive : ThemeBackend.mantle;
+        if (ThemeBackend.bento && key.kind === "operator") return ThemeBackend.text;
         if (key.kind === "operator" || key.active) return ThemeBackend.blue;
         if (key.kind === "danger") return ThemeBackend.red;
         return ThemeBackend.text;

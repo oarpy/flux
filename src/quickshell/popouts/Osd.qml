@@ -232,12 +232,18 @@ PanelWindow {
     readonly property bool isVerticalLayout: isAttached ? isSideBar : isVertical
 
     readonly property real barHeight: s(SurfaceRegistry.barRawHeight)
-    readonly property real cornerRadius: ThemeBackend.borderRadius || s(12)
+    // Bento: a flat tile with a thick bar; brightness gets the accent tile.
+    readonly property bool bento: ThemeBackend.bento
+    readonly property color bentoFill: kind === "brightness" ? ThemeBackend.accentBlock : ThemeBackend.tile
+    readonly property color bentoTrack: kind === "brightness" ? ThemeBackend.tile : ThemeBackend.ground
+    readonly property real cornerRadius: bento ? s(22) : (ThemeBackend.borderRadius || s(12))
     readonly property real menuMargin: isAttached ? 0 : s(20)
 
-    readonly property real osdWidth: isVerticalLayout ? s(58) : s(296)
-    readonly property real osdHeight: isVerticalLayout ? s(296) : s(58)
-    readonly property real collapsedWidth: s(58)
+    readonly property real osdThickness: bento ? s(64) : s(58)
+    readonly property real osdLength: bento ? s(360) : s(296)
+    readonly property real osdWidth: isVerticalLayout ? osdThickness : osdLength
+    readonly property real osdHeight: isVerticalLayout ? osdLength : osdThickness
+    readonly property real collapsedWidth: osdThickness
 
     property bool mountedReady: false
     Component.onCompleted: Qt.callLater(function() { osdWindow.mountedReady = true; })
@@ -265,12 +271,16 @@ PanelWindow {
     }
 
     component OsdIconButton : IconButton {
-        cornerRadius: osdWindow.s(8)
+        cornerRadius: osdWindow.bento ? osdWindow.s(12) : osdWindow.s(8)
         buttonIcon: osdWindow.currentKind.icon
-        iconFontSize: osdWindow.s(15)
-        accentColor: ThemeBackend.surface1
+        iconFontSize: osdWindow.s(osdWindow.bento ? 20 : 15)
+        accentColor: osdWindow.bento ? (isHoveredOrHighlighted ? osdWindow.bentoTrack : osdWindow.bentoFill) : ThemeBackend.surface1
         textColor: {
             if (isHoveredOrHighlighted) return ThemeBackend.text;
+            if (osdWindow.bento) {
+                if (osdWindow.isMutedState || (osdWindow.isToggleKind && !osdWindow.isToggleActive)) return ThemeBackend.subtext0;
+                return ThemeBackend.text;
+            }
             if (osdWindow.isMutedState) return ThemeBackend.overlay0;
             if (osdWindow.isToggleKind) return osdWindow.isToggleActive ? osdWindow.toggleActiveColor : ThemeBackend.overlay0;
             return osdWindow.currentKind.color;
@@ -282,16 +292,16 @@ PanelWindow {
         from: 0.0
         to: 100.0
         value: osdWindow.currentVal
-        backgroundColor: ThemeBackend.surface1
+        backgroundColor: osdWindow.bento ? osdWindow.bentoTrack : ThemeBackend.surface1
         showValueBubble: false
 
-        readonly property color activeColor: osdWindow.isMutedState ? ThemeBackend.surface2 : osdWindow.currentKind.color
+        readonly property color activeColor: osdWindow.isMutedState ? ThemeBackend.surface2 : (osdWindow.bento ? ThemeBackend.active : osdWindow.currentKind.color)
 
         accentColor: activeColor
         gradColor1: activeColor
         gradColor2: Qt.lighter(activeColor, 1.05)
         gradColor3: Qt.lighter(activeColor, 1.10)
-        cornerRadius: osdWindow.s(5)
+        cornerRadius: osdWindow.bento ? osdWindow.s(7) : osdWindow.s(5)
         handleSize: osdWindow.s(22)
 
         handleColor: osdWindow.isMutedState ? ThemeBackend.overlay0 : Qt.lighter(activeColor, 1.15)
@@ -386,6 +396,17 @@ PanelWindow {
             bottomRightRadius: (flatBottom || flatRight) ? 0 : osdWindow.cornerRadius
             clip: true
 
+            Rectangle {
+                visible: osdWindow.bento
+                anchors.fill: parent
+                topLeftRadius: osdBox.topLeftRadius
+                topRightRadius: osdBox.topRightRadius
+                bottomLeftRadius: osdBox.bottomLeftRadius
+                bottomRightRadius: osdBox.bottomRightRadius
+                color: osdWindow.bentoFill
+                Behavior on color { ColorAnimation { duration: 150 } }
+            }
+
             HoverHandler {
                 id: osdHoverHandler
                 onHoveredChanged: {
@@ -432,7 +453,7 @@ PanelWindow {
                     visible: !osdWindow.isToggleKind
                     vertical: true
                     Layout.fillHeight: true
-                    Layout.preferredWidth: osdWindow.s(16)
+                    Layout.preferredWidth: osdWindow.s(osdWindow.bento ? 14 : 16)
                     Layout.alignment: Qt.AlignHCenter
                 }
 
@@ -447,7 +468,7 @@ PanelWindow {
                         anchors.centerIn: parent
                         text: Math.round(verticalSlider.effectiveValue).toString()
                         font.family: ThemeBackend.fontFamily
-                        font.pixelSize: osdWindow.s(13)
+                        font.pixelSize: osdWindow.s(osdWindow.bento ? 16 : 13)
                         font.bold: true
                         color: osdWindow.isMutedState ? ThemeBackend.overlay0 : ThemeBackend.text
                     }
@@ -459,23 +480,23 @@ PanelWindow {
                 anchors.fill: parent
 
                 Item {
-                    width: osdWindow.s(58)
+                    width: osdWindow.osdThickness
                     height: parent.height
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
 
                     OsdIconButton {
                         anchors.centerIn: parent
-                        size: osdWindow.s(30)
+                        size: osdWindow.s(osdWindow.bento ? 36 : 30)
                     }
                 }
 
                 RowLayout {
                     visible: osdWindow.isToggleKind
                     anchors.left: parent.left
-                    anchors.leftMargin: osdWindow.s(58)
+                    anchors.leftMargin: osdWindow.osdThickness
                     anchors.right: parent.right
-                    anchors.rightMargin: osdWindow.s(16)
+                    anchors.rightMargin: osdWindow.s(osdWindow.bento ? 14 : 16)
                     anchors.verticalCenter: parent.verticalCenter
                     opacity: Math.max(0.0, Math.min(1.0, (osdContainer.animProgress - 0.2) / 0.8))
                     spacing: osdWindow.s(8)
@@ -484,8 +505,9 @@ PanelWindow {
                         Layout.fillWidth: true
                         text: osdWindow.toggleTitle
                         font.family: ThemeBackend.fontFamily
-                        font.pixelSize: osdWindow.s(14)
-                        font.bold: true
+                        font.pixelSize: osdWindow.s(osdWindow.bento ? 15 : 14)
+                        font.bold: !osdWindow.bento
+                        font.weight: osdWindow.bento ? Font.DemiBold : Font.Bold
                         color: ThemeBackend.text
                         elide: Text.ElideRight
                     }
@@ -493,15 +515,19 @@ PanelWindow {
                     ClickButton {
                         id: toggleBtn
                         Layout.alignment: Qt.AlignVCenter
-                        Layout.preferredHeight: osdWindow.s(24)
+                        Layout.preferredHeight: osdWindow.s(osdWindow.bento ? 34 : 24)
                         Layout.preferredWidth: implicitWidth
-                        height: osdWindow.s(24)
-                        cornerRadius: osdWindow.s(6)
-                        horizontalPadding: osdWindow.s(10)
+                        height: osdWindow.s(osdWindow.bento ? 34 : 24)
+                        cornerRadius: osdWindow.s(osdWindow.bento ? 11 : 6)
+                        horizontalPadding: osdWindow.s(osdWindow.bento ? 14 : 10)
                         buttonText: osdWindow.toggleStatus
-                        textFontSize: osdWindow.s(11)
-                        accentColor: osdWindow.isToggleActive ? osdWindow.toggleActiveColor : ThemeBackend.surface1
-                        textColor: osdWindow.isToggleActive ? ThemeBackend.base : ThemeBackend.subtext0
+                        textFontSize: osdWindow.s(osdWindow.bento ? 12 : 11)
+                        accentColor: osdWindow.bento
+                            ? (osdWindow.isToggleActive ? ThemeBackend.active : ThemeBackend.ground)
+                            : (osdWindow.isToggleActive ? osdWindow.toggleActiveColor : ThemeBackend.surface1)
+                        textColor: osdWindow.bento
+                            ? (osdWindow.isToggleActive ? ThemeBackend.onActive : ThemeBackend.subtext0)
+                            : (osdWindow.isToggleActive ? ThemeBackend.base : ThemeBackend.subtext0)
 
                         onClicked: {
                             OsdController.restartTimer();
@@ -516,12 +542,12 @@ PanelWindow {
 
                 OsdSlider {
                     id: horizontalSlider
-                    width: Math.max(0, osdContainer.width - osdWindow.s(116))
-                    height: osdWindow.s(18)
+                    width: Math.max(0, osdContainer.width - osdWindow.osdThickness * 2)
+                    height: osdWindow.s(osdWindow.bento ? 14 : 18)
                     anchors.left: parent.left
-                    anchors.leftMargin: osdWindow.s(58)
+                    anchors.leftMargin: osdWindow.osdThickness
                     anchors.right: parent.right
-                    anchors.rightMargin: osdWindow.s(58)
+                    anchors.rightMargin: osdWindow.osdThickness
                     anchors.verticalCenter: parent.verticalCenter
                     opacity: Math.max(0.0, Math.min(1.0, (osdContainer.animProgress - 0.2) / 0.8))
                     visible: !osdWindow.isToggleKind && opacity > 0.01
@@ -529,7 +555,7 @@ PanelWindow {
 
                 Item {
                     id: horizontalValueContainer
-                    width: osdWindow.s(58)
+                    width: osdWindow.osdThickness
                     height: parent.height
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
@@ -540,7 +566,7 @@ PanelWindow {
                         anchors.centerIn: parent
                         text: Math.round(horizontalSlider.effectiveValue).toString()
                         font.family: ThemeBackend.fontFamily
-                        font.pixelSize: osdWindow.s(13)
+                        font.pixelSize: osdWindow.s(osdWindow.bento ? 18 : 13)
                         font.bold: true
                         color: osdWindow.isMutedState ? ThemeBackend.overlay0 : ThemeBackend.text
                     }

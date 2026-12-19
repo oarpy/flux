@@ -194,7 +194,7 @@ PanelWindow {
         y: musicSurface.y
         width: musicSurface.width
         height: musicSurface.height
-        readonly property bool shown: sideMusicPopout.ambientArtEnabled && sideMusicPopout.isMediaActive && sideMusicPopout.artUrl !== "" && popoutArt.status === Image.Ready
+        readonly property bool shown: !ThemeBackend.bento && sideMusicPopout.ambientArtEnabled && sideMusicPopout.isMediaActive && sideMusicPopout.artUrl !== "" && popoutArt.status === Image.Ready
         opacity: musicSurface.opacity
         visible: musicSurface.visible && artFade.opacity > 0
 

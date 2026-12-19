@@ -88,11 +88,26 @@ Item {
         }
     }
 
+    // Bento: the toolbar and the grid sit on one ground panel, the thumbnails with big corners.
+    readonly property real cardRadius: ThemeBackend.bento ? host.s(20) : ThemeBackend.borderRadius
+
+    Rectangle {
+        readonly property real pad: root.host.s(16)
+        visible: ThemeBackend.bento
+        z: -1
+        x: (parent.width - width) / 2
+        y: grid.y - root.host.s(48) - root.host.toolbarGap - pad
+        width: Math.max(grid.width, root.host.toolbarWidth) + pad * 2
+        height: grid.height + root.host.s(48) + root.host.toolbarGap + pad * 2
+        radius: root.host.s(32)
+        color: ThemeBackend.ground
+    }
+
     Rectangle {
         id: sharedGridMask
         width: Math.max(0, grid.cellWidth - root.gap)
         height: Math.max(0, grid.cellHeight - root.gap)
-        radius: ThemeBackend.borderRadius
+        radius: root.cardRadius
         visible: false
         layer.enabled: root.visible && width > 0 && height > 0
     }
@@ -161,6 +176,7 @@ Item {
                     width: grid.cellWidth - root.gap
                     height: grid.cellHeight - root.gap
                     sharedMask: sharedGridMask
+                    cornerRadius: root.cardRadius
                     itemIndex: cell.index
                     fileName: cell.model.fileName !== undefined ? String(cell.model.fileName) : ""
                     fileUrl: cell.model.fileUrl !== undefined ? String(cell.model.fileUrl) : ""

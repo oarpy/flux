@@ -182,9 +182,20 @@ Item {
                 horizontalAlignment: I18n.textAlignment
                 text: root.titleText
                 font.family: ThemeBackend.fontFamily
-                font.weight: Font.Bold
-                font.pixelSize: root.s(12)
-                color: ThemeBackend.liquidGlass ? ThemeBackend.text : ThemeBackend.subtext0
+                font.weight: ThemeBackend.bento ? Font.DemiBold : Font.Bold
+                font.pixelSize: ThemeBackend.bento ? root.s(15) : root.s(12)
+                color: (ThemeBackend.liquidGlass || ThemeBackend.bento) ? ThemeBackend.text : ThemeBackend.subtext0
+            }
+
+            // Bento: the count next to the title.
+            Text {
+                Layout.alignment: Qt.AlignVCenter
+                visible: ThemeBackend.bento && NotificationManager.globalNotificationHistory && NotificationManager.globalNotificationHistory.count > 0
+                text: NotificationManager.globalNotificationHistory ? NotificationManager.globalNotificationHistory.count : ""
+                font.family: ThemeBackend.fontFamily
+                font.weight: Font.Medium
+                font.pixelSize: root.s(15)
+                color: ThemeBackend.subtext0
             }
 
             Item { Layout.fillWidth: true }
@@ -199,7 +210,7 @@ Item {
                 textFontSize: root.s(11)
                 buttonIcon: "󰅖"
                 iconFontSize: root.s(14)
-                accentColor: ThemeBackend.surface1
+                accentColor: ThemeBackend.bento ? ThemeBackend.ground : ThemeBackend.surface1
                 textColor: ThemeBackend.text
                 visible: NotificationManager.groupedHistory && NotificationManager.groupedHistory.count > 0
                 enabled: !root.isClearingNotifs
@@ -219,8 +230,8 @@ Item {
                 textFontSize: root.s(11)
                 buttonIcon: root.dndEnabled ? "󰂛" : "󰂚"
                 iconFontSize: root.s(14)
-                accentColor: root.dndEnabled ? ThemeBackend.blue : ThemeBackend.surface1
-                textColor: root.dndEnabled ? ThemeBackend.crust : ThemeBackend.text
+                accentColor: root.dndEnabled ? ThemeBackend.blue : (ThemeBackend.bento ? ThemeBackend.ground : ThemeBackend.surface1)
+                textColor: root.dndEnabled ? (ThemeBackend.bento ? ThemeBackend.onActive : ThemeBackend.crust) : ThemeBackend.text
 
                 onTriggered: {
                     root.dndEnabled = !root.dndEnabled;
@@ -540,10 +551,11 @@ Item {
                                         return v ? String(v) : "classic";
                                     }
                                     readonly property bool isChristmas: cardStyle === "christmas"
-                                    readonly property bool isMaterial: cardStyle === "material"
+                                    readonly property bool isBento: ThemeBackend.bento && !isChristmas
+                                    readonly property bool isMaterial: cardStyle === "material" && !isBento
                                     readonly property bool styled: isChristmas || isMaterial
                                     function s(v) { return root.s(v); }
-                                    readonly property real cardRadius: isChristmas ? Math.max(root.cardRadius, root.s(16)) : (isMaterial ? Math.max(root.cardRadius, root.s(20)) : root.cardRadius)
+                                    readonly property real cardRadius: isChristmas ? Math.max(root.cardRadius, root.s(16)) : (isBento ? root.s(22) : (isMaterial ? Math.max(root.cardRadius, root.s(20)) : root.cardRadius))
                                     readonly property real contentTopPad: (groupHeaderWrapper.height - root.s(40)) / 2
                                     readonly property color accentColor: isChristmas ? Festive.green : ThemeBackend.mauve
                                     readonly property bool decorActive: groupHeaderWrapper.visible && root.visible
@@ -551,7 +563,7 @@ Item {
                                     readonly property bool showIcon: true
                                     readonly property int urgency: 1
                                     readonly property real timestamp: typeof latestTimestamp !== "undefined" && latestTimestamp ? latestTimestamp : 1
-                                    readonly property color surface: isChristmas ? Qt.tint(ThemeBackend.surface1, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.08)) : (isMaterial ? Qt.tint(ThemeBackend.surface1, Qt.rgba(ThemeBackend.mauve.r, ThemeBackend.mauve.g, ThemeBackend.mauve.b, 0.07)) : ThemeBackend.surface1)
+                                    readonly property color surface: isBento ? ThemeBackend.ground : isChristmas ? Qt.tint(ThemeBackend.surface1, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.08)) : (isMaterial ? Qt.tint(ThemeBackend.surface1, Qt.rgba(ThemeBackend.mauve.r, ThemeBackend.mauve.g, ThemeBackend.mauve.b, 0.07)) : ThemeBackend.surface1)
 
                                     function loadDecor(loader, file) {
                                         if (file === "") loader.source = "";
@@ -569,7 +581,7 @@ Item {
 
                                 Rectangle {
                                     id: groupUnderShadow
-                                    visible: !ThemeBackend.glassActive && !groupWrapper.isExpanded && groupWrapper.memberCount > 1
+                                    visible: !ThemeBackend.glassActive && !groupWrapper.isExpanded && groupWrapper.memberCount > 1 && !groupStyle.isBento
                                     anchors.fill: groupHeaderCard
                                     anchors.topMargin: root.s(1.5)
                                     anchors.bottomMargin: -root.s(1.5)
@@ -590,7 +602,7 @@ Item {
                                     anchors.topMargin: root.s(4)
                                     height: groupHeaderCard.height
                                     radius: groupStyle.cardRadius
-                                    color: stackGlass.active ? "transparent" : ThemeBackend.faded(Qt.darker(ThemeBackend.surface1, 1.08))
+                                    color: stackGlass.active ? "transparent" : groupStyle.isBento ? Qt.tint(ThemeBackend.ground, Qt.alpha(ThemeBackend.text, 0.06)) : ThemeBackend.faded(Qt.darker(ThemeBackend.surface1, 1.08))
                                     z: -1
                                     opacity: Math.max(0.0, 1.0 - groupWrapper.groupExpandProgress * 2.0)
 
@@ -769,7 +781,7 @@ Item {
                                                 anchors.fill: parent
                                                 radius: root.s(10)
                                                 visible: !groupStyle.isMaterial
-                                                color: groupIconGlass.active ? "transparent" : ThemeBackend.faded(ThemeBackend.surface2)
+                                                color: groupIconGlass.active ? "transparent" : groupStyle.isBento ? ThemeBackend.tile : ThemeBackend.faded(ThemeBackend.surface2)
 
                                                 GlassFill {
                                                     id: groupIconGlass

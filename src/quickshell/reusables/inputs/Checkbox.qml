@@ -17,7 +17,7 @@ Item {
 
     property bool checked: false
     property color accentColor: ThemeBackend.mauve
-    property color baseColor: ThemeBackend.surface0
+    property color baseColor: ThemeBackend.control
     property color hoverColor: ThemeBackend.surface2
     property color checkColor: ThemeBackend.crust
     property color textColor: ThemeBackend.text

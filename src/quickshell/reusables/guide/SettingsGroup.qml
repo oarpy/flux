@@ -61,14 +61,15 @@ Item {
     property int iconSize: 32
     property int iconFontSize: 16
     property real iconCornerRadius: ThemeBackend.borderRadius
-    property color iconAccentColor: ThemeBackend.surface0
-    property color iconTextColor: "#ffffff"
+    // Bento shows the icon in a chip, like a plain row.
+    property color iconAccentColor: ThemeBackend.bento ? "transparent" : ThemeBackend.surface0
+    property color iconTextColor: ThemeBackend.bento ? ThemeBackend.subtext0 : "#ffffff"
 
     property string title: ""
     property string description: ""
     property string fontFamily: ThemeBackend.fontFamily
-    property int titlePixelSize: 13
-    property int descriptionPixelSize: 11
+    property int titlePixelSize: ThemeBackend.bento ? 14 : 13
+    property int descriptionPixelSize: ThemeBackend.bento ? 12 : 11
     property bool titleBold: false
     property color titleColor: ThemeBackend.text
     property color descriptionColor: ThemeBackend.subtext0
@@ -148,6 +149,7 @@ Item {
             anchors.right: parent.right
             anchors.top: parent.top
             anchors.topMargin: root.s(4)
+            anchors.rightMargin: ThemeBackend.bento ? root.s(10) : 0
             spacing: root.s(6)
 
             Item {

@@ -4,3 +4,10 @@ gap = 4
 [appearance]
 border_width = 0
 outer_border_width = 0
+
+# The terminal opens floating in the middle of the screen, at half its width and height.
+[[window_rule]]
+match.app_id = "^kitty$"
+default_floating = true
+default_floating_size = { width = 0.5, height = 0.5 }
+default_position = { x = 0, y = 0, anchor = "center" }

@@ -1066,7 +1066,7 @@ Item {
                 visible: !root.converter
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                radius: ThemeBackend.borderRadius
+                radius: ThemeBackend.bento ? root.s(18) : ThemeBackend.borderRadius
                 clip: true
                 color: displayGlass.active
                     ? "transparent"
@@ -1284,7 +1284,7 @@ Item {
                             subTextColor: ThemeBackend.subtext0
                             cornerRadius: 0
                             horizontalPadding: root.s(8)
-                            fontPixelSize: Math.round(root.s(26))
+                            fontPixelSize: Math.round(root.s(ThemeBackend.bento ? 34 : 26))
                             horizontalAlignment: TextInput.AlignRight
                             placeholderText: "0"
                             isWidgetVisible: root.visible
@@ -1300,7 +1300,7 @@ Item {
                 id: keypad
                 visible: !root.converter
                 Layout.fillWidth: true
-                Layout.preferredHeight: Math.round(root.s(170))
+                Layout.preferredHeight: Math.round(root.s(ThemeBackend.bento ? 220 : 170))
                 spacing: keypad.blockGap
 
                 readonly property real blockGap: Math.round(root.s(14))
@@ -1326,8 +1326,8 @@ Item {
                                 delegate: CalculatorKey {
                                     cellWidth: keypad.unitW
                                     cellHeight: keypad.unitH
-                                    keyMargin: Math.round(root.s(2))
-                                    cornerRadius: Math.round(root.s(10))
+                                    keyMargin: Math.round(root.s(ThemeBackend.bento ? 3 : 2))
+                                    cornerRadius: Math.round(root.s(ThemeBackend.bento ? 14 : 10))
                                     textFontSize: Math.round(root.s(13))
                                     buttonText: root.sciLabel(modelData)
                                     kind: modelData === "angle" ? "operator" : "normal"
@@ -1356,9 +1356,9 @@ Item {
                             columnSpan: modelData.span !== undefined ? modelData.span : 1
                             cellWidth: keypad.unitW
                             cellHeight: keypad.unitH
-                            keyMargin: Math.round(root.s(2))
-                            cornerRadius: Math.round(root.s(10))
-                            textFontSize: Math.round(root.s(17))
+                            keyMargin: Math.round(root.s(ThemeBackend.bento ? 3 : 2))
+                            cornerRadius: Math.round(root.s(ThemeBackend.bento ? 14 : 10))
+                            textFontSize: Math.round(root.s(ThemeBackend.bento ? 18 : 17))
                             iconFontSize: Math.round(root.s(16))
                             buttonText: modelData.label !== undefined ? modelData.label : ""
                             buttonIcon: modelData.icon !== undefined ? modelData.icon : ""

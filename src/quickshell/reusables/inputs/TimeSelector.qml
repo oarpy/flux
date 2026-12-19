@@ -21,7 +21,7 @@ Item {
     property color accentColor: ThemeBackend.mauve
     property color textColor: ThemeBackend.text
     property color subTextColor: ThemeBackend.subtext0
-    property color baseColor: ThemeBackend.surface0
+    property color baseColor: ThemeBackend.control
     property color borderColor: root.alpha(root.subTextColor, 0.15)
     property color activeTextColor: ThemeBackend.crust
     property real scaleMultiplier: 1.0

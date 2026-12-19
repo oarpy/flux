@@ -37,7 +37,7 @@ SettingsBlob {
             implicitHeight: rootObj.s(32)
             buttonText: "Auto-detect"
             buttonIcon: "󰢹"
-            accentColor: ThemeBackend.surface0
+            accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             textColor: ThemeBackend.text
             cornerRadius: ThemeBackend.borderRadius
             horizontalPadding: rootObj.s(12)
@@ -64,7 +64,7 @@ SettingsBlob {
             implicitHeight: rootObj.s(32)
             buttonText: Location.city || (Location.hasValidCoordinates ? Location.latitude.toFixed(2) + ", " + Location.longitude.toFixed(2) : I18n.t("guide.about.unknown", "Unknown"))
             buttonIcon: "󰍎"
-            accentColor: ThemeBackend.surface0
+            accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             textColor: ThemeBackend.text
             cornerRadius: ThemeBackend.borderRadius
             horizontalPadding: rootObj.s(12)
@@ -90,7 +90,7 @@ SettingsBlob {
                     Layout.fillWidth: true
                     placeholderText: "Latitude"
                     text: Location.latitude !== 0.0 ? Location.latitude.toString() : (Location.locationData.latitude !== undefined ? Location.locationData.latitude.toString() : "")
-                    baseColor: ThemeBackend.surface0
+                    baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                     accentColor: ThemeBackend.mauve
                     textColor: ThemeBackend.text
                     subTextColor: ThemeBackend.subtext0
@@ -106,7 +106,7 @@ SettingsBlob {
                     Layout.fillWidth: true
                     placeholderText: "Longitude"
                     text: Location.longitude !== 0.0 ? Location.longitude.toString() : (Location.locationData.longitude !== undefined ? Location.locationData.longitude.toString() : "")
-                    baseColor: ThemeBackend.surface0
+                    baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                     accentColor: ThemeBackend.mauve
                     textColor: ThemeBackend.text
                     subTextColor: ThemeBackend.subtext0

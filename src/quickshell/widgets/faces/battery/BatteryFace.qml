@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Services.UPower
 import "../../../reusables"
 import "../../../"
+import "../bento"
 import "../../../bar/faces/christmas"
 
 Item {
@@ -128,8 +129,8 @@ Item {
     Rectangle {
         id: bgContainer
         anchors.fill: parent
-        color: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * root.surfaceOpacity)
-        radius: ThemeBackend.borderRadius
+        color: ThemeBackend.bento ? BentoWidget.fill("tile", root.surfaceOpacity) : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * root.surfaceOpacity)
+        radius: ThemeBackend.bento ? BentoWidget.radius(width, height) : ThemeBackend.borderRadius
         clip: true
 
         WallpaperBlur {

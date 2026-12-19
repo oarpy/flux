@@ -128,7 +128,7 @@ Item {
             accentColor: Festive.decorations ? Festive.green : ThemeBackend.mauve
             baseColor: Festive.decorations ? Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.red.r, Festive.red.g, Festive.red.b, 0.16)) : ThemeBackend.surface0
             textColor: ThemeBackend.text
-            activeTextColor: Festive.decorations ? Festive.cream : ThemeBackend.mantle
+            activeTextColor: Festive.decorations ? Festive.cream : (ThemeBackend.bento ? ThemeBackend.onActive : ThemeBackend.mantle)
             cornerRadius: ThemeBackend.borderRadius
             fontPixelSize: Math.round(root.s(12))
             bgOpacity: ThemeBackend.elementOpacity

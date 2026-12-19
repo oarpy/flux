@@ -21,6 +21,10 @@ Item {
         property bool isActive: false
         property string iconText: ""
         property color activeColor: ThemeBackend.blue
+        // Bento shows each toggle as a tile with its name and state.
+        property string label: ""
+        property string stateText: isActive ? I18n.t("syspanel.quick.on", "On") : I18n.t("syspanel.quick.off", "Off")
+        readonly property color fillColor: ThemeBackend.bento ? ThemeBackend.active : activeColor
         readonly property bool isHovered: qaMa.containsMouse
         property real customFontSize: 0
         property string customFontFamily: ""
@@ -45,7 +49,7 @@ Item {
         signal leftClicked()
         signal rightClicked()
 
-        color: qaGlass.active ? "transparent" : (isActive ? activeColor : ThemeBackend.faded(qaMa.containsMouse ? ThemeBackend.surface1 : Qt.darker(ThemeBackend.surface0, 1.04)))
+        color: qaGlass.active ? "transparent" : (isActive ? fillColor : ThemeBackend.faded(qaMa.containsMouse ? ThemeBackend.surface1 : Qt.darker(ThemeBackend.surface0, 1.04)))
 
         GlassFill {
             id: qaGlass
@@ -120,7 +124,60 @@ Item {
             }
         }
 
+        Row {
+            visible: ThemeBackend.bento
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            anchors.leftMargin: view.panel.s(9)
+            anchors.rightMargin: view.panel.s(9)
+            spacing: view.panel.s(10)
+
+            Rectangle {
+                id: qaChip
+                width: view.panel.s(38)
+                height: width
+                radius: view.panel.s(12)
+                color: qaBtn.isActive ? ThemeBackend.accentBlock : ThemeBackend.ground
+
+                Text {
+                    anchors.centerIn: parent
+                    font.family: ThemeBackend.iconFont
+                    font.pixelSize: view.panel.s(17)
+                    color: ThemeBackend.text
+                    text: qaBtn.iconText
+                }
+            }
+
+            Column {
+                anchors.verticalCenter: parent.verticalCenter
+                width: parent.width - qaChip.width - parent.spacing
+                spacing: view.panel.s(1)
+
+                Text {
+                    width: parent.width
+                    text: qaBtn.label
+                    elide: Text.ElideRight
+                    font.family: ThemeBackend.fontFamily
+                    font.pixelSize: view.panel.s(13)
+                    font.weight: Font.DemiBold
+                    color: qaBtn.isActive ? ThemeBackend.onActive : ThemeBackend.text
+                }
+
+                Text {
+                    width: parent.width
+                    text: qaBtn.stateText
+                    elide: Text.ElideRight
+                    font.family: ThemeBackend.fontFamily
+                    font.pixelSize: view.panel.s(11)
+                    opacity: 0.8
+                    color: qaBtn.isActive ? ThemeBackend.onActive : ThemeBackend.subtext0
+                }
+            }
+        }
+
         Text {
+            visible: !ThemeBackend.bento
             anchors.centerIn: parent
             font.family: qaBtn.customFontFamily !== "" ? qaBtn.customFontFamily : ThemeBackend.iconFont
             font.pixelSize: qaBtn.customFontSize > 0 ? qaBtn.customFontSize : view.panel.s(18)
@@ -167,18 +224,24 @@ Item {
 
     z: 5
     Layout.fillWidth: true
-    Layout.preferredHeight: view.panel.s(73)
-    Layout.maximumHeight: view.panel.s(73)
+    // Bento: two columns of tiles, three rows.
+    readonly property real bentoHeight: view.panel.s(58) * 3 + view.panel.s(6) * 2
+    Layout.minimumHeight: ThemeBackend.bento ? bentoHeight : 0
+    Layout.preferredHeight: ThemeBackend.bento ? bentoHeight : view.panel.s(73)
+    Layout.maximumHeight: ThemeBackend.bento ? bentoHeight : view.panel.s(73)
     opacity: view.panel.introQuickActions
     transform: Translate { x: (view.panel.isLeftAnchored ? -view.panel.rowSlideDistance : view.panel.rowSlideDistance) * (1.0 - view.panel.introQuickActions) }
 
-    RowLayout {
+    GridLayout {
         anchors.fill: parent
-        spacing: view.panel.s(6)
+        columns: ThemeBackend.bento ? 2 : 5
+        rowSpacing: view.panel.s(6)
+        columnSpacing: view.panel.s(6)
 
         QuickActionBtn {
             id: nightLightBtn
             actionId: "nightlight"
+            label: I18n.t("syspanel.quick.nightlight", "Night light")
             festiveBulbColor: Festive.gold
             festiveSeed: 3
             festiveShowHat: true
@@ -199,6 +262,7 @@ Item {
         QuickActionBtn {
             id: coffeeBtn
             actionId: "caffeine"
+            label: I18n.t("syspanel.quick.caffeine", "Caffeine")
             festiveBulbColor: Festive.green
             festiveSeed: 7
             activeColor: Qt.tint(ThemeBackend.peach, "#5c3016")
@@ -219,9 +283,10 @@ Item {
                 return Math.max(1, m) + "m";
             }
 
-            iconText: (isActive && isHovered) ? remainingTimeString : "󰅶"
-            customFontSize: (isActive && isHovered) ? view.panel.s(12) : 0
-            customFontFamily: (isActive && isHovered) ? ThemeBackend.fontFamily : ""
+            stateText: isActive ? remainingTimeString : I18n.t("syspanel.quick.off", "Off")
+            iconText: (isActive && isHovered && !ThemeBackend.bento) ? remainingTimeString : "󰅶"
+            customFontSize: (isActive && isHovered && !ThemeBackend.bento) ? view.panel.s(12) : 0
+            customFontFamily: (isActive && isHovered && !ThemeBackend.bento) ? ThemeBackend.fontFamily : ""
 
             onLeftClicked: {
                 Sounds.playSfx("system/quick_click.wav");
@@ -236,6 +301,7 @@ Item {
 
         QuickActionBtn {
             actionId: "wifi"
+            label: I18n.t("syspanel.quick.wifi", "Wi-Fi")
             festiveBulbColor: Festive.blue
             festiveSeed: 11
             iconText: isActive ? "󰤨" : "󰤮"
@@ -252,6 +318,7 @@ Item {
 
         QuickActionBtn {
             actionId: "bluetooth"
+            label: I18n.t("syspanel.quick.bluetooth", "Bluetooth")
             festiveBulbColor: Festive.gold
             festiveSeed: 23
             iconText: isActive ? "󰂯" : "󰂲"
@@ -268,11 +335,13 @@ Item {
 
         QuickActionBtn {
             actionId: "airplane"
+            label: I18n.t("syspanel.quick.airplane", "Airplane mode")
             festiveBulbColor: Festive.red
             festiveSeed: 31
             festiveShowHolly: true
             iconText: "󰀝"
             activeColor: ThemeBackend.red
+            Layout.columnSpan: ThemeBackend.bento ? 2 : 1
             isActive: Connectivity.airplaneMode
             onLeftClicked: {
                 Sounds.playSfx("system/quick_click.wav");

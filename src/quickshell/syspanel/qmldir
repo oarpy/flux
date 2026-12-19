@@ -1,5 +1,6 @@
 SystemPanel 1.0 SystemPanel.qml
 SystemPanelSliders 1.0 SystemPanelSliders.qml
+SystemPanelUsage 1.0 SystemPanelUsage.qml
 SystemPanelQuickActions 1.0 SystemPanelQuickActions.qml
 SystemPanelPowerActions 1.0 SystemPanelPowerActions.qml
 SystemPanelChristmasUnder 1.0 SystemPanelChristmasUnder.qml

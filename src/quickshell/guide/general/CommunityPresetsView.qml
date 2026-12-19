@@ -37,7 +37,7 @@ ColumnLayout {
         Layout.fillWidth: true
         implicitHeight: installedCol.implicitHeight + rootObj.s(24)
         radius: ThemeBackend.borderRadius
-        color: installedGlass.active ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.4)
+        color: installedGlass.active ? "transparent" : (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4))
 
         GlassFill {
             id: installedGlass

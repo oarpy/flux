@@ -36,7 +36,7 @@ Rectangle {
     Layout.fillWidth: true
     implicitHeight: cardLayout.implicitHeight + rootObj.s(24)
     radius: ThemeBackend.borderRadius
-    color: ThemeBackend.liquidGlass ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.4)
+    color: ThemeBackend.liquidGlass ? "transparent" : (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4))
     clip: true
 
     GlassFill {
@@ -113,7 +113,7 @@ Rectangle {
             rootObj: card.rootObj
             settingId: "bar_" + card.moduleId + "_accent"
             searchKeywords: "accent color colour theme highlight palette " + card.title
-            baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+            baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
             icon: "󰏘"
             title: I18n.t("guide.bar.accent.title", "Accent color")
             description: I18n.t("guide.bar.accent.desc", "Choose which theme color this module uses")
@@ -154,7 +154,7 @@ Rectangle {
             rootObj: card.rootObj
             settingId: card.styleSettingId
             searchKeywords: card.styleKeywords
-            baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+            baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
             icon: card.styleIcon
             title: card.styleTitle
             description: card.styleDescription

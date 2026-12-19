@@ -32,7 +32,7 @@ BarModuleCard {
         rootObj: card.rootObj
         settingId: "bar_sysmon_stats"
         searchKeywords: "sysmon stats order reorder drag cpu processor ram memory temperature disk storage show hide"
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
         icon: "󰍛"
         title: I18n.t("guide.bar.sysmon.items.title", "Stats")
         description: I18n.t("guide.bar.sysmon.items.desc", "Drag stats to reorder them, or move them to available to hide them")
@@ -59,7 +59,7 @@ BarModuleCard {
         rootObj: card.rootObj
         settingId: "bar_sysmon_line_thickness"
         searchKeywords: "sysmon system monitor ring circle line thickness width stroke"
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
         icon: "󰝦"
         title: I18n.t("guide.bar.ring_thickness.title", "Ring thickness")
         description: I18n.t("guide.bar.ring_thickness.desc", "Width of the progress ring line")
@@ -77,7 +77,7 @@ BarModuleCard {
             stepSize: 0.5
             decimals: 1
             value: card.tab.sysmonLineThickness
-            baseColor: ThemeBackend.surface0
+            baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             accentColor: ThemeBackend.mauve
             buttonColor: ThemeBackend.surface1
             buttonTextColor: ThemeBackend.text

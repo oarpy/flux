@@ -7,8 +7,10 @@ import "../../"
 Item {
     id: root
 
-    property string fontFamily: "Adwaita Mono"
-    property int borderRadius: 8
+    readonly property string defaultFontFamily: "Adwaita Mono"
+    readonly property int defaultBorderRadius: 8
+    property string fontFamily: defaultFontFamily
+    property int borderRadius: defaultBorderRadius
     property int clampedBorderRadius: {
         const r = borderRadius;
         return Math.floor(
@@ -17,6 +19,16 @@ Item {
                 : 24 + Math.pow(r - 24, 0.55)
         );
     }
+
+    // Interface style, theme.style in settings.json: "classic" (default) or "bento".
+    // Bento lays flat, opaque tiles on a darker ground, marks the active element in
+    // ink (light) or the primary color (dark), and uses larger radii. It is applied
+    // here by remapping the shared roles, so every surface follows without changes.
+    property string uiStyle: "classic"
+    readonly property bool bento: uiStyle === "bento"
+    readonly property string bentoFont: "Google Sans Flex"
+    readonly property int bentoRadius: 18
+    property var _lastColorObject: null
 
     property real elementOpacity: 1.0
     property bool blurBackground: false
@@ -51,6 +63,18 @@ Item {
     property color yellow: "#f9e2af"
     property color maroon: "#eba0ac"
     property color teal: "#94e2d5"
+    // Bento roles, valid in either style: under "bento" base is the ground and surface0
+    // the tile; mauve is the active color and crust the text on it.
+    readonly property color ground: base
+    readonly property color tile: surface0
+    readonly property color active: mauve
+    readonly property color onActive: crust
+    readonly property color accentBlock: sapphire
+    readonly property color block2: yellow
+    readonly property color block3: pink
+    // The default fill of inputs (fields, dropdowns, toggles): Bento lifts it off the tile.
+    readonly property color control: bento ? surface1 : surface0
+
     readonly property var accentNames: ["mauve", "blue", "sapphire", "teal", "green", "yellow", "peach", "red", "maroon", "pink"]
 
     function isAccentValue(value) {
@@ -147,6 +171,7 @@ Item {
 
         root.availableFontPaths = newPaths;
         root.bundledNames = names;
+        root.syncStyle();
         root.updateActiveFontLoader();
         if (staticFontLoader.status === FontLoader.Ready) {
             let cur = root.fontFamily;
@@ -243,6 +268,7 @@ Item {
             root.updateColors();
         }
         function onRawSettingsChanged() {
+            root.syncStyle();
             root.syncElementOpacity();
         }
     }
@@ -272,21 +298,46 @@ Item {
 
     function syncElementOpacity() {
         const themeConfig = Config.peekSetting("theme", {});
+        if (root.bento) {
+            // Bento tiles are opaque: no blur, no liquid glass, full opacity.
+            root.blurBackground = false;
+            root.blurStyle = "blur";
+            root.elementOpacity = 1.0;
+            return;
+        }
         const pct = themeConfig.elementOpacity !== undefined ? Number(themeConfig.elementOpacity) : 100;
         root.blurBackground = themeConfig.blurBackground !== undefined ? Boolean(themeConfig.blurBackground) : false;
         root.blurStyle = themeConfig.blurStyle === "liquid" ? "liquid" : "blur";
         root.elementOpacity = root.liquidGlass ? root.liquidGlassOpacity : (isNaN(pct) ? 1.0 : Math.max(0, Math.min(1.0, pct / 100.0)));
     }
 
+    // Style, font and radius from settings. A change of style repaints with the
+    // colors already loaded, remapped for the new style.
+    function syncStyle() {
+        let themeConfig = Config.peekSetting("theme", {});
+        let style = themeConfig.style === "bento" ? "bento" : "classic";
+        let styleChanged = style !== root.uiStyle;
+        root.uiStyle = style;
+
+        let font = root.bento && root.availableFontPaths && root.availableFontPaths[root.bentoFont.toLowerCase()]
+            ? root.bentoFont : (themeConfig.fontFamily !== undefined ? themeConfig.fontFamily : root.defaultFontFamily);
+        if (font !== root.fontFamily) {
+            root.fontFamily = font;
+        }
+        let radius = root.bento ? root.bentoRadius
+            : (themeConfig.borderRadius !== undefined ? themeConfig.borderRadius : root.defaultBorderRadius);
+        if (radius !== root.borderRadius) {
+            root.borderRadius = radius;
+        }
+        if (styleChanged && root._lastColorObject) {
+            root.applyColorObject(root._lastColorObject);
+        }
+    }
+
     function updateColors() {
         let themeConfig = Config.peekSetting("theme", {});
 
-        if (themeConfig.fontFamily !== undefined) {
-            root.fontFamily = themeConfig.fontFamily;
-        }
-        if (themeConfig.borderRadius !== undefined) {
-            root.borderRadius = themeConfig.borderRadius;
-        }
+        root.syncStyle();
         root.syncElementOpacity();
 
         let customColors = themeConfig.colors || themeConfig.palette || (themeConfig.base !== undefined ? themeConfig : null);
@@ -333,14 +384,23 @@ Item {
             return val.toString();
         };
 
+        root._lastColorObject = c;
         let names = ["base", "mantle", "crust", "surface0", "surface1", "surface2",
                      "overlay0", "overlay1", "overlay2", "text", "subtext0", "subtext1",
                      "blue", "sapphire", "peach", "green", "red", "mauve", "pink",
                      "yellow", "maroon", "teal"];
 
+        let hexes = {};
+        for (let i = 0; i < names.length; i++) {
+            hexes[names[i]] = resolveHex(c[names[i]]);
+        }
+        if (root.bento) {
+            hexes = root._bentoRemap(hexes);
+        }
+
         let queue = [];
         for (let i = 0; i < names.length; i++) {
-            let hexColor = resolveHex(c[names[i]]);
+            let hexColor = hexes[names[i]];
             if (!hexColor) continue;
             let nextColor = Qt.color(hexColor);
             let slot = (names[i] === "text" || names[i] === "subtext0" || names[i] === "subtext1") ? "_" + names[i] : names[i];
@@ -353,6 +413,29 @@ Item {
         if (queue.length > 0) {
             colorStepTimer.restart();
         }
+    }
+
+    function _luminance(hex) {
+        let col = Qt.color(hex);
+        return 0.2126 * col.r + 0.7152 * col.g + 0.0722 * col.b;
+    }
+
+    // Bento: the darker of base and surface0 is the ground, the lighter one the tile,
+    // so tiles stand out in light and dark alike. The active color is ink in light
+    // mode and the primary color in dark mode.
+    function _bentoRemap(h) {
+        if (!h.base || !h.surface0 || !h.text) return h;
+        let out = Object.assign({}, h);
+        let baseDarker = root._luminance(h.base) <= root._luminance(h.surface0);
+        out.base = baseDarker ? h.base : h.surface0;
+        out.surface0 = baseDarker ? h.surface0 : h.base;
+        let dark = root._luminance(h.text) > root._luminance(out.base);
+        let active = dark ? (h.mauve || h.blue) : h.text;
+        if (active) {
+            out.mauve = active;
+            out.blue = active;
+        }
+        return out;
     }
 
     function _flushColorQueue() {

@@ -153,7 +153,7 @@ Item {
                                     width: root.s(12); height: eqSlider.availableHeight
                                     radius: ThemeBackend.borderRadius
 
-                                    color: trackGlass.active ? "transparent" : Qt.rgba((ThemeBackend.surface0 ? ThemeBackend.surface0.r : 0.2), (ThemeBackend.surface0 ? ThemeBackend.surface0.g : 0.2), (ThemeBackend.surface0 ? ThemeBackend.surface0.b : 0.3), 0.7 * ThemeBackend.elementOpacity)
+                                    color: trackGlass.active ? "transparent" : ThemeBackend.bento ? ThemeBackend.ground : Qt.rgba((ThemeBackend.surface0 ? ThemeBackend.surface0.r : 0.2), (ThemeBackend.surface0 ? ThemeBackend.surface0.g : 0.2), (ThemeBackend.surface0 ? ThemeBackend.surface0.b : 0.3), 0.7 * ThemeBackend.elementOpacity)
 
                                     GlassFill {
                                         id: trackGlass

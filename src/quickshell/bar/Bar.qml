@@ -235,6 +235,7 @@ Scope {
 
                         property real barWidthPercent: {
                             let dummy = configRevision;
+                            if (ThemeBackend.bento) return 100;
                             return (typeof Config !== "undefined" && Config.rawSettings && Config.rawSettings.bar && Config.rawSettings.bar.width !== undefined) ? Config.rawSettings.bar.width : 100;
                         }
                         property real edgePadding: (autohide && !isFill) ? s(4) : 0

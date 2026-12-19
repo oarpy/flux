@@ -23,6 +23,8 @@ Item {
     property string notice: ""
     property bool noticeIsError: false
 
+    readonly property bool bento: ThemeBackend.bento
+
     function s(v) { return root.scaleFn ? root.scaleFn(v) : Scaler.s(v); }
 
     function focusSearch() { searchInput.forceInputFocus(); }
@@ -106,6 +108,28 @@ Item {
         return n;
     }
 
+    // Bento lays the sections out as tiles in columns, each one added to the
+    // shortest column so far.
+    readonly property int bentoColumnCount: width >= s(820) ? 3 : (width >= s(520) ? 2 : 1)
+    readonly property var bentoColumns: {
+        let cols = [];
+        let heights = [];
+        for (let c = 0; c < root.bentoColumnCount; c++) { cols.push([]); heights.push(0); }
+        for (let i = 0; i < root.sections.length; i++) {
+            let best = 0;
+            for (let c = 1; c < heights.length; c++) if (heights[c] < heights[best]) best = c;
+            cols[best].push(root.sections[i]);
+            heights[best] += root.sections[i].binds.length + 2;
+        }
+        return cols;
+    }
+
+    function sectionTileColor(id) {
+        if (id === "shell") return ThemeBackend.accentBlock;
+        if (id === "custom") return ThemeBackend.block2;
+        return ThemeBackend.tile;
+    }
+
     // The filter chips: "all" and every category that has a bind.
     readonly property var chips: {
         let present = {};
@@ -130,29 +154,30 @@ Item {
             Input {
                 id: searchInput
                 Layout.fillWidth: true
-                Layout.preferredHeight: root.s(38)
+                Layout.preferredHeight: root.s(root.bento ? 48 : 38)
                 leadingIcon: "󰍉"
                 showClearButton: true
                 placeholderText: I18n.t("guide.keybinds.search", "Search by key, action or command")
                 accentColor: ThemeBackend.mauve
-                baseColor: Qt.alpha(ThemeBackend.surface0, 0.8)
-                cornerRadius: ThemeBackend.borderRadius
-                fontPixelSize: root.s(12)
+                baseColor: root.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.8)
+                borderColor: root.bento ? ThemeBackend.tile : ThemeBackend.surface1
+                cornerRadius: root.bento ? root.s(16) : ThemeBackend.borderRadius
+                fontPixelSize: root.s(root.bento ? 14 : 12)
                 onTextEdited: (t) => root.query = t
                 onCleared: root.query = ""
             }
 
             ClickButton {
                 visible: root.editable
-                Layout.preferredHeight: root.s(38)
-                horizontalPadding: root.s(14)
+                Layout.preferredHeight: root.s(root.bento ? 48 : 38)
+                horizontalPadding: root.s(root.bento ? 18 : 14)
                 buttonText: I18n.t("guide.keybinds.add", "Add shortcut")
                 buttonIcon: root.adding ? "󰅖" : "󰐕"
                 iconFontSize: root.s(16)
-                textFontSize: root.s(12)
-                accentColor: root.adding ? ThemeBackend.surface1 : ThemeBackend.mauve
-                textColor: root.adding ? ThemeBackend.text : ThemeBackend.crust
-                cornerRadius: ThemeBackend.borderRadius
+                textFontSize: root.s(root.bento ? 13 : 12)
+                accentColor: root.adding ? (root.bento ? ThemeBackend.tile : ThemeBackend.surface1) : ThemeBackend.mauve
+                textColor: root.adding ? ThemeBackend.text : (root.bento ? ThemeBackend.onActive : ThemeBackend.crust)
+                cornerRadius: root.bento ? root.s(16) : ThemeBackend.borderRadius
                 onClicked: root.adding ? root.closeForm() : root.openForm()
             }
         }
@@ -168,10 +193,12 @@ Item {
                     id: chip
                     required property var modelData
                     readonly property bool active: root.category === modelData.id
-                    height: root.s(28)
-                    width: chipText.implicitWidth + root.s(22)
-                    radius: Math.min(height / 2, ThemeBackend.borderRadius)
-                    color: active ? ThemeBackend.mauve : (chipMa.containsMouse ? Qt.alpha(ThemeBackend.surface1, 0.8) : Qt.alpha(ThemeBackend.surface0, 0.7))
+                    height: root.s(root.bento ? 34 : 28)
+                    width: chipText.implicitWidth + root.s(root.bento ? 24 : 22)
+                    radius: root.bento ? root.s(11) : Math.min(height / 2, ThemeBackend.borderRadius)
+                    color: active ? ThemeBackend.mauve : (root.bento
+                        ? (chipMa.containsMouse ? ThemeBackend.surface1 : ThemeBackend.tile)
+                        : (chipMa.containsMouse ? Qt.alpha(ThemeBackend.surface1, 0.8) : Qt.alpha(ThemeBackend.surface0, 0.7)))
                     Behavior on color { ColorAnimation { duration: 100 } }
 
                     Text {
@@ -179,9 +206,9 @@ Item {
                         anchors.centerIn: parent
                         text: chip.modelData.label
                         font.family: ThemeBackend.fontFamily
-                        font.pixelSize: root.s(11)
-                        font.weight: Font.Medium
-                        color: chip.active ? ThemeBackend.crust : ThemeBackend.text
+                        font.pixelSize: root.s(root.bento ? 12 : 11)
+                        font.weight: chip.active && root.bento ? Font.DemiBold : Font.Medium
+                        color: chip.active ? (root.bento ? ThemeBackend.onActive : ThemeBackend.crust) : ThemeBackend.text
                     }
 
                     MouseArea {
@@ -230,17 +257,83 @@ Item {
             Layout.fillHeight: true
             clip: true
             contentWidth: width
-            contentHeight: listCol.implicitHeight + root.s(12)
+            contentHeight: (root.bento ? bentoGrid.implicitHeight : listCol.implicitHeight) + root.s(12)
             boundsBehavior: Flickable.StopAtBounds
             ScrollBar.vertical: StyledScrollBar {}
 
+            Row {
+                id: bentoGrid
+                visible: root.bento
+                width: listFlick.width
+                spacing: root.s(14)
+                layoutDirection: I18n.rtl ? Qt.RightToLeft : Qt.LeftToRight
+                readonly property real columnWidth: (width - spacing * (root.bentoColumnCount - 1)) / root.bentoColumnCount
+
+                Repeater {
+                    model: root.bento ? root.bentoColumns : []
+                    delegate: Column {
+                        id: bentoCol
+                        required property var modelData
+                        width: bentoGrid.columnWidth
+                        spacing: root.s(14)
+
+                        Repeater {
+                            model: bentoCol.modelData
+                            delegate: Rectangle {
+                                id: tile
+                                required property var modelData
+                                readonly property bool tinted: modelData.id === "shell" || modelData.id === "custom"
+                                width: bentoCol.width
+                                height: tileCol.implicitHeight + root.s(32)
+                                radius: root.s(24)
+                                color: root.sectionTileColor(modelData.id)
+
+                                Column {
+                                    id: tileCol
+                                    x: root.s(16)
+                                    y: root.s(16)
+                                    width: parent.width - root.s(32)
+                                    spacing: root.s(4)
+
+                                    Text {
+                                        width: parent.width
+                                        bottomPadding: root.s(4)
+                                        horizontalAlignment: I18n.textAlignment
+                                        text: tile.modelData.label + "  ·  " + tile.modelData.binds.length
+                                        elide: Text.ElideRight
+                                        font.family: ThemeBackend.fontFamily
+                                        font.pixelSize: root.s(15)
+                                        font.weight: Font.DemiBold
+                                        color: ThemeBackend.text
+                                    }
+
+                                    Repeater {
+                                        model: tile.modelData.binds
+                                        delegate: KeybindRow {
+                                            required property var modelData
+                                            width: tileCol.width
+                                            scaleFn: root.scaleFn
+                                            bind: modelData
+                                            editable: root.editable
+                                            capColor: tile.tinted ? ThemeBackend.tile : ThemeBackend.ground
+                                            onRemoveRequested: (id) => Keybinds.remove(id)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
             Column {
                 id: listCol
+                visible: !root.bento
                 width: listFlick.width
                 spacing: root.s(14)
 
                 Repeater {
-                    model: root.sections
+                    model: root.bento ? [] : root.sections
                     delegate: Column {
                         id: section
                         required property var modelData

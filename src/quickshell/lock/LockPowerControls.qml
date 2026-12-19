@@ -40,11 +40,13 @@ Item {
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
             size: screenRoot.s(48)
-            cornerRadius: ThemeBackend.borderRadius
+            cornerRadius: ThemeBackend.bento ? screenRoot.s(16) : ThemeBackend.borderRadius
             buttonIcon: screenRoot.powerMenuOpen ? "󰅖" : "󰐥"
             iconFontSize: screenRoot.s(20)
-            accentColor: screenRoot.powerMenuOpen ? ThemeBackend.surface2 : Qt.lighter(ThemeBackend.surface0, 1.28)
-            textColor: screenRoot.powerMenuOpen ? ThemeBackend.text : ThemeBackend.red
+            accentColor: ThemeBackend.bento
+                ? (screenRoot.powerMenuOpen ? ThemeBackend.active : ThemeBackend.tile)
+                : (screenRoot.powerMenuOpen ? ThemeBackend.surface2 : Qt.lighter(ThemeBackend.surface0, 1.28))
+            textColor: screenRoot.powerMenuOpen ? (ThemeBackend.bento ? ThemeBackend.onActive : ThemeBackend.text) : ThemeBackend.red
             onClicked: screenRoot.powerMenuOpen = !screenRoot.powerMenuOpen
         }
     }
@@ -67,17 +69,21 @@ Item {
         anchors.right: bottomInfoTray.right
 
         width: screenRoot.s(320)
-        height: screenRoot.powerMenuOpen ? (menuLayout.implicitHeight + screenRoot.s(24)) : 0
-        radius: ThemeBackend.borderRadius
+        height: screenRoot.powerMenuOpen ? (menuLayout.implicitHeight + (ThemeBackend.bento ? screenRoot.s(32) : screenRoot.s(24))) : 0
+        radius: ThemeBackend.bento ? screenRoot.s(24) : ThemeBackend.borderRadius
 
         clip: true
         visible: height > 0 || opacity > 0
         opacity: screenRoot.powerMenuOpen ? 1.0 : 0.0
 
-        color: Qt.rgba(ThemeBackend.surface0.r, ThemeBackend.surface0.g, ThemeBackend.surface0.b, 0.45 * ThemeBackend.elementOpacity)
+        // Bento: an opaque tile, no glass.
+        color: ThemeBackend.bento
+            ? ThemeBackend.tile
+            : Qt.rgba(ThemeBackend.surface0.r, ThemeBackend.surface0.g, ThemeBackend.surface0.b, 0.45 * ThemeBackend.elementOpacity)
 
         WallpaperBlur {
             z: -1
+            visible: !ThemeBackend.bento
             anchors.fill: parent
             radius: parent.radius
             screenOverride: screenRoot.surface.screen
@@ -101,20 +107,21 @@ Item {
         ColumnLayout {
             id: menuLayout
             anchors.top: parent.top
-            anchors.topMargin: screenRoot.s(12)
+            anchors.topMargin: ThemeBackend.bento ? screenRoot.s(16) : screenRoot.s(12)
             anchors.left: parent.left
             anchors.right: parent.right
-            anchors.leftMargin: screenRoot.s(12)
-            anchors.rightMargin: screenRoot.s(12)
+            anchors.leftMargin: ThemeBackend.bento ? screenRoot.s(16) : screenRoot.s(12)
+            anchors.rightMargin: ThemeBackend.bento ? screenRoot.s(16) : screenRoot.s(12)
             spacing: screenRoot.s(8)
 
             FillButton {
                 Layout.fillWidth: true
                 buttonIcon: "󰒲"
                 buttonText: I18n.t("lock.power.suspend")
-                accentColor: ThemeBackend.mauve
-                baseColor: ThemeBackend.surface0
+                accentColor: ThemeBackend.bento ? ThemeBackend.active : ThemeBackend.mauve
+                baseColor: ThemeBackend.bento ? ThemeBackend.ground : ThemeBackend.surface0
                 hoverColor: ThemeBackend.surface1
+                cornerRadius: ThemeBackend.bento ? screenRoot.s(16) : 12
                 fillDuration: 1100
                 onTriggered: { screenRoot.powerMenuOpen = false; screenRoot.suspendProcess.running = true; }
             }
@@ -123,9 +130,10 @@ Item {
                 Layout.fillWidth: true
                 buttonIcon: "󰑓"
                 buttonText: I18n.t("lock.power.reboot")
-                accentColor: ThemeBackend.blue
-                baseColor: ThemeBackend.surface0
+                accentColor: ThemeBackend.bento ? ThemeBackend.active : ThemeBackend.blue
+                baseColor: ThemeBackend.bento ? ThemeBackend.ground : ThemeBackend.surface0
                 hoverColor: ThemeBackend.surface1
+                cornerRadius: ThemeBackend.bento ? screenRoot.s(16) : 12
                 fillDuration: 1200
                 onTriggered: { screenRoot.powerMenuOpen = false; screenRoot.reloadProcess.running = true; }
             }
@@ -135,10 +143,22 @@ Item {
                 buttonIcon: "󰐥"
                 buttonText: I18n.t("lock.power.power_off")
                 accentColor: ThemeBackend.red
-                baseColor: ThemeBackend.surface0
+                baseColor: ThemeBackend.bento ? ThemeBackend.ground : ThemeBackend.surface0
                 hoverColor: ThemeBackend.surface1
+                cornerRadius: ThemeBackend.bento ? screenRoot.s(16) : 12
                 fillDuration: 2000
                 onTriggered: { screenRoot.powerMenuOpen = false; screenRoot.poweroffProcess.running = true; }
+            }
+
+            Text {
+                Layout.fillWidth: true
+                visible: ThemeBackend.bento
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WordWrap
+                text: I18n.t("lock.power.hold_hint", "Hold a button to confirm")
+                font.family: ThemeBackend.fontFamily
+                font.pixelSize: screenRoot.s(12)
+                color: ThemeBackend.subtext0
             }
         }
     }

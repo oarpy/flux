@@ -5,6 +5,7 @@ import "../../../reusables"
 import "../../../"
 import "../calendar"
 import "../christmas"
+import "../bento"
 import "../../../bar/faces/christmas"
 
 Item {
@@ -33,7 +34,7 @@ Item {
     readonly property var todayData: root.weatherData && Array.isArray(root.weatherData.forecast) && root.weatherData.forecast.length > 0 ? root.weatherData.forecast[0] : null
     readonly property color accentColor: ThemeBackend.mauve
     readonly property real chipRadius: Math.min(root.u(12), Math.max(root.u(5), ThemeBackend.borderRadius))
-    readonly property real cardRadius: ThemeBackend.borderRadius
+    readonly property real cardRadius: ThemeBackend.bento ? BentoWidget.radius(root.width, root.height) : ThemeBackend.borderRadius
 
     readonly property string place: {
         if (root.previewMode) return "";
@@ -138,7 +139,7 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        color: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * root.surfaceOpacity)
+        color: ThemeBackend.bento ? BentoWidget.fill("accent", root.surfaceOpacity) : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * root.surfaceOpacity)
         radius: root.cardRadius
 
         WallpaperBlur {

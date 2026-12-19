@@ -42,7 +42,7 @@ These are the Hyprland defaults. Niri, Sway, Mango and Umbriel use the same keys
 
 | Keys | Action |
 |---|---|
-| Super + Enter | Terminal (kitty) |
+| Super + Enter | Terminal (kitty), floating in the middle of the screen |
 | Super + Space | App launcher |
 | Super + Shift + P | Launcher on the Packages tab |
 | Super + Shift + N | Tasks |
@@ -122,8 +122,14 @@ All of these are compositor settings:
 
 ## Common problems
 
-### 10. The terminal (kitty) opens fullscreen and covers other windows
-This is a kitty behavior, not a Flux bug. Add this line to `~/.config/kitty/kitty.conf`:
+### 10. The terminal (kitty) opens floating, or fullscreen
+Flux opens kitty floating in the middle of the screen, at half its width and height, on every compositor. To have it tile like other windows, turn floating off in your own compositor file, which Flux loads last. On Hyprland, in `~/.config/hypr/config/user.lua`:
+```lua
+hl.window_rule({ name = "kitty-tiled", match = { class = "^kitty$" }, float = false })
+```
+On niri, `open-floating false` in a `window-rule` for `^kitty$` in `config/user.kdl`; on sway, `for_window [app_id="^kitty$"] floating disable` in `configDir/user`.
+
+If kitty instead opens fullscreen and covers other windows, that is kitty remembering its last size, not a Flux bug. Add this line to `~/.config/kitty/kitty.conf`:
 ```
 remember_window_size no
 ```

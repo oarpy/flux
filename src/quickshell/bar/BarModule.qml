@@ -84,7 +84,7 @@ Rectangle {
     }
 
     radius: ThemeBackend.borderRadius
-    color: isGrouped || pillGlass.active ? "transparent" : (isSolid ? (distinctPills ? Qt.alpha(Qt.darker(ThemeBackend.surface0, 1.15), root.barOpacity) : "transparent") : Qt.alpha(ThemeBackend.base, root.barOpacity))
+    color: isGrouped || pillGlass.active ? "transparent" : (isSolid ? (distinctPills ? Qt.alpha(Qt.darker(ThemeBackend.surface0, 1.15), root.barOpacity) : "transparent") : (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.base, root.barOpacity)))
     clip: true
 
     WallpaperBlur {

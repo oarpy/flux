@@ -4,6 +4,7 @@ import Quickshell
 import "../../../reusables"
 import "../../../"
 import "../christmas"
+import "../bento"
 import "../../../bar/faces/christmas"
 
 Item {
@@ -64,8 +65,8 @@ Item {
     Rectangle {
         id: cardBg
         anchors.fill: parent
-        color: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * root.surfaceOpacity)
-        radius: ThemeBackend.borderRadius
+        color: ThemeBackend.bento ? BentoWidget.fill("tile", root.surfaceOpacity) : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * root.surfaceOpacity)
+        radius: ThemeBackend.bento ? BentoWidget.radius(width, height) : ThemeBackend.borderRadius
 
         WallpaperBlur {
             z: -1
@@ -202,7 +203,7 @@ Item {
                         implicitWidth: weekText.implicitWidth + header.hu(20.8)
                         implicitHeight: weekText.implicitHeight + header.hu(10.4)
                         radius: Math.min(height / 2, root.chipRadius)
-                        color: Qt.alpha(ThemeBackend.surface1, ThemeBackend.elementOpacity)
+                        color: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, ThemeBackend.elementOpacity)
 
                         Text {
                             id: weekText
@@ -231,7 +232,8 @@ Item {
                     Layout.preferredWidth: 1
                     Layout.preferredHeight: root.u(50)
                     radius: root.chipRadius
-                    color: modelData.isToday ? root.accent : Qt.alpha(ThemeBackend.surface1, ThemeBackend.elementOpacity * 0.45)
+                    // Bento: the days sit on the ground, today filled with the active color.
+                    color: modelData.isToday ? root.accent : (ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, ThemeBackend.elementOpacity * 0.45))
 
                     Column {
                         anchors.centerIn: parent
@@ -240,7 +242,7 @@ Item {
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: modelData.label
-                            color: modelData.isToday ? Qt.alpha(ThemeBackend.base, 0.7) : ThemeBackend.overlay1
+                            color: modelData.isToday ? Qt.alpha(ThemeBackend.bento ? ThemeBackend.onActive : ThemeBackend.base, 0.7) : ThemeBackend.overlay1
                             font.family: ThemeBackend.fontFamily
                             font.pixelSize: Math.max(8, root.u(10))
                             font.weight: Font.Black
@@ -249,7 +251,7 @@ Item {
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: modelData.day
-                            color: modelData.isToday ? ThemeBackend.base : (modelData.isCurrentMonth ? ThemeBackend.text : ThemeBackend.subtext0)
+                            color: modelData.isToday ? (ThemeBackend.bento ? ThemeBackend.onActive : ThemeBackend.base) : (modelData.isCurrentMonth ? ThemeBackend.text : ThemeBackend.subtext0)
                             font.family: ThemeBackend.fontFamily
                             font.pixelSize: Math.max(8, root.u(15))
                             font.weight: Font.Bold

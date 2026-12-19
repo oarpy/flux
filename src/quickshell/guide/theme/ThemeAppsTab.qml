@@ -69,7 +69,7 @@ GuideTab {
                 Layout.fillWidth: true
                 clip: true
                 radius: ThemeBackend.borderRadius
-                color: appsCardGlass.active ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.4)
+                color: appsCardGlass.active ? "transparent" : (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4))
                 implicitHeight: cardLayout.implicitHeight + rootObj.s(12)
 
                 GlassFill {
@@ -116,7 +116,7 @@ GuideTab {
                             cornerRadius: ThemeBackend.borderRadius
                             buttonIcon: "󰉋"
                             iconFontSize: rootObj.s(16)
-                            accentColor: ThemeBackend.surface0
+                            accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                             textColor: ThemeBackend.text
                             onClicked: AppTheming.openFolder("")
                         }

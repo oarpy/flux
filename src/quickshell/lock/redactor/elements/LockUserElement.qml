@@ -29,6 +29,7 @@ Item {
 
     ClickButton {
         anchors.fill: parent
+        visible: !ThemeBackend.bento
         cornerRadius: ThemeBackend.borderRadius
         horizontalPadding: Scaler.s(16)
         buttonIcon: "󰀉"
@@ -41,6 +42,15 @@ Item {
                 ? Qt.tint(Qt.lighter(ThemeBackend.surface0, 1.28), Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.18))
                 : Qt.lighter(ThemeBackend.surface0, 1.28))
         textColor: ThemeBackend.text
+        onClicked: if (el.ctx) el.ctx.restoreFocus()
+    }
+
+    LockBentoChip {
+        anchors.fill: parent
+        visible: ThemeBackend.bento
+        plain: el.plain
+        icon: "󰀉"
+        label: el.userName
         onClicked: if (el.ctx) el.ctx.restoreFocus()
     }
 

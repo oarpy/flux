@@ -168,6 +168,8 @@ QtObject {
     readonly property bool barAutohide: (barSettings && barSettings.autohide !== undefined) ? Boolean(barSettings.autohide) : false
 
     readonly property string barStyle: {
+        // Bento draws the bar as separate pills over the wallpaper.
+        if (ThemeBackend.bento) return "modular";
         if (!barSettings || barSettings.style === undefined) return "modular";
         const st = barSettings.style;
         if (typeof st === "string") return st;

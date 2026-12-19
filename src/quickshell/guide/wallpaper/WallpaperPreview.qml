@@ -164,7 +164,7 @@ Item {
         cornerRadius: rootObj.s(16)
         iconFontSize: rootObj.s(20)
         buttonIcon: "󰐊"
-        accentColor: ThemeBackend.surface0
+        accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
         textColor: ThemeBackend.text
         opacity: 1.0
         enabled: false

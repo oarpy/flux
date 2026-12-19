@@ -128,7 +128,7 @@ GuideTab {
                     clip: true
                     radius: ThemeBackend.borderRadius
                     readonly property color legacyColor: {
-                        let base = Qt.alpha(ThemeBackend.surface0, 0.4);
+                        let base = (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4));
                         if (highlightFlash > 0.001) {
                             return Qt.tint(base, Qt.rgba(ThemeBackend.mauve.r, ThemeBackend.mauve.g, ThemeBackend.mauve.b, highlightFlash * 0.12));
                         }
@@ -440,7 +440,7 @@ GuideTab {
                                 return 0;
                             }
                             accentColor: ThemeBackend.mauve
-                            baseColor: ThemeBackend.surface0
+                            baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                             hoverColor: ThemeBackend.surface1
                             dropdownColor: ThemeBackend.surface0
                             borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)
@@ -595,7 +595,7 @@ GuideTab {
                             showValueBubble: true
                             valueFormatter: function(v) { return Math.round(v) + " px" }
                             value: dockTabRoot.currentElementSize
-                            backgroundColor: ThemeBackend.surface0
+                            backgroundColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                             accentColor: ThemeBackend.mauve
                             handleColor: ThemeBackend.text
                             handleBorderColor: ThemeBackend.mantle
@@ -679,7 +679,7 @@ GuideTab {
                                     stepSize: 1
                                     decimals: 0
                                     value: dockTabRoot.currentVisibleElements
-                                    baseColor: ThemeBackend.surface0
+                                    baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                                     accentColor: ThemeBackend.mauve
                                     buttonColor: ThemeBackend.surface1
                                     buttonTextColor: ThemeBackend.text
@@ -728,7 +728,7 @@ GuideTab {
                             showValueBubble: true
                             valueFormatter: function(v) { return Math.round(v) + "%" }
                             value: dockTabRoot.currentHoverScale
-                            backgroundColor: ThemeBackend.surface0
+                            backgroundColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                             accentColor: ThemeBackend.mauve
                             handleColor: ThemeBackend.text
                             handleBorderColor: ThemeBackend.mantle
@@ -821,7 +821,7 @@ GuideTab {
                                     showValueBubble: true
                                     valueFormatter: function(v) { return Math.round(v) + " ms" }
                                     value: dockTabRoot.currentAutohideTimeout
-                                    backgroundColor: ThemeBackend.surface0
+                                    backgroundColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                                     accentColor: ThemeBackend.mauve
                                     handleColor: ThemeBackend.text
                                     handleBorderColor: ThemeBackend.mantle
@@ -964,7 +964,7 @@ GuideTab {
                                 return 0;
                             }
                             accentColor: ThemeBackend.mauve
-                            baseColor: ThemeBackend.surface0
+                            baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                             hoverColor: ThemeBackend.surface1
                             dropdownColor: ThemeBackend.surface0
                             borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)

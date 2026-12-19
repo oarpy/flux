@@ -23,11 +23,11 @@ ColumnLayout {
         
         MarqueeText {
             Layout.fillWidth: true
-            Layout.preferredHeight: root.s(25)
+            Layout.preferredHeight: ThemeBackend.bento ? root.s(29) : root.s(25)
             text: (root.targetPlayer && root.targetPlayer.trackTitle !== "") ? root.targetPlayer.trackTitle : I18n.t("music.nothing_playing")
-            color: root.dynamicTextColor
+            color: ThemeBackend.bento ? ThemeBackend.text : root.dynamicTextColor
             font.family: ThemeBackend.fontFamily
-            font.pixelSize: root.s(19)
+            font.pixelSize: ThemeBackend.bento ? root.s(22) : root.s(19)
             font.bold: true
             marqueeSpacing: root.s(50)
             speed: 25
@@ -38,10 +38,10 @@ ColumnLayout {
 
         Text {
             text: root.targetPlayer && root.targetPlayer.trackArtist ? I18n.t("music.by_artist", { "artist": root.targetPlayer.trackArtist }) : I18n.t("music.by_artist", { "artist": I18n.t("music.unknown_artist") })
-            color: root.dynamicTextColor
+            color: ThemeBackend.bento ? ThemeBackend.subtext0 : root.dynamicTextColor
             font.family: ThemeBackend.fontFamily
             font.pixelSize: root.s(13.5)
-            font.bold: true
+            font.bold: !ThemeBackend.bento
             elide: Text.ElideRight
             maximumLineCount: 1
             Layout.fillWidth: true
@@ -60,7 +60,7 @@ ColumnLayout {
                 horizontalPadding: root.s(10)
                 buttonText: (root.activeDeviceIcon || "󰓃") + " " + (root.activeDeviceName || I18n.t("music.speaker"))
                 textFontSize: root.s(11.5)
-                accentColor: ThemeBackend.surface0 || "#313244"
+                accentColor: (ThemeBackend.bento ? ThemeBackend.ground : (ThemeBackend.surface0 || "#313244"))
                 bgOpacity: ThemeBackend.elementOpacity
                 textColor: ThemeBackend.text || "#cdd6f4"
             }
@@ -76,7 +76,7 @@ ColumnLayout {
                 fontPixelSize: root.s(11.5)
                 iconSize: root.s(12)
                 accentColor: Festive.decorations ? Festive.green : (ThemeBackend.mauve || "#cba6f7")
-                baseColor: Qt.alpha(ThemeBackend.surface0 || "#313244", ThemeBackend.elementOpacity)
+                baseColor: Qt.alpha(ThemeBackend.bento ? ThemeBackend.ground : (ThemeBackend.surface0 || "#313244"), ThemeBackend.elementOpacity)
                 hoverColor: ThemeBackend.surface1 || "#45475a"
                 dropdownColor: ThemeBackend.surface0
                 borderColor: Qt.alpha(ThemeBackend.surface2 || "#585b70", 0.6)
@@ -95,7 +95,7 @@ ColumnLayout {
                 horizontalPadding: root.s(10)
                 buttonText: I18n.t("music.via_source", { "source": root.targetPlayer ? (root.targetPlayer.identity || root.targetPlayer.desktopEntry || "Media") : I18n.t("music.offline") })
                 textFontSize: root.s(11.5)
-                accentColor: ThemeBackend.surface0 || "#313244"
+                accentColor: (ThemeBackend.bento ? ThemeBackend.ground : (ThemeBackend.surface0 || "#313244"))
                 bgOpacity: ThemeBackend.elementOpacity
                 textColor: ThemeBackend.subtext0 || "#9399b2"
             }
@@ -193,7 +193,7 @@ ColumnLayout {
             Layout.fillWidth: true
             Text { 
                 text: root.formatTime(root.currentLivePosition); 
-                color: root.dynamicTextColor; 
+                color: ThemeBackend.bento ? ThemeBackend.subtext0 : root.dynamicTextColor; 
                 font.family: ThemeBackend.fontFamily; 
                 font.bold: true; 
                 font.pixelSize: root.s(12); 
@@ -202,7 +202,7 @@ ColumnLayout {
             Item { Layout.fillWidth: true }
             Text { 
                 text: root.formatTime(root.targetPlayer ? root.targetPlayer.length : 0); 
-                color: root.dynamicTextColor; 
+                color: ThemeBackend.bento ? ThemeBackend.subtext0 : root.dynamicTextColor; 
                 font.family: ThemeBackend.fontFamily; 
                 font.bold: true; 
                 font.pixelSize: root.s(12); 
@@ -213,18 +213,18 @@ ColumnLayout {
 
     RowLayout {
         Layout.alignment: Qt.AlignHCenter
-        spacing: root.s(18)
+        spacing: ThemeBackend.bento ? root.s(10) : root.s(18)
         opacity: root.introControls
         transform: Translate { y: root.s(18) * (1 - root.introControls) }
 
         IconButton {
             id: prevMediaBtn
-            Layout.preferredWidth: root.s(32)
-            Layout.preferredHeight: root.s(32)
-            cornerRadius: ThemeBackend.borderRadius
+            Layout.preferredWidth: ThemeBackend.bento ? root.s(40) : root.s(32)
+            Layout.preferredHeight: ThemeBackend.bento ? root.s(40) : root.s(32)
+            cornerRadius: ThemeBackend.bento ? root.s(14) : ThemeBackend.borderRadius
             buttonIcon: "󰒮"
-            iconFontSize: root.s(11)
-            accentColor: ThemeBackend.surface0 || "#313244"
+            iconFontSize: ThemeBackend.bento ? root.s(15) : root.s(11)
+            accentColor: (ThemeBackend.bento ? ThemeBackend.ground : (ThemeBackend.surface0 || "#313244"))
             bgOpacity: ThemeBackend.liquidGlass ? 1.0 : ThemeBackend.elementOpacity
             textColor: isHoveredOrHighlighted ? (ThemeBackend.text || "#cdd6f4") : (ThemeBackend.subtext0 || "#a6adc8")
             Layout.alignment: Qt.AlignVCenter
@@ -233,8 +233,8 @@ ColumnLayout {
 
         Item {
             id: playPauseSlot
-            Layout.preferredWidth: root.s(43)
-            Layout.preferredHeight: root.s(43)
+            Layout.preferredWidth: ThemeBackend.bento ? root.s(58) : root.s(43)
+            Layout.preferredHeight: ThemeBackend.bento ? root.s(44) : root.s(43)
             Layout.alignment: Qt.AlignVCenter
             readonly property real cu: playPauseBtn.height > 0 ? playPauseBtn.height / 43 : 1
             readonly property bool isPlaying: Boolean(root.targetPlayer && root.targetPlayer.isPlaying)
@@ -259,18 +259,19 @@ ColumnLayout {
             IconButton {
                 id: playPauseBtn
                 anchors.fill: parent
-                cornerRadius: ThemeBackend.borderRadius
+                cornerRadius: ThemeBackend.bento ? root.s(16) : ThemeBackend.borderRadius
                 buttonIcon: playPauseSlot.isPlaying ? "󰏤" : "󰐊"
-                iconFontSize: root.s(15)
+                iconFontSize: ThemeBackend.bento ? root.s(18) : root.s(15)
                 accentColor: Festive.decorations
                     ? (playPauseSlot.isPlaying ? Festive.green : Qt.darker(Festive.red, 1.7))
-                    : (ThemeBackend.surface0 || "#313244")
+                    : (ThemeBackend.bento ? ThemeBackend.active : (ThemeBackend.surface0 || "#313244"))
                 bgOpacity: ThemeBackend.liquidGlass ? 1.0 : ThemeBackend.elementOpacity
                 textColor: Festive.decorations
                     ? (ThemeBackend.liquidGlass
                         ? (isHoveredOrHighlighted ? Festive.gold : ThemeBackend.text)
                         : (isHoveredOrHighlighted ? Festive.gold : Festive.cream))
-                    : (isHoveredOrHighlighted ? (ThemeBackend.mauve || "#cba6f7") : (ThemeBackend.text || "#cdd6f4"))
+                    : (ThemeBackend.bento ? ThemeBackend.onActive
+                        : (isHoveredOrHighlighted ? (ThemeBackend.mauve || "#cba6f7") : (ThemeBackend.text || "#cdd6f4")))
                 onClicked: if (root.targetPlayer && root.targetPlayer.canTogglePlaying) root.targetPlayer.togglePlaying()
             }
 
@@ -290,12 +291,12 @@ ColumnLayout {
 
         IconButton {
             id: nextMediaBtn
-            Layout.preferredWidth: root.s(32)
-            Layout.preferredHeight: root.s(32)
-            cornerRadius: ThemeBackend.borderRadius
+            Layout.preferredWidth: ThemeBackend.bento ? root.s(40) : root.s(32)
+            Layout.preferredHeight: ThemeBackend.bento ? root.s(40) : root.s(32)
+            cornerRadius: ThemeBackend.bento ? root.s(14) : ThemeBackend.borderRadius
             buttonIcon: "󰒭"
-            iconFontSize: root.s(11)
-            accentColor: ThemeBackend.surface0 || "#313244"
+            iconFontSize: ThemeBackend.bento ? root.s(15) : root.s(11)
+            accentColor: (ThemeBackend.bento ? ThemeBackend.ground : (ThemeBackend.surface0 || "#313244"))
             bgOpacity: ThemeBackend.liquidGlass ? 1.0 : ThemeBackend.elementOpacity
             textColor: isHoveredOrHighlighted ? (ThemeBackend.text || "#cdd6f4") : (ThemeBackend.subtext0 || "#a6adc8")
             Layout.alignment: Qt.AlignVCenter

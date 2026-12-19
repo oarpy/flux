@@ -187,7 +187,7 @@ Item {
                             radius: card.cornerRadius
                             color: "transparent"
                             border.width: card.host.s(3)
-                            border.color: Qt.alpha(ThemeBackend.text, 0.9)
+                            border.color: ThemeBackend.bento ? ThemeBackend.active : Qt.alpha(ThemeBackend.text, 0.9)
                             opacity: card.selected && !christmasLoader.active ? 1.0 : 0.0
                             visible: opacity > 0.001
                             Behavior on opacity { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
@@ -366,7 +366,7 @@ Item {
                             width: resolutionText.length > 0 ? badgeText.implicitWidth + card.host.s(14) : 0
                             height: card.host.s(24)
                             radius: card.host.s(8)
-                            color: Qt.rgba(ThemeBackend.base.r, ThemeBackend.base.g, ThemeBackend.base.b, 0.72)
+                            color: ThemeBackend.bento ? ThemeBackend.tile : Qt.rgba(ThemeBackend.base.r, ThemeBackend.base.g, ThemeBackend.base.b, 0.72)
 
                             Text {
                                 id: badgeText

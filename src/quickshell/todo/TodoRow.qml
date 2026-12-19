@@ -14,10 +14,15 @@ Rectangle {
 
     function s(v) { return panel.s(v); }
 
-    radius: panel.innerRadius
-    color: row.editing
-        ? Qt.alpha(ThemeBackend.surface1, 0.9)
-        : (row.hovered ? Qt.alpha(ThemeBackend.surface0, 0.9) : "transparent")
+    readonly property bool bento: ThemeBackend.bento
+
+    // Bento: every task is a tile.
+    radius: bento ? s(18) : panel.innerRadius
+    color: bento
+        ? (row.editing ? ThemeBackend.surface2 : (row.hovered ? ThemeBackend.surface1 : ThemeBackend.tile))
+        : (row.editing
+            ? Qt.alpha(ThemeBackend.surface1, 0.9)
+            : (row.hovered ? Qt.alpha(ThemeBackend.surface0, 0.9) : "transparent"))
     Behavior on color { ColorAnimation { duration: 120 } }
 
     HoverHandler {
@@ -41,16 +46,17 @@ Rectangle {
 
     RowLayout {
         anchors.fill: parent
-        anchors.leftMargin: row.s(10)
-        anchors.rightMargin: row.s(6)
-        spacing: row.s(10)
+        anchors.leftMargin: row.s(row.bento ? 14 : 10)
+        anchors.rightMargin: row.s(row.bento ? 10 : 6)
+        spacing: row.s(row.bento ? 12 : 10)
 
         Checkbox {
             Layout.alignment: Qt.AlignVCenter
-            size: row.s(20)
+            size: row.s(row.bento ? 26 : 20)
+            cornerRadius: row.bento ? row.s(9) : Math.min(ThemeBackend.borderRadius, size * 0.35)
             checked: row.item.done
             accentColor: ThemeBackend.mauve
-            baseColor: ThemeBackend.surface1
+            baseColor: row.bento ? ThemeBackend.ground : ThemeBackend.surface1
             onToggled: TodoController.toggleTask(row.item.id)
         }
 
@@ -67,7 +73,8 @@ Rectangle {
                 elide: Text.ElideRight
                 maximumLineCount: 1
                 font.family: ThemeBackend.fontFamily
-                font.pixelSize: row.s(12)
+                font.pixelSize: row.s(row.bento ? 14 : 12)
+                font.weight: row.bento ? Font.Medium : Font.Normal
                 font.strikeout: row.item.done
                 color: row.item.done ? Qt.alpha(ThemeBackend.subtext0, 0.8) : ThemeBackend.text
                 Behavior on color { ColorAnimation { duration: 150 } }
@@ -88,7 +95,7 @@ Rectangle {
                 maximumLength: 1000
                 selectByMouse: true
                 font.family: ThemeBackend.fontFamily
-                font.pixelSize: row.s(12)
+                font.pixelSize: row.s(row.bento ? 14 : 12)
                 color: ThemeBackend.text
                 selectionColor: Qt.alpha(ThemeBackend.mauve, 0.4)
                 selectedTextColor: ThemeBackend.text

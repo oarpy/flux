@@ -798,6 +798,121 @@ HostedPanel {
         }
     }
 
+    // Shared by the Classic controls and the Bento layout.
+    function selectMode(mode) {
+        if (popupWindowRoot.pendingWifiId !== "") { popupWindowRoot.pendingWifiId = ""; popupWindowRoot.pendingWifiSsid = ""; }
+        if (mode && popupWindowRoot.activeMode !== mode) {
+            popupWindowRoot.powerAnimAllowed = false;
+            powerAnimBlocker.restart();
+            popupWindowRoot.activeMode = mode;
+        }
+    }
+
+    function togglePower() {
+        if (popupWindowRoot.pendingWifiId !== "") { popupWindowRoot.pendingWifiId = ""; popupWindowRoot.pendingWifiSsid = ""; }
+
+        if (popupWindowRoot.activeMode === "eth") {
+            if (popupWindowRoot.ethPowerPending) return;
+            popupWindowRoot.expectedEthPower = popupWindowRoot.ethPower === "on" ? "off" : "on";
+            popupWindowRoot.ethPowerPending = true;
+            powerMinSpinTimer.restart();
+            if (popupWindowRoot.expectedEthPower === "on") Sounds.playSfx("network/power_on.wav"); else Sounds.playSfx("network/power_off.wav");
+            ethPendingReset.restart();
+            popupWindowRoot.ethPower = popupWindowRoot.expectedEthPower;
+            if (popupWindowRoot.expectedEthPower === "off") {
+                if (popupWindowRoot.ethDevice) popupWindowRoot.ethDevice.disconnect();
+            } else {
+                if (popupWindowRoot.ethDevice && popupWindowRoot.ethDevice.network) popupWindowRoot.ethDevice.network.connect();
+            }
+        } else if (popupWindowRoot.activeMode === "wifi") {
+            if (popupWindowRoot.wifiPowerPending) return;
+            popupWindowRoot.expectedWifiPower = popupWindowRoot.wifiPower === "on" ? "off" : "on";
+            popupWindowRoot.wifiPowerPending = true;
+            powerMinSpinTimer.restart();
+            if (popupWindowRoot.expectedWifiPower === "on") Sounds.playSfx("network/power_on.wav"); else Sounds.playSfx("network/power_off.wav");
+            wifiPendingReset.restart();
+            popupWindowRoot.wifiPower = popupWindowRoot.expectedWifiPower;
+            Networking.wifiEnabled = (popupWindowRoot.expectedWifiPower === "on");
+            if (popupWindowRoot.expectedWifiPower === "on") popupWindowRoot.startWifiScan(); else popupWindowRoot.stopWifiScan();
+        } else {
+            if (popupWindowRoot.btPowerPending) return;
+            popupWindowRoot.expectedBtPower = popupWindowRoot.btPower === "on" ? "off" : "on";
+            popupWindowRoot.btPowerPending = true;
+            powerMinSpinTimer.restart();
+            if (popupWindowRoot.expectedBtPower === "on") Sounds.playSfx("network/power_on.wav"); else Sounds.playSfx("network/power_off.wav");
+            btPendingReset.restart();
+            popupWindowRoot.btPower = popupWindowRoot.expectedBtPower;
+            if (Bluetooth.defaultAdapter) Bluetooth.defaultAdapter.enabled = (popupWindowRoot.expectedBtPower === "on");
+        }
+    }
+
+    function disconnectDevice(id) {
+        Sounds.playSfx("network/disconnect.wav");
+
+        let dd = popupWindowRoot.disconnectingDevices;
+        dd[id] = true;
+        popupWindowRoot.disconnectingDevices = Object.assign({}, dd);
+        busyTimeout.restart();
+
+        if (popupWindowRoot.activeMode === "bt") {
+            let devList = popupWindowRoot.getBtDevicesList();
+            let devToDisconnect = null;
+            for (let i = 0; i < devList.length; i++) {
+                if (devList[i] && devList[i].address === id) { devToDisconnect = devList[i]; break; }
+            }
+            if (devToDisconnect) devToDisconnect.disconnect();
+        } else if (popupWindowRoot.activeMode === "eth") {
+            if (popupWindowRoot.ethDevice) popupWindowRoot.ethDevice.disconnect();
+        } else if (popupWindowRoot.activeMode === "wifi") {
+            if (popupWindowRoot.wifiDevice) popupWindowRoot.wifiDevice.disconnect();
+        }
+    }
+
+    function forgetBtDevice(macToForget) {
+        popupWindowRoot.withBtOpLock(macToForget, function() {
+            let devList = popupWindowRoot.getBtDevicesList();
+            let devToForget = null;
+            for (let i = 0; i < devList.length; i++) {
+                if (devList[i] && devList[i].address === macToForget) { devToForget = devList[i]; break; }
+            }
+            if (!devToForget) return;
+
+            let map = Object.assign({}, popupWindowRoot.btDeviceMap);
+            delete map[macToForget];
+            popupWindowRoot.btDeviceMap = map;
+
+            let bt = popupWindowRoot.busyTasks; delete bt[macToForget]; popupWindowRoot.busyTasks = Object.assign({}, bt);
+            let dd = popupWindowRoot.disconnectingDevices; delete dd[macToForget]; popupWindowRoot.disconnectingDevices = Object.assign({}, dd);
+            if (popupWindowRoot.connectingId === macToForget) popupWindowRoot.connectingId = "";
+            if (popupWindowRoot.failedId === macToForget) popupWindowRoot.failedId = "";
+
+            devToForget.forget();
+            popupWindowRoot.requestBtRebuild();
+        });
+    }
+
+    // Connects to a listed network or device; secured Wi-Fi without a saved
+    // profile asks for the password first.
+    function activateNetwork(itemId, ssid, mac, security) {
+        let sec = security ? security.trim().toLowerCase() : "";
+        let isSecure = sec !== "" && sec !== "open" && sec !== "owe" && sec !== "--" && sec !== "none";
+        let isSaved = false;
+        if (popupWindowRoot.wifiDevice && popupWindowRoot.wifiDevice.networks) {
+            let nets = popupWindowRoot.wifiDevice.networks.values;
+            for (let i = 0; i < nets.length; i++) {
+                let n = nets[i];
+                if (n && n.name === ssid && n.known) { isSaved = true; break; }
+            }
+        }
+
+        if (popupWindowRoot.activeMode === "wifi" && isSecure && !isSaved) {
+            popupWindowRoot.pendingWifiSsid = ssid;
+            popupWindowRoot.pendingWifiId = itemId;
+        } else {
+            popupWindowRoot.connectDevice(popupWindowRoot.activeMode, itemId, popupWindowRoot.activeMode === "wifi" ? ssid : (popupWindowRoot.activeMode === "eth" ? itemId : mac), "");
+        }
+    }
+
     property var currentCores: [null, null, null, null, null]
     property var coreVisualIndices: [0, 0, 0, 0, 0]
     property int activeCoreCount: 0
@@ -1498,7 +1613,7 @@ HostedPanel {
         id: orbitTickTimer
         interval: 50
         repeat: true
-        running: popupWindowRoot.visible && popupWindowRoot.currentPower
+        running: popupWindowRoot.visible && popupWindowRoot.currentPower && !ThemeBackend.bento
         property real lastMs: 0
         property real haloPhase: 0
         onRunningChanged: {
@@ -1525,12 +1640,21 @@ HostedPanel {
     property alias powerMinSpinTimerRef: powerMinSpinTimer
     property alias powerAnimBlockerTimer: powerAnimBlocker
     property alias orbitModel: orbitDisplayModel
+    property alias wifiListModelRef: wifiListModel
+    property alias btListModelRef: btListModel
 
     Loader {
         id: bodyLoader
         anchors.fill: parent
         active: popupWindowRoot.visible
-        sourceComponent: bodyComp
+        sourceComponent: ThemeBackend.bento ? bentoComp : bodyComp
+    }
+
+    Component {
+        id: bentoComp
+        NetworkBento {
+            window: popupWindowRoot
+        }
     }
 
     Component {

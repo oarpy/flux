@@ -535,6 +535,14 @@ ShellOverlayWindow {
     property real preEndX: 0
     property real preEndY: 0
 
+    // Bento: tiles for the toolbar and its menus, chips on them, an active selection outline.
+    readonly property bool bento: ThemeBackend.bento
+    readonly property color panelColor: bento ? ThemeBackend.tile : (ThemeBackend.liquidGlass ? Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity) : ThemeBackend.base)
+    readonly property real panelRadius: bento ? s(24) : ThemeBackend.borderRadius
+    readonly property color chipColor: bento ? ThemeBackend.ground : ThemeBackend.surface0
+    readonly property real chipRadius: bento ? s(12) : ThemeBackend.borderRadius
+    readonly property color frameColor: (showQrPopup && isQrSuccess) ? ThemeBackend.green : (isVideoMode ? ThemeBackend.red : ThemeBackend.mauve)
+
     property real selX: Math.min(startX, endX)
     property real selY: Math.min(startY, endY)
     property real selW: Math.abs(endX - startX)
@@ -761,10 +769,45 @@ ShellOverlayWindow {
             Behavior on opacity { enabled: root.animateChanges && !root.isRefreezing; NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
             x: root.selX; y: root.selY; width: root.selW; height: root.selH
             color: "transparent"
-            border.color: (root.showQrPopup && root.isQrSuccess) ? ThemeBackend.green : (root.isVideoMode ? ThemeBackend.red : ThemeBackend.mauve)
+            border.color: root.frameColor
             border.width: s(2)
             z: 6
             visible: opacity > 0
+
+            // Bento: square handles on the corners and the size in a chip.
+            Repeater {
+                model: root.bento ? 4 : 0
+                delegate: Rectangle {
+                    required property int index
+                    width: root.s(14)
+                    height: width
+                    radius: root.s(5)
+                    color: root.frameColor
+                    x: (index % 2 === 0 ? 0 : selectionFrame.width) - width / 2
+                    y: (index < 2 ? 0 : selectionFrame.height) - height / 2
+                }
+            }
+
+            Rectangle {
+                visible: root.bento && selectionFrame.height > root.s(4)
+                readonly property bool above: selectionFrame.y >= height + root.s(12)
+                x: 0
+                y: above ? -height - root.s(12) : root.s(12)
+                width: sizeText.implicitWidth + root.s(20)
+                height: root.s(28)
+                radius: root.s(9)
+                color: root.frameColor
+
+                Text {
+                    id: sizeText
+                    anchors.centerIn: parent
+                    text: Math.round(root.selW) + " × " + Math.round(root.selH)
+                    font.family: ThemeBackend.fontFamily
+                    font.pixelSize: root.s(12)
+                    font.weight: Font.Medium
+                    color: (root.showQrPopup && root.isQrSuccess) || root.isVideoMode ? ThemeBackend.crust : ThemeBackend.onActive
+                }
+            }
         }
 
         Repeater {
@@ -930,8 +973,8 @@ ShellOverlayWindow {
 
             Rectangle {
                 anchors.fill: parent
-                color: ThemeBackend.liquidGlass ? Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity) : ThemeBackend.base
-                radius: ThemeBackend.borderRadius
+                color: root.panelColor
+                radius: root.panelRadius
 
                 WallpaperBlur {
                     z: -1
@@ -966,8 +1009,8 @@ ShellOverlayWindow {
                 anchors.top: toolbar.fitsOutsideBottom ? parent.bottom : undefined
                 anchors.topMargin: toolbar.fitsOutsideBottom ? s(4) : 0
 
-                color: ThemeBackend.liquidGlass ? Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity) : ThemeBackend.base
-                radius: ThemeBackend.borderRadius
+                color: root.panelColor
+                radius: root.panelRadius
                 z: 50
                 opacity: showMenu ? 1.0 : 0.0
                 clip: true
@@ -1076,8 +1119,8 @@ ShellOverlayWindow {
                 anchors.top: toolbar.fitsOutsideBottom ? parent.bottom : undefined
                 anchors.topMargin: toolbar.fitsOutsideBottom ? s(4) : 0
 
-                color: ThemeBackend.liquidGlass ? Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity) : ThemeBackend.base
-                radius: ThemeBackend.borderRadius
+                color: root.panelColor
+                radius: root.panelRadius
                 z: 50
                 opacity: showMenu ? 1.0 : 0.0
                 clip: true
@@ -1209,10 +1252,10 @@ ShellOverlayWindow {
 
                     IconButton {
                         size: s(36)
-                        cornerRadius: ThemeBackend.borderRadius
+                        cornerRadius: root.chipRadius
                         buttonIcon: audioCtrl.mutedValue ? audioCtrl.iconOff : audioCtrl.iconOn
                         iconFontSize: s(18)
-                        accentColor: audioCtrl.sliderOpen ? ThemeBackend.surface1 : ThemeBackend.surface0
+                        accentColor: audioCtrl.sliderOpen ? ThemeBackend.surface1 : root.chipColor
                         textColor: audioCtrl.mutedValue ? ThemeBackend.red : (audioCtrl.sliderOpen ? ThemeBackend.mauve : ThemeBackend.text)
                         acceptedButtons: Qt.LeftButton | Qt.RightButton
                         onClicked: audioCtrl.toggleSlider()
@@ -1283,10 +1326,10 @@ ShellOverlayWindow {
                     IconButton {
                         visible: audioCtrl.hasDropdown
                         size: s(36)
-                        cornerRadius: ThemeBackend.borderRadius
+                        cornerRadius: root.chipRadius
                         buttonIcon: toolbar.fitsOutsideBottom ? (micDropdown.showMenu ? "󰅃" : "󰅀") : (micDropdown.showMenu ? "󰅀" : "󰅃")
                         iconFontSize: s(16)
-                        accentColor: micDropdown.showMenu ? ThemeBackend.surface1 : ThemeBackend.surface0
+                        accentColor: micDropdown.showMenu ? ThemeBackend.surface1 : root.chipColor
                         textColor: micDropdown.showMenu ? ThemeBackend.mauve : ThemeBackend.text
                         onClicked: audioCtrl.dropdownClicked()
                     }
@@ -1311,10 +1354,10 @@ ShellOverlayWindow {
                         options: ["󰄄", ""]
                         currentIndex: root.isVideoMode ? 1 : 0
                         accentColor: ThemeBackend.mauve
-                        baseColor: ThemeBackend.surface0
+                        baseColor: root.chipColor
                         textColor: ThemeBackend.text
-                        activeTextColor: ThemeBackend.crust
-                        cornerRadius: ThemeBackend.borderRadius
+                        activeTextColor: root.bento ? ThemeBackend.onActive : ThemeBackend.crust
+                        cornerRadius: root.chipRadius
                         fontPixelSize: s(16)
 
                         Connections {
@@ -1340,8 +1383,8 @@ ShellOverlayWindow {
                         id: backendBtn
                         width: s(136)
                         height: s(36)
-                        radius: ThemeBackend.borderRadius
-                        color: backendBtnGlass.active ? "transparent" : (backendDropdown.showMenu ? ThemeBackend.surface1 : (backendMa.containsMouse ? ThemeBackend.surface1 : ThemeBackend.surface0))
+                        radius: root.chipRadius
+                        color: backendBtnGlass.active ? "transparent" : (backendDropdown.showMenu ? ThemeBackend.surface1 : (backendMa.containsMouse ? ThemeBackend.surface1 : root.chipColor))
 
                         GlassFill {
                             id: backendBtnGlass
@@ -1442,34 +1485,34 @@ ShellOverlayWindow {
 
                 AnimWrap {
                     isShown: !root.isVideoMode; contentWidth: s(36)
-                    IconButton { size: s(36); cornerRadius: ThemeBackend.borderRadius; buttonIcon: "󰏫"; iconFontSize: s(18); accentColor: ThemeBackend.surface0; textColor: ThemeBackend.text; onClicked: root.executeCapture(true, false) }
+                    IconButton { size: s(36); cornerRadius: root.chipRadius; buttonIcon: "󰏫"; iconFontSize: s(18); accentColor: root.chipColor; textColor: ThemeBackend.text; onClicked: root.executeCapture(true, false) }
                 }
 
                 AnimWrap {
                     isShown: !root.isVideoMode; contentWidth: s(36)
-                    IconButton { size: s(36); cornerRadius: ThemeBackend.borderRadius; buttonIcon: "⿻"; iconFontSize: s(18); accentColor: ThemeBackend.surface0; textColor: ThemeBackend.text; onClicked: root.performQrScan() }
+                    IconButton { size: s(36); cornerRadius: root.chipRadius; buttonIcon: "⿻"; iconFontSize: s(18); accentColor: root.chipColor; textColor: ThemeBackend.text; onClicked: root.performQrScan() }
                 }
 
                 AnimWrap {
                     isShown: !root.isVideoMode; contentWidth: s(36)
-                    IconButton { size: s(36); cornerRadius: ThemeBackend.borderRadius; buttonIcon: "󱄽"; iconFontSize: s(18); accentColor: ThemeBackend.surface0; textColor: ThemeBackend.text; onClicked: root.performOcr() }
+                    IconButton { size: s(36); cornerRadius: root.chipRadius; buttonIcon: "󱄽"; iconFontSize: s(18); accentColor: root.chipColor; textColor: ThemeBackend.text; onClicked: root.performOcr() }
                 }
 
                 AnimWrap {
                     isShown: !root.isVideoMode; contentWidth: s(36)
-                    IconButton { size: s(36); cornerRadius: ThemeBackend.borderRadius; buttonIcon: "󰈋"; iconFontSize: s(18); accentColor: ThemeBackend.surface0; textColor: ThemeBackend.text; onClicked: root.enterColorPicker() }
+                    IconButton { size: s(36); cornerRadius: root.chipRadius; buttonIcon: "󰈋"; iconFontSize: s(18); accentColor: root.chipColor; textColor: ThemeBackend.text; onClicked: root.enterColorPicker() }
                 }
 
                 AnimWrap {
                     isShown: !root.isVideoMode; contentWidth: s(36)
-                    IconButton { size: s(36); cornerRadius: ThemeBackend.borderRadius; buttonIcon: root.isMaximized ? "" : ""; iconFontSize: s(18); accentColor: ThemeBackend.surface0; textColor: ThemeBackend.text; onClicked: root.toggleMaximize() }
+                    IconButton { size: s(36); cornerRadius: root.chipRadius; buttonIcon: root.isMaximized ? "" : ""; iconFontSize: s(18); accentColor: root.chipColor; textColor: ThemeBackend.text; onClicked: root.toggleMaximize() }
                 }
 
                 Item {
                     width: s(36); height: parent.height
                     CloseButton { 
                         anchors.verticalCenter: parent.verticalCenter
-                        size: s(36); cornerRadius: ThemeBackend.borderRadius; iconFontSize: s(18); accentColor: ThemeBackend.red; textColor: ThemeBackend.crust; onClicked: root.deactivate() 
+                        size: s(36); cornerRadius: root.chipRadius; iconFontSize: s(18); accentColor: ThemeBackend.red; textColor: ThemeBackend.crust; onClicked: root.deactivate() 
                     }
                 }
             }
@@ -1584,8 +1627,8 @@ ShellOverlayWindow {
 
                 width: qrPopupLayout.implicitWidth + s(32)
                 height: s(52)
-                radius: ThemeBackend.borderRadius
-                color: ThemeBackend.liquidGlass ? Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity) : ThemeBackend.base
+                radius: root.panelRadius
+                color: root.panelColor
 
                 WallpaperBlur {
                     z: -1

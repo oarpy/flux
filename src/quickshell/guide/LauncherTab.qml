@@ -52,6 +52,8 @@ GuideTab {
 
         SettingsBlob {
             SettingsRow {
+                // Bento opens the launcher in the middle of the screen.
+                visible: !ThemeBackend.bento
                 rootObj: launcherTabRoot.rootObj
                 settingId: "launcher_position"
                 searchKeywords: "launcher position edge side top bottom left right center placement"
@@ -79,7 +81,7 @@ GuideTab {
                         return 0;
                     }
                     accentColor: ThemeBackend.mauve
-                    baseColor: ThemeBackend.surface0
+                    baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                     hoverColor: ThemeBackend.surface1
                     dropdownColor: ThemeBackend.surface0
                     borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)
@@ -116,7 +118,7 @@ GuideTab {
                     decimals: 0
                     suffix: "px"
                     value: launcherTabRoot.currentWidth
-                    baseColor: ThemeBackend.surface0
+                    baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                     accentColor: ThemeBackend.mauve
                     buttonColor: ThemeBackend.surface1
                     buttonTextColor: ThemeBackend.text
@@ -157,7 +159,7 @@ GuideTab {
                     stepSize: 1
                     decimals: 0
                     value: launcherTabRoot.currentItemCount
-                    baseColor: ThemeBackend.surface0
+                    baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                     accentColor: ThemeBackend.mauve
                     buttonColor: ThemeBackend.surface1
                     buttonTextColor: ThemeBackend.text
@@ -183,6 +185,8 @@ GuideTab {
 
         SettingsBlob {
             SettingsGroup {
+                // Bento lays the apps out as a grid of tiles.
+                visible: !ThemeBackend.bento
                 rootObj: launcherTabRoot.rootObj
                 settingId: "launcher_app_layout"
                 searchKeywords: "launcher apps layout list grid view style icons tiles"
@@ -203,7 +207,7 @@ GuideTab {
                     ]
                     currentIndex: launcherTabRoot.isGridLayout ? 1 : 0
                     accentColor: ThemeBackend.mauve
-                    baseColor: ThemeBackend.surface0
+                    baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                     hoverColor: ThemeBackend.surface1
                     dropdownColor: ThemeBackend.surface0
                     borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)
@@ -264,7 +268,7 @@ GuideTab {
                                 stepSize: 1
                                 decimals: 0
                                 value: launcherTabRoot.currentGridRows
-                                baseColor: ThemeBackend.surface0
+                                baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                                 accentColor: ThemeBackend.mauve
                                 buttonColor: ThemeBackend.surface1
                                 buttonTextColor: ThemeBackend.text
@@ -302,7 +306,7 @@ GuideTab {
                                 stepSize: 1
                                 decimals: 0
                                 value: launcherTabRoot.currentGridColumns
-                                baseColor: ThemeBackend.surface0
+                                baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                                 accentColor: ThemeBackend.mauve
                                 buttonColor: ThemeBackend.surface1
                                 buttonTextColor: ThemeBackend.text
@@ -367,7 +371,7 @@ GuideTab {
                     implicitHeight: rootObj.s(32)
                     text: launcherTabRoot.currentTerminalCommand
                     placeholderText: "kitty -e"
-                    baseColor: ThemeBackend.surface0
+                    baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                     accentColor: ThemeBackend.mauve
                     textColor: ThemeBackend.text
                     subTextColor: ThemeBackend.subtext0
@@ -402,7 +406,7 @@ GuideTab {
                     options: SearchProviders.names()
                     currentIndex: SearchProviders.indexOf(launcherTabRoot.currentSearchProvider)
                     accentColor: ThemeBackend.mauve
-                    baseColor: ThemeBackend.surface0
+                    baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                     hoverColor: ThemeBackend.surface1
                     dropdownColor: ThemeBackend.surface0
                     borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)

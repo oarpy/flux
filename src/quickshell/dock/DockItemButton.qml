@@ -23,8 +23,11 @@ Item {
     property int itemIndex: pinned ? index : (dockWindow.dockAppsModel.count + 1 + index)
     property real popScale: 1.0
     property real flashOpacity: 0.0
-    property color btnColor: ThemeBackend.surface0
-    property int cornerRadius: Math.round(dockWindow.s(dockWindow.dockElementSize) * 0.28)
+    // Bento: each app on a colored chip, the focused one filled with the active color.
+    readonly property var bentoChipColors: [ThemeBackend.accentBlock, ThemeBackend.block2, ThemeBackend.block3]
+    readonly property bool bentoActive: ThemeBackend.bento && isAppFocused
+    property color btnColor: ThemeBackend.bento ? (bentoActive ? ThemeBackend.active : bentoChipColors[(pinned ? index : dockWindow.dockAppsModel.count + index) % 3]) : ThemeBackend.surface0
+    property int cornerRadius: Math.round(dockWindow.s(dockWindow.dockElementSize) * (ThemeBackend.bento ? 0.3 : 0.28))
     property bool isDropTarget: draggable && dockWindow.dropTargetIndex === index && dockWindow.dragSourceIndex !== index
     property bool isBeingDragged: draggable && btnMa.drag.active
     property int btnSize: dockWindow.s(dockWindow.dockElementSize)
@@ -256,7 +259,7 @@ Item {
                 font.family: ThemeBackend.fontFamily
                 font.pixelSize: dockWindow.s(Math.round(dockWindow.dockElementSize * 0.42))
                 font.weight: Font.Bold
-                color: ThemeBackend.text
+                color: dockButton.bentoActive ? ThemeBackend.onActive : ThemeBackend.text
             }
 
             Rectangle {
@@ -318,7 +321,7 @@ Item {
                 width: dockWindow.isVertical ? dockWindow.s(3.5) : dockWindow.s(14)
                 height: dockWindow.isVertical ? dockWindow.s(14) : dockWindow.s(3.5)
                 radius: dockWindow.s(2)
-                color: ThemeBackend.mauve
+                color: dockButton.bentoActive && !dockWindow.dockIconsOnly ? ThemeBackend.onActive : ThemeBackend.mauve
 
                 Behavior on width { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
                 Behavior on height { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
@@ -336,7 +339,7 @@ Item {
                         width: dockWindow.s(3.5)
                         height: dockWindow.s(3.5)
                         radius: width / 2
-                        color: (index === 0 && dockButton.isAppFocused) ? ThemeBackend.mauve : (index === 0 ? ThemeBackend.subtext0 : ThemeBackend.surface2)
+                        color: (index === 0 && dockButton.isAppFocused) ? (dockButton.bentoActive && !dockWindow.dockIconsOnly ? ThemeBackend.onActive : ThemeBackend.mauve) : (index === 0 ? ThemeBackend.subtext0 : ThemeBackend.surface2)
                     }
                 }
             }
@@ -353,7 +356,7 @@ Item {
                         width: dockWindow.s(3.5)
                         height: dockWindow.s(3.5)
                         radius: width / 2
-                        color: (index === 0 && dockButton.isAppFocused) ? ThemeBackend.mauve : (index === 0 ? ThemeBackend.subtext0 : ThemeBackend.surface2)
+                        color: (index === 0 && dockButton.isAppFocused) ? (dockButton.bentoActive && !dockWindow.dockIconsOnly ? ThemeBackend.onActive : ThemeBackend.mauve) : (index === 0 ? ThemeBackend.subtext0 : ThemeBackend.surface2)
                     }
                 }
             }

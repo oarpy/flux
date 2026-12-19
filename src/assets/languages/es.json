@@ -1250,6 +1250,12 @@
           "turn_off": "Desactivar colores en vivo (abre una terminal)"
         }
       },
+      "style": {
+        "title": "Estilo de la interfaz",
+        "desc": "Bento pone tiles planos y opacos sobre un fondo más oscuro, con su propia fuente y radio",
+        "classic": "Clásico",
+        "bento": "Bento"
+      },
       "mode": {
         "title": "Modo de color",
         "desc": "Cambia la shell, GTK, Qt y otras aplicaciones con tema entre claro y oscuro",
@@ -1901,6 +1907,13 @@
       "notify_done_body": "{name} se instaló correctamente.",
       "notify_failed_title": "Falló la instalación",
       "notify_failed_body": "No se pudo instalar {name}."
+    },
+    "bento": {
+      "selected": "Seleccionada",
+      "enter_open": "Enter · abrir",
+      "most_used": "Más usadas",
+      "prefixes": "En la búsqueda",
+      "prefix_help": "> ejecutar un comando\n? buscar en la web\n2+2 calcular"
     }
   },
   "calendar": {
@@ -1946,7 +1959,8 @@
     "power": {
       "suspend": "Suspender",
       "reboot": "Reiniciar",
-      "power_off": "Apagar"
+      "power_off": "Apagar",
+      "hold_hint": "Mantené apretado un botón para confirmar"
     },
     "default_user": "Usuario",
     "unknown": "Desconocido",
@@ -2089,6 +2103,33 @@
         "accept": "Aceptar",
         "reject": "Rechazar"
       }
+    },
+    "bento": {
+      "title": "Red",
+      "ip": "Dirección IP",
+      "speed": "Velocidad",
+      "mac": "MAC",
+      "signal": "Señal",
+      "security": "Seguridad",
+      "frequency": "Frecuencia",
+      "battery": "Batería",
+      "profile": "Perfil",
+      "password": "Contraseña",
+      "cancel": "Cancelar",
+      "connect": "Conectar",
+      "disconnect": "Desconectar",
+      "off": "Apagado",
+      "turn_on": "Encender",
+      "devices": "Dispositivos",
+      "interfaces": "Interfaces",
+      "networks": "Redes disponibles",
+      "scanning": "Buscando…",
+      "saved": "Guardada",
+      "new_device": "Dispositivo nuevo",
+      "paired": "Emparejado",
+      "pair": "Emparejar",
+      "failed": "Falló",
+      "connecting": "Conectando…"
     }
   },
   "notifications": {
@@ -2281,7 +2322,8 @@
     "user": {
       "default_name": "Usuario",
       "default_os": "Linux",
-      "logout": "Cerrar sesión"
+      "logout": "Cerrar sesión",
+      "uptime": "Encendido hace {time}"
     },
     "notifications": {
       "title": "Notificaciones",
@@ -2308,6 +2350,30 @@
       "system_name": "Sistema",
       "hibernate_error_title": "Hibernación no disponible",
       "hibernate_error_body": "La hibernación no está disponible en este sistema. Revisa la configuración de swap."
+    },
+    "quick": {
+      "nightlight": "Luz nocturna",
+      "caffeine": "Cafeína",
+      "wifi": "Wi-Fi",
+      "bluetooth": "Bluetooth",
+      "airplane": "Modo avión",
+      "on": "Encendido",
+      "off": "Apagado"
+    },
+    "power": {
+      "lock": "Bloquear",
+      "sleep": "Suspender",
+      "hibernate": "Hibernar",
+      "reboot": "Reiniciar",
+      "poweroff": "Apagar"
+    },
+    "usage": {
+      "cpu": "CPU",
+      "ram": "RAM",
+      "gpu": "GPU",
+      "temp": "Temp.",
+      "normal": "normal",
+      "hot": "alta"
     }
   },
   "volumepopup": {
@@ -2320,6 +2386,13 @@
       "outputs": "Salidas",
       "inputs": "Entradas",
       "streams": "Transmisiones"
+    },
+    "bento": {
+      "title": "Sonido",
+      "output": "Salida",
+      "input": "Entrada",
+      "apps": "Aplicaciones",
+      "in_use": "En uso"
     }
   },
   "wallpaper": {
@@ -3231,6 +3304,7 @@
     "empty": "Nada pendiente",
     "empty_done_hidden": "Las tareas completadas están ocultas",
     "edit": "Editar",
-    "delete": "Eliminar"
+    "delete": "Eliminar",
+    "add": "Agregar tarea"
   }
 }

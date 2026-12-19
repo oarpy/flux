@@ -44,7 +44,7 @@ SettingsBlob {
                     implicitHeight: rootObj.s(28)
                     maxWidth: rootObj.s(392)
                     buttonText: section.tab.currentAvatarSourcePath !== "" ? section.tab.currentAvatarSourcePath : I18n.t("guide.file_picker.default", "Default")
-                    accentColor: ThemeBackend.surface0
+                    accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                     textColor: ThemeBackend.subtext0
                     cornerRadius: ThemeBackend.borderRadius
                     horizontalPadding: rootObj.s(12)
@@ -77,7 +77,7 @@ SettingsBlob {
                 return idx !== -1 ? idx : 0;
             }
             accentColor: ThemeBackend.mauve
-            baseColor: ThemeBackend.surface0
+            baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             hoverColor: ThemeBackend.surface1
             dropdownColor: ThemeBackend.surface0
             borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)

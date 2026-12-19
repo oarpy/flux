@@ -84,7 +84,9 @@ Item {
         return ThemeBackend.mauve;
     }
 
-    readonly property color textAccent: Qt.tint(window.timeAccent, Qt.alpha(ThemeBackend.text, 0.35))
+    readonly property color textAccent: ThemeBackend.bento ? ThemeBackend.active : Qt.tint(window.timeAccent, Qt.alpha(ThemeBackend.text, 0.35))
+    // Bento: controls on a tile sit on the darker ground.
+    readonly property color chipColor: ThemeBackend.bento ? ThemeBackend.ground : ThemeBackend.surface0
 
     property bool startupComplete: false
     property real introAmbient: 0
@@ -536,18 +538,21 @@ Item {
             clip: true
 
             Blob {
+                visible: !ThemeBackend.bento
                 fx: 0.75; fy: 0.3; sizeFactor: 0.5; strength: 0.012
                 rangeX: window.s(260); rangeY: window.s(150); period: 30000
                 color: window.heroHex
             }
 
             Blob {
+                visible: !ThemeBackend.bento
                 fx: 0.25; fy: 0.7; sizeFactor: 0.6; strength: 0.01
                 rangeX: window.s(220); rangeY: window.s(180); period: 37500
                 color: window.timeColor
             }
 
             Blob {
+                visible: !ThemeBackend.bento
                 fx: 0.5; fy: 0.5; sizeFactor: 0.45; strength: 0.007
                 rangeX: window.s(300); rangeY: window.s(240); period: 25000
                 color: window.timeAccent
@@ -560,7 +565,7 @@ Item {
                 font.pixelSize: window.s(400)
                 color: window.heroHex
                 opacity: 0.015 * window.introAmbient * window.dayOpacity
-                visible: opacity > 0
+                visible: opacity > 0 && !ThemeBackend.bento
                 Behavior on color { ColorAnimation { duration: 1500 } }
 
                 transform: [
@@ -594,15 +599,16 @@ Item {
                     readonly property bool todayCell: isToday
                     readonly property bool hovered: dayHover.hovered
                     readonly property color accentColor: isToday ? (Festive.decorations ? Festive.red : window.textAccent) : "transparent"
-                    readonly property color displayTextColor: isToday ? (Festive.decorations ? Festive.cream : ThemeBackend.base) : (isCurrentMonth ? ThemeBackend.text : ThemeBackend.surface0)
+                    readonly property color displayTextColor: isToday ? (Festive.decorations ? Festive.cream : (ThemeBackend.bento ? ThemeBackend.onActive : ThemeBackend.base))
+                        : (isCurrentMonth ? ThemeBackend.text : (ThemeBackend.bento ? Qt.alpha(ThemeBackend.subtext0, 0.45) : ThemeBackend.surface0))
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     Layout.preferredWidth: 1
                     Layout.preferredHeight: 1
                     z: todayCell && Festive.decorations ? 2 : 0
-                    radius: window.s(5)
+                    radius: ThemeBackend.bento ? window.s(10) : window.s(5)
                     clip: true
-                    color: hovered ? Qt.darker(accentColor, 1.14) : accentColor
+                    color: (ThemeBackend.bento && hovered && !todayCell) ? ThemeBackend.surface1 : (hovered ? Qt.darker(accentColor, 1.14) : accentColor)
                     scale: hovered ? 1.015 : 1.0
                     Behavior on color { ColorAnimation { duration: 150 } }
                     Behavior on scale { NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
@@ -686,12 +692,30 @@ Item {
                 }
             }
 
+            // Bento: each column sits on a tile; the weather one is the accent tile.
+            Repeater {
+                model: ThemeBackend.bento ? [calendarRect, centralHub, weatherContainer] : []
+                delegate: Rectangle {
+                    required property var modelData
+                    required property int index
+                    readonly property real pad: window.s(12)
+                    x: bentoGrid.x + modelData.x - pad
+                    y: bentoGrid.y + modelData.y - pad
+                    width: modelData.width + pad * 2
+                    height: modelData.height + pad * 2
+                    radius: window.s(24)
+                    color: index === 2 ? ThemeBackend.accentBlock : ThemeBackend.tile
+                    opacity: modelData.opacity
+                }
+            }
+
             GridLayout {
+                id: bentoGrid
                 anchors.fill: parent
-                anchors.margins: window.vertical ? window.s(20) : window.s(28)
+                anchors.margins: window.vertical && !ThemeBackend.bento ? window.s(20) : window.s(28)
                 columns: window.vertical ? 1 : 3
-                rowSpacing: window.s(16)
-                columnSpacing: window.s(24)
+                rowSpacing: ThemeBackend.bento ? window.s(36) : window.s(16)
+                columnSpacing: ThemeBackend.bento ? window.s(36) : window.s(24)
 
                 Rectangle {
                     id: calendarRect
@@ -700,8 +724,9 @@ Item {
                     Layout.fillWidth: window.vertical
                     Layout.preferredWidth: window.s(270)
                     Layout.preferredHeight: window.vertical ? window.s(290) : window.s(330)
+                    Layout.fillHeight: ThemeBackend.bento && !window.vertical
                     Layout.alignment: Qt.AlignVCenter
-                    color: calendarGlass.active ? "transparent" : (Festive.decorations ? Qt.alpha(Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.16)), 0.28) : Qt.alpha(ThemeBackend.surface0, 0.2))
+                    color: (calendarGlass.active || ThemeBackend.bento) ? "transparent" : (Festive.decorations ? Qt.alpha(Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.16)), 0.28) : Qt.alpha(ThemeBackend.surface0, 0.2))
                     radius: window.calendarCardRadius
 
                     opacity: window.introCalendar
@@ -757,7 +782,7 @@ Item {
                                     cornerRadius: window.calendarNavRadius
                                     buttonIcon: "󰃭"
                                     iconFontSize: window.s(14)
-                                    accentColor: Festive.decorations ? Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.red.r, Festive.red.g, Festive.red.b, 0.28)) : ThemeBackend.surface0
+                                    accentColor: Festive.decorations ? Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.red.r, Festive.red.g, Festive.red.b, 0.28)) : window.chipColor
                                     textColor: Festive.decorations && isHoveredOrHighlighted ? Festive.gold : ThemeBackend.text
                                     onClicked: { if (window.targetMonthOffset !== 0) window.setMonthOffset(0) }
                                 }
@@ -799,7 +824,7 @@ Item {
                                     cornerRadius: window.calendarNavRadius
                                     buttonIcon: I18n.rtl ? "" : ""
                                     iconFontSize: window.s(14)
-                                    accentColor: Festive.decorations ? Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.24)) : ThemeBackend.surface0
+                                    accentColor: Festive.decorations ? Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.24)) : window.chipColor
                                     textColor: Festive.decorations && isHoveredOrHighlighted ? Festive.gold : ThemeBackend.text
                                     onClicked: window.setMonthOffset(window.targetMonthOffset - 1)
                                 }
@@ -857,7 +882,7 @@ Item {
                                     cornerRadius: window.calendarNavRadius
                                     buttonIcon: I18n.rtl ? "" : ""
                                     iconFontSize: window.s(14)
-                                    accentColor: Festive.decorations ? Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.24)) : ThemeBackend.surface0
+                                    accentColor: Festive.decorations ? Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.24)) : window.chipColor
                                     textColor: Festive.decorations && isHoveredOrHighlighted ? Festive.gold : ThemeBackend.text
                                     onClicked: window.setMonthOffset(window.targetMonthOffset + 1)
                                 }
@@ -1188,7 +1213,7 @@ Item {
                                                 id: hourPillRect
                                                 anchors.fill: parent
                                                 radius: Math.min(window.s(16), ThemeBackend.borderRadius * 1.25)
-                                                color: hourPill.glassActive ? "transparent" : (hourPill.isHighlighted ? (Festive.decorations ? Festive.green : window.textAccent) : (hrMa.containsMouse ? Qt.lighter(ThemeBackend.surface0, 1.12) : ThemeBackend.surface0))
+                                                color: hourPill.glassActive ? "transparent" : (hourPill.isHighlighted ? (Festive.decorations ? Festive.green : window.textAccent) : (hrMa.containsMouse ? Qt.lighter(window.chipColor, 1.12) : window.chipColor))
                                                 Behavior on color { enabled: hourStrip.stripSettled; ColorAnimation { duration: 150 } }
 
                                                 Loader {

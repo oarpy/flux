@@ -314,18 +314,29 @@ ShellOverlayWindow {
     }
 
     property string launcherPosition: (rawLauncherSettings && rawLauncherSettings.position !== undefined) ? rawLauncherSettings.position : "top"
-    property real customWidth: (rawLauncherSettings && rawLauncherSettings.width !== undefined && !isNaN(rawLauncherSettings.width) && rawLauncherSettings.width > 0) ? rawLauncherSettings.width : 600
+    property real userWidth: (rawLauncherSettings && rawLauncherSettings.width !== undefined && !isNaN(rawLauncherSettings.width) && rawLauncherSettings.width > 0) ? rawLauncherSettings.width : 600
+    property real customWidth: ThemeBackend.bento ? Math.max(userWidth, 1020) : userWidth
     property int customItemCount: (rawLauncherSettings && rawLauncherSettings.itemCount !== undefined && !isNaN(rawLauncherSettings.itemCount) && rawLauncherSettings.itemCount > 0) ? rawLauncherSettings.itemCount : 6
     property string terminalCommand: (rawLauncherSettings && rawLauncherSettings.terminalCommand !== undefined) ? rawLauncherSettings.terminalCommand : "kitty -e"
     property string searchProvider: (rawLauncherSettings && rawLauncherSettings.searchProvider !== undefined) ? rawLauncherSettings.searchProvider : SearchProviders.DEFAULT_ID
     property bool smartRanking: (rawLauncherSettings && rawLauncherSettings.smartRanking !== undefined) ? rawLauncherSettings.smartRanking : true
-    property string appLayout: (rawLauncherSettings && rawLauncherSettings.appLayout !== undefined) ? rawLauncherSettings.appLayout : "list"
-    property bool gridShowNames: (rawLauncherSettings && rawLauncherSettings.gridShowNames !== undefined) ? rawLauncherSettings.gridShowNames : true
+    property string appLayout: ThemeBackend.bento ? "grid" : ((rawLauncherSettings && rawLauncherSettings.appLayout !== undefined) ? rawLauncherSettings.appLayout : "list")
+    property bool gridShowNames: ThemeBackend.bento || ((rawLauncherSettings && rawLauncherSettings.gridShowNames !== undefined) ? rawLauncherSettings.gridShowNames : true)
     property int gridRows: (rawLauncherSettings && rawLauncherSettings.gridRows !== undefined && !isNaN(rawLauncherSettings.gridRows) && rawLauncherSettings.gridRows > 0) ? rawLauncherSettings.gridRows : 3
     property int gridColumns: (rawLauncherSettings && rawLauncherSettings.gridColumns !== undefined && !isNaN(rawLauncherSettings.gridColumns) && rawLauncherSettings.gridColumns > 0) ? rawLauncherSettings.gridColumns : 5
     property bool specialQuery: false
     readonly property bool appGridActive: appLayout === "grid" && currentTabIndex === 0 && !specialQuery
-    readonly property real appGridCellHeight: gridShowNames ? s(80) : s(60)
+    readonly property real appGridCellHeight: ThemeBackend.bento ? s(104) : (gridShowNames ? s(80) : s(60))
+    // Bento: a column beside the app grid with the selected app, the most used and the prefixes.
+    readonly property bool bentoAsideShown: ThemeBackend.bento && appGridActive
+    readonly property real bentoAsideWidth: bentoAsideShown ? s(250) : 0
+    readonly property var bentoMostUsed: {
+        let launches = (usageRanks && usageRanks.launch) ? usageRanks.launch : {};
+        return Object.keys(launches)
+            .filter(name => launches[name] > 0)
+            .sort((a, b) => launches[b] - launches[a])
+            .slice(0, 3);
+    }
 
     onSmartRankingChanged: {
         if (launcherWindow.isVisible) {
@@ -347,7 +358,8 @@ ShellOverlayWindow {
     readonly property bool isBarAttachable: SurfaceRegistry.isSolidBar || SurfaceRegistry.isFillBar
     readonly property bool barMatchesLauncher: isBarAttachable && (attachEdge === barPosition) && !isBarEffectivelyHidden
 
-    property string attachEdge: launcherPosition
+    // Bento shows the launcher as a floating card in the middle of the screen.
+    property string attachEdge: ThemeBackend.bento ? "center" : launcherPosition
     property bool isSideAttached: attachEdge === "left" || attachEdge === "right"
     property bool isCentered: attachEdge === "center"
 
@@ -2040,7 +2052,18 @@ ShellOverlayWindow {
                                         width: appList.width
                                         height: launcherWindow.s(44)
                                         radius: ThemeBackend.borderRadius
-                                        color: ThemeBackend.liquidGlass ? "transparent" : (Festive.decorations ? Festive.green : ThemeBackend.mauve)
+                                        readonly property color fillColor: ThemeBackend.liquidGlass ? "transparent" : (Festive.decorations ? Festive.green : ThemeBackend.mauve)
+                                        color: ThemeBackend.bento ? "transparent" : fillColor
+
+                                        // Bento rows are tiles with a gap: the highlight covers the tile, not the gap.
+                                        Rectangle {
+                                            visible: ThemeBackend.bento
+                                            anchors.fill: parent
+                                            anchors.topMargin: launcherWindow.s(2)
+                                            anchors.bottomMargin: launcherWindow.s(2)
+                                            radius: parent.radius
+                                            color: morphHighlight.fillColor
+                                        }
 
                                         Loader {
                                             anchors.fill: parent
@@ -2103,10 +2126,12 @@ ShellOverlayWindow {
 
                                             Rectangle {
                                                 anchors.fill: parent
+                                                anchors.topMargin: ThemeBackend.bento ? launcherWindow.s(2) : 0
+                                                anchors.bottomMargin: ThemeBackend.bento ? launcherWindow.s(2) : 0
                                                 radius: ThemeBackend.borderRadius
                                                 readonly property bool rowHoverGlassActive: rowHoverGlassLoader.item !== null && rowHoverGlassLoader.item.active
-                                                color: (ThemeBackend.liquidGlass || rowHoverGlassActive) ? "transparent" : ThemeBackend.surface0
-                                                opacity: ma.containsMouse && !delegateRoot.isSelected ? (ThemeBackend.liquidGlass ? 1.0 : 0.45) : 0
+                                                color: (ThemeBackend.liquidGlass || rowHoverGlassActive) ? "transparent" : (ThemeBackend.bento && ma.containsMouse ? ThemeBackend.surface1 : ThemeBackend.surface0)
+                                                opacity: delegateRoot.isSelected ? 0 : (ThemeBackend.bento ? 1.0 : (ma.containsMouse ? (ThemeBackend.liquidGlass ? 1.0 : 0.45) : 0))
 
                                                 Loader {
                                                     id: rowHoverGlassLoader
@@ -2390,9 +2415,143 @@ ShellOverlayWindow {
                         }
                     }
 
+                    Column {
+                        id: bentoAside
+                        visible: launcherWindow.bentoAsideShown && launcherWindow.visible
+                        anchors.right: parent.right
+                        anchors.top: parent.top
+                        anchors.topMargin: launcherWindow.s(5)
+                        width: launcherWindow.bentoAsideWidth
+                        spacing: launcherWindow.s(10)
+
+                        readonly property var selectedApp: (launcherWindow.selectedAppIndex >= 0 && launcherWindow.selectedAppIndex < appModel.count)
+                            ? appModel.get(launcherWindow.selectedAppIndex) : null
+
+                        Rectangle {
+                            width: parent.width
+                            height: selectedCol.implicitHeight + launcherWindow.s(32)
+                            radius: ThemeBackend.borderRadius + launcherWindow.s(4)
+                            color: ThemeBackend.accentBlock
+
+                            Column {
+                                id: selectedCol
+                                anchors.fill: parent
+                                anchors.margins: launcherWindow.s(16)
+                                spacing: launcherWindow.s(6)
+
+                                Text {
+                                    text: I18n.t("applauncher.bento.selected", "Selected")
+                                    font.family: ThemeBackend.fontFamily
+                                    font.pixelSize: launcherWindow.s(11)
+                                    color: ThemeBackend.text
+                                    opacity: 0.8
+                                }
+                                Text {
+                                    width: parent.width
+                                    text: bentoAside.selectedApp ? bentoAside.selectedApp.name : ""
+                                    elide: Text.ElideRight
+                                    font.family: ThemeBackend.fontFamily
+                                    font.pixelSize: launcherWindow.s(22)
+                                    font.weight: Font.DemiBold
+                                    color: ThemeBackend.text
+                                }
+                                Text {
+                                    width: parent.width
+                                    visible: text !== ""
+                                    text: bentoAside.selectedApp ? (bentoAside.selectedApp.description || "") : ""
+                                    wrapMode: Text.WordWrap
+                                    maximumLineCount: 3
+                                    elide: Text.ElideRight
+                                    font.family: ThemeBackend.fontFamily
+                                    font.pixelSize: launcherWindow.s(12)
+                                    color: ThemeBackend.text
+                                }
+                                Rectangle {
+                                    width: enterHint.implicitWidth + launcherWindow.s(14)
+                                    height: launcherWindow.s(22)
+                                    radius: launcherWindow.s(7)
+                                    color: ThemeBackend.tile
+                                    Text {
+                                        id: enterHint
+                                        anchors.centerIn: parent
+                                        text: I18n.t("applauncher.bento.enter_open", "Enter · open")
+                                        font.family: ThemeBackend.fontFamily
+                                        font.pixelSize: launcherWindow.s(11)
+                                        color: ThemeBackend.text
+                                    }
+                                }
+                            }
+                        }
+
+                        Rectangle {
+                            visible: launcherWindow.bentoMostUsed.length > 0
+                            width: parent.width
+                            height: mostUsedCol.implicitHeight + launcherWindow.s(28)
+                            radius: ThemeBackend.borderRadius + launcherWindow.s(4)
+                            color: ThemeBackend.tile
+
+                            Column {
+                                id: mostUsedCol
+                                anchors.fill: parent
+                                anchors.margins: launcherWindow.s(14)
+                                spacing: launcherWindow.s(7)
+
+                                Text {
+                                    text: I18n.t("applauncher.bento.most_used", "Most used")
+                                    font.family: ThemeBackend.fontFamily
+                                    font.pixelSize: launcherWindow.s(11)
+                                    color: ThemeBackend.subtext0
+                                }
+                                Repeater {
+                                    model: launcherWindow.bentoMostUsed
+                                    Text {
+                                        required property string modelData
+                                        width: mostUsedCol.width
+                                        text: modelData
+                                        elide: Text.ElideRight
+                                        font.family: ThemeBackend.fontFamily
+                                        font.pixelSize: launcherWindow.s(13)
+                                        color: ThemeBackend.text
+                                    }
+                                }
+                            }
+                        }
+
+                        Rectangle {
+                            width: parent.width
+                            height: prefixCol.implicitHeight + launcherWindow.s(28)
+                            radius: ThemeBackend.borderRadius + launcherWindow.s(4)
+                            color: ThemeBackend.tile
+
+                            Column {
+                                id: prefixCol
+                                anchors.fill: parent
+                                anchors.margins: launcherWindow.s(14)
+                                spacing: launcherWindow.s(6)
+
+                                Text {
+                                    text: I18n.t("applauncher.bento.prefixes", "In the search")
+                                    font.family: ThemeBackend.fontFamily
+                                    font.pixelSize: launcherWindow.s(11)
+                                    color: ThemeBackend.subtext0
+                                }
+                                Text {
+                                    width: parent.width
+                                    wrapMode: Text.WordWrap
+                                    text: I18n.t("applauncher.bento.prefix_help", "> run a command\n? search the web\n2+2 calculate")
+                                    font.family: ThemeBackend.fontFamily
+                                    font.pixelSize: launcherWindow.s(12)
+                                    lineHeight: 1.3
+                                    color: ThemeBackend.text
+                                }
+                            }
+                        }
+                    }
+
                     Loader {
                         id: appGridLoader
                         anchors.fill: parent
+                        anchors.rightMargin: launcherWindow.bentoAsideShown ? launcherWindow.bentoAsideWidth + launcherWindow.s(10) : 0
                         active: launcherWindow.visible && launcherWindow.appGridActive
                         visible: active
                         sourceComponent: Component {
@@ -2564,7 +2723,7 @@ ShellOverlayWindow {
                                         Item {
                                             id: appGridDelegateContent
                                             anchors.fill: parent
-                                            anchors.margins: launcherWindow.s(3)
+                                            anchors.margins: launcherWindow.s(ThemeBackend.bento ? 5 : 3)
 
                                             scale: appGridMa.pressed ? 0.92 : (appGridDelegateRoot.isSelected ? 1.04 : (appGridMa.containsMouse ? 1.02 : 1.0))
                                             Behavior on scale {
@@ -2576,7 +2735,7 @@ ShellOverlayWindow {
                                                 radius: ThemeBackend.borderRadius
                                                 color: (appGridDelegateRoot.glassActive || appGridDelegateRoot.lensHandled) ? "transparent" : (appGridDelegateRoot.isSelected
                                                        ? (Festive.decorations ? Festive.green : ThemeBackend.mauve)
-                                                       : (appGridMa.containsMouse ? Qt.alpha(ThemeBackend.surface1, 0.7) : Qt.alpha(ThemeBackend.surface0, 0.45)))
+                                                       : (appGridMa.containsMouse ? Qt.alpha(ThemeBackend.surface1, 0.7) : (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.45))))
 
                                                 Loader {
                                                     id: appGridGlassLoader
@@ -2606,9 +2765,9 @@ ShellOverlayWindow {
                                                 anchors.horizontalCenter: parent.horizontalCenter
                                                 anchors.verticalCenter: launcherWindow.gridShowNames ? undefined : parent.verticalCenter
                                                 anchors.top: launcherWindow.gridShowNames ? parent.top : undefined
-                                                anchors.topMargin: launcherWindow.s(8)
-                                                width: launcherWindow.s(36)
-                                                height: launcherWindow.s(36)
+                                                anchors.topMargin: launcherWindow.s(ThemeBackend.bento ? 16 : 8)
+                                                width: launcherWindow.s(ThemeBackend.bento ? 44 : 36)
+                                                height: launcherWindow.s(ThemeBackend.bento ? 44 : 36)
 
                                                 Image {
                                                     id: appGridIcon
@@ -2652,10 +2811,10 @@ ShellOverlayWindow {
                                                 anchors.bottom: parent.bottom
                                                 anchors.leftMargin: launcherWindow.s(4)
                                                 anchors.rightMargin: launcherWindow.s(4)
-                                                anchors.bottomMargin: launcherWindow.s(6)
+                                                anchors.bottomMargin: launcherWindow.s(ThemeBackend.bento ? 14 : 6)
                                                 text: model.name
                                                 font.family: ThemeBackend.fontFamily
-                                                font.pixelSize: launcherWindow.s(10)
+                                                font.pixelSize: launcherWindow.s(ThemeBackend.bento ? 12 : 10)
                                                 font.weight: appGridDelegateRoot.isSelected ? Font.Bold : Font.Medium
                                                 color: appGridDelegateRoot.isSelected ? ((appGridDelegateRoot.glassActive || appGridDelegateRoot.lensHandled) ? ThemeBackend.text : (Festive.decorations ? Festive.cream : ThemeBackend.crust)) : ThemeBackend.text
                                                 elide: Text.ElideRight

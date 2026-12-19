@@ -50,7 +50,7 @@ SettingsGroup {
                 showValueBubble: true
                 valueFormatter: function(v) { return Math.round(v) + " ms" }
                 value: section.tab.autohideTimeout
-                backgroundColor: ThemeBackend.surface0
+                backgroundColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                 accentColor: ThemeBackend.mauve
                 handleColor: ThemeBackend.text
                 handleBorderColor: ThemeBackend.mantle

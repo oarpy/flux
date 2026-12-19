@@ -290,14 +290,21 @@ Rectangle {
         return false;
     }
 
-    property real cornerRadius: ThemeBackend.borderRadius
-    property color baseColor: root.inBlob ? (root.blobPlacement.nested ? Qt.alpha(ThemeBackend.surface1, 0.25) : "transparent") : Qt.alpha(ThemeBackend.surface0, 0.4)
+    // Bento: a row on its own is a tile, rows in a section sit flat on its tile and
+    // nested rows sit on the ground.
+    readonly property bool bento: ThemeBackend.bento
+    readonly property bool nestedInBlob: root.inBlob && root.blobPlacement.nested
+
+    property real cornerRadius: root.bento ? root.s(root.nestedInBlob ? 14 : 22) : ThemeBackend.borderRadius
+    property color baseColor: root.bento
+        ? (root.inBlob ? (root.nestedInBlob ? ThemeBackend.ground : "transparent") : ThemeBackend.tile)
+        : (root.inBlob ? (root.blobPlacement.nested ? Qt.alpha(ThemeBackend.surface1, 0.25) : "transparent") : Qt.alpha(ThemeBackend.surface0, 0.4))
     property color hoverColor: Qt.alpha(ThemeBackend.surface1, 0.4)
     property color borderColor: "transparent"
     property int borderWidth: 0
 
-    property real horizontalPadding: root.s(14)
-    property real verticalPadding: root.s(12)
+    property real horizontalPadding: root.s(root.bento && !root.nestedInBlob ? 18 : 14)
+    property real verticalPadding: root.s(root.bento && !root.inBlob ? 14 : 12)
     property real spacing: root.s(12)
     property real innerSpacing: root.s(12)
     property real textSpacing: root.s(2)
@@ -316,8 +323,8 @@ Rectangle {
     property string title: ""
     property string description: ""
     property string fontFamily: ThemeBackend.fontFamily
-    property int titlePixelSize: 13
-    property int descriptionPixelSize: 11
+    property int titlePixelSize: ThemeBackend.bento ? 14 : 13
+    property int descriptionPixelSize: ThemeBackend.bento ? 12 : 11
     property bool titleBold: false
     property color titleColor: ThemeBackend.text
     property color descriptionColor: ThemeBackend.subtext0
@@ -407,6 +414,24 @@ Rectangle {
     readonly property bool _useSimpleIcon: !root.iconInteractive && _effectiveIconAccent.a <= 0.02
 
     Component {
+        id: iconChipComp
+        Rectangle {
+            width: root.s(root.iconSize)
+            height: root.s(root.iconSize)
+            radius: root.s(11)
+            color: root.nestedInBlob ? ThemeBackend.tile : ThemeBackend.ground
+
+            Text {
+                anchors.centerIn: parent
+                text: root.icon
+                font.family: ThemeBackend.iconFont
+                font.pixelSize: root.s(root.iconFontSize)
+                color: Qt.colorEqual(root._effectiveIconText, ThemeBackend.subtext0) ? ThemeBackend.text : root._effectiveIconText
+            }
+        }
+    }
+
+    Component {
         id: simpleIconComp
         Text {
             width: root.s(root.iconSize)
@@ -483,7 +508,7 @@ Rectangle {
                 Layout.preferredWidth: active ? root.s(root.iconSize) : 0
                 Layout.preferredHeight: active ? root.s(root.iconSize) : 0
                 Layout.alignment: Qt.AlignVCenter
-                sourceComponent: root._useSimpleIcon ? simpleIconComp : interactiveIconComp
+                sourceComponent: root._useSimpleIcon ? (root.bento ? iconChipComp : simpleIconComp) : interactiveIconComp
             }
 
             Loader {
@@ -524,7 +549,7 @@ Rectangle {
                         text: root.title
                         font.family: root.fontFamily
                         font.pixelSize: root.s(root.titlePixelSize)
-                        font.bold: root.titleBold
+                        font.weight: root.titleBold ? Font.Bold : (root.bento ? Font.Medium : Font.Normal)
                         color: root.dimmed ? ThemeBackend.subtext0 : root.titleColor
                         horizontalAlignment: I18n.textAlignment
                         elide: root.wrapText ? Text.ElideNone : Text.ElideRight
@@ -600,7 +625,7 @@ Rectangle {
         anchors.rightMargin: root.horizontalPadding
         height: 1
         color: root.dividerColor
-        visible: root.blobDividerVisible
+        visible: root.blobDividerVisible && !root.bento
     }
 
     Loader {
