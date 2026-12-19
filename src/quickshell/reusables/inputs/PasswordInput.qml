@@ -10,7 +10,7 @@ FocusScope {
     implicitWidth: 240
     implicitHeight: 36
 
-    property color baseColor: ThemeBackend.surface0
+    property color baseColor: ThemeBackend.control
     property color hoverColor: root.baseColor
     property color focusColor: root.hoverColor
     property color activeColor: root.focusColor

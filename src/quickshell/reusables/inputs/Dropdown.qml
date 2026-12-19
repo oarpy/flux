@@ -30,7 +30,7 @@ Item {
     property bool allowCustomValue: isPathSelector
 
     property color accentColor: ThemeBackend.blue
-    property color baseColor: ThemeBackend.surface0
+    property color baseColor: ThemeBackend.control
     property color hoverColor: Qt.lighter(baseColor, 1.2)
     property color dropdownColor: ThemeBackend.base
     property color borderColor: ThemeBackend.surface1

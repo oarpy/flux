@@ -21,7 +21,7 @@ Item {
 
     property bool checked: false
     property color accentColor: ThemeBackend.blue
-    property color baseColor: ThemeBackend.surface0
+    property color baseColor: ThemeBackend.control
     property color handleColor: ThemeBackend.crust
     property color handleOffColor: ThemeBackend.text
     property color textColor: ThemeBackend.text

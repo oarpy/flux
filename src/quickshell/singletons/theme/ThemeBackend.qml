@@ -72,6 +72,8 @@ Item {
     readonly property color accentBlock: sapphire
     readonly property color block2: yellow
     readonly property color block3: pink
+    // The default fill of inputs (fields, dropdowns, toggles): Bento lifts it off the tile.
+    readonly property color control: bento ? surface1 : surface0
 
     readonly property var accentNames: ["mauve", "blue", "sapphire", "teal", "green", "yellow", "peach", "red", "maroon", "pink"]
 

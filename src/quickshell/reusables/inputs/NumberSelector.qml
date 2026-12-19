@@ -27,7 +27,7 @@ Item {
     property string suffix: ""
     property string specialZeroText: ""
 
-    property color baseColor: ThemeBackend.surface0
+    property color baseColor: ThemeBackend.control
     property color accentColor: ThemeBackend.blue
     property color buttonColor: ThemeBackend.surface1
     property color buttonTextColor: ThemeBackend.text
