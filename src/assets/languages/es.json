@@ -2103,6 +2103,33 @@
         "accept": "Aceptar",
         "reject": "Rechazar"
       }
+    },
+    "bento": {
+      "title": "Red",
+      "ip": "Dirección IP",
+      "speed": "Velocidad",
+      "mac": "MAC",
+      "signal": "Señal",
+      "security": "Seguridad",
+      "frequency": "Frecuencia",
+      "battery": "Batería",
+      "profile": "Perfil",
+      "password": "Contraseña",
+      "cancel": "Cancelar",
+      "connect": "Conectar",
+      "disconnect": "Desconectar",
+      "off": "Apagado",
+      "turn_on": "Encender",
+      "devices": "Dispositivos",
+      "interfaces": "Interfaces",
+      "networks": "Redes disponibles",
+      "scanning": "Buscando…",
+      "saved": "Guardada",
+      "new_device": "Dispositivo nuevo",
+      "paired": "Emparejado",
+      "pair": "Emparejar",
+      "failed": "Falló",
+      "connecting": "Conectando…"
     }
   },
   "notifications": {
@@ -2359,6 +2386,13 @@
       "outputs": "Salidas",
       "inputs": "Entradas",
       "streams": "Transmisiones"
+    },
+    "bento": {
+      "title": "Sonido",
+      "output": "Salida",
+      "input": "Entrada",
+      "apps": "Aplicaciones",
+      "in_use": "En uso"
     }
   },
   "wallpaper": {

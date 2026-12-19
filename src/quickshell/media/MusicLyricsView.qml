@@ -35,7 +35,7 @@ Item {
             text: "󰎈"
             font.family: ThemeBackend.iconFont
             font.pixelSize: root.s(28)
-            color: root.dynamicTextColor
+            color: ThemeBackend.bento ? ThemeBackend.subtext0 : root.dynamicTextColor
             opacity: 0.75
         }
 

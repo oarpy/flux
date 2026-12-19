@@ -386,14 +386,15 @@ MusicEqualizerState {
         MusicBorder {
             id: borderLayer
             root: popupRoot
+            opacity: ThemeBackend.bento ? 0 : 1
         }
 
         Rectangle {
             id: innerBg
             anchors.fill: parent
-            anchors.margins: ThemeBackend.liquidGlass ? 0 : popupRoot.s(3)
-            color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
-            radius: ThemeBackend.borderRadius
+            anchors.margins: (ThemeBackend.liquidGlass || ThemeBackend.bento) ? 0 : popupRoot.s(3)
+            color: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
+            radius: ThemeBackend.bento ? popupRoot.s(24) : ThemeBackend.borderRadius
             readonly property Item glassBackdropItem: bgBlur
 
             WallpaperBlur {
@@ -407,7 +408,7 @@ MusicEqualizerState {
             Loader {
                 id: bgEffectsLoader
                 anchors.fill: parent
-                active: popupRoot.active && ThemeBackend.elementOpacity >= 0.999
+                active: popupRoot.active && ThemeBackend.elementOpacity >= 0.999 && !ThemeBackend.bento
                 sourceComponent: Component {
                     Item {
                         anchors.fill: parent
@@ -449,12 +450,35 @@ MusicEqualizerState {
                 }
             }
 
+            // Bento: the player and the bottom section sit on two tiles.
+            Rectangle {
+                visible: ThemeBackend.bento
+                x: popupRoot.s(8)
+                y: popupRoot.s(8)
+                width: parent.width - popupRoot.s(16)
+                height: mainColumn.y + topRow.y + topRow.height + popupRoot.s(10) - y
+                radius: popupRoot.s(20)
+                color: ThemeBackend.tile
+            }
+
+            Rectangle {
+                visible: ThemeBackend.bento
+                x: popupRoot.s(8)
+                y: mainColumn.y + bottomSection.y - popupRoot.s(10)
+                width: parent.width - popupRoot.s(16)
+                height: parent.height - y - popupRoot.s(8)
+                radius: popupRoot.s(20)
+                color: ThemeBackend.tile
+            }
+
             ColumnLayout {
+                id: mainColumn
                 anchors.fill: parent
                 anchors.margins: popupRoot.s(18)
                 spacing: 0
 
                 RowLayout {
+                    id: topRow
                     Layout.fillWidth: true
                     Layout.preferredHeight: popupRoot.s(224)
                     spacing: popupRoot.s(16)
@@ -473,7 +497,7 @@ MusicEqualizerState {
                     Layout.preferredHeight: popupRoot.s(2)
                     Layout.topMargin: popupRoot.s(16)
                     Layout.bottomMargin: popupRoot.s(16)
-                    color: Festive.decorations ? "transparent" : "#1AFFFFFF"
+                    color: (Festive.decorations || ThemeBackend.bento) ? "transparent" : "#1AFFFFFF"
                     radius: popupRoot.s(1)
 
                     opacity: popupRoot.introSeparator
@@ -499,6 +523,7 @@ MusicEqualizerState {
                 }
 
                 ColumnLayout {
+                    id: bottomSection
                     Layout.fillWidth: true
                     spacing: popupRoot.s(12)
 

@@ -38,14 +38,19 @@ Rectangle {
         return v ? String(v) : "classic";
     }
     readonly property bool isChristmas: cardStyle === "christmas"
-    readonly property bool isMaterial: cardStyle === "material"
+    // Bento draws every card as a flat tile; only the festive style keeps its look.
+    readonly property bool isBento: ThemeBackend.bento && !isChristmas
+    readonly property bool hasActions: !!(delegateWrapper && delegateWrapper.actionArray && delegateWrapper.actionArray.length > 0)
+    readonly property bool isMaterial: cardStyle === "material" && !isBento
     readonly property bool decorActive: visible && (!Window.window || Window.window.visible)
 
-    property color accentColor: isChristmas ? (urgency === 2 ? Festive.red : Festive.green) : (urgency === 2 ? ThemeBackend.red : (isMaterial ? ThemeBackend.mauve : ThemeBackend.blue))
-    property real cardRadius: isChristmas ? Math.max(ThemeBackend.borderRadius, s(16)) : (isMaterial ? Math.max(ThemeBackend.borderRadius, s(20)) : ThemeBackend.borderRadius)
-    property real contentTopPad: isChristmas ? s(20) : (isMaterial ? s(12) : s(10))
-    property real contentBottomPad: isChristmas ? s(18) : (isMaterial ? s(12) : s(10))
-    property color cardSurface: isChristmas ? Qt.tint(ThemeBackend.surface1, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.08)) : (isMaterial ? Qt.tint(ThemeBackend.surface1, Qt.rgba(ThemeBackend.mauve.r, ThemeBackend.mauve.g, ThemeBackend.mauve.b, 0.07)) : ThemeBackend.surface1)
+    property color accentColor: isChristmas ? (urgency === 2 ? Festive.red : Festive.green) : (urgency === 2 ? ThemeBackend.red : (isBento ? ThemeBackend.active : (isMaterial ? ThemeBackend.mauve : ThemeBackend.blue)))
+    property real cardRadius: isChristmas ? Math.max(ThemeBackend.borderRadius, s(16)) : (isBento ? s(22) : (isMaterial ? Math.max(ThemeBackend.borderRadius, s(20)) : ThemeBackend.borderRadius))
+    property real contentTopPad: isChristmas ? s(20) : ((isMaterial || isBento) ? s(12) : s(10))
+    property real contentBottomPad: isChristmas ? s(18) : ((isMaterial || isBento) ? s(12) : s(10))
+    // Bento: a popup is a tile and a card inside a panel tile sits on the ground;
+    // a card that asks for an action is the accent tile.
+    property color cardSurface: isBento ? (hasActions ? ThemeBackend.accentBlock : (isPopup ? ThemeBackend.tile : ThemeBackend.ground)) : isChristmas ? Qt.tint(ThemeBackend.surface1, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.08)) : (isMaterial ? Qt.tint(ThemeBackend.surface1, Qt.rgba(ThemeBackend.mauve.r, ThemeBackend.mauve.g, ThemeBackend.mauve.b, 0.07)) : ThemeBackend.surface1)
     property bool roundClip: isChristmas || isMaterial
     property bool iconBoxVisible: !isMaterial
     property bool materialIconFrame: true
@@ -410,7 +415,7 @@ Rectangle {
         anchors.bottomMargin: -(s(1.5) + Math.max(0, typeRoot.dragY * 0.4))
         radius: visualItem.radius
         color: Qt.rgba(0, 0, 0, 0.12 + Math.min(0.06, Math.max(0, typeRoot.dragY / s(3.5)) * 0.06))
-        visible: !ThemeBackend.glassActive
+        visible: !ThemeBackend.glassActive && !typeRoot.isBento
         scale: visualItem.scale
         opacity: visualItem.opacity
         transform: Translate {
@@ -654,7 +659,7 @@ Rectangle {
                     Layout.preferredHeight: typeRoot.showIcon ? s(40) : 0
                     visible: typeRoot.showIcon
 
-                    readonly property real boxRadius: s(10)
+                    readonly property real boxRadius: typeRoot.isBento ? s(12) : s(10)
                     readonly property real boxPadding: s(5)
 
                     Rectangle {
@@ -663,14 +668,14 @@ Rectangle {
                         anchors.bottomMargin: -s(1.5)
                         radius: parent.boxRadius
                         color: Qt.rgba(0, 0, 0, 0.12)
-                        visible: !ThemeBackend.glassActive && typeRoot.iconBoxVisible
+                        visible: !ThemeBackend.glassActive && typeRoot.iconBoxVisible && !typeRoot.isBento
                     }
 
                     Rectangle {
                         anchors.fill: parent
                         radius: parent.boxRadius
                         visible: typeRoot.iconBoxVisible
-                        color: iconBoxGlass.active ? "transparent" : ThemeBackend.faded(typeRoot.urgency === 2 ? Qt.tint(ThemeBackend.surface2, Qt.rgba(visualItem.urgentDeepRed.r, visualItem.urgentDeepRed.g, visualItem.urgentDeepRed.b, 0.12)) : ThemeBackend.surface2)
+                        color: iconBoxGlass.active ? "transparent" : typeRoot.isBento ? (typeRoot.isPopup || typeRoot.hasActions ? ThemeBackend.ground : ThemeBackend.tile) : ThemeBackend.faded(typeRoot.urgency === 2 ? Qt.tint(ThemeBackend.surface2, Qt.rgba(visualItem.urgentDeepRed.r, visualItem.urgentDeepRed.g, visualItem.urgentDeepRed.b, 0.12)) : ThemeBackend.surface2)
 
                         Behavior on color { ColorAnimation { duration: 250 } }
 
@@ -978,15 +983,15 @@ Rectangle {
                                         delegate: ClickButton {
                                             readonly property bool isPrimary: index === 0
                                             Layout.minimumWidth: s(84)
-                                            Layout.preferredHeight: s(28)
-                                            cornerRadius: s(6)
+                                            Layout.preferredHeight: typeRoot.isBento ? s(34) : s(28)
+                                            cornerRadius: typeRoot.isBento ? s(12) : s(6)
                                             horizontalPadding: s(12)
                                             buttonText: modelData.text || I18n.t("notifications.types.default.action")
                                             textFontSize: typeRoot.isPopup ? s(12) : s(11)
                                             buttonIcon: typeRoot.getActionIcon(modelData.id, modelData.text)
                                             iconFontSize: s(11)
-                                            accentColor: isPrimary ? typeRoot.accentColor : ThemeBackend.surface2
-                                            textColor: isPrimary ? ThemeBackend.crust : typeRoot.mutedText
+                                            accentColor: isPrimary ? typeRoot.accentColor : (typeRoot.isBento ? ThemeBackend.tile : ThemeBackend.surface2)
+                                            textColor: isPrimary ? (typeRoot.isBento && typeRoot.urgency !== 2 ? ThemeBackend.onActive : ThemeBackend.crust) : (typeRoot.isBento ? ThemeBackend.text : typeRoot.mutedText)
                                             onTriggered: {
                                                 var n = delegateWrapper ? delegateWrapper.realNotif : null;
                                                 NotificationManager.invokeAction(n, modelData.id);

@@ -2102,6 +2102,33 @@
         "accept": "Accept",
         "reject": "Reject"
       }
+    },
+    "bento": {
+      "title": "Network",
+      "ip": "IP address",
+      "speed": "Speed",
+      "mac": "MAC",
+      "signal": "Signal",
+      "security": "Security",
+      "frequency": "Frequency",
+      "battery": "Battery",
+      "profile": "Profile",
+      "password": "Password",
+      "cancel": "Cancel",
+      "connect": "Connect",
+      "disconnect": "Disconnect",
+      "off": "Turned off",
+      "turn_on": "Turn on",
+      "devices": "Devices",
+      "interfaces": "Interfaces",
+      "networks": "Available networks",
+      "scanning": "Scanning…",
+      "saved": "Saved",
+      "new_device": "New device",
+      "paired": "Paired",
+      "pair": "Pair",
+      "failed": "Failed",
+      "connecting": "Connecting…"
     }
   },
   "notifications": {
@@ -2358,6 +2385,13 @@
       "outputs": "Outputs",
       "inputs": "Inputs",
       "streams": "Streams"
+    },
+    "bento": {
+      "title": "Sound",
+      "output": "Output",
+      "input": "Input",
+      "apps": "Applications",
+      "in_use": "In use"
     }
   },
   "wallpaper": {

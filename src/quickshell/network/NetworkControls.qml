@@ -66,7 +66,6 @@ Item {
         }
     
         onToggled: val => {
-            if (window.pendingWifiId !== "") { window.pendingWifiId = ""; window.pendingWifiSsid = ""; }
             let modes = bottomSwitch.availableModes;
             if (!modes || modes.length === 0) return;
             let chosen = "";
@@ -82,11 +81,7 @@ Item {
                     }
                 }
             }
-            if (chosen && chosen !== "" && window.activeMode !== chosen) {
-                window.powerAnimAllowed = false;
-                window.powerAnimBlockerTimer.restart();
-                window.activeMode = chosen;
-            }
+            if (chosen && chosen !== "") window.selectMode(chosen);
         }
 
         Loader {
@@ -211,43 +206,7 @@ Item {
                 enabled: window.visible
                 hoverEnabled: window.visible
                 cursorShape: Qt.PointingHandCursor
-                onClicked: {
-                    if (window.pendingWifiId !== "") { window.pendingWifiId = ""; window.pendingWifiSsid = ""; }
-    
-                    if (window.activeMode === "eth") {
-                        if (window.ethPowerPending) return;
-                        window.expectedEthPower = window.ethPower === "on" ? "off" : "on";
-                        window.ethPowerPending = true;
-                        window.powerMinSpinTimerRef.restart();
-                        if (window.expectedEthPower === "on") Sounds.playSfx("network/power_on.wav"); else Sounds.playSfx("network/power_off.wav");
-                        window.ethPendingResetTimer.restart();
-                        window.ethPower = window.expectedEthPower;
-                        if (window.expectedEthPower === "off") {
-                            if (window.ethDevice) window.ethDevice.disconnect();
-                        } else {
-                            if (window.ethDevice && window.ethDevice.network) window.ethDevice.network.connect();
-                        }
-                    } else if (window.activeMode === "wifi") {
-                        if (window.wifiPowerPending) return;
-                        window.expectedWifiPower = window.wifiPower === "on" ? "off" : "on";
-                        window.wifiPowerPending = true;
-                        window.powerMinSpinTimerRef.restart();
-                        if (window.expectedWifiPower === "on") Sounds.playSfx("network/power_on.wav"); else Sounds.playSfx("network/power_off.wav");
-                        window.wifiPendingResetTimer.restart();
-                        window.wifiPower = window.expectedWifiPower;
-                        Networking.wifiEnabled = (window.expectedWifiPower === "on");
-                        if (window.expectedWifiPower === "on") window.startWifiScan(); else window.stopWifiScan();
-                    } else {
-                        if (window.btPowerPending) return;
-                        window.expectedBtPower = window.btPower === "on" ? "off" : "on";
-                        window.btPowerPending = true;
-                        window.powerMinSpinTimerRef.restart();
-                        if (window.expectedBtPower === "on") Sounds.playSfx("network/power_on.wav"); else Sounds.playSfx("network/power_off.wav");
-                        window.btPendingResetTimer.restart();
-                        window.btPower = window.expectedBtPower;
-                        if (Bluetooth.defaultAdapter) Bluetooth.defaultAdapter.enabled = (window.expectedBtPower === "on");
-                    }
-                }
+                onClicked: window.togglePower()
             }
 
             Loader {

@@ -564,25 +564,7 @@ Item {
                                 coreFlashAnim.start();
                                 coreBumpAnim.start();
 
-                                Sounds.playSfx("network/disconnect.wav");
-
-                                let dd = window.disconnectingDevices;
-                                dd[coreContainer.myId] = true;
-                                window.disconnectingDevices = Object.assign({}, dd);
-                                window.busyTimeoutTimer.restart();
-
-                                if (window.activeMode === "bt") {
-                                    let devList = window.getBtDevicesList();
-                                    let devToDisconnect = null;
-                                    for (let i = 0; i < devList.length; i++) {
-                                        if (devList[i] && devList[i].address === coreContainer.myId) { devToDisconnect = devList[i]; break; }
-                                    }
-                                    if (devToDisconnect) devToDisconnect.disconnect();
-                                } else if (window.activeMode === "eth") {
-                                    if (window.ethDevice) window.ethDevice.disconnect();
-                                } else if (window.activeMode === "wifi") {
-                                    if (window.wifiDevice) window.wifiDevice.disconnect();
-                                }
+                                window.disconnectDevice(coreContainer.myId);
 
                                 centralCore.disconnectFill = 0.0;
                                 centralCore.disconnectTriggered = false;

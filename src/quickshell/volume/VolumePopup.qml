@@ -201,7 +201,14 @@ HostedPanel {
         id: bodyLoader
         anchors.fill: parent
         active: window.visible
-        sourceComponent: bodyComp
+        sourceComponent: ThemeBackend.bento ? bentoComp : bodyComp
+    }
+
+    Component {
+        id: bentoComp
+        VolumeBento {
+            popup: window
+        }
     }
 
     Component {
