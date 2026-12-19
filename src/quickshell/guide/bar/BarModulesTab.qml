@@ -172,7 +172,7 @@ BarModulesSettings {
         anchors.rightMargin: rootObj.s(8)
         implicitHeight: moduleChips.implicitHeight + rootObj.s(16)
         radius: ThemeBackend.borderRadius
-        color: ThemeBackend.liquidGlass ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.4)
+        color: ThemeBackend.liquidGlass ? "transparent" : (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4))
         clip: true
 
         GlassFill {
@@ -383,7 +383,7 @@ BarModulesSettings {
                     rootObj: barModulesRoot.rootObj
                     settingId: "bar_vol_line_thickness"
                     searchKeywords: "volume audio ring circle line thickness width stroke"
-                    baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+                    baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
                     icon: "󰝦"
                     title: I18n.t("guide.bar.ring_thickness.title", "Ring thickness")
                     description: I18n.t("guide.bar.ring_thickness.desc", "Width of the progress ring line")
@@ -401,7 +401,7 @@ BarModulesSettings {
                         stepSize: 0.5
                         decimals: 1
                         value: barModulesRoot.volLineThickness
-                        baseColor: ThemeBackend.surface0
+                        baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                         accentColor: ThemeBackend.mauve
                         buttonColor: ThemeBackend.surface1
                         buttonTextColor: ThemeBackend.text
@@ -455,7 +455,7 @@ BarModulesSettings {
                     rootObj: barModulesRoot.rootObj
                     settingId: "bar_mic_line_thickness"
                     searchKeywords: "microphone mic input ring circle line thickness width stroke"
-                    baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+                    baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
                     icon: "󰝦"
                     title: I18n.t("guide.bar.ring_thickness.title", "Ring thickness")
                     description: I18n.t("guide.bar.ring_thickness.desc", "Width of the progress ring line")
@@ -473,7 +473,7 @@ BarModulesSettings {
                         stepSize: 0.5
                         decimals: 1
                         value: barModulesRoot.micLineThickness
-                        baseColor: ThemeBackend.surface0
+                        baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                         accentColor: ThemeBackend.mauve
                         buttonColor: ThemeBackend.surface1
                         buttonTextColor: ThemeBackend.text

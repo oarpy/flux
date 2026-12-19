@@ -34,7 +34,7 @@ Rectangle {
     Layout.fillWidth: true
     Layout.preferredHeight: rootObj.s(280)
     radius: Math.min(ThemeBackend.borderRadius, rootObj.s(32))
-    color: gf8.active ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.4)
+    color: gf8.active ? "transparent" : (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4))
 
     GlassFill {
         id: gf8

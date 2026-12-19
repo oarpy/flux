@@ -29,7 +29,7 @@ SettingsRow {
         fuzzySearch: false
         fontFamily: ThemeBackend.fontFamily
         accentColor: ThemeBackend.mauve
-        baseColor: ThemeBackend.surface0
+        baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
         hoverColor: ThemeBackend.surface1
         dropdownColor: ThemeBackend.surface0
         borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)

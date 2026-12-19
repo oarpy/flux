@@ -28,7 +28,7 @@ RowLayout {
         Layout.fillHeight: true
         implicitHeight: timeLayout.implicitHeight + rootObj.s(32)
         radius: ThemeBackend.borderRadius
-        color: timeGlass.active ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.4)
+        color: timeGlass.active ? "transparent" : (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4))
 
         GlassFill {
             id: timeGlass
@@ -136,7 +136,7 @@ RowLayout {
             Layout.minimumWidth: rootObj.s(100)
             Layout.fillHeight: true
             radius: ThemeBackend.borderRadius
-            color: cardGlass.active ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.4)
+            color: cardGlass.active ? "transparent" : (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4))
 
             GlassFill {
                 id: cardGlass

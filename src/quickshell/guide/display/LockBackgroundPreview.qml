@@ -180,7 +180,7 @@ Item {
             Layout.preferredHeight: rootObj.s(32)
             Layout.preferredWidth: rootObj.s(220)
             accentColor: ThemeBackend.mauve
-            baseColor: ThemeBackend.surface0
+            baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             textColor: ThemeBackend.text
             activeTextColor: ThemeBackend.crust
             cornerRadius: ThemeBackend.borderRadius

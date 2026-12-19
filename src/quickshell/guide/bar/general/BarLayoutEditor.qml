@@ -11,7 +11,7 @@ Rectangle {
     Layout.fillWidth: true
     implicitHeight: barConfigCol.implicitHeight + rootObj.s(24)
     radius: ThemeBackend.borderRadius
-    color: gf1.active ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.4)
+    color: gf1.active ? "transparent" : (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4))
 
     GlassFill {
         id: gf1
@@ -40,7 +40,7 @@ Rectangle {
                 cornerRadius: ThemeBackend.borderRadius
                 buttonIcon: "󰒓"
                 iconFontSize: rootObj.s(16)
-                accentColor: ThemeBackend.surface0
+                accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                 textColor: "#ffffff"
             }
 
@@ -70,7 +70,7 @@ Rectangle {
                 implicitHeight: rootObj.s(32)
                 buttonText: I18n.t("guide.bar.config.reset")
                 buttonIcon: "↺"
-                accentColor: ThemeBackend.surface0
+                accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                 textColor: ThemeBackend.text
                 cornerRadius: ThemeBackend.borderRadius
                 horizontalPadding: rootObj.s(12)

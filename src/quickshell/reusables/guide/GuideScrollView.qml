@@ -50,7 +50,7 @@ Flickable {
 
     property real edgeMargin: root.s(8)
     property real bottomEdgeMargin: root.s(4)
-    property real spacing: root.s(6)
+    property real spacing: root.s(ThemeBackend.bento ? 12 : 6)
     property real topPadding: 0
     property real bottomPadding: root.s(16)
     property real leftPadding: 0

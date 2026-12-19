@@ -52,9 +52,19 @@ GuideTab {
             Item {
                 id: headerArea
                 Layout.fillWidth: true
-                Layout.topMargin: rootObj.s(12)
-                Layout.bottomMargin: rootObj.s(8)
+                Layout.topMargin: rootObj.s(ThemeBackend.bento ? 28 : 12)
+                Layout.bottomMargin: rootObj.s(ThemeBackend.bento ? 20 : 8)
                 implicitHeight: Math.max(brandingContainer.implicitHeight, updatePanelLoader.item ? updatePanelLoader.item.implicitHeight : 0)
+
+                // Bento: the brand and the update panel sit on a hero tile.
+                Rectangle {
+                    visible: ThemeBackend.bento
+                    anchors.fill: parent
+                    anchors.topMargin: -rootObj.s(24)
+                    anchors.bottomMargin: -rootObj.s(24)
+                    radius: rootObj.s(26)
+                    color: ThemeBackend.tile
+                }
 
                 readonly property real brandingW: rootObj.s(220)
                 readonly property real panelW: rootObj.s(275)
@@ -201,7 +211,7 @@ GuideTab {
                                     Layout.fillWidth: true
                                     Layout.preferredHeight: rootObj.s(8)
                                     radius: rootObj.s(4)
-                                    color: ThemeBackend.surface0
+                                    color: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
 
                                     Rectangle {
                                         height: parent.height
@@ -234,7 +244,7 @@ GuideTab {
                                 textFontSize: rootObj.s(12)
                                 buttonIcon: "󰈙"
                                 iconFontSize: rootObj.s(16)
-                                accentColor: ThemeBackend.surface0
+                                accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                                 textColor: ThemeBackend.text
 
                                 onTriggered: {
@@ -252,7 +262,7 @@ GuideTab {
                                 buttonText: I18n.t("updater.about.restart_now") || "Restart now"
                                 buttonIcon: "󰜉"
                                 accentColor: ThemeBackend.green
-                                baseColor: ThemeBackend.surface0
+                                baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                                 hoverColor: Qt.alpha(ThemeBackend.green, 0.15)
                                 textColor: ThemeBackend.green
                                 filledTextColor: ThemeBackend.crust
@@ -274,7 +284,7 @@ GuideTab {
                                 buttonText: I18n.t("updater.about.update") || "Update"
                                 buttonIcon: "󰚰"
                                 accentColor: ThemeBackend.peach
-                                baseColor: ThemeBackend.surface0
+                                baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                                 hoverColor: Qt.alpha(ThemeBackend.peach, 0.15)
                                 textColor: ThemeBackend.peach
                                 filledTextColor: ThemeBackend.crust
@@ -346,7 +356,7 @@ GuideTab {
                                     textFontSize: rootObj.s(12)
                                     buttonIcon: "󰌱"
                                     iconFontSize: rootObj.s(16)
-                                    accentColor: ThemeBackend.surface0
+                                    accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                                     textColor: ThemeBackend.text
                                     onTriggered: Updater.openLog()
                                 }
@@ -406,7 +416,7 @@ GuideTab {
                             cornerRadius: ThemeBackend.borderRadius
                             buttonText: I18n.t("updater.about.show_log") || "Show log"
                             textFontSize: rootObj.s(12)
-                            accentColor: ThemeBackend.surface0
+                            accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                             textColor: ThemeBackend.text
                             onTriggered: Updater.openLog()
                         }
@@ -417,7 +427,7 @@ GuideTab {
                             cornerRadius: ThemeBackend.borderRadius
                             buttonText: I18n.t("updater.about.dismiss") || "Dismiss"
                             textFontSize: rootObj.s(12)
-                            accentColor: ThemeBackend.surface0
+                            accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                             textColor: ThemeBackend.subtext0
                             onTriggered: Updater.dismissRollback()
                         }
@@ -444,7 +454,7 @@ GuideTab {
                             Layout.fillWidth: true
                             implicitHeight: rowHwLayout.implicitHeight + rootObj.s(20)
                             radius: ThemeBackend.borderRadius
-                            color: gf1.active ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.4)
+                            color: gf1.active ? "transparent" : (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4))
 
                             GlassFill {
                                 id: gf1
@@ -472,7 +482,7 @@ GuideTab {
                                     cornerRadius: ThemeBackend.borderRadius
                                     buttonIcon: index === 0 ? "󰌢" : (index === 1 ? "󰻠" : (index === 2 ? "󰢮" : (index === 3 ? "󰍛" : "󰋊")))
                                     iconFontSize: rootObj.s(16)
-                                    accentColor: ThemeBackend.surface0
+                                    accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                                     textColor: "#ffffff"
                                 }
 
@@ -528,7 +538,7 @@ GuideTab {
                             Layout.fillWidth: true
                             implicitHeight: rowSysLayout.implicitHeight + rootObj.s(20)
                             radius: ThemeBackend.borderRadius
-                            color: gf2.active ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.4)
+                            color: gf2.active ? "transparent" : (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4))
 
                             GlassFill {
                                 id: gf2
@@ -556,7 +566,7 @@ GuideTab {
                                     cornerRadius: ThemeBackend.borderRadius
                                     buttonIcon: index === 0 ? "⛁" : (index === 1 ? "󰌽" : (index === 2 ? "󰧨" : (index === 3 ? "󰆍" : "󰔛")))
                                     iconFontSize: rootObj.s(16)
-                                    accentColor: ThemeBackend.surface0
+                                    accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                                     textColor: "#ffffff"
                                 }
 
@@ -610,7 +620,7 @@ GuideTab {
                     textFontSize: rootObj.s(13)
                     buttonIcon: "󰊤"
                     iconFontSize: rootObj.s(16)
-                    accentColor: ThemeBackend.surface0
+                    accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                     textColor: ThemeBackend.text
 
                     onTriggered: AppMatcher.execDetached(["xdg-open", "https://github.com/oarpy/flux"])

@@ -387,10 +387,10 @@ GuideTab {
             showIcon: !isCustomAct
             iconSize: 32
             iconFontSize: 16
-            iconAccentColor: ThemeBackend.surface0
-            iconTextColor: "#ffffff"
+            iconAccentColor: ThemeBackend.bento ? "transparent" : ThemeBackend.surface0
+            iconTextColor: ThemeBackend.bento ? ThemeBackend.subtext0 : "#ffffff"
 
-            baseColor: Qt.alpha(ThemeBackend.surface0, 0.4)
+            baseColor: (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4))
             borderColor: isPipelineValid ? Qt.alpha(ThemeBackend.surface1, 0.4) : Qt.alpha(ThemeBackend.red, 0.6)
             borderWidth: 1
             horizontalPadding: rootObj.s(12)
@@ -415,7 +415,7 @@ GuideTab {
                         text: (actionCard.actData && actionCard.actData.name) ? actionCard.actData.name : ""
                         placeholderText: I18n.t("guide.idle.action_name_placeholder", "Action Name")
                         fontPixelSize: rootObj.s(12)
-                        baseColor: ThemeBackend.surface0
+                        baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                         accentColor: ThemeBackend.mauve
                         textColor: ThemeBackend.text
                         borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)
@@ -431,7 +431,7 @@ GuideTab {
                         implicitHeight: rootObj.s(32)
                         text: actionCard.actCmd
                         placeholderText: I18n.t("guide.idle.command_placeholder", "Command to run")
-                        baseColor: ThemeBackend.surface0
+                        baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                         accentColor: ThemeBackend.mauve
                         textColor: ThemeBackend.text
                         subTextColor: ThemeBackend.subtext0
@@ -508,7 +508,7 @@ GuideTab {
                 decimals: 0
                 suffix: "s"
                 value: actionCard.actTimeout
-                baseColor: ThemeBackend.surface0
+                baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                 accentColor: ThemeBackend.mauve
                 buttonColor: ThemeBackend.surface1
                 buttonTextColor: ThemeBackend.text
@@ -553,7 +553,7 @@ GuideTab {
                 Layout.alignment: Qt.AlignVCenter
                 size: rootObj.s(28)
                 cornerRadius: rootObj.s(8)
-                accentColor: ThemeBackend.surface0
+                accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                 iconColor: isHoveredOrHighlighted ? ThemeBackend.text : ThemeBackend.overlay2
                 autoToggle: false
                 flipped: actionCard.isCardOpen
@@ -589,7 +589,7 @@ GuideTab {
                             rootObj: idleTabRoot.rootObj
                             settingId: "idle_" + actionCard.actId + "_respect_inhibitors"
                             searchKeywords: "respect inhibitors lock " + actionCard.actId
-                            baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+                            baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
                             icon: "󰌿"
                             iconSize: 28
                             iconFontSize: 14
@@ -616,7 +616,7 @@ GuideTab {
                             rootObj: idleTabRoot.rootObj
                             settingId: "idle_" + actionCard.actId + "_mpris_inhibit"
                             searchKeywords: "mpris media audio video inhibit " + actionCard.actId
-                            baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+                            baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
                             icon: "󰝚"
                             iconSize: 28
                             iconFontSize: 14
@@ -643,7 +643,7 @@ GuideTab {
                             rootObj: idleTabRoot.rootObj
                             settingId: "idle_" + actionCard.actId + "_warning_command"
                             searchKeywords: "warning command offset notify " + actionCard.actId
-                            baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+                            baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
                             icon: "󰀪"
                             iconSize: 28
                             iconFontSize: 14
@@ -660,7 +660,7 @@ GuideTab {
                                 implicitHeight: rootObj.s(30)
                                 text: actionCard.actWarningCmd
                                 placeholderText: I18n.t("guide.idle.warning_command.placeholder", "Warning command")
-                                baseColor: ThemeBackend.surface0
+                                baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                                 accentColor: ThemeBackend.mauve
                                 textColor: ThemeBackend.text
                                 subTextColor: ThemeBackend.subtext0
@@ -682,7 +682,7 @@ GuideTab {
                                 decimals: 0
                                 suffix: "s"
                                 value: actionCard.actWarningTimeout
-                                baseColor: ThemeBackend.surface0
+                                baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                                 accentColor: ThemeBackend.mauve
                                 buttonColor: ThemeBackend.surface1
                                 buttonTextColor: ThemeBackend.text
@@ -706,7 +706,7 @@ GuideTab {
                             rootObj: idleTabRoot.rootObj
                             settingId: "idle_" + actionCard.actId + "_before_command"
                             searchKeywords: "before command trigger " + actionCard.actId
-                            baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+                            baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
                             icon: "󰆍"
                             iconSize: 28
                             iconFontSize: 14
@@ -722,7 +722,7 @@ GuideTab {
                                 implicitHeight: rootObj.s(30)
                                 text: actionCard.actBeforeCmd
                                 placeholderText: I18n.t("guide.idle.before_command.placeholder", "Before action command")
-                                baseColor: ThemeBackend.surface0
+                                baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                                 accentColor: ThemeBackend.mauve
                                 textColor: ThemeBackend.text
                                 subTextColor: ThemeBackend.subtext0
@@ -740,7 +740,7 @@ GuideTab {
                             rootObj: idleTabRoot.rootObj
                             settingId: "idle_" + actionCard.actId + "_resume_command"
                             searchKeywords: "resume command wake activity " + actionCard.actId
-                            baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+                            baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
                             icon: "󰑐"
                             iconSize: 28
                             iconFontSize: 14
@@ -756,7 +756,7 @@ GuideTab {
                                 implicitHeight: rootObj.s(30)
                                 text: actionCard.actResumeCmd
                                 placeholderText: idleTabRoot.getDefaultResumeCommand(actionCard.actId)
-                                baseColor: ThemeBackend.surface0
+                                baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                                 accentColor: ThemeBackend.mauve
                                 textColor: ThemeBackend.text
                                 subTextColor: ThemeBackend.subtext0
@@ -845,7 +845,7 @@ GuideTab {
                 sourceComponent: Rectangle {
                     implicitHeight: actionsBoxCol.implicitHeight + rootObj.s(24)
                     radius: ThemeBackend.borderRadius
-                    color: gf1.active ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.4)
+                    color: gf1.active ? "transparent" : (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4))
 
                     GlassFill {
                         id: gf1
@@ -876,7 +876,7 @@ GuideTab {
                                 cornerRadius: ThemeBackend.borderRadius
                                 buttonIcon: "󰔛"
                                 iconFontSize: rootObj.s(16)
-                                accentColor: ThemeBackend.surface0
+                                accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                                 textColor: "#ffffff"
                             }
 
@@ -913,7 +913,7 @@ GuideTab {
                                 cornerRadius: rootObj.s(8)
                                 buttonIcon: "󰐕"
                                 iconFontSize: rootObj.s(14)
-                                accentColor: ThemeBackend.surface0
+                                accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                                 textColor: isHoveredOrHighlighted ? ThemeBackend.text : ThemeBackend.overlay2
                                 onClicked: {
                                     idleTabRoot.createNewAction();

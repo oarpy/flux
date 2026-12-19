@@ -40,7 +40,7 @@ BarModuleCard {
         rootObj: card.rootObj
         settingId: "bar_vis_bar_count"
         searchKeywords: "visualizer bars count amount cava"
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
         icon: "󰝚"
         title: I18n.t("guide.bar.vis.bars.title", "Amount of bars")
         description: I18n.t("guide.bar.vis.bars.desc", "Number of frequency bars to display")
@@ -55,7 +55,7 @@ BarModuleCard {
             stepSize: 1
             decimals: 0
             value: card.tab.visBarCount
-            baseColor: ThemeBackend.surface0
+            baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             accentColor: ThemeBackend.mauve
             buttonColor: ThemeBackend.surface1
             buttonTextColor: ThemeBackend.text
@@ -81,7 +81,7 @@ BarModuleCard {
         rootObj: card.rootObj
         settingId: "bar_vis_alignment"
         searchKeywords: "visualizer alignment center top bottom align"
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
         icon: "󰆑"
         title: I18n.t("guide.bar.vis.alignment.title", "Alignment")
         description: I18n.t("guide.bar.vis.alignment.desc", "Center the visualizer or align to top or bottom")
@@ -117,7 +117,7 @@ BarModuleCard {
                 }
             }
             accentColor: ThemeBackend.mauve
-            baseColor: ThemeBackend.surface0
+            baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             textColor: ThemeBackend.text
             activeTextColor: ThemeBackend.crust
             onValueChanged: function(index, value) {
@@ -136,7 +136,7 @@ BarModuleCard {
         rootObj: card.rootObj
         settingId: "bar_vis_continuous"
         searchKeywords: "visualizer continuous wave smooth fluid"
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
         icon: "󰓃"
         title: I18n.t("guide.bar.vis.continuous.title", "Continuous wave")
         description: I18n.t("guide.bar.vis.continuous.desc", "Render a smooth fluid wave instead of discrete bars")

@@ -18,7 +18,7 @@ RowLayout {
         Layout.fillHeight: true
         Layout.preferredWidth: rootObj.s(440)
         radius: Math.min(ThemeBackend.borderRadius, rootObj.s(32))
-        color: gf4.active ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.4)
+        color: gf4.active ? "transparent" : (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4))
 
         GlassFill {
             id: gf4
@@ -144,7 +144,7 @@ RowLayout {
         Layout.fillHeight: true
         Layout.preferredWidth: rootObj.s(260)
         radius: ThemeBackend.borderRadius
-        color: gf5.active ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.4)
+        color: gf5.active ? "transparent" : (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4))
 
         GlassFill {
             id: gf5

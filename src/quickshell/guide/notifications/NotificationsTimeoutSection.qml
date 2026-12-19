@@ -20,7 +20,7 @@ SettingsBlob {
         decimals: 0
         suffix: "s"
         specialZeroText: I18n.t("guide.notifications.timeout_never", "Never")
-        baseColor: ThemeBackend.surface0
+        baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
         accentColor: ThemeBackend.mauve
         buttonColor: ThemeBackend.surface1
         buttonTextColor: ThemeBackend.text

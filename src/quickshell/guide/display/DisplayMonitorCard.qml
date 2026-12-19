@@ -24,7 +24,7 @@ Rectangle {
     property real currentTemp: monSettings && monSettings.temperature !== undefined ? monSettings.temperature : 50
     property real currentScale: modelData.scale !== undefined ? modelData.scale : 1.0
 
-    readonly property color cardTint: monitorPowered ? Qt.alpha(ThemeBackend.surface0, 0.4) : Qt.darker(Qt.alpha(ThemeBackend.surface0, 0.4), 1.1)
+    readonly property color cardTint: monitorPowered ? (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4)) : Qt.darker((ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4)), 1.1)
     color: monDelegateGlass.active ? "transparent" : cardTint
 
     GlassFill {
@@ -202,7 +202,7 @@ Rectangle {
             settingId: "display_monitor_enable_" + monDelegate.monName
             section: monDelegate.monName
             searchKeywords: "display monitor screen output enable disable power on off " + monDelegate.monName
-            baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+            baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
             icon: "󰐥"
             title: I18n.t("guide.display.enable.title", "Enable Monitor")
             description: I18n.t("guide.display.enable.desc", "Turn display output on or off")
@@ -233,7 +233,7 @@ Rectangle {
             settingId: "display_resolution_" + monDelegate.monName
             section: monDelegate.monName
             searchKeywords: "display resolution mode size pixels 4k 1440p 1080p " + monDelegate.monName
-            baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+            baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
             icon: "󰹑"
             title: I18n.t("guide.display.resolution.title", "Resolution")
             description: I18n.t("guide.display.resolution.desc", "Pixels the monitor shows")
@@ -246,7 +246,7 @@ Rectangle {
                 fuzzySearch: false
                 options: monDelegate.modes.map(m => m.width + " × " + m.height)
                 accentColor: ThemeBackend.mauve
-                baseColor: ThemeBackend.surface0
+                baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                 hoverColor: ThemeBackend.surface1
                 dropdownColor: ThemeBackend.surface0
                 borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)
@@ -270,7 +270,7 @@ Rectangle {
             settingId: "display_refresh_" + monDelegate.monName
             section: monDelegate.monName
             searchKeywords: "display refresh rate hz frequency fps 144 120 60 " + monDelegate.monName
-            baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+            baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
             icon: "󰓅"
             title: I18n.t("guide.display.refresh.title", "Refresh rate")
             description: I18n.t("guide.display.refresh.desc", "Times per second the screen redraws")
@@ -283,7 +283,7 @@ Rectangle {
                 fuzzySearch: false
                 options: monDelegate.rateList.map(r => monDelegate.formatRate(r))
                 accentColor: ThemeBackend.mauve
-                baseColor: ThemeBackend.surface0
+                baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                 hoverColor: ThemeBackend.surface1
                 dropdownColor: ThemeBackend.surface0
                 borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)
@@ -304,7 +304,7 @@ Rectangle {
             settingId: "display_uiscale_" + monDelegate.monName
             section: monDelegate.monName
             searchKeywords: "display ui scale scaling hidpi dpi fractional zoom monitor " + monDelegate.monName
-            baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+            baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
             icon: "󰍍"
             title: I18n.t("guide.display.uiscale.title")
             description: I18n.t("guide.display.uiscale.desc")
@@ -336,7 +336,7 @@ Rectangle {
                     return s.toFixed(3).replace(/0+$/,'').replace(/\.$/,'.0');
                 }
                 value: monDelegate.currentScaleIndex
-                backgroundColor: ThemeBackend.surface0
+                backgroundColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                 accentColor: ThemeBackend.mauve
                 handleColor: ThemeBackend.text
                 handleBorderColor: ThemeBackend.mantle
@@ -367,7 +367,7 @@ Rectangle {
             settingId: "display_rotation_" + monDelegate.monName
             section: monDelegate.monName
             searchKeywords: "display rotation rotate orientation portrait landscape flip transform " + monDelegate.monName
-            baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+            baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
             icon: "󰑵"
             title: I18n.t("guide.display.rotation.title", "Rotation")
             description: I18n.t("guide.display.rotation.desc", "Turn or flip the picture")
@@ -389,7 +389,7 @@ Rectangle {
                     I18n.t("guide.display.rotation.flipped270", "Flipped, 270°")
                 ]
                 accentColor: ThemeBackend.mauve
-                baseColor: ThemeBackend.surface0
+                baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                 hoverColor: ThemeBackend.surface1
                 dropdownColor: ThemeBackend.surface0
                 borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)
@@ -408,7 +408,7 @@ Rectangle {
             settingId: "display_vrr_" + monDelegate.monName
             section: monDelegate.monName
             searchKeywords: "display vrr variable refresh rate adaptive sync freesync g-sync gsync tearing " + monDelegate.monName
-            baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+            baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
             icon: "󰑓"
             title: I18n.t("guide.display.vrr.title", "Variable refresh rate")
             description: I18n.t("guide.display.vrr.desc", "Match the refresh rate to the frame rate (FreeSync / G-Sync)")
@@ -426,7 +426,7 @@ Rectangle {
                     I18n.t("guide.display.vrr.content", "Games and video only")
                 ]
                 accentColor: ThemeBackend.mauve
-                baseColor: ThemeBackend.surface0
+                baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                 hoverColor: ThemeBackend.surface1
                 dropdownColor: ThemeBackend.surface0
                 borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)
@@ -475,7 +475,7 @@ Rectangle {
                     settingId: "display_hdr_sdrbrightness_" + monDelegate.monName
                     section: monDelegate.monName
                     searchKeywords: "display hdr sdr brightness desktop " + monDelegate.monName
-                    baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+                    baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
                     icon: "󰃠"
                     title: I18n.t("guide.display.sdrbrightness.title", "SDR brightness")
                     description: I18n.t("guide.display.sdrbrightness.desc", "Brightness of regular content while HDR is on")
@@ -493,7 +493,7 @@ Rectangle {
                             showValueBubble: true
                             valueFormatter: function(v) { return Number(v).toFixed(2) }
                             value: monDelegate.effectiveSpec.sdrbrightness !== undefined ? monDelegate.effectiveSpec.sdrbrightness : 1
-                            backgroundColor: ThemeBackend.surface0
+                            backgroundColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                             accentColor: ThemeBackend.mauve
                             handleColor: ThemeBackend.text
                             handleBorderColor: ThemeBackend.mantle
@@ -509,7 +509,7 @@ Rectangle {
                     settingId: "display_hdr_sdrsaturation_" + monDelegate.monName
                     section: monDelegate.monName
                     searchKeywords: "display hdr sdr saturation color " + monDelegate.monName
-                    baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+                    baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
                     icon: "󰏘"
                     title: I18n.t("guide.display.sdrsaturation.title", "SDR saturation")
                     description: I18n.t("guide.display.sdrsaturation.desc", "Color strength of regular content while HDR is on")
@@ -527,7 +527,7 @@ Rectangle {
                             showValueBubble: true
                             valueFormatter: function(v) { return Number(v).toFixed(2) }
                             value: monDelegate.effectiveSpec.sdrsaturation !== undefined ? monDelegate.effectiveSpec.sdrsaturation : 1
-                            backgroundColor: ThemeBackend.surface0
+                            backgroundColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                             accentColor: ThemeBackend.mauve
                             handleColor: ThemeBackend.text
                             handleBorderColor: ThemeBackend.mantle
@@ -546,7 +546,7 @@ Rectangle {
             settingId: "display_widecolor_" + monDelegate.monName
             section: monDelegate.monName
             searchKeywords: "display wide color gamut bt2020 dci p3 colour " + monDelegate.monName
-            baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+            baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
             icon: "󰸌"
             title: I18n.t("guide.display.widecolor.title", "Wide color gamut")
             description: I18n.t("guide.display.widecolor.desc", "Use the panel's full color range instead of sRGB")
@@ -577,7 +577,7 @@ Rectangle {
             settingId: "display_bitdepth_" + monDelegate.monName
             section: monDelegate.monName
             searchKeywords: "display 10 bit color depth bitdepth banding " + monDelegate.monName
-            baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+            baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
             icon: "󰆧"
             title: I18n.t("guide.display.bitdepth.title", "10-bit color")
             description: I18n.t("guide.display.bitdepth.desc", "Smoother gradients, needed for HDR on most panels")
@@ -608,7 +608,7 @@ Rectangle {
             settingId: "display_mirror_" + monDelegate.monName
             section: monDelegate.monName
             searchKeywords: "display mirror duplicate clone same image screen " + monDelegate.monName
-            baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+            baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
             icon: "󰍺"
             title: I18n.t("guide.display.mirror.title", "Mirror")
             description: I18n.t("guide.display.mirror.desc", "Show the same picture as another monitor")
@@ -621,7 +621,7 @@ Rectangle {
                 fuzzySearch: false
                 options: [I18n.t("guide.display.mirror.none", "Don't mirror")].concat(monDelegate.otherMonitors)
                 accentColor: ThemeBackend.mauve
-                baseColor: ThemeBackend.surface0
+                baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                 hoverColor: ThemeBackend.surface1
                 dropdownColor: ThemeBackend.surface0
                 borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)
@@ -671,7 +671,7 @@ Rectangle {
                     settingId: "display_gamma_schedule_" + monDelegate.monName
                     section: monDelegate.monName
                     searchKeywords: "display night light blue light gamma schedule sunset sunrise automatic " + monDelegate.monName
-                    baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+                    baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
                     icon: "󰥔"
                     title: I18n.t("guide.display.schedule.title")
                     description: I18n.t("guide.display.schedule.desc") + " " + monDelegate.tab.scheduleDescription
@@ -720,7 +720,7 @@ Rectangle {
                         settingId: "display_gamma_temp_" + monDelegate.monName
                         section: monDelegate.monName
                         searchKeywords: "display color temperature kelvin warm night light blue light gamma " + monDelegate.monName
-                        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+                        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
                         icon: "󰔏"
                         title: I18n.t("guide.display.temperature.title")
                         description: I18n.t("guide.display.temperature.desc")
@@ -738,7 +738,7 @@ Rectangle {
                             showValueBubble: true
                             valueFormatter: function(v) { return Math.round(v).toString() }
                             value: monDelegate.currentTemp
-                            backgroundColor: ThemeBackend.surface0
+                            backgroundColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                             accentColor: ThemeBackend.mauve
                             handleColor: ThemeBackend.text
                             handleBorderColor: ThemeBackend.mantle

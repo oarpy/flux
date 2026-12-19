@@ -17,7 +17,7 @@ Rectangle {
     Layout.fillWidth: true
     implicitHeight: themesSectionCol.implicitHeight + rootObj.s(12)
     radius: ThemeBackend.borderRadius
-    color: gf2.active ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.4)
+    color: gf2.active ? "transparent" : (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4))
 
     GlassFill {
         id: gf2
@@ -97,7 +97,7 @@ Rectangle {
                 Layout.alignment: Qt.AlignVCenter
                 implicitWidth: rootObj.s(180)
                 placeholderText: I18n.t("guide.theme.colors.search")
-                baseColor: ThemeBackend.surface0
+                baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                 accentColor: ThemeBackend.mauve
                 textColor: ThemeBackend.text
                 subTextColor: ThemeBackend.subtext0

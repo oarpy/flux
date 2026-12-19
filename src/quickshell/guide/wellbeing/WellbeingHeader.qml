@@ -29,7 +29,7 @@ RowLayout {
         cornerRadius: ThemeBackend.borderRadius
         buttonIcon: "󰁍"
         iconFontSize: rootObj.s(16)
-        accentColor: ThemeBackend.surface0
+        accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
         textColor: ThemeBackend.liquidGlass ? "#ffffff" : (isHoveredOrHighlighted ? ThemeBackend.text : ThemeBackend.subtext0)
         onClicked: {
             if (header.tab.isSettingsView) header.tab.isSettingsView = false;
@@ -89,7 +89,7 @@ RowLayout {
         cornerRadius: ThemeBackend.borderRadius
         buttonIcon: "󰅁"
         iconFontSize: rootObj.s(15)
-        accentColor: ThemeBackend.surface0
+        accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
         textColor: ThemeBackend.liquidGlass ? "#ffffff" : (isHoveredOrHighlighted ? ThemeBackend.text : header.iconText)
         onClicked: header.tab.changeDay(header.tab.isWeekView && !header.inApp ? -7 : -1)
     }
@@ -128,7 +128,7 @@ RowLayout {
             horizontalPadding: rootObj.s(12)
             cornerRadius: ThemeBackend.borderRadius
             textFontSize: rootObj.s(12)
-            accentColor: ThemeBackend.surface0
+            accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             textColor: ThemeBackend.text
             buttonText: I18n.t("guide.wellbeing.today")
             onClicked: header.tab.goToToday()
@@ -143,7 +143,7 @@ RowLayout {
         cornerRadius: ThemeBackend.borderRadius
         buttonIcon: "󰅂"
         iconFontSize: rootObj.s(15)
-        accentColor: ThemeBackend.surface0
+        accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
         textColor: ThemeBackend.liquidGlass ? "#ffffff" : (isHoveredOrHighlighted ? ThemeBackend.text : header.iconText)
         onClicked: header.tab.changeDay(header.tab.isWeekView && !header.inApp ? 7 : 1)
     }

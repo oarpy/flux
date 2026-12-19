@@ -26,7 +26,7 @@ ColumnLayout {
         decimals: 1
         suffix: "s"
         value: (Number(tab.effect(transitionId).duration) || 1000) / 1000
-        baseColor: ThemeBackend.surface0
+        baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
         accentColor: ThemeBackend.mauve
         buttonColor: ThemeBackend.surface1
         buttonTextColor: ThemeBackend.text
@@ -92,7 +92,7 @@ ColumnLayout {
             SettingsRow {
                 rootObj: section.rootObj
                 settingId: "wallpaper_transition_wipe_orientation"
-                baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+                baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
                 icon: "󰡎"
                 title: I18n.t("guide.theme.wallpaper.transition.orientation.title", "Orientation")
                 description: I18n.t("guide.theme.wallpaper.transition.orientation.desc", "Axis the wipe opens along")
@@ -122,7 +122,7 @@ ColumnLayout {
             SettingsRow {
                 rootObj: section.rootObj
                 settingId: "wallpaper_transition_circle_origin"
-                baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+                baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
                 icon: "󰓾"
                 title: I18n.t("guide.theme.wallpaper.transition.origin.title", "Origin")
                 description: I18n.t("guide.theme.wallpaper.transition.origin.desc", "Where the circle starts. The desktop menu always starts it where you clicked")
@@ -152,7 +152,7 @@ ColumnLayout {
             SettingsRow {
                 rootObj: section.rootObj
                 settingId: "wallpaper_transition_swipe_direction"
-                baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+                baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
                 icon: "󰆌"
                 title: I18n.t("guide.theme.wallpaper.transition.direction.title", "Direction")
                 description: I18n.t("guide.theme.wallpaper.transition.direction.desc", "Edge or corner the swipe starts from")
@@ -169,7 +169,7 @@ ColumnLayout {
                     fuzzySearch: false
                     fontFamily: ThemeBackend.fontFamily
                     accentColor: ThemeBackend.mauve
-                    baseColor: ThemeBackend.surface0
+                    baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                     hoverColor: ThemeBackend.surface1
                     dropdownColor: ThemeBackend.surface0
                     borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)
@@ -210,7 +210,7 @@ ColumnLayout {
             SettingsRow {
                 rootObj: section.rootObj
                 settingId: "wallpaper_transition_wave_direction"
-                baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+                baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
                 icon: "󰆌"
                 title: I18n.t("guide.theme.wallpaper.transition.direction.title", "Direction")
                 description: I18n.t("guide.theme.wallpaper.transition.wave.direction_desc", "Edge or corner the wave sweeps from")
@@ -227,7 +227,7 @@ ColumnLayout {
                     fuzzySearch: false
                     fontFamily: ThemeBackend.fontFamily
                     accentColor: ThemeBackend.mauve
-                    baseColor: ThemeBackend.surface0
+                    baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                     hoverColor: ThemeBackend.surface1
                     dropdownColor: ThemeBackend.surface0
                     borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)
@@ -257,7 +257,7 @@ ColumnLayout {
             SettingsRow {
                 rootObj: section.rootObj
                 settingId: "wallpaper_transition_blinds_orientation"
-                baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+                baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
                 icon: "󰡎"
                 title: I18n.t("guide.theme.wallpaper.transition.orientation.title", "Orientation")
                 description: I18n.t("guide.theme.wallpaper.transition.blinds.orientation_desc", "Axis the blinds open along")
@@ -287,7 +287,7 @@ ColumnLayout {
             SettingsRow {
                 rootObj: section.rootObj
                 settingId: "wallpaper_transition_clock_origin"
-                baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+                baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
                 icon: "󰓾"
                 title: I18n.t("guide.theme.wallpaper.transition.origin.title", "Origin")
                 description: I18n.t("guide.theme.wallpaper.transition.clock.origin_desc", "Where the sweep pivots from")
@@ -317,7 +317,7 @@ ColumnLayout {
             SettingsRow {
                 rootObj: section.rootObj
                 settingId: "wallpaper_transition_hex_size"
-                baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+                baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
                 icon: "󰩨"
                 title: I18n.t("guide.theme.wallpaper.transition.hex.size_title", "Hex size")
                 description: I18n.t("guide.theme.wallpaper.transition.hex.size_desc", "Size of each hexagon tile in the grid")
@@ -334,7 +334,7 @@ ColumnLayout {
                     decimals: 0
                     suffix: "px"
                     value: Number(section.tab.effect("hex").size) || 80
-                    baseColor: ThemeBackend.surface0
+                    baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                     accentColor: ThemeBackend.mauve
                     buttonColor: ThemeBackend.surface1
                     buttonTextColor: ThemeBackend.text

@@ -64,7 +64,7 @@ GuideModal {
             Layout.alignment: Qt.AlignVCenter
             implicitHeight: confirmPopup.s(34)
             buttonText: I18n.t("guide.general.presets.confirm.cancel", "Cancel")
-            accentColor: ThemeBackend.surface0
+            accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             textColor: ThemeBackend.text
             cornerRadius: ThemeBackend.borderRadius
             horizontalPadding: confirmPopup.s(14)

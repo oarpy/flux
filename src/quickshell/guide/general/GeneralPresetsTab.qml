@@ -1029,7 +1029,7 @@ GuideTab {
                 implicitHeight: rootObj.s(32)
                 buttonText: I18n.t("guide.general.presets.import.button", "Import")
                 buttonIcon: "󰋺"
-                accentColor: ThemeBackend.surface0
+                accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                 textColor: ThemeBackend.text
                 cornerRadius: ThemeBackend.borderRadius
                 horizontalPadding: rootObj.s(14)
@@ -1324,7 +1324,7 @@ GuideTab {
             Layout.fillWidth: true
             implicitHeight: presetsCol.implicitHeight + rootObj.s(24)
             radius: ThemeBackend.borderRadius
-            color: presetsCardGlass.active ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.4)
+            color: presetsCardGlass.active ? "transparent" : (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4))
 
             GlassFill {
                 id: presetsCardGlass

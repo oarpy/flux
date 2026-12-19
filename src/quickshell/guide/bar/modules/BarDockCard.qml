@@ -44,7 +44,7 @@ BarModuleCard {
         rootObj: card.rootObj
         settingId: "bar_dock_apps"
         searchKeywords: "bar dock bardock applications apps pins shortcuts favorites add remove edit"
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
         icon: "󰀻"
         title: I18n.t("guide.bar.dock.apps.title", "Applications")
         description: I18n.t("guide.bar.dock.apps.desc", "Add, remove or reorder applications displayed in the bar dock")
@@ -82,7 +82,7 @@ BarModuleCard {
         rootObj: card.rootObj
         settingId: "bar_dock_icons_only"
         searchKeywords: "bar dock bardock icons only minimal transparent tiles boxes"
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
         icon: "󰀻"
         title: I18n.t("guide.dock.icons_only.title", "Icons only")
         description: I18n.t("guide.dock.icons_only.desc", "Hide the box behind each app and show only its icon")
@@ -105,7 +105,7 @@ BarModuleCard {
         rootObj: card.rootObj
         settingId: "bar_dock_scrolling"
         searchKeywords: "bar dock bardock scroll wheel touchpad pagination overflow items"
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
         icon: "󰍽"
         title: I18n.t("guide.dock.scrolling.title", "Enable element scrolling")
         description: I18n.t("guide.dock.scrolling.desc", "Limit visible elements and allow mouse wheel or touchpad scrolling")
@@ -127,7 +127,7 @@ BarModuleCard {
         rootObj: card.rootObj
         settingId: "bar_dock_visible_elements"
         searchKeywords: "bar dock bardock visible items count limit scroll max icons"
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
         icon: "󰅫"
         title: I18n.t("guide.dock.visible_elements.title", "Visible elements")
         description: I18n.t("guide.dock.visible_elements.desc", "Number of dock items visible at the same time")
@@ -145,7 +145,7 @@ BarModuleCard {
             stepSize: 1
             decimals: 0
             value: card.tab.dockVisibleElements
-            baseColor: ThemeBackend.surface0
+            baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             accentColor: ThemeBackend.mauve
             buttonColor: ThemeBackend.surface1
             buttonTextColor: ThemeBackend.text
@@ -168,7 +168,7 @@ BarModuleCard {
         rootObj: card.rootObj
         settingId: "bar_dock_focus_running"
         searchKeywords: "bar dock bardock focus raise switch existing running window click activate"
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
         icon: "󱂬"
         title: I18n.t("guide.dock.focus_running.title", "Focus existing window")
         description: I18n.t("guide.dock.focus_running.desc", "Clicking an app icon activates its open window instead of launching a new instance")
@@ -188,7 +188,7 @@ BarModuleCard {
         rootObj: card.rootObj
         settingId: "bar_dock_show_running_indicators"
         searchKeywords: "bar dock bardock running indicators dots pills open apps active"
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
         icon: "󰄯"
         title: I18n.t("guide.dock.show_running_indicators.title", "Running indicators")
         description: I18n.t("guide.dock.show_running_indicators.desc", "Show dot or pill indicators on open application icons")
@@ -208,7 +208,7 @@ BarModuleCard {
         rootObj: card.rootObj
         settingId: "bar_dock_show_running_apps"
         searchKeywords: "bar dock bardock running open unpinned apps taskbar windows"
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
         icon: "󰘓"
         title: I18n.t("guide.dock.show_running_apps.title", "Show open applications")
         description: I18n.t("guide.dock.show_running_apps.desc", "Display unpinned open applications in the dock")
@@ -228,7 +228,7 @@ BarModuleCard {
         rootObj: card.rootObj
         settingId: "bar_dock_running_scope"
         searchKeywords: "bar dock bardock scope filter monitor workspace output active windows"
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
         icon: "󰍹"
         title: I18n.t("guide.dock.running_scope.title", "Active window scope")
         description: I18n.t("guide.dock.running_scope.desc", "Filter running windows displayed and controlled by the dock")
@@ -251,7 +251,7 @@ BarModuleCard {
                 return 0;
             }
             accentColor: ThemeBackend.mauve
-            baseColor: ThemeBackend.surface0
+            baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             hoverColor: ThemeBackend.surface1
             dropdownColor: ThemeBackend.surface0
             borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)

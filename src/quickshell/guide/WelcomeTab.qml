@@ -188,7 +188,7 @@ GuideTab {
                 textFontSize: rootObj.s(14)
                 buttonIcon: ""
                 iconFontSize: rootObj.s(16)
-                accentColor: ThemeBackend.surface0
+                accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                 textColor: ThemeBackend.text
 
                 onTriggered: rootObj.gotoTab("About")

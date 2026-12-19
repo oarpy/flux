@@ -48,7 +48,7 @@ SettingsBlob {
             cornerRadius: rootObj.s(6)
             buttonIcon: "󰉋"
             iconFontSize: rootObj.s(14)
-            accentColor: ThemeBackend.surface0
+            accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             textColor: isHoveredOrHighlighted ? ThemeBackend.text : ThemeBackend.overlay2
             onClicked: {
                 let userSoundsPath = Caching.stateDir + "/sounds/notifications";
@@ -64,7 +64,7 @@ SettingsBlob {
             cornerRadius: rootObj.s(6)
             buttonIcon: "󰐕"
             iconFontSize: rootObj.s(14)
-            accentColor: ThemeBackend.surface0
+            accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             textColor: isHoveredOrHighlighted ? ThemeBackend.text : ThemeBackend.overlay2
             onClicked: section.tab.openSoundPicker()
         }
@@ -84,7 +84,7 @@ SettingsBlob {
                 return 0;
             }
             accentColor: ThemeBackend.mauve
-            baseColor: ThemeBackend.surface0
+            baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             hoverColor: ThemeBackend.surface1
             dropdownColor: ThemeBackend.surface0
             borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)

@@ -13,7 +13,7 @@ Rectangle {
     Layout.fillWidth: true
     clip: true
     radius: ThemeBackend.borderRadius
-    color: widgetCardGlass1.active ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.4)
+    color: widgetCardGlass1.active ? "transparent" : (ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.4))
 
     GlassFill {
         id: widgetCardGlass1
@@ -66,7 +66,7 @@ Rectangle {
                 cornerRadius: ThemeBackend.borderRadius
                 buttonIcon: "󰐕"
                 iconFontSize: rootObj.s(16)
-                accentColor: ThemeBackend.surface0
+                accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                 textColor: ThemeBackend.text
                 onClicked: {
                     monWidgetCard.tab.openSavePreset(monWidgetCard.monName, monWidgetCard.widgetsList);

@@ -111,7 +111,7 @@ DisplayLockscreenState {
                     showValueBubble: true
                     valueFormatter: function(v) { return Math.round(v) + "%" }
                     value: displayLockscreenRoot.currentWallpaperBlur
-                    backgroundColor: ThemeBackend.surface0
+                    backgroundColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                     accentColor: ThemeBackend.mauve
                     handleColor: ThemeBackend.text
                     handleBorderColor: ThemeBackend.mantle
@@ -211,7 +211,7 @@ DisplayLockscreenState {
                         rootObj: displayLockscreenRoot.rootObj
                         settingId: "lockscreen_password_attempts"
                         searchKeywords: "lockscreen lock screen password max attempts retries lockout cooldown"
-                        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+                        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
                         icon: "󰌆"
                         title: I18n.t("guide.display.lockscreen.password_attempts.title", "Password attempts")
                         description: I18n.t("guide.display.lockscreen.password_attempts.desc", "Failed attempts before password entry is blocked for 30 seconds")
@@ -226,7 +226,7 @@ DisplayLockscreenState {
                             stepSize: 1
                             decimals: 0
                             value: displayLockscreenRoot.currentPasswordMaxAttempts
-                            baseColor: ThemeBackend.surface0
+                            baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                             accentColor: ThemeBackend.mauve
                             buttonColor: ThemeBackend.surface1
                             buttonTextColor: ThemeBackend.text
@@ -250,7 +250,7 @@ DisplayLockscreenState {
                         rootObj: displayLockscreenRoot.rootObj
                         settingId: "lockscreen_fingerprint_attempts"
                         searchKeywords: "lockscreen lock screen fingerprint biometric max attempts retries"
-                        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+                        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
                         icon: "󰈷"
                         title: I18n.t("guide.display.lockscreen.fingerprint_attempts.title", "Fingerprint attempts")
                         description: I18n.t("guide.display.lockscreen.fingerprint_attempts.desc", "Failed scans before the fingerprint reader is disabled until the next unlock")
@@ -265,7 +265,7 @@ DisplayLockscreenState {
                             stepSize: 1
                             decimals: 0
                             value: displayLockscreenRoot.currentFingerprintMaxAttempts
-                            baseColor: ThemeBackend.surface0
+                            baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                             accentColor: ThemeBackend.mauve
                             buttonColor: ThemeBackend.surface1
                             buttonTextColor: ThemeBackend.text

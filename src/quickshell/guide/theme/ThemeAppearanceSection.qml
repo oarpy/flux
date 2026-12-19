@@ -106,7 +106,7 @@ SettingsBlob {
             cornerRadius: rootObj.s(6)
             buttonIcon: "󰉋"
             iconFontSize: rootObj.s(14)
-            accentColor: ThemeBackend.surface0
+            accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             textColor: isHoveredOrHighlighted ? ThemeBackend.text : ThemeBackend.overlay2
             onClicked: {
                 let userFontsPath = Caching.stateDir + "/fonts";
@@ -122,7 +122,7 @@ SettingsBlob {
             cornerRadius: rootObj.s(6)
             buttonIcon: "󰐕"
             iconFontSize: rootObj.s(14)
-            accentColor: ThemeBackend.surface0
+            accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             textColor: isHoveredOrHighlighted ? ThemeBackend.text : ThemeBackend.overlay2
             onClicked: section.tab.openFontPicker()
         }
@@ -138,7 +138,7 @@ SettingsBlob {
             fontFamily: ThemeBackend.fontFamily
             useOptionAsFontFamily: true
             accentColor: ThemeBackend.mauve
-            baseColor: ThemeBackend.surface0
+            baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             hoverColor: ThemeBackend.surface1
             dropdownColor: ThemeBackend.surface0
             borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)
@@ -174,7 +174,7 @@ SettingsBlob {
             decimals: 0
             suffix: "px"
             value: section.tab.currentBorderRadius
-            baseColor: ThemeBackend.surface0
+            baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             accentColor: ThemeBackend.mauve
             buttonColor: ThemeBackend.surface1
             buttonTextColor: ThemeBackend.text
@@ -222,7 +222,7 @@ SettingsBlob {
             showValueBubble: true
             valueFormatter: function(v) { return Math.round(v) + "%" }
             value: section.tab.currentElementOpacity
-            backgroundColor: ThemeBackend.surface0
+            backgroundColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             accentColor: ThemeBackend.mauve
             handleColor: ThemeBackend.text
             handleBorderColor: ThemeBackend.mantle

@@ -139,12 +139,73 @@ Item {
     scale: 0.95 + (0.05 * popup.introContent)
     transform: Translate { y: popup.s(20) * (1.0 - popup.introContent) }
 
+    // Bento: the page title in big type above the page. Pages with their own hero
+    // (welcome, about) go without it.
+    readonly property var currentTabData: popup.tabsModel[popup.currentTab] || null
+    readonly property var currentSubData: {
+        let t = contentArea.currentTabData;
+        return (t && t.subtabs && t.subtabs.length > 0) ? (t.subtabs[popup.currentSubTab] || null) : null;
+    }
+    readonly property bool showPageHeader: ThemeBackend.bento && currentTabData !== null
+        && currentTabData.key !== "welcome" && currentTabData.key !== "about"
+
+    function entryTitle(entry) {
+        if (!entry) return "";
+        return I18n.t("guide.tabs." + (entry.key || entry.id).toLowerCase(), entry.name || entry.id);
+    }
+
+    Item {
+        id: pageHeader
+        visible: contentArea.showPageHeader
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.leftMargin: popup.s(28)
+        anchors.rightMargin: popup.s(28)
+        height: visible ? headerCol.implicitHeight + popup.s(26) + popup.s(14) : 0
+
+        ColumnLayout {
+            id: headerCol
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.top: parent.top
+            anchors.topMargin: popup.s(26)
+            spacing: popup.s(2)
+
+            Text {
+                Layout.fillWidth: true
+                visible: contentArea.currentSubData !== null
+                horizontalAlignment: I18n.textAlignment
+                text: contentArea.entryTitle(contentArea.currentTabData)
+                elide: Text.ElideRight
+                font.family: ThemeBackend.fontFamily
+                font.pixelSize: popup.s(13)
+                font.weight: Font.Medium
+                color: ThemeBackend.subtext0
+            }
+
+            Text {
+                Layout.fillWidth: true
+                horizontalAlignment: I18n.textAlignment
+                text: contentArea.entryTitle(contentArea.currentSubData || contentArea.currentTabData)
+                elide: Text.ElideRight
+                font.family: ThemeBackend.fontFamily
+                font.pixelSize: popup.s(30)
+                font.weight: Font.DemiBold
+                color: ThemeBackend.text
+            }
+        }
+    }
+
     Item {
         id: body
-        anchors.top: parent.top
+        anchors.top: contentArea.showPageHeader ? pageHeader.bottom : parent.top
         anchors.bottom: parent.bottom
         anchors.left: parent.left
         anchors.right: parent.right
+        anchors.leftMargin: ThemeBackend.bento ? popup.s(20) : 0
+        anchors.rightMargin: ThemeBackend.bento ? popup.s(20) : 0
+        anchors.bottomMargin: ThemeBackend.bento ? popup.s(12) : 0
     Repeater {
         id: contentRepeater
         model: popup.tabsModel
@@ -226,11 +287,11 @@ Item {
     Rectangle {
         id: searchOverlay
         anchors.fill: parent
-        color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
-        topRightRadius: !I18n.rtl ? ThemeBackend.clampedBorderRadius : 0
-        bottomRightRadius: !I18n.rtl ? ThemeBackend.clampedBorderRadius : 0
-        topLeftRadius: I18n.rtl ? ThemeBackend.clampedBorderRadius : 0
-        bottomLeftRadius: I18n.rtl ? ThemeBackend.clampedBorderRadius : 0
+        color: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
+        topRightRadius: !I18n.rtl ? popup.frameRadius : 0
+        bottomRightRadius: !I18n.rtl ? popup.frameRadius : 0
+        topLeftRadius: I18n.rtl ? popup.frameRadius : 0
+        bottomLeftRadius: I18n.rtl ? popup.frameRadius : 0
         property real reveal: popup.searchActive ? 1.0 : 0.0
         Behavior on reveal { NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
         visible: popup.searchActive || reveal > 0.001
@@ -269,7 +330,7 @@ Item {
                 placeholderText: I18n.t("guide.search.placeholder", "Search settings...")
                 showClearButton: true
                 fontPixelSize: popup.s(12)
-                baseColor: Qt.alpha(ThemeBackend.surface0, 0.6)
+                baseColor: ThemeBackend.bento ? ThemeBackend.tile : Qt.alpha(ThemeBackend.surface0, 0.6)
                 accentColor: ThemeBackend.mauve
                 textColor: ThemeBackend.text
                 subTextColor: ThemeBackend.subtext0

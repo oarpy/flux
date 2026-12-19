@@ -19,6 +19,7 @@ Item {
     property int openModalCount: 0
     readonly property bool handlesEscape: searchActive || openModalCount > 0 || focusInContent()
     readonly property bool compact: width < s(780)
+    readonly property real frameRadius: ThemeBackend.bento ? s(28) : ThemeBackend.clampedBorderRadius
 
     signal requestLoad(int order)
     signal releaseTab(int order)
@@ -1372,8 +1373,8 @@ Item {
 
         Rectangle {
             anchors.fill: parent
-            radius: ThemeBackend.clampedBorderRadius
-            color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
+            radius: root.frameRadius
+            color: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
             property Item glassBackdropItem: mainBgBlur
 
             WallpaperBlur {

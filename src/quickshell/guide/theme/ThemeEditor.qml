@@ -406,7 +406,7 @@ GuideModal {
             ClickButton {
                 implicitHeight: themeEditorPopup.s(34)
                 buttonText: I18n.t("guide.theme_editor.cancel", "Cancel")
-                accentColor: ThemeBackend.surface0
+                accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                 textColor: ThemeBackend.text
                 cornerRadius: ThemeBackend.clampedBorderRadius
                 horizontalPadding: themeEditorPopup.s(16)

@@ -105,7 +105,7 @@ SettingsBlob {
                             implicitHeight: rootObj.s(28)
                             maxWidth: rootObj.s(392)
                             buttonText: section.tab.emptyGraphicPath !== "" ? section.tab.emptyGraphicPath : I18n.t("guide.file_picker.default", "Default")
-                            accentColor: ThemeBackend.surface0
+                            accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                             textColor: ThemeBackend.subtext0
                             cornerRadius: ThemeBackend.borderRadius
                             horizontalPadding: rootObj.s(12)

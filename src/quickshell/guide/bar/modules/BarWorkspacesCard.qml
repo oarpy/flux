@@ -140,7 +140,7 @@ BarModuleCard {
         rootObj: card.rootObj
         settingId: "bar_workspaces_count"
         searchKeywords: "bar workspaces count number virtual desktops"
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
         icon: "󰮯"
         title: I18n.t("guide.bar.workspaces.title")
         description: I18n.t("guide.bar.workspaces.desc")
@@ -155,7 +155,7 @@ BarModuleCard {
             stepSize: 1
             decimals: 0
             value: card.tab.workspaceCount
-            baseColor: ThemeBackend.surface0
+            baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             accentColor: ThemeBackend.mauve
             buttonColor: ThemeBackend.surface1
             buttonTextColor: ThemeBackend.text
@@ -181,7 +181,7 @@ BarModuleCard {
         rootObj: card.rootObj
         settingId: "bar_workspaces_hide_empty"
         searchKeywords: "bar workspaces hide empty unused occupied active"
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
         icon: "󰈈"
         title: I18n.t("guide.bar.workspaces.hide_empty.title", "Hide empty workspaces")
         description: I18n.t("guide.bar.workspaces.hide_empty.desc", "Show only occupied workspaces and the active one")
@@ -203,7 +203,7 @@ BarModuleCard {
         rootObj: card.rootObj
         settingId: "bar_workspaces_per_monitor"
         searchKeywords: "bar workspaces per monitor split hyprland numbering multimonitor"
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
         icon: "󰍹"
         title: I18n.t("guide.bar.workspaces.per_monitor.title", "Per-monitor numbering")
         hiddenByConfig: !Compositor.supportsPerMonitorWorkspaceNumbering
@@ -229,7 +229,7 @@ BarModuleCard {
             id: monitorRow
             required property string modelData
             rootObj: card.rootObj
-            baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+            baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
             icon: "󰍹"
             title: monitorRow.modelData
             description: I18n.t("guide.bar.workspaces.monitor_count.desc", "Workspaces this monitor owns")
@@ -244,7 +244,7 @@ BarModuleCard {
                 stepSize: 1
                 decimals: 0
                 value: card.tab.workspaceCountFor(monitorRow.modelData)
-                baseColor: ThemeBackend.surface0
+                baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
                 accentColor: ThemeBackend.mauve
                 buttonColor: ThemeBackend.surface1
                 buttonTextColor: ThemeBackend.text

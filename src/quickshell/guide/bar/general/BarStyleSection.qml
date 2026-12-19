@@ -25,7 +25,7 @@ SettingsBlob {
             options: [I18n.t("guide.bar.style.modular"), I18n.t("guide.bar.style.solid"), I18n.t("guide.bar.style.fill")]
             currentIndex: section.tab.barStyle === "fill" ? 2 : (section.tab.barStyle === "solid" ? 1 : 0)
             accentColor: ThemeBackend.mauve
-            baseColor: ThemeBackend.surface0
+            baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             textColor: ThemeBackend.subtext0
             activeTextColor: ThemeBackend.crust
             cornerRadius: ThemeBackend.borderRadius

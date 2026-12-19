@@ -40,7 +40,7 @@ BarModuleCard {
         rootObj: card.rootObj
         settingId: "bar_media_info_mode"
         searchKeywords: "media song track duration time position length author artist"
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
         icon: "󰥔"
         title: I18n.t("guide.bar.media.info_mode.title", "Secondary info")
         description: I18n.t("guide.bar.media.info_mode.desc", "Choose whether to show the song duration or its author")
@@ -60,7 +60,7 @@ BarModuleCard {
             ]
             currentIndex: card.tab.mediaInfoMode === "author" ? 1 : 0
             accentColor: ThemeBackend.mauve
-            baseColor: ThemeBackend.surface0
+            baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             textColor: ThemeBackend.text
             activeTextColor: ThemeBackend.crust
             onToggled: function(idx) {
@@ -73,7 +73,7 @@ BarModuleCard {
         rootObj: card.rootObj
         settingId: "bar_media_width"
         searchKeywords: "media song track size width length resize"
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
         icon: "󰩨"
         title: I18n.t("guide.bar.media.width.title", "Width")
         description: I18n.t("guide.bar.media.width.desc", "Width of the song title area")
@@ -94,7 +94,7 @@ BarModuleCard {
             showValueBubble: true
             valueFormatter: function(v) { return Math.round(v) + "px" }
             value: card.tab.mediaWidth
-            backgroundColor: ThemeBackend.surface0
+            backgroundColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             accentColor: ThemeBackend.mauve
             handleColor: ThemeBackend.text
             handleBorderColor: ThemeBackend.mantle
@@ -111,7 +111,7 @@ BarModuleCard {
         rootObj: card.rootObj
         settingId: "bar_media_show_icon"
         searchKeywords: "media song track icon album art cover thumbnail"
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
         icon: "󰎈"
         title: I18n.t("guide.bar.media.show_icon.title", "Show icon")
         description: I18n.t("guide.bar.media.show_icon.desc", "Display the album art or music icon")
@@ -135,7 +135,7 @@ BarModuleCard {
         rootObj: card.rootObj
         settingId: "bar_media_show_time"
         searchKeywords: "media song track time elapsed remaining position duration clock"
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
         icon: "󰥔"
         title: I18n.t("guide.bar.media.show_time.title", "Show time")
         description: I18n.t("guide.bar.media.show_time.desc", "Display the playback time next to the album art")
@@ -161,7 +161,7 @@ BarModuleCard {
         rootObj: card.rootObj
         settingId: "bar_media_show_controls"
         searchKeywords: "media song track controls buttons play pause previous next"
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
         icon: "󰐊"
         title: I18n.t("guide.bar.media.show_controls.title", "Show controls")
         description: I18n.t("guide.bar.media.show_controls.desc", "Display the previous, play and next buttons")
@@ -186,7 +186,7 @@ BarModuleCard {
         rootObj: card.rootObj
         settingId: "bar_media_time_mode"
         searchKeywords: "media song track time elapsed passed remaining left countdown duration position"
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
         icon: "󰔟"
         title: I18n.t("guide.bar.media.time_mode.title", "Time display")
         description: I18n.t("guide.bar.media.time_mode.desc", "Show how much of the song has passed or how much is left")
@@ -206,7 +206,7 @@ BarModuleCard {
             ]
             currentIndex: card.tab.mediaTimeMode === "remaining" ? 1 : 0
             accentColor: ThemeBackend.mauve
-            baseColor: ThemeBackend.surface0
+            baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             textColor: ThemeBackend.text
             activeTextColor: ThemeBackend.crust
             onToggled: function(idx) {
@@ -219,7 +219,7 @@ BarModuleCard {
         rootObj: card.rootObj
         settingId: "bar_media_hide_when_idle"
         searchKeywords: "media song track hide idle nothing playing empty stopped auto"
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        baseColor: ThemeBackend.bento ? ThemeBackend.ground : Qt.alpha(ThemeBackend.surface1, 0.35)
         icon: "󰝛"
         title: I18n.t("guide.bar.media.hide_when_idle.title", "Hide when nothing is playing")
         description: I18n.t("guide.bar.media.hide_when_idle.desc", "Hide the widget from the bar while no media is active")

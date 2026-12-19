@@ -23,9 +23,14 @@ Rectangle {
     readonly property color activeColor: ThemeBackend.mauve
     readonly property color idleColor: ThemeBackend.subtext1
     readonly property color hoverFill: Qt.alpha(ThemeBackend.text, 0.06)
+    // Bento: the nav is a tile and the current page is filled with the active color.
+    readonly property bool bento: ThemeBackend.bento
+    readonly property color activeFg: bento ? ThemeBackend.onActive : activeColor
+    readonly property color headerIdleColor: bento ? ThemeBackend.text : idleColor
+    readonly property color subIdleColor: bento ? ThemeBackend.subtext0 : idleColor
 
     function itemRadius(h) {
-        return Math.min(h / 2, ThemeBackend.borderRadius);
+        return bento ? popup.s(12) : Math.min(h / 2, ThemeBackend.borderRadius);
     }
 
     component SubRow: Rectangle {
@@ -40,7 +45,7 @@ Rectangle {
         Layout.preferredHeight: sidebar.subH
         radius: sidebar.itemRadius(height)
 
-        readonly property color fg: isCurrent ? sidebar.activeColor : (subMa.containsMouse ? ThemeBackend.text : sidebar.idleColor)
+        readonly property color fg: isCurrent ? sidebar.activeFg : (subMa.containsMouse ? ThemeBackend.text : sidebar.subIdleColor)
         color: (!isCurrent && subMa.containsMouse && !subHoverGlass.active) ? sidebar.hoverFill : "transparent"
         Behavior on color { ColorAnimation { duration: 90 } }
 
@@ -76,7 +81,7 @@ Rectangle {
                 visible: !popup.compact
                 text: I18n.t("guide.tabs." + (subRow.entry.key || subRow.entry.id).toLowerCase(), subRow.entry.name || subRow.entry.id)
                 font.family: ThemeBackend.fontFamily
-                font.weight: Font.Medium
+                font.weight: sidebar.bento && subRow.isCurrent ? Font.DemiBold : Font.Medium
                 font.pixelSize: popup.s(13)
                 color: subRow.fg
                 Layout.fillWidth: true
@@ -125,12 +130,12 @@ Rectangle {
     anchors.top: parent.top
     anchors.bottom: parent.bottom
     width: popup.compact ? popup.s(64) : popup.s(232)
-    color: sidebarGlass.active ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.4)
+    color: bento ? ThemeBackend.tile : (sidebarGlass.active ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.4))
 
-    topLeftRadius: !I18n.rtl ? ThemeBackend.clampedBorderRadius : 0
-    bottomLeftRadius: !I18n.rtl ? ThemeBackend.clampedBorderRadius : 0
-    topRightRadius: I18n.rtl ? ThemeBackend.clampedBorderRadius : 0
-    bottomRightRadius: I18n.rtl ? ThemeBackend.clampedBorderRadius : 0
+    topLeftRadius: !I18n.rtl ? popup.frameRadius : 0
+    bottomLeftRadius: !I18n.rtl ? popup.frameRadius : 0
+    topRightRadius: I18n.rtl ? popup.frameRadius : 0
+    bottomRightRadius: I18n.rtl ? popup.frameRadius : 0
 
     Behavior on width { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
 
@@ -166,8 +171,8 @@ Rectangle {
                 horizontalAlignment: I18n.textAlignment
                 text: I18n.t("guide.settings", "Settings")
                 font.family: ThemeBackend.fontFamily
-                font.pixelSize: popup.s(15)
-                font.bold: true
+                font.pixelSize: popup.s(sidebar.bento ? 20 : 15)
+                font.weight: sidebar.bento ? Font.DemiBold : Font.Bold
                 color: ThemeBackend.text
             }
 
@@ -175,6 +180,7 @@ Rectangle {
 
             IconButton {
                 id: searchBtn
+                visible: !sidebar.bento || popup.compact
                 size: popup.s(34)
                 Layout.preferredWidth: popup.s(34)
                 Layout.preferredHeight: popup.s(34)
@@ -191,6 +197,54 @@ Rectangle {
             Item { visible: popup.compact; Layout.fillWidth: true }
         }
 
+        // Bento: the search is a field under the title.
+        Rectangle {
+            id: bentoSearch
+            visible: sidebar.bento && !popup.compact
+            Layout.fillWidth: true
+            Layout.preferredHeight: popup.s(40)
+            Layout.bottomMargin: popup.s(4)
+            radius: popup.s(13)
+            color: bentoSearchMa.containsMouse ? ThemeBackend.surface1 : ThemeBackend.ground
+            border.width: popup.searchActive ? Math.max(1, popup.s(2)) : 0
+            border.color: ThemeBackend.active
+            Behavior on color { ColorAnimation { duration: 90 } }
+
+            RowLayout {
+                layoutDirection: I18n.layoutDirection
+                anchors.fill: parent
+                anchors.leftMargin: popup.s(12)
+                anchors.rightMargin: popup.s(12)
+                spacing: popup.s(8)
+
+                Text {
+                    text: "󰍉"
+                    font.family: ThemeBackend.iconFont
+                    font.pixelSize: popup.s(16)
+                    color: ThemeBackend.text
+                }
+
+                Text {
+                    Layout.fillWidth: true
+                    horizontalAlignment: I18n.textAlignment
+                    text: I18n.t("guide.search.placeholder", "Search settings...")
+                    elide: Text.ElideRight
+                    font.family: ThemeBackend.fontFamily
+                    font.pixelSize: popup.s(13)
+                    font.weight: Font.Medium
+                    color: ThemeBackend.subtext0
+                }
+            }
+
+            MouseArea {
+                id: bentoSearchMa
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onClicked: popup.searchActive ? popup.closeSearch() : popup.openSearch()
+            }
+        }
+
         Flickable {
             id: tabsFlickable
             Layout.fillWidth: true
@@ -204,7 +258,7 @@ Rectangle {
                 id: activeHighlight
                 z: -1
                 radius: sidebar.itemRadius(height)
-                color: activeGlass.active ? "transparent" : Qt.alpha(sidebar.activeColor, 0.16)
+                color: sidebar.bento ? ThemeBackend.active : (activeGlass.active ? "transparent" : Qt.alpha(sidebar.activeColor, 0.16))
                 property bool ready: false
                 Timer { interval: 500; running: true; onTriggered: activeHighlight.ready = true }
 
@@ -243,10 +297,12 @@ Rectangle {
                 width: targetW
                 height: targetH
 
-                Behavior on x { enabled: activeHighlight.ready; NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
-                Behavior on y { enabled: activeHighlight.ready; NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
-                Behavior on width { enabled: activeHighlight.ready; NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
-                Behavior on height { enabled: activeHighlight.ready; NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
+                // Bento jumps: the row's text turns onActive at once and must not sit on the bare tile.
+                readonly property bool slides: ready && !sidebar.bento
+                Behavior on x { enabled: activeHighlight.slides; NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
+                Behavior on y { enabled: activeHighlight.slides; NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
+                Behavior on width { enabled: activeHighlight.slides; NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
+                Behavior on height { enabled: activeHighlight.slides; NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
             }
 
             ColumnLayout {
@@ -301,7 +357,7 @@ Rectangle {
                             Layout.rightMargin: popup.s(10)
                             Layout.preferredHeight: 1
                             visible: !!tabDelegate.modelData.separatorBefore
-                            color: Qt.alpha(ThemeBackend.surface2, 0.4)
+                            color: sidebar.bento ? "transparent" : Qt.alpha(ThemeBackend.surface2, 0.4)
                         }
 
                         Rectangle {
@@ -311,7 +367,7 @@ Rectangle {
                             radius: sidebar.itemRadius(height)
                             property bool active: false
                             Component.onCompleted: active = Qt.binding(() => tabDelegate.hasSubtabs ? (sidebar.curTab === tabDelegate.tabIndex && !tabDelegate.isExpanded) : (sidebar.curTab === tabDelegate.tabIndex))
-                            readonly property color fg: active ? sidebar.activeColor : (headerMa.containsMouse ? ThemeBackend.text : sidebar.idleColor)
+                            readonly property color fg: active ? sidebar.activeFg : (headerMa.containsMouse ? ThemeBackend.text : sidebar.headerIdleColor)
                             color: (!active && headerMa.containsMouse && !headerHoverGlass.active) ? sidebar.hoverFill : "transparent"
                             Behavior on color { ColorAnimation { duration: 90 } }
 
@@ -348,7 +404,7 @@ Rectangle {
                                     visible: !popup.compact
                                     text: I18n.t("guide.tabs." + (tabDelegate.modelData.key || tabDelegate.modelData.id).toLowerCase(), tabDelegate.modelData.name || tabDelegate.modelData.id)
                                     font.family: ThemeBackend.fontFamily
-                                    font.weight: Font.Medium
+                                    font.weight: sidebar.bento && (header.active || tabDelegate.isExpanded) ? Font.DemiBold : Font.Medium
                                     font.pixelSize: popup.s(13)
                                     color: header.fg
                                     Layout.fillWidth: true

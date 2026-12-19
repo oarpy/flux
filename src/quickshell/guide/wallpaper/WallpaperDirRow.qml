@@ -24,7 +24,7 @@ SettingsRow {
         cornerRadius: rootObj.s(6)
         buttonIcon: "󰉋"
         iconFontSize: rootObj.s(14)
-        accentColor: ThemeBackend.surface0
+        accentColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
         textColor: isHoveredOrHighlighted ? ThemeBackend.text : ThemeBackend.overlay2
         onClicked: {
             if (row.tab.currentWallpaperDir && row.tab.currentWallpaperDir !== "") {
@@ -45,7 +45,7 @@ SettingsRow {
         placeholderText: I18n.t("guide.theme.wallpaper.select_dir") || "Select directory..."
         fontFamily: ThemeBackend.fontFamily
         accentColor: ThemeBackend.mauve
-        baseColor: ThemeBackend.surface0
+        baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
         hoverColor: ThemeBackend.surface1
         dropdownColor: ThemeBackend.surface0
         borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)

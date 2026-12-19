@@ -275,7 +275,7 @@ GuideModal {
             Layout.fillWidth: true
             Layout.preferredHeight: savePresetPopup.s(38)
             placeholderText: I18n.t("guide.display.widgets.preset_name_placeholder", "Enter preset name...")
-            baseColor: ThemeBackend.surface0
+            baseColor: ThemeBackend.bento ? ThemeBackend.surface1 : ThemeBackend.surface0
             accentColor: ThemeBackend.mauve
             textColor: ThemeBackend.text
             subTextColor: ThemeBackend.subtext0
