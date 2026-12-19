@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Window
 import "../../../reusables"
 import "../../../"
+import "../bento"
 
 Item {
     id: root
@@ -55,12 +56,22 @@ Item {
     readonly property real baseH: Scaler.s(280)
     readonly property bool christmasRunning: Festive.decorations && root.visible && !root.previewMode
 
+    // Bento: the timer on a tile of the second block color.
+    readonly property real bentoPad: ThemeBackend.bento ? Math.min(width, height) * 0.06 : 0
+
+    Rectangle {
+        visible: ThemeBackend.bento
+        anchors.fill: parent
+        radius: BentoWidget.radius(width, height)
+        color: BentoWidget.fill("block2")
+    }
+
     Item {
         id: stage
         width: root.baseW
         height: root.baseH
         transformOrigin: Item.TopLeft
-        scale: Math.min(parent.width / root.baseW, parent.height / root.baseH)
+        scale: Math.min((parent.width - root.bentoPad * 2) / root.baseW, (parent.height - root.bentoPad * 2) / root.baseH)
         x: (parent.width - width * scale) / 2
         y: (parent.height - height * scale) / 2
 

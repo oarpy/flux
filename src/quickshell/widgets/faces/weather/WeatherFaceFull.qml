@@ -5,6 +5,7 @@ import Quickshell.Io
 import "../../../reusables"
 import "../../../"
 import "../christmas"
+import "../bento"
 import "../../../bar/faces/christmas"
 
 Item {
@@ -46,7 +47,7 @@ Item {
 
     property var hourlyList: []
 
-    property real cardRadius: ThemeBackend.clampedBorderRadius
+    property real cardRadius: ThemeBackend.bento ? BentoWidget.radius(root.width, root.height) : ThemeBackend.clampedBorderRadius
     readonly property bool christmasRunning: Festive.decorations && root.visible && !root.previewMode
     readonly property real christmasU: Math.max(0.55, Math.min(root.width, root.height) / 170)
 
@@ -161,7 +162,7 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        color: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * root.surfaceOpacity)
+        color: ThemeBackend.bento ? BentoWidget.fill("accent", root.surfaceOpacity) : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * root.surfaceOpacity)
         radius: root.cardRadius
         clip: true
 

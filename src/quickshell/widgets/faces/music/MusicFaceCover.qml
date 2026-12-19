@@ -6,6 +6,7 @@ import Quickshell.Services.Mpris
 import "../../../reusables"
 import "../../../"
 import "../christmas"
+import "../bento"
 import "../../../bar/faces/christmas"
 
 Item {
@@ -49,7 +50,7 @@ Item {
     Rectangle {
         id: bgMask
         anchors.fill: parent
-        radius: ThemeBackend.borderRadius
+        radius: ThemeBackend.bento ? BentoWidget.radius(width, height) : ThemeBackend.borderRadius
         visible: false
         layer.enabled: root.visible && width > 0 && height > 0
     }
@@ -64,7 +65,7 @@ Item {
 
         Rectangle {
             anchors.fill: parent
-            color: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * root.surfaceOpacity)
+            color: ThemeBackend.bento ? BentoWidget.fill("tile", root.surfaceOpacity) : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * root.surfaceOpacity)
 
             WallpaperBlur {
                 z: -1

@@ -100,6 +100,7 @@ HostedPanel {
     readonly property real toolbarTopMargin: window.isClassic ? window.s(65) : window.contentTop - window.s(48) - window.toolbarGap
     property int gridColumns: 1
     property real contentTop: 0
+    readonly property real toolbarWidth: filterBarBackground.width
     readonly property real toolbarGap: window.s(Festive.decorations ? 36 : 8)
     property var toolbarArc: null
     readonly property bool toolbarOnArc: window.toolbarArc !== null
@@ -2728,7 +2729,8 @@ HostedPanel {
         Behavior on anchors.topMargin { NumberAnimation { duration: 650; easing.type: Easing.OutQuint } }
         Behavior on opacity { NumberAnimation { duration: 400; easing.type: Easing.OutCubic } }
         anchors.horizontalCenter: parent.horizontalCenter; z: 200; height: window.s(48); width: filterRow.width + window.s(20); radius: ThemeBackend.borderRadius
-        color: window.toolbarOnArc ? "transparent" : Qt.alpha(Festive.decorations ? Qt.tint(ThemeBackend.base, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.12)) : ThemeBackend.base, ThemeBackend.elementOpacity)
+        // Bento: the toolbar is a tile, the chosen filter filled with the active color.
+        color: window.toolbarOnArc ? "transparent" : Qt.alpha(Festive.decorations ? Qt.tint(ThemeBackend.base, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.12)) : (ThemeBackend.bento ? ThemeBackend.tile : ThemeBackend.base), ThemeBackend.elementOpacity)
         readonly property Item glassBackdropItem: filterBarBlur
         onYChanged: filterBarBlur.pokeTrack()
 
@@ -2916,9 +2918,9 @@ HostedPanel {
                             iconFontSize: window.s(modelData.iconSize)
                             accentColor: Festive.decorations
                                 ? (window.isFilterActive(modelData.name) ? Festive.green : Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.10)))
-                                : (window.isFilterActive(modelData.name) ? ThemeBackend.surface2 : ThemeBackend.surface0)
+                                : (window.isFilterActive(modelData.name) ? (ThemeBackend.bento ? ThemeBackend.active : ThemeBackend.surface2) : ThemeBackend.surface0)
                             bgOpacity: ThemeBackend.elementOpacity
-                            textColor: window.isFilterActive(modelData.name) ? (Festive.decorations && !ThemeBackend.liquidGlass ? Festive.cream : ThemeBackend.text) : ThemeBackend.subtext0
+                            textColor: window.isFilterActive(modelData.name) ? (Festive.decorations && !ThemeBackend.liquidGlass ? Festive.cream : (ThemeBackend.bento ? ThemeBackend.onActive : ThemeBackend.text)) : ThemeBackend.subtext0
                             action_highlight: window.isFilterActive(modelData.name)
                             onClicked: window.setFilter(modelData.name)
                         }
@@ -2928,7 +2930,7 @@ HostedPanel {
                         id: colorFilterComp
                         Rectangle {
                             anchors.fill: parent
-                            radius: ThemeBackend.borderRadius
+                            radius: ThemeBackend.bento ? window.s(11) : ThemeBackend.borderRadius
                             color: modelData.hex
                             scale: window.isFilterActive(modelData.name) ? 1.05 : (colorMouse.containsMouse ? 1.03 : 1.0)
                             Behavior on scale { NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
@@ -2950,7 +2952,7 @@ HostedPanel {
                             anchors.fill: parent
                             implicitWidth: filterText.contentWidth + window.s(16)
                             radius: ThemeBackend.borderRadius
-                            color: Qt.alpha(window.isFilterActive(modelData.name) ? ThemeBackend.surface2 : (filterMouse.containsMouse ? ThemeBackend.surface1 : ThemeBackend.surface0), ThemeBackend.elementOpacity)
+                            color: Qt.alpha(window.isFilterActive(modelData.name) ? (ThemeBackend.bento ? ThemeBackend.active : ThemeBackend.surface2) : (filterMouse.containsMouse ? ThemeBackend.surface1 : ThemeBackend.surface0), ThemeBackend.elementOpacity)
                             scale: window.isFilterActive(modelData.name) ? 1.05 : (filterMouse.containsMouse ? 1.03 : 1.0)
                             Behavior on scale { NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
                             Behavior on color { ColorAnimation { duration: 250 } }
@@ -2959,7 +2961,7 @@ HostedPanel {
                                 id: filterText
                                 text: modelData.label
                                 anchors.centerIn: parent
-                                color: window.isFilterActive(modelData.name) ? ThemeBackend.text : ThemeBackend.subtext0
+                                color: window.isFilterActive(modelData.name) ? (ThemeBackend.bento ? ThemeBackend.onActive : ThemeBackend.text) : ThemeBackend.subtext0
                                 font.family: ThemeBackend.fontFamily
                                 font.pixelSize: window.s(12)
                                 font.bold: window.isFilterActive(modelData.name)
@@ -3148,9 +3150,9 @@ HostedPanel {
                     iconSize: window.s(14)
                     accentColor: Festive.decorations
                         ? (searchContainer.isWebSearch ? Festive.green : Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.10)))
-                        : (searchContainer.isWebSearch ? ThemeBackend.surface2 : ThemeBackend.surface0)
+                        : (searchContainer.isWebSearch ? (ThemeBackend.bento ? ThemeBackend.active : ThemeBackend.surface2) : ThemeBackend.surface0)
                     bgOpacity: ThemeBackend.elementOpacity
-                    textColor: searchContainer.isWebSearch ? (Festive.decorations && !ThemeBackend.liquidGlass ? Festive.cream : ThemeBackend.text) : ThemeBackend.subtext0
+                    textColor: searchContainer.isWebSearch ? (Festive.decorations && !ThemeBackend.liquidGlass ? Festive.cream : (ThemeBackend.bento ? ThemeBackend.onActive : ThemeBackend.text)) : ThemeBackend.subtext0
                     action_highlight: searchContainer.isWebSearch
                     paintCanvas: function(ctx, canvas) {
                         var s = window.s;
@@ -3216,7 +3218,7 @@ HostedPanel {
                     visible: opacity > 0.01
                     Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
                     cornerRadius: ThemeBackend.borderRadius
-                    baseColor: Qt.alpha(Festive.decorations ? Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.16)) : ThemeBackend.surface0, ThemeBackend.elementOpacity)
+                    baseColor: Qt.alpha(Festive.decorations ? Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.16)) : (ThemeBackend.bento ? ThemeBackend.ground : ThemeBackend.surface0), ThemeBackend.elementOpacity)
                     borderColor: Festive.decorations ? (searchInput.hasFocus ? Festive.gold : Qt.alpha(Festive.red, 0.7)) : ThemeBackend.text
                     textColor: ThemeBackend.text
                     subTextColor: ThemeBackend.subtext0

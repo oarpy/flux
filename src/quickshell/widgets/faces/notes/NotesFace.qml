@@ -7,6 +7,7 @@ import Quickshell.Io
 import "../../../reusables"
 import "../../../"
 import "../christmas"
+import "../bento"
 import "../../../bar/faces/christmas"
 import "../../../quickactions/actions/NotesFormat.js" as NotesFormat
 
@@ -151,8 +152,9 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        color: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * root.surfaceOpacity)
-        radius: ThemeBackend.clampedBorderRadius
+        // Bento: the notes on a tile of the third block color, each note a tile on it.
+        color: ThemeBackend.bento ? BentoWidget.fill("block3", root.surfaceOpacity) : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * root.surfaceOpacity)
+        radius: ThemeBackend.bento ? BentoWidget.radius(width, height) : ThemeBackend.clampedBorderRadius
         clip: true
 
         WallpaperBlur {
@@ -335,7 +337,7 @@ Item {
                         id: noteItemCard
                         anchors.fill: parent
                         radius: ThemeBackend.borderRadius
-                        color: noteGlass.active ? "transparent" : Qt.alpha(itemMouseArea.containsMouse ? Qt.lighter(ThemeBackend.surface1, 1.04) : ThemeBackend.surface1, ThemeBackend.elementOpacity)
+                        color: noteGlass.active ? "transparent" : (ThemeBackend.bento ? (itemMouseArea.containsMouse ? ThemeBackend.surface1 : ThemeBackend.tile) : Qt.alpha(itemMouseArea.containsMouse ? Qt.lighter(ThemeBackend.surface1, 1.04) : ThemeBackend.surface1, ThemeBackend.elementOpacity))
                         clip: true
 
                         GlassFill {

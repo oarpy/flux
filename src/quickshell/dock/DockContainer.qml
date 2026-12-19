@@ -20,8 +20,10 @@ Item {
         }
     }
 
+    // Bento: the tile's corners follow the chips inside, with the padding around them.
+    readonly property real bentoChipRadius: Math.round(itemSize * 0.3)
     property real dynamicCornerRadius: (dockWindow.dockFloating || dockWindow.editMode)
-        ? ThemeBackend.borderRadius
+        ? (ThemeBackend.bento ? bentoChipRadius + dockWindow.s(8) : ThemeBackend.borderRadius)
         : Math.max(0, Math.min(dockWindow.outerCornerRadius, (dockWindow.isVertical ? width : height) * 0.5))
 
     readonly property real dockSideRadius: dynamicCornerRadius * (1.0 - outerCornerProgress)
@@ -124,7 +126,7 @@ Item {
             let vis = Math.min(totalCount, Math.max(1, dockWindow.dockVisibleElements));
             return vis * itemSize + Math.max(0, vis - 1) * itemSpacing;
         }
-        let sepThickness = dockWindow.s(1);
+        let sepThickness = dockWindow.s(ThemeBackend.bento ? 2 : 1);
         let appCount = pinned + running;
         if (appCount === 0) return 0;
         let appsLen = appCount * itemSize;
@@ -135,7 +137,7 @@ Item {
     property real dockThickness: itemSize
 
     property real fullThickness: dockThickness + dockWindow.s(16)
-    property real fullContentLength: dockContentLength + dockWindow.s(20)
+    property real fullContentLength: dockContentLength + dockWindow.s(ThemeBackend.bento ? 16 : 20)
 
     property real baseWidth: Math.round(dockWindow.isVertical ? fullThickness : fullContentLength)
     property real baseHeight: Math.round(dockWindow.isVertical ? fullContentLength : fullThickness)
@@ -238,7 +240,7 @@ Item {
         blur: dockWindow.dockBackground
         offset: Qt.point(containerRoot.x + dockTransform.x, containerRoot.y + dockTransform.y)
         visible: containerRoot.visible && containerRoot.width > 0 && containerRoot.height > 0
-        color: ThemeBackend.liquidGlass ? "transparent" : Qt.alpha(ThemeBackend.base, dockWindow.dockOpacity)
+        color: ThemeBackend.liquidGlass ? "transparent" : Qt.alpha(ThemeBackend.bento ? ThemeBackend.tile : ThemeBackend.base, dockWindow.dockOpacity)
         rects: [{ x: 0, y: 0, w: containerRoot.width, h: containerRoot.height, r: [containerRoot.topLeftCorner, containerRoot.topRightCorner, containerRoot.bottomRightCorner, containerRoot.bottomLeftCorner] }]
         filletRadius: containerRoot.isAttached && containerRoot.fanFillets ? dockWindow.outerCornerRadius * containerRoot.outerCornerProgress : 0
         attachTo: containerRoot.isAttached && dockWindow.sameSideAsBar ? ["bar"] : []
@@ -354,18 +356,21 @@ Item {
                 Item {
                     id: dockSeparator
                     visible: dockWindow.showRunningApps && dockWindow.runningAppsModel.count > 0 && dockWindow.dockAppsModel.count > 0 && !dockWindow.editMode
-                    Layout.preferredWidth: visible ? (dockWindow.isVertical ? dockWindow.s(dockWindow.dockElementSize) : dockWindow.s(1)) : 0
-                    Layout.preferredHeight: visible ? (dockWindow.isVertical ? dockWindow.s(1) : dockWindow.s(dockWindow.dockElementSize)) : 0
+                    readonly property real thickness: dockWindow.s(ThemeBackend.bento ? 2 : 1)
+                    Layout.preferredWidth: visible ? (dockWindow.isVertical ? dockWindow.s(dockWindow.dockElementSize) : thickness) : 0
+                    Layout.preferredHeight: visible ? (dockWindow.isVertical ? thickness : dockWindow.s(dockWindow.dockElementSize)) : 0
                     Layout.maximumWidth: visible ? -1 : 0
                     Layout.maximumHeight: visible ? -1 : 0
                     Layout.alignment: Qt.AlignCenter
 
                     Rectangle {
+                        readonly property real span: Math.round(dockWindow.s(dockWindow.dockElementSize) * (ThemeBackend.bento ? 0.6 : 0.5))
+                        readonly property real thickness: ThemeBackend.bento ? dockSeparator.thickness : 1
                         anchors.centerIn: parent
-                        width: dockWindow.isVertical ? Math.round(dockWindow.s(dockWindow.dockElementSize) * 0.5) : 1
-                        height: dockWindow.isVertical ? 1 : Math.round(dockWindow.s(dockWindow.dockElementSize) * 0.5)
-                        radius: 1
-                        color: Qt.alpha(ThemeBackend.surface2, 0.7)
+                        width: dockWindow.isVertical ? span : thickness
+                        height: dockWindow.isVertical ? thickness : span
+                        radius: ThemeBackend.bento ? thickness / 2 : 1
+                        color: ThemeBackend.bento ? ThemeBackend.surface2 : Qt.alpha(ThemeBackend.surface2, 0.7)
                     }
                 }
 

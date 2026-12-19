@@ -3,6 +3,7 @@ import QtQuick.Effects
 import "../../../reusables"
 import "../../../"
 import "../christmas"
+import "../bento"
 import "../../../bar/faces/christmas"
 
 Item {
@@ -22,24 +23,52 @@ Item {
 
     readonly property bool christmasRunning: Festive.decorations && root.visible && !root.previewMode
 
+    // Bento: the clock on a tile, the time large at the bottom left and the date under it.
+    readonly property real bentoPad: Math.max(10, Math.min(28, Math.min(width, height) * 0.11))
+    readonly property bool bentoShowDate: ThemeBackend.bento && height >= 110
+    readonly property real bentoDateSize: Math.max(11, Math.min(22, height * 0.09))
+
+    Rectangle {
+        visible: ThemeBackend.bento
+        anchors.fill: parent
+        radius: BentoWidget.radius(width, height)
+        color: BentoWidget.fill("tile")
+    }
+
+    Text {
+        visible: root.bentoShowDate
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.margins: root.bentoPad
+        text: DateTime.fullDate
+        elide: Text.ElideRight
+        font.family: ThemeBackend.fontFamily
+        font.pixelSize: root.bentoDateSize
+        color: ThemeBackend.subtext0
+    }
+
     Text {
         id: timeText
         anchors.fill: parent
-        anchors.margins: Math.min(parent.width, parent.height) * 0.06
-        text: DateTime.hour + DateTime.minute
+        anchors.margins: ThemeBackend.bento ? root.bentoPad : Math.min(parent.width, parent.height) * 0.06
+        anchors.bottomMargin: ThemeBackend.bento
+            ? root.bentoPad + (root.bentoShowDate ? root.bentoDateSize * 1.9 : 0)
+            : Math.min(parent.width, parent.height) * 0.06
+        text: ThemeBackend.bento ? DateTime.hour + ":" + DateTime.minute : DateTime.hour + DateTime.minute
         font.family: ThemeBackend.fontFamily
         font.pixelSize: height
         fontSizeMode: Text.Fit
         minimumPixelSize: 12
-        font.weight: Font.Black
-        font.letterSpacing: height * 0.01
-        color: Festive.decorations
+        font.weight: ThemeBackend.bento ? Font.DemiBold : Font.Black
+        font.letterSpacing: ThemeBackend.bento ? -height * 0.02 : height * 0.01
+        color: ThemeBackend.bento ? ThemeBackend.text : Festive.decorations
             ? Qt.tint(ThemeBackend.text, Qt.alpha(Festive.red, 0.12))
             : Qt.tint(ThemeBackend.text, Qt.alpha(ThemeBackend.mauve, 0.14))
-        horizontalAlignment: Text.AlignHCenter
-        verticalAlignment: Text.AlignVCenter
+        horizontalAlignment: ThemeBackend.bento ? Text.AlignLeft : Text.AlignHCenter
+        verticalAlignment: ThemeBackend.bento ? Text.AlignBottom : Text.AlignVCenter
 
-        layer.enabled: root.visible && width > 0 && height > 0
+        layer.enabled: root.visible && width > 0 && height > 0 && !ThemeBackend.bento
         layer.smooth: true
         layer.effect: MultiEffect {
             shadowEnabled: true

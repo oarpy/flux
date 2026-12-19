@@ -85,7 +85,7 @@ Item {
         }
     }
 
-    readonly property real cardCornerRadius: Math.max(ThemeBackend.borderRadius, root.host.s(14))
+    readonly property real cardCornerRadius: ThemeBackend.bento ? root.host.s(20) : Math.max(ThemeBackend.borderRadius, root.host.s(14))
 
     Rectangle {
         id: sharedSideMask

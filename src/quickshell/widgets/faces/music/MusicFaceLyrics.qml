@@ -7,6 +7,7 @@ import Quickshell.Services.Mpris
 import "../../../reusables"
 import "../../../"
 import "../christmas"
+import "../bento"
 import "../../../bar/faces/christmas"
 
 Item {
@@ -63,7 +64,7 @@ Item {
         }
     }
 
-    readonly property real widgetRadius: root.isRound ? (Math.min(root.width, root.height) / 2) : (ThemeBackend.borderRadius * 2)
+    readonly property real widgetRadius: root.isRound ? (Math.min(root.width, root.height) / 2) : (ThemeBackend.bento ? BentoWidget.radius(root.width, root.height) : ThemeBackend.borderRadius * 2)
 
     function getContrastColor(col) {
         if (!col) return "#ffffff";
@@ -229,7 +230,7 @@ Item {
     Rectangle {
         id: bgContainer
         anchors.fill: parent
-        color: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * root.surfaceOpacity)
+        color: ThemeBackend.bento ? BentoWidget.fill("tile", root.surfaceOpacity) : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * root.surfaceOpacity)
         radius: root.widgetRadius
         clip: true
 

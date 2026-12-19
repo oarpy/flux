@@ -80,7 +80,8 @@ DockWindowApps {
     }
 
     property bool rawDockFloating: rawDockSettings.floating !== undefined ? rawDockSettings.floating : false
-    property bool dockFloating: rawDockFloating || (sameSideAsBar && !isBarSolid)
+    // Bento shows the dock as a tile apart from the screen edge.
+    property bool dockFloating: rawDockFloating || (sameSideAsBar && !isBarSolid) || ThemeBackend.bento
     readonly property bool dockBackground: rawDockSettings.background !== undefined ? Boolean(rawDockSettings.background) : true
     readonly property real dockOpacity: dockBackground ? ThemeBackend.elementOpacity : 0.0
     property real floatingMargin: dockFloating ? s(8) : 0
