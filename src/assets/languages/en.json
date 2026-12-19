@@ -1906,6 +1906,13 @@
       "notify_done_body": "{name} was installed.",
       "notify_failed_title": "Install failed",
       "notify_failed_body": "{name} could not be installed."
+    },
+    "bento": {
+      "selected": "Selected",
+      "enter_open": "Enter · open",
+      "most_used": "Most used",
+      "prefixes": "In the search",
+      "prefix_help": "> run a command\n? search the web\n2+2 calculate"
     }
   },
   "calendar": {
@@ -2286,7 +2293,8 @@
     "user": {
       "default_name": "User",
       "default_os": "Linux",
-      "logout": "Logout"
+      "logout": "Logout",
+      "uptime": "Up {time}"
     },
     "notifications": {
       "title": "Notifications",

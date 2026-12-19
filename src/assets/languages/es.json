@@ -1907,6 +1907,13 @@
       "notify_done_body": "{name} se instaló correctamente.",
       "notify_failed_title": "Falló la instalación",
       "notify_failed_body": "No se pudo instalar {name}."
+    },
+    "bento": {
+      "selected": "Seleccionada",
+      "enter_open": "Enter · abrir",
+      "most_used": "Más usadas",
+      "prefixes": "En la búsqueda",
+      "prefix_help": "> ejecutar un comando\n? buscar en la web\n2+2 calcular"
     }
   },
   "calendar": {
@@ -2287,7 +2294,8 @@
     "user": {
       "default_name": "Usuario",
       "default_os": "Linux",
-      "logout": "Cerrar sesión"
+      "logout": "Cerrar sesión",
+      "uptime": "Encendido hace {time}"
     },
     "notifications": {
       "title": "Notificaciones",

@@ -315,7 +315,7 @@ ShellOverlayWindow {
 
     property string launcherPosition: (rawLauncherSettings && rawLauncherSettings.position !== undefined) ? rawLauncherSettings.position : "top"
     property real userWidth: (rawLauncherSettings && rawLauncherSettings.width !== undefined && !isNaN(rawLauncherSettings.width) && rawLauncherSettings.width > 0) ? rawLauncherSettings.width : 600
-    property real customWidth: ThemeBackend.bento ? Math.max(userWidth, 760) : userWidth
+    property real customWidth: ThemeBackend.bento ? Math.max(userWidth, 1020) : userWidth
     property int customItemCount: (rawLauncherSettings && rawLauncherSettings.itemCount !== undefined && !isNaN(rawLauncherSettings.itemCount) && rawLauncherSettings.itemCount > 0) ? rawLauncherSettings.itemCount : 6
     property string terminalCommand: (rawLauncherSettings && rawLauncherSettings.terminalCommand !== undefined) ? rawLauncherSettings.terminalCommand : "kitty -e"
     property string searchProvider: (rawLauncherSettings && rawLauncherSettings.searchProvider !== undefined) ? rawLauncherSettings.searchProvider : SearchProviders.DEFAULT_ID
@@ -327,6 +327,16 @@ ShellOverlayWindow {
     property bool specialQuery: false
     readonly property bool appGridActive: appLayout === "grid" && currentTabIndex === 0 && !specialQuery
     readonly property real appGridCellHeight: ThemeBackend.bento ? s(104) : (gridShowNames ? s(80) : s(60))
+    // Bento: a column beside the app grid with the selected app, the most used and the prefixes.
+    readonly property bool bentoAsideShown: ThemeBackend.bento && appGridActive
+    readonly property real bentoAsideWidth: bentoAsideShown ? s(250) : 0
+    readonly property var bentoMostUsed: {
+        let launches = (usageRanks && usageRanks.launch) ? usageRanks.launch : {};
+        return Object.keys(launches)
+            .filter(name => launches[name] > 0)
+            .sort((a, b) => launches[b] - launches[a])
+            .slice(0, 3);
+    }
 
     onSmartRankingChanged: {
         if (launcherWindow.isVisible) {
@@ -2405,9 +2415,143 @@ ShellOverlayWindow {
                         }
                     }
 
+                    Column {
+                        id: bentoAside
+                        visible: launcherWindow.bentoAsideShown && launcherWindow.visible
+                        anchors.right: parent.right
+                        anchors.top: parent.top
+                        anchors.topMargin: launcherWindow.s(5)
+                        width: launcherWindow.bentoAsideWidth
+                        spacing: launcherWindow.s(10)
+
+                        readonly property var selectedApp: (launcherWindow.selectedAppIndex >= 0 && launcherWindow.selectedAppIndex < appModel.count)
+                            ? appModel.get(launcherWindow.selectedAppIndex) : null
+
+                        Rectangle {
+                            width: parent.width
+                            height: selectedCol.implicitHeight + launcherWindow.s(32)
+                            radius: ThemeBackend.borderRadius + launcherWindow.s(4)
+                            color: ThemeBackend.accentBlock
+
+                            Column {
+                                id: selectedCol
+                                anchors.fill: parent
+                                anchors.margins: launcherWindow.s(16)
+                                spacing: launcherWindow.s(6)
+
+                                Text {
+                                    text: I18n.t("applauncher.bento.selected", "Selected")
+                                    font.family: ThemeBackend.fontFamily
+                                    font.pixelSize: launcherWindow.s(11)
+                                    color: ThemeBackend.text
+                                    opacity: 0.8
+                                }
+                                Text {
+                                    width: parent.width
+                                    text: bentoAside.selectedApp ? bentoAside.selectedApp.name : ""
+                                    elide: Text.ElideRight
+                                    font.family: ThemeBackend.fontFamily
+                                    font.pixelSize: launcherWindow.s(22)
+                                    font.weight: Font.DemiBold
+                                    color: ThemeBackend.text
+                                }
+                                Text {
+                                    width: parent.width
+                                    visible: text !== ""
+                                    text: bentoAside.selectedApp ? (bentoAside.selectedApp.description || "") : ""
+                                    wrapMode: Text.WordWrap
+                                    maximumLineCount: 3
+                                    elide: Text.ElideRight
+                                    font.family: ThemeBackend.fontFamily
+                                    font.pixelSize: launcherWindow.s(12)
+                                    color: ThemeBackend.text
+                                }
+                                Rectangle {
+                                    width: enterHint.implicitWidth + launcherWindow.s(14)
+                                    height: launcherWindow.s(22)
+                                    radius: launcherWindow.s(7)
+                                    color: ThemeBackend.tile
+                                    Text {
+                                        id: enterHint
+                                        anchors.centerIn: parent
+                                        text: I18n.t("applauncher.bento.enter_open", "Enter · open")
+                                        font.family: ThemeBackend.fontFamily
+                                        font.pixelSize: launcherWindow.s(11)
+                                        color: ThemeBackend.text
+                                    }
+                                }
+                            }
+                        }
+
+                        Rectangle {
+                            visible: launcherWindow.bentoMostUsed.length > 0
+                            width: parent.width
+                            height: mostUsedCol.implicitHeight + launcherWindow.s(28)
+                            radius: ThemeBackend.borderRadius + launcherWindow.s(4)
+                            color: ThemeBackend.tile
+
+                            Column {
+                                id: mostUsedCol
+                                anchors.fill: parent
+                                anchors.margins: launcherWindow.s(14)
+                                spacing: launcherWindow.s(7)
+
+                                Text {
+                                    text: I18n.t("applauncher.bento.most_used", "Most used")
+                                    font.family: ThemeBackend.fontFamily
+                                    font.pixelSize: launcherWindow.s(11)
+                                    color: ThemeBackend.subtext0
+                                }
+                                Repeater {
+                                    model: launcherWindow.bentoMostUsed
+                                    Text {
+                                        required property string modelData
+                                        width: mostUsedCol.width
+                                        text: modelData
+                                        elide: Text.ElideRight
+                                        font.family: ThemeBackend.fontFamily
+                                        font.pixelSize: launcherWindow.s(13)
+                                        color: ThemeBackend.text
+                                    }
+                                }
+                            }
+                        }
+
+                        Rectangle {
+                            width: parent.width
+                            height: prefixCol.implicitHeight + launcherWindow.s(28)
+                            radius: ThemeBackend.borderRadius + launcherWindow.s(4)
+                            color: ThemeBackend.tile
+
+                            Column {
+                                id: prefixCol
+                                anchors.fill: parent
+                                anchors.margins: launcherWindow.s(14)
+                                spacing: launcherWindow.s(6)
+
+                                Text {
+                                    text: I18n.t("applauncher.bento.prefixes", "In the search")
+                                    font.family: ThemeBackend.fontFamily
+                                    font.pixelSize: launcherWindow.s(11)
+                                    color: ThemeBackend.subtext0
+                                }
+                                Text {
+                                    width: parent.width
+                                    wrapMode: Text.WordWrap
+                                    text: I18n.t("applauncher.bento.prefix_help", "> run a command\n? search the web\n2+2 calculate")
+                                    font.family: ThemeBackend.fontFamily
+                                    font.pixelSize: launcherWindow.s(12)
+                                    lineHeight: 1.3
+                                    color: ThemeBackend.text
+                                }
+                            }
+                        }
+                    }
+
                     Loader {
                         id: appGridLoader
                         anchors.fill: parent
+                        anchors.rightMargin: launcherWindow.bentoAsideShown ? launcherWindow.bentoAsideWidth + launcherWindow.s(10) : 0
                         active: launcherWindow.visible && launcherWindow.appGridActive
                         visible: active
                         sourceComponent: Component {

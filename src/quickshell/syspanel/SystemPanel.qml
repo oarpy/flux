@@ -409,7 +409,7 @@ HostedPanel {
                             cornerRadius: root.s(8)
                             imageRadius: root.s(8)
                             source: SystemInfo.avatarPath !== "" ? "file://" + SystemInfo.avatarPath : ""
-                            backgroundColor: SystemInfo.avatarPath === "" ? ThemeBackend.surface1 : "transparent"
+                            backgroundColor: SystemInfo.avatarPath === "" ? (ThemeBackend.bento ? ThemeBackend.accentBlock : ThemeBackend.surface1) : "transparent"
 
                             Text {
                                 anchors.centerIn: parent
@@ -417,7 +417,17 @@ HostedPanel {
                                 font.family: ThemeBackend.iconFont
                                 font.pixelSize: root.s(18)
                                 color: ThemeBackend.text
-                                visible: SystemInfo.avatarPath === ""
+                                visible: SystemInfo.avatarPath === "" && !ThemeBackend.bento
+                            }
+
+                            Text {
+                                anchors.centerIn: parent
+                                text: (SystemInfo.username || "?").charAt(0).toUpperCase()
+                                font.family: ThemeBackend.fontFamily
+                                font.weight: Font.DemiBold
+                                font.pixelSize: root.s(16)
+                                color: ThemeBackend.text
+                                visible: SystemInfo.avatarPath === "" && ThemeBackend.bento
                             }
 
                             Loader {
@@ -458,8 +468,18 @@ HostedPanel {
                                 color: ThemeBackend.text
                             }
 
+                            SubscriptionGate {
+                                target: SystemInfo
+                                acquire: "registerUptime"
+                                release: "unregisterUptime"
+                                wanted: ThemeBackend.bento && root.visible
+                            }
+
                             Text {
-                                text: SystemInfo.osName !== "" ? SystemInfo.osName : I18n.t("syspanel.user.default_os")
+                                readonly property string osText: SystemInfo.osName !== "" ? SystemInfo.osName : I18n.t("syspanel.user.default_os")
+                                text: (ThemeBackend.bento && SystemInfo.uptime !== "")
+                                    ? I18n.t("syspanel.user.uptime", { time: SystemInfo.uptime }) + " · " + osText
+                                    : osText
                                 font.family: ThemeBackend.fontFamily
                                 font.weight: Font.Medium
                                 font.pixelSize: root.s(10)
@@ -468,6 +488,22 @@ HostedPanel {
                         }
 
                         Item { Layout.fillWidth: true }
+
+                        ClickButton {
+                            visible: ThemeBackend.bento
+                            Layout.alignment: Qt.AlignTop | Qt.AlignRight
+                            Layout.preferredWidth: root.s(34)
+                            Layout.preferredHeight: root.s(34)
+                            cornerRadius: root.s(12)
+                            buttonIcon: "󰒓"
+                            iconFontSize: root.s(15)
+                            accentColor: ThemeBackend.surface2
+                            textColor: ThemeBackend.text
+                            onTriggered: {
+                                ShellRouter.close("system");
+                                ShellRouter.toggle("settings");
+                            }
+                        }
 
                         Item {
                             id: logoutBtnSlot
