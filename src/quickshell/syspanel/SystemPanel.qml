@@ -533,6 +533,11 @@ HostedPanel {
                     }
                 }
 
+                SystemPanelUsage {
+                    visible: ThemeBackend.bento
+                    panel: root
+                }
+
                 SystemPanelSliders {
                     id: slidersBox
                     panel: root

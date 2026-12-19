@@ -2329,6 +2329,14 @@
       "hibernate": "Hibernate",
       "reboot": "Restart",
       "poweroff": "Power off"
+    },
+    "usage": {
+      "cpu": "CPU",
+      "ram": "RAM",
+      "gpu": "GPU",
+      "temp": "Temp.",
+      "normal": "normal",
+      "hot": "hot"
     }
   },
   "volumepopup": {

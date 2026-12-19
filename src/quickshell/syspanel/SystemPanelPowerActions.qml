@@ -10,6 +10,7 @@ RowLayout {
 
     Layout.fillWidth: true
     // Bento adds a label under each icon.
+    Layout.minimumHeight: ThemeBackend.bento ? panel.s(76) : 0
     Layout.preferredHeight: panel.s(ThemeBackend.bento ? 76 : 73)
     Layout.maximumHeight: panel.s(ThemeBackend.bento ? 76 : 73)
     spacing: panel.s(6)

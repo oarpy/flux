@@ -226,6 +226,7 @@ Item {
     Layout.fillWidth: true
     // Bento: two columns of tiles, three rows.
     readonly property real bentoHeight: view.panel.s(58) * 3 + view.panel.s(6) * 2
+    Layout.minimumHeight: ThemeBackend.bento ? bentoHeight : 0
     Layout.preferredHeight: ThemeBackend.bento ? bentoHeight : view.panel.s(73)
     Layout.maximumHeight: ThemeBackend.bento ? bentoHeight : view.panel.s(73)
     opacity: view.panel.introQuickActions
